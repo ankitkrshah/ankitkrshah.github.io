@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Financial Calculators Suite | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .top-nav {
+    background: #142942;
+    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(142, 173, 213, 0.25);
+  }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .nav-btn.accent {
+    background: #FFFFFF;
+    color: #142942;
+    border-color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  .page-wrap {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-card {
+    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08);
+  }
+
+  .hero-card h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 720px; }
+
+  /* One-Click Selection Panel */
+  .selector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .sel-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 13px;
+    padding: 15px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sel-card:hover { border-color: #8EADD5; transform: translateY(-2px); }
+
+  .sel-card.active {
+    background: #142942;
+    border-color: #142942;
+    color: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(20, 41, 66, 0.15);
+  }
+
+  .sel-icon { font-size: 20px; margin-bottom: 4px; }
+
+  .sel-card strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .sel-card span { font-size: 11.5px; color: #64748B; line-height: 1.35; }
+  .sel-card.active strong { color: #FFFFFF; }
+  .sel-card.active span { color: #CBD5E1; }
+
+  /* Calculator Workspace */
+  .workspace {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel-head {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .panel-head h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .panel-head p { font-size: 13px; color: #64748B; margin-top: 3px; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .inputs-col { display: flex; flex-direction: column; gap: 18px; }
+
+  .field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .field-top label { font-size: 13px; font-weight: 600; color: #334155; }
+
+  .num-input, .sel-input {
+    padding: 8px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #142942;
+    outline: none;
+  }
+
+  .num-input { width: 135px; text-align: right; }
+  .sel-input { width: 100%; }
+  .num-input:focus, .sel-input:focus { border-color: #142942; }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #142942;
+    cursor: pointer;
+  }
+
+  /* Result Card */
+  .result-box {
+    background: radial-gradient(circle at 90% 15%, #1F3E63 0%, #142942 70%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .res-main small {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8EADD5;
+    margin-bottom: 4px;
+  }
+
+  .res-main strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    color: #FDE68A;
+  }
+
+  /* Visual Breakdown Bar */
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .bar-fill-a { background: #8EADD5; height: 100%; transition: width 0.25s ease; }
+  .bar-fill-b { background: #34D399; height: 100%; transition: width 0.25s ease; }
+
+  .bar-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #CBD5E1;
+    margin-top: 6px;
+  }
+
+  .res-rows {
+    border-top: 1px solid rgba(142, 173, 213, 0.22);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: #CBD5E1;
+  }
+
+  .res-row strong { color: #FFFFFF; font-weight: 700; }
+
+  /* Slab-Wise Tax Table */
+  .slab-wrap {
+    margin-top: 24px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .slab-title {
+    background: #F5F7FA;
+    padding: 12px 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #142942;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .table-scroll { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  th {
+    background: #F8FAFC;
+    color: #475569;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  td.num, th.num { text-align: right; }
+  tr.summary-row td { background: #F5F7FA; font-weight: 700; color: #142942; }
+  tr.final-row td { background: #142942; color: #FFFFFF; font-weight: 700; }
+  tr.rebate-row td { background: #ECFDF5; color: #047857; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .selector-grid { grid-template-columns: repeat(2, 1fr); }
+    .calc-grid { grid-template-columns: 1fr; }
+    .nav-brand { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 14px; }
+    .hero-card { padding: 18px 16px; }
+    .hero-card h1 { font-size: 20px; }
+    .selector-grid { gap: 8px; }
+    .sel-card { padding: 11px 12px; }
+    .sel-card strong { font-size: 13px; }
+    .sel-card span { display: none; }
+    .workspace { padding: 16px; }
+    .res-main strong { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-btn" href="index.html">← Back to Home</a>
+      <span class="nav-brand">CMA Ankit Shah • Financial Calculators</span>
+      <a class="nav-btn accent" href="pdf-studio.html">📄 PDF Studio →</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="hero-card">
+      <h1>Indian Financial Calculators Suite</h1>
+      <p>Select a calculator below with one click. Adjust sliders or type exact figures to get instant wealth projections, loan schedules, and slab-wise New Regime tax breakups.</p>
+    </section>
+
+    <!-- One-Click Selection Panel -->
+    <section class="selector-grid">
+      <button class="sel-card active" onclick="openCalc('sip', this)">
+        <div class="sel-icon">📈</div>
+        <strong>SIP Wealth Builder</strong>
+        <span>Monthly mutual fund compounding &amp; gain ratio</span>
+      </button>
+      <button class="sel-card" onclick="openCalc('emi', this)">
+        <div class="sel-icon">🏠</div>
+        <strong>Loan EMI Planner</strong>
+        <span>Home, car or personal loan EMI &amp; interest cost</span>
+      </button>
+      <button class="sel-card" onclick="openCalc('cagr', this)">
+        <div class="sel-icon">📊</div>
+        <strong>CAGR &amp; Returns</strong>
+        <span>Annualized growth rate vs. absolute return</span>
+      </button>
+      <button class="sel-card" onclick="openCalc('tax', this)">
+        <div class="sel-icon">🧾</div>
+        <strong>Income Tax &amp; Slabs</strong>
+        <span>New Regime FY 25-26/26-27 slab-wise breakup</span>
+      </button>
+    </section>
+
+    <section class="workspace">
+      <!-- 1. SIP Calculator -->
+      <div class="panel active" id="calc-sip">
+        <div class="panel-head">
+          <h2>SIP Wealth Builder</h2>
+          <p>Estimate the future value of your monthly Systematic Investment Plan (SIP) with visual invested vs. gain breakdown.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="inputs-col">
+            <div>
+              <div class="field-top">
+                <label>Monthly Investment (₹)</label>
+                <input type="number" id="sip-amt" class="num-input" value="15000" min="500" oninput="sync('sip-amt','sip-amt-r');calcSIP()" />
+              </div>
+              <input type="range" id="sip-amt-r" min="500" max="200000" step="500" value="15000" oninput="sync('sip-amt-r','sip-amt');calcSIP()" />
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Expected Annual Return (%)</label>
+                <input type="number" id="sip-rate" class="num-input" value="12" step="0.5" min="1" max="30" oninput="sync('sip-rate','sip-rate-r');calcSIP()" />
+              </div>
+              <input type="range" id="sip-rate-r" min="1" max="30" step="0.5" value="12" oninput="sync('sip-rate-r','sip-rate');calcSIP()" />
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Investment Horizon (Years)</label>
+                <input type="number" id="sip-yrs" class="num-input" value="10" min="1" max="40" oninput="sync('sip-yrs','sip-yrs-r');calcSIP()" />
+              </div>
+              <input type="range" id="sip-yrs-r" min="1" max="40" step="1" value="10" oninput="sync('sip-yrs-r','sip-yrs');calcSIP()" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="res-main">
+              <small>Estimated Future Value</small>
+              <strong id="sip-total">₹0</strong>
+            </div>
+            <div>
+              <div class="bar-track">
+                <div class="bar-fill-a" id="sip-bar-inv" style="width:50%"></div>
+                <div class="bar-fill-b" id="sip-bar-gain" style="width:50%"></div>
+              </div>
+              <div class="bar-legend">
+                <span id="sip-pct-inv">Invested: 0%</span>
+                <span id="sip-pct-gain">Wealth Gain: 0%</span>
+              </div>
+            </div>
+            <div class="res-rows">
+              <div class="res-row"><span>Total Amount Invested</span><strong id="sip-inv">₹0</strong></div>
+              <div class="res-row"><span>Estimated Wealth Gain</span><strong id="sip-gain">₹0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. EMI Calculator -->
+      <div class="panel" id="calc-emi">
+        <div class="panel-head">
+          <h2>Loan EMI Planner</h2>
+          <p>Calculate your monthly installment and see how much of your total repayment goes toward principal vs. interest.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="inputs-col">
+            <div>
+              <div class="field-top">
+                <label>Loan Amount (₹)</label>
+                <input type="number" id="emi-amt" class="num-input" value="3000000" min="10000" oninput="sync('emi-amt','emi-amt-r');calcEMI()" />
+              </div>
+              <input type="range" id="emi-amt-r" min="100000" max="20000000" step="50000" value="3000000" oninput="sync('emi-amt-r','emi-amt');calcEMI()" />
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Interest Rate (% p.a.)</label>
+                <input type="number" id="emi-rate" class="num-input" value="8.5" step="0.1" min="1" max="24" oninput="sync('emi-rate','emi-rate-r');calcEMI()" />
+              </div>
+              <input type="range" id="emi-rate-r" min="5" max="20" step="0.1" value="8.5" oninput="sync('emi-rate-r','emi-rate');calcEMI()" />
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Loan Tenure (Years)</label>
+                <input type="number" id="emi-yrs" class="num-input" value="15" min="1" max="30" oninput="sync('emi-yrs','emi-yrs-r');calcEMI()" />
+              </div>
+              <input type="range" id="emi-yrs-r" min="1" max="30" step="1" value="15" oninput="sync('emi-yrs-r','emi-yrs');calcEMI()" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="res-main">
+              <small>Monthly EMI</small>
+              <strong id="emi-val">₹0</strong>
+            </div>
+            <div>
+              <div class="bar-track">
+                <div class="bar-fill-a" id="emi-bar-p" style="width:50%"></div>
+                <div class="bar-fill-b" id="emi-bar-i" style="width:50%;background:#F87171;"></div>
+              </div>
+              <div class="bar-legend">
+                <span id="emi-pct-p">Principal: 0%</span>
+                <span id="emi-pct-i">Interest: 0%</span>
+              </div>
+            </div>
+            <div class="res-rows">
+              <div class="res-row"><span>Principal Amount</span><strong id="emi-prin">₹0</strong></div>
+              <div class="res-row"><span>Total Interest Payable</span><strong id="emi-int">₹0</strong></div>
+              <div class="res-row"><span>Total Repayment</span><strong id="emi-tot">₹0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CAGR Calculator -->
+      <div class="panel" id="calc-cagr">
+        <div class="panel-head">
+          <h2>CAGR &amp; Investment Returns</h2>
+          <p>Measure the true annualized compound growth rate (CAGR) of stocks, mutual funds, gold, or property.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="inputs-col">
+            <div>
+              <div class="field-top">
+                <label>Initial Value (₹)</label>
+                <input type="number" id="cagr-start" class="num-input" value="100000" min="1" oninput="calcCAGR()" />
+              </div>
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Final Value (₹)</label>
+                <input type="number" id="cagr-end" class="num-input" value="250000" min="1" oninput="calcCAGR()" />
+              </div>
+            </div>
+            <div>
+              <div class="field-top">
+                <label>Duration (Years)</label>
+                <input type="number" id="cagr-yrs" class="num-input" value="5" step="0.5" min="0.1" oninput="calcCAGR()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="res-main">
+              <small>Compound Annual Growth Rate (CAGR)</small>
+              <strong id="cagr-val">0.00%</strong>
+            </div>
+            <div class="res-rows">
+              <div class="res-row"><span>Absolute Return</span><strong id="cagr-abs">0.00%</strong></div>
+              <div class="res-row"><span>Net Profit / Loss</span><strong id="cagr-net">₹0</strong></div>
+              <div class="res-row"><span>Growth Multiple</span><strong id="cagr-mult">0.00x</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. New Regime Income Tax + Slab-Wise Breakup -->
+      <div class="panel" id="calc-tax">
+        <div class="panel-head">
+          <h2>New Regime Income Tax Calculator (FY 2025-26 / 2026-27)</h2>
+          <p>Includes ₹75,000 Standard Deduction (for Salaried), Section 87A Rebate up to ₹12 Lakh taxable income, marginal relief, and a full slab-wise breakup.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="inputs-col">
+            <div>
+              <div class="field-top">
+                <label>Annual Gross Income (₹)</label>
+                <input type="number" id="tax-inc" class="num-input" value="1800000" min="0" step="10000" oninput="sync('tax-inc','tax-inc-r');calcTax()" />
+              </div>
+              <input type="range" id="tax-inc-r" min="300000" max="5000000" step="25000" value="1800000" oninput="sync('tax-inc-r','tax-inc');calcTax()" />
+            </div>
+            <div>
+              <div class="field-top"><label>Employment Category</label></div>
+              <select id="tax-type" class="sel-input" onchange="calcTax()">
+                <option value="salaried">Salaried / Pensioner (₹75,000 Standard Deduction)</option>
+                <option value="other">Business / Freelancer (No Standard Deduction)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="res-main">
+              <small>Total Tax Payable (incl. 4% Cess)</small>
+              <strong id="tax-total">₹0</strong>
+            </div>
+            <div class="res-rows">
+              <div class="res-row"><span>Standard Deduction</span><strong id="tax-std">₹75,000</strong></div>
+              <div class="res-row"><span>Net Taxable Income</span><strong id="tax-able">₹0</strong></div>
+              <div class="res-row"><span>Effective Tax Rate</span><strong id="tax-eff">0.00%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slab-Wise Breakup Table -->
+        <div class="slab-wrap">
+          <div class="slab-title">Slab-Wise Tax Breakup (New Tax Regime)</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Income Slab</th>
+                  <th class="num">Tax Rate</th>
+                  <th class="num">Income in Slab</th>
+                  <th class="num">Tax Amount</th>
+                </tr>
+              </thead>
+              <tbody id="slab-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtINR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    function sync(fromId, toId) {
+      document.getElementById(toId).value = document.getElementById(fromId).value;
+    }
+
+    function openCalc(name, btn) {
+      document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("calc-" + name).classList.add("active");
+    }
+
+    function calcSIP() {
+      const p = parseFloat(document.getElementById("sip-amt").value) || 0;
+      const r = (parseFloat(document.getElementById("sip-rate").value) || 0) / 1200;
+      const n = (parseFloat(document.getElementById("sip-yrs").value) || 0) * 12;
+      const inv = p * n;
+      const fv = r > 0 ? p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : inv;
+      const gain = Math.max(0, fv - inv);
+      const invPct = fv > 0 ? (inv / fv) * 100 : 100;
+      const gainPct = 100 - invPct;
+
+      document.getElementById("sip-total").textContent = fmtINR(fv);
+      document.getElementById("sip-inv").textContent = fmtINR(inv);
+      document.getElementById("sip-gain").textContent = fmtINR(gain);
+      document.getElementById("sip-bar-inv").style.width = invPct.toFixed(1) + "%";
+      document.getElementById("sip-bar-gain").style.width = gainPct.toFixed(1) + "%";
+      document.getElementById("sip-pct-inv").textContent = `Invested: ${invPct.toFixed(0)}%`;
+      document.getElementById("sip-pct-gain").textContent = `Wealth Gain: ${gainPct.toFixed(0)}%`;
+    }
+
+    function calcEMI() {
+      const p = parseFloat(document.getElementById("emi-amt").value) || 0;
+      const r = (parseFloat(document.getElementById("emi-rate").value) || 0) / 1200;
+      const n = (parseFloat(document.getElementById("emi-yrs").value) || 0) * 12;
+      const emi = (r > 0 && n > 0) ? (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : (n > 0 ? p / n : 0);
+      const tot = emi * n;
+      const intr = Math.max(0, tot - p);
+      const pPct = tot > 0 ? (p / tot) * 100 : 100;
+      const iPct = 100 - pPct;
+
+      document.getElementById("emi-val").textContent = fmtINR(emi);
+      document.getElementById("emi-prin").textContent = fmtINR(p);
+      document.getElementById("emi-int").textContent = fmtINR(intr);
+      document.getElementById("emi-tot").textContent = fmtINR(tot);
+      document.getElementById("emi-bar-p").style.width = pPct.toFixed(1) + "%";
+      document.getElementById("emi-bar-i").style.width = iPct.toFixed(1) + "%";
+      document.getElementById("emi-pct-p").textContent = `Principal: ${pPct.toFixed(0)}%`;
+      document.getElementById("emi-pct-i").textContent = `Interest: ${iPct.toFixed(0)}%`;
+    }
+
+    function calcCAGR() {
+      const s = parseFloat(document.getElementById("cagr-start").value) || 0;
+      const e = parseFloat(document.getElementById("cagr-end").value) || 0;
+      const y = parseFloat(document.getElementById("cagr-yrs").value) || 0;
+      if (s <= 0 || e <= 0 || y <= 0) {
+        document.getElementById("cagr-val").textContent = "0.00%";
+        return;
+      }
+      const cagr = (Math.pow(e / s, 1 / y) - 1) * 100;
+      const abs = ((e - s) / s) * 100;
+      document.getElementById("cagr-val").textContent = cagr.toFixed(2) + "%";
+      document.getElementById("cagr-abs").textContent = abs.toFixed(2) + "%";
+      document.getElementById("cagr-net").textContent = fmtINR(e - s);
+      document.getElementById("cagr-mult").textContent = (e / s).toFixed(2) + "x";
+    }
+
+    function calcTax() {
+      const gross = parseFloat(document.getElementById("tax-inc").value) || 0;
+      const isSal = document.getElementById("tax-type").value === "salaried";
+      const stdDed = isSal ? Math.min(gross, 75000) : 0;
+      const taxable = Math.max(0, gross - stdDed);
+
+      const slabs = [
+        { label: "Up to ₹4,00,000", limit: 400000, rate: 0 },
+        { label: "₹4,00,001 – ₹8,00,000", limit: 400000, rate: 0.05 },
+        { label: "₹8,00,001 – ₹12,00,000", limit: 400000, rate: 0.10 },
+        { label: "₹12,00,001 – ₹16,00,000", limit: 400000, rate: 0.15 },
+        { label: "₹16,00,001 – ₹20,00,000", limit: 400000, rate: 0.20 },
+        { label: "₹20,00,001 – ₹24,00,000", limit: 400000, rate: 0.25 },
+        { label: "Above ₹24,00,000", limit: Infinity, rate: 0.30 }
+      ];
+
+      let rem = taxable, slabTax = 0, rowsHTML = "";
+
+      for (const s of slabs) {
+        const chunk = Math.max(0, Math.min(rem, s.limit));
+        const t = chunk * s.rate;
+        slabTax += t;
+        rem -= chunk;
+        rowsHTML += `
+          <tr>
+            <td>${s.label}</td>
+            <td class="num">${(s.rate * 100).toFixed(0)}%</td>
+            <td class="num">${fmtINR(chunk)}</td>
+            <td class="num">${fmtINR(t)}</td>
+          </tr>
+        `;
+      }
+
+      let rebate = 0, rebateLabel = "";
+      if (taxable <= 1200000 && slabTax > 0) {
+        rebate = slabTax;
+        rebateLabel = "Less: Section 87A Rebate (Taxable Income ≤ ₹12L)";
+      } else if (taxable > 1200000 && slabTax > (taxable - 1200000)) {
+        rebate = slabTax - (taxable - 1200000);
+        rebateLabel = "Less: Marginal Relief (Sec 87A)";
+      }
+
+      const netBase = Math.max(0, slabTax - rebate);
+      const cess = netBase * 0.04;
+      const totalTax = netBase + cess;
+      const effRate = gross > 0 ? (totalTax / gross) * 100 : 0;
+
+      rowsHTML += `<tr class="summary-row"><td colspan="3">Total Slab Tax</td><td class="num">${fmtINR(slabTax)}</td></tr>`;
+      if (rebate > 0) {
+        rowsHTML += `<tr class="rebate-row"><td colspan="3">${rebateLabel}</td><td class="num">- ${fmtINR(rebate)}</td></tr>`;
+      }
+      rowsHTML += `<tr><td colspan="3">Add: Health &amp; Education Cess (4%)</td><td class="num">${fmtINR(cess)}</td></tr>`;
+      rowsHTML += `<tr class="final-row"><td colspan="3">Final Net Tax Payable</td><td class="num">${fmtINR(totalTax)}</td></tr>`;
+
+      document.getElementById("slab-body").innerHTML = rowsHTML;
+      document.getElementById("tax-std").textContent = fmtINR(stdDed);
+      document.getElementById("tax-able").textContent = fmtINR(taxable);
+      document.getElementById("tax-total").textContent = fmtINR(totalTax);
+      document.getElementById("tax-eff").textContent = effRate.toFixed(2) + "%";
+    }
+
+    calcSIP(); calcEMI(); calcCAGR(); calcTax();
+  </script>
+</body>
+</html>
