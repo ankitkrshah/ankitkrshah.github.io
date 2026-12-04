@@ -33,7 +33,7 @@ def main():
     """
 
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model="gemini-2.5-flash",
         contents=prompt,
         config=types.GenerateContentConfig(
             tools=[{"google_search": {}}],
@@ -42,11 +42,11 @@ def main():
     )
 
     raw_text = response.text.strip()
-    # Clean markdown code fences if present
-    raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
-    raw_text = re.sub(r"\s*```$", "", raw_text)
+    match = re.search(r"\[.*\]", raw_text, re.DOTALL)
+    if not match:
+        raise ValueError("Could not find JSON array in model response.")
 
-    stocks = json.loads(raw_text)
+    stocks = json.loads(match.group(0))
 
     output = {
         "updated_at": today_str,
