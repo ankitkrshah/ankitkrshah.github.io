@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community Watchlist | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top Navigation Bar */
+  .top-nav {
+    background: #142942;
+    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(142, 173, 213, 0.25);
+    transition: background 0.15s ease;
+  }
+
+  .back-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  .jump-btn {
+    color: #142942;
+    background: #FDE68A;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    transition: opacity 0.15s ease;
+  }
+
+  .jump-btn:hover { opacity: 0.92; }
+
+  /* Page Wrapper */
+  .page-wrap {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* SECTION 1: Split-Panel Intro + Embedded Form */
+  .split-shell {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(20, 41, 66, 0.07);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 580px;
+  }
+
+  .left-panel {
+    background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 70%);
+    color: #FFFFFF;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8EADD5;
+    background: rgba(142, 173, 213, 0.12);
+    border: 1px solid rgba(142, 173, 213, 0.28);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .left-panel h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+
+  .lead {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #CBD5E1;
+    margin-bottom: 22px;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(142, 173, 213, 0.16);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+
+  .f-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: rgba(142, 173, 213, 0.18);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .feature-item strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+  }
+
+  .feature-item span {
+    display: block;
+    font-size: 12px;
+    color: #94A3B8;
+    line-height: 1.4;
+  }
+
+  .left-footer {
+    padding-top: 16px;
+    border-top: 1px solid rgba(142, 173, 213, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #CBD5E1;
+  }
+
+  .dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  }
+
+  .ext-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(142, 173, 213, 0.35);
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+  }
+
+  .ext-link:hover { background: rgba(255, 255, 255, 0.2); }
+
+  .right-panel {
+    background: #F5F7FA;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .form-topbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-topbar span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .form-topbar small { font-size: 11.5px; color: #64748B; }
+
+  .iframe-wrap { flex: 1; width: 100%; background: #F5F7FA; }
+
+  .iframe-wrap iframe {
+    width: 100%;
+    height: 540px;
+    border: none;
+    display: block;
+  }
+
+  /* SECTION 2: Live Explorer with Native Sticky Header */
+  .hub-shell {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(20, 41, 66, 0.06);
+  }
+
+  .sticky-pane {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(20, 41, 66, 0.07);
+  }
+
+  .hub-header {
+    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 65%);
+    color: #FFFFFF;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hub-header h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .hub-header p {
+    font-size: 12.5px;
+    color: #8EADD5;
+    margin-top: 2px;
+  }
+
+  .controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .search-input, .sort-select, .refresh-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(142, 173, 213, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-input { width: 200px; }
+  .search-input::placeholder { color: #CBD5E1; }
+  .sort-select option { color: #142942; background: #FFFFFF; }
+
+  .refresh-btn { cursor: pointer; font-weight: 600; transition: background 0.15s ease; }
+  .refresh-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .filter-bar {
+    padding: 11px 22px;
+    background: #F5F7FA;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .genre-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .f-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .f-btn:hover { border-color: #142942; color: #142942; }
+  .f-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+
+  .format-toggle {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+
+  .fmt-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .fmt-btn.active {
+    background: #FFFFFF;
+    color: #142942;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Cards Grid */
+  .grid {
+    padding: 20px 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .m-card {
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    min-width: 0;
+  }
+
+  .m-card:hover {
+    border-color: #8EADD5;
+    transform: translateY(-2px);
+    background: #FFFFFF;
+  }
+
+  .m-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .m-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #142942;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .rating-badge {
+    background: #142942;
+    color: #FDE68A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+  .tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #334155;
+  }
+
+  .tag.fmt { background: #E2E8F0; color: #142942; border-color: transparent; }
+  .tag.votes { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+
+  .review {
+    font-size: 12.5px;
+    color: #475569;
+    line-height: 1.5;
+    font-style: italic;
+    word-break: break-word;
+  }
+
+  .rec-by {
+    font-size: 11px;
+    color: #64748B;
+    border-top: 1px dashed #CBD5E1;
+    padding-top: 8px;
+  }
+
+  .rec-by strong { color: #142942; }
+
+  .status {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 16px;
+    color: #64748B;
+    font-size: 13.5px;
+  }
+
+  .hub-footer {
+    padding: 11px 22px;
+    background: #F5F7FA;
+    border-top: 1px solid #E2E8F0;
+    border-radius: 0 0 16px 16px;
+    font-size: 11.5px;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .split-shell { grid-template-columns: 1fr; min-height: auto; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-brand { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .top-nav { padding: 10px 12px; }
+    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 18px; }
+    .left-panel { padding: 20px 16px; gap: 14px; }
+    .left-panel h1 { font-size: 21px; }
+    .lead { font-size: 13px; margin-bottom: 14px; }
+    .feature-item span { display: none; }
+    .iframe-wrap iframe { height: 480px; }
+
+    .hub-header { padding: 13px 14px; gap: 8px; }
+    .hub-header h2 { font-size: 16.5px; }
+    .controls-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+    .search-input, .sort-select, .refresh-btn { width: 100%; font-size: 13px; padding: 7px 8px; }
+
+    .filter-bar { padding: 9px 12px; gap: 7px; }
+    .genre-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    .genre-pills::-webkit-scrollbar { display: none; }
+    .f-btn { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
+    .format-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .fmt-btn { text-align: center; font-size: 11px; }
+
+    .grid { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+    .m-card { padding: 13px; }
+    .hub-footer { padding: 9px 12px; font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="back-link" href="index.html">← Back to Home</a>
+      <span class="nav-brand">CMA Ankit Shah • Community Watchlist</span>
+      <a class="jump-btn" href="#explorer">Browse Titles ↓</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <!-- Section 1: Split-Panel Intro + Embedded Form -->
+    <section class="split-shell">
+      <div class="left-panel">
+        <div>
+          <span class="eyebrow">🎬 Community Binge Hub</span>
+          <h1>Even Finance Geeks Need a Break from Spreadsheets.</h1>
+          <p class="lead">
+            Tired of scrolling OTT apps for 40 minutes only to rewatch the same sitcom? Drop your all-time favorite movie or web series here—every submission auto-syncs to the live Watchlist Explorer below.
+          </p>
+
+          <ul class="feature-list">
+            <li class="feature-item">
+              <div class="f-icon">★</div>
+              <div>
+                <strong>Ranked by Community Rating</strong>
+                <span>Duplicate titles auto-merge with average ratings &amp; vote counts.</span>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="f-icon">⚡</div>
+              <div>
+                <strong>Genre &amp; OTT Filters</strong>
+                <span>Browse by Thriller, Crime, Comedy, Finance &amp; more.</span>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="f-icon">🔒</div>
+              <div>
+                <strong>No Login Required</strong>
+                <span>Quick 30-second submission—zero spam, zero ads.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="left-footer">
+          <span class="sync-pill">
+            <span class="dot-live"></span>
+            <span>Live Sheet Sync Active</span>
+          </span>
+          <a class="ext-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">
+            Open Full Form ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="form-topbar">
+          <span>Submit Your Recommendation</span>
+          <small>Takes ~30 seconds</small>
+        </div>
+        <div class="iframe-wrap">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform?embedded=true"
+            loading="lazy"
+            title="Recommend a Movie or Web Series">
+            Loading form…
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Live Explorer with Sticky Filter Header -->
+    <section class="hub-shell" id="explorer">
+      <div class="sticky-pane">
+        <div class="hub-header">
+          <div>
+            <h2>Community Watchlist</h2>
+            <p id="count-subtitle">Syncing live recommendations...</p>
+          </div>
+          <div class="controls-right">
+            <input type="text" id="search-input" class="search-input" placeholder="Search title or OTT..." oninput="renderCards()" />
+            <select id="sort-select" class="sort-select" onchange="renderCards()">
+              <option value="rating">Highest Rated</option>
+              <option value="votes">Most Recommended</option>
+              <option value="recent">Recently Added</option>
+              <option value="az">Title: A – Z</option>
+            </select>
+            <button class="refresh-btn" onclick="loadData()" title="Refresh latest submissions">↻</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="genre-pills" id="genre-pills">
+            <button class="f-btn active" onclick="setGenre('all', this)">All Genres</button>
+          </div>
+          <div class="format-toggle">
+            <button class="fmt-btn active" onclick="setFormat('all', this)">All</button>
+            <button class="fmt-btn" onclick="setFormat('Movie', this)">Movies</button>
+            <button class="fmt-btn" onclick="setFormat('Web Series', this)">Web Series</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="cards-grid">
+        <div class="status">Fetching latest recommendations from Google Sheets...</div>
+      </div>
+
+      <div class="hub-footer">
+        <span>Duplicate titles auto-merged with average ratings</span>
+        <span id="sync-time">Ratings out of 10</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
+
+    let allItems = [];
+    let activeGenre = "all";
+    let activeFormat = "all";
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeKey(title) {
+      return String(title || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
+          row = []; cell = "";
+          if (ch === '\r' && next === '\n') i++;
+        } else { cell += ch; }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
+      return rows;
+    }
+
+    function detectColumns(headers) {
+      const find = (keywords, fallback) => {
+        const idx = headers.findIndex(h => keywords.some(k => h.toLowerCase().includes(k)));
+        return idx !== -1 ? idx : fallback;
+      };
+      return {
+        title:  find(["movie", "series", "title", "show"], 1),
+        format: find(["format", "type", "category"], 2),
+        genre:  find(["genre"], 3),
+        rating: find(["rating", "score", "star"], 4),
+        ott:    find(["ott", "available", "platform", "watch"], 5),
+        review: find(["review", "why", "comment", "note"], 6),
+        by:     find(["recommended", "your name", "submitted", "by"], 7)
+      };
+    }
+
+    function mergeDuplicates(rawItems) {
+      const map = new Map();
+      rawItems.forEach(item => {
+        const key = normalizeKey(item.title);
+        if (!key) return;
+        if (!map.has(key)) {
+          map.set(key, {
+            title: item.title.trim(),
+            format: item.format,
+            genre: item.genre || "Other",
+            ratingSum: item.rating > 0 ? item.rating : 0,
+            ratingCount: item.rating > 0 ? 1 : 0,
+            votes: 1,
+            ott: item.ott,
+            review: item.review,
+            recommenders: [item.by || "Anonymous"],
+            idx: item.idx
+          });
+        } else {
+          const existing = map.get(key);
+          existing.votes += 1;
+          if (item.rating > 0) {
+            existing.ratingSum += item.rating;
+            existing.ratingCount += 1;
+          }
+          if (item.ott) existing.ott = item.ott;
+          if (item.review) existing.review = item.review;
+          if (item.format && !existing.format) existing.format = item.format;
+          if (item.by) existing.recommenders.push(item.by);
+          existing.idx = Math.max(existing.idx, item.idx);
+        }
+      });
+
+      return Array.from(map.values()).map(g => {
+        const uniqueNames = [...new Set(g.recommenders.filter(Boolean))];
+        let byLabel = uniqueNames[0] || "Anonymous";
+        if (g.votes > 1) {
+          const others = g.votes - 1;
+          byLabel += ` + ${others} ${others === 1 ? "other" : "others"}`;
+        }
+        return {
+          title: g.title,
+          format: g.format,
+          genre: g.genre,
+          rating: g.ratingCount > 0 ? g.ratingSum / g.ratingCount : 0,
+          votes: g.votes,
+          ott: g.ott,
+          review: g.review,
+          by: byLabel,
+          idx: g.idx
+        };
+      });
+    }
+
+    function buildGenrePills() {
+      const genres = [...new Set(allItems.map(i => i.genre).filter(Boolean))].sort();
+      const wrap = document.getElementById("genre-pills");
+      wrap.innerHTML = `<button class="f-btn ${activeGenre === 'all' ? 'active' : ''}" onclick="setGenre('all', this)">All Genres</button>` +
+        genres.map(g => {
+          const safe = escapeHTML(g);
+          const jsSafe = g.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          const cls = activeGenre.toLowerCase() === g.toLowerCase() ? "active" : "";
+          return `<button class="f-btn ${cls}" onclick="setGenre('${jsSafe}', this)">${safe}</button>`;
+        }).join("");
+    }
+
+    function setGenre(g, btn) {
+      activeGenre = g;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function setFormat(f, btn) {
+      activeFormat = f;
+      document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("sort-select").value;
+      const grid = document.getElementById("cards-grid");
+
+      let list = allItems.filter(item => {
+        const mGenre = activeGenre === "all" || item.genre.toLowerCase() === activeGenre.toLowerCase();
+        const mFmt = activeFormat === "all" || item.format.toLowerCase().includes(activeFormat.toLowerCase());
+        const mSearch = !q || `${item.title} ${item.genre} ${item.ott} ${item.review} ${item.by}`.toLowerCase().includes(q);
+        return mGenre && mFmt && mSearch;
+      });
+
+      if (sortMode === "rating") list.sort((a, b) => b.rating - a.rating || b.votes - a.votes || b.idx - a.idx);
+      else if (sortMode === "votes") list.sort((a, b) => b.votes - a.votes || b.rating - a.rating);
+      else if (sortMode === "recent") list.sort((a, b) => b.idx - a.idx);
+      else if (sortMode === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      document.getElementById("count-subtitle").textContent =
+        `${list.length} unique title${list.length === 1 ? "" : "s"} curated by visitors`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="status">No matching titles yet. Submit the first recommendation above!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="m-card">
+          <div>
+            <div class="m-top">
+              <div class="m-title">${escapeHTML(item.title)}</div>
+              <span class="rating-badge">★ ${item.rating > 0 ? item.rating.toFixed(1) : "—"}</span>
+            </div>
+            <div class="meta-tags">
+              ${item.format ? `<span class="tag fmt">${escapeHTML(item.format)}</span>` : ""}
+              ${item.genre ? `<span class="tag">${escapeHTML(item.genre)}</span>` : ""}
+              ${item.ott ? `<span class="tag">${escapeHTML(item.ott)}</span>` : ""}
+              ${item.votes > 1 ? `<span class="tag votes">${item.votes} votes</span>` : ""}
+            </div>
+          </div>
+          ${item.review ? `<p class="review">“${escapeHTML(item.review)}”</p>` : ""}
+          <div class="rec-by">
+            <span>Recommended by <strong>${escapeHTML(item.by)}</strong></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadData() {
+      const grid = document.getElementById("cards-grid");
+      document.getElementById("count-subtitle").textContent = "Syncing latest submissions...";
+      try {
+        const res = await fetch(SHEET_CSV_URL + "&t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        const rows = parseCSV(text);
+
+        if (rows.length < 2) {
+          allItems = [];
+          buildGenrePills();
+          renderCards();
+          return;
+        }
+
+        const col = detectColumns(rows[0]);
+        const rawItems = rows.slice(1).map((r, i) => {
+          const rawRating = (r[col.rating] || "").match(/[\d.]+/);
+          return {
+            title:  r[col.title]  || "",
+            format: r[col.format] || "",
+            genre:  r[col.genre]  || "Other",
+            rating: rawRating ? parseFloat(rawRating[0]) : 0,
+            ott:    r[col.ott]    || "",
+            review: r[col.review] || "",
+            by:     r[col.by]     || "Anonymous",
+            idx:    i
+          };
+        }).filter(item => item.title.trim() !== "");
+
+        allItems = mergeDuplicates(rawItems);
+        buildGenrePills();
+        renderCards();
+
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        document.getElementById("sync-time").textContent = `Last synced at ${now} • Ratings out of 10`;
+      } catch (e) {
+        grid.innerHTML = `<div class="status">Could not load the watchlist right now. Make sure the Google Sheet is published to the web as CSV.</div>`;
+        document.getElementById("count-subtitle").textContent = "Sync unavailable";
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
