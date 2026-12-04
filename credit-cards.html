@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Credit Card Perks Hub | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top Nav */
+  .top-nav {
+    background: #142942;
+    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(142, 173, 213, 0.25);
+  }
+
+  .back-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  .req-btn {
+    background: #059669;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+  }
+
+  .req-btn:hover { background: #047857; }
+
+  .page-wrap {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* Hero + Disclaimer */
+  .hero-card {
+    background: radial-gradient(circle at 88% 18%, #065F46 0%, #142942 62%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 32px 30px;
+    box-shadow: 0 14px 32px rgba(20, 41, 66, 0.1);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(167, 243, 208, 0.3);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .hero-card h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.22;
+    margin-bottom: 10px;
+  }
+
+  .hero-card p {
+    font-size: 14.5px;
+    color: #CBD5E1;
+    max-width: 740px;
+  }
+
+  .disclaimer {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid #34D399;
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 12.5px;
+    color: #E2E8F0;
+  }
+
+  .disclaimer strong { color: #A7F3D0; }
+
+  /* Explorer Shell */
+  .explorer {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(20, 41, 66, 0.05);
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    border-radius: 16px 16px 0 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .p-btn {
+    border: 1px solid #CBD5E1;
+    background: #F5F7FA;
+    color: #475569;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .p-btn:hover { border-color: #059669; color: #065F46; }
+  .p-btn.active { background: #059669; color: #FFFFFF; border-color: #059669; }
+
+  .search-box {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    width: 220px;
+    outline: none;
+  }
+
+  .search-box:focus { border-color: #059669; }
+
+  /* Perks Grid */
+  .grid {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .perk-card {
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    border-radius: 13px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .perk-card:hover {
+    background: #FFFFFF;
+    border-color: #34D399;
+  }
+
+  .perk-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .perk-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .cat-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .perk-card p {
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .banks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .bank-chip {
+    font-size: 11px;
+    font-weight: 600;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #142942;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* CTA Box */
+  .cta-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cta-box h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    color: #142942;
+    margin-bottom: 3px;
+  }
+
+  .cta-box p { font-size: 13px; color: #64748B; }
+
+  .cta-link {
+    background: #142942;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .nav-brand { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 16px; }
+    .hero-card { padding: 20px 16px; border-radius: 14px; }
+    .hero-card h1 { font-size: 21px; }
+    .hero-card p { font-size: 13px; }
+    .sticky-bar { padding: 12px; }
+    .search-box { width: 100%; }
+    .grid { padding: 12px; gap: 12px; }
+    .cta-link { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="back-link" href="index.html">← Back to Home</a>
+      <span class="nav-brand">CMA Ankit Shah • Credit Card Perks</span>
+      <a class="req-btn" href="https://sites.google.com/view/cmaankitshah/contact" target="_blank" rel="noopener noreferrer">Request a Perk →</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="hero-card">
+      <span class="eyebrow">💳 25+ Indian Bank Credit Cards</span>
+      <h1>Sharing Unused Credit Card Perks &amp; Bank Offers.</h1>
+      <p>
+        From domestic airport lounges and Buy-One-Get-One movie tickets to 10% instant e-commerce sale discounts and dining privileges—explore the benefits available across my portfolio.
+      </p>
+      <div class="disclaimer">
+        <strong>Strictly Non-Commercial &amp; Personal Use Only:</strong> This hub is purely to help friends, family, and colleagues avoid letting genuine personal perks go to waste. No resale, no commercial brokering, and no card details are ever shared.
+      </div>
+    </section>
+
+    <section class="explorer">
+      <div class="sticky-bar">
+        <div class="pills">
+          <button class="p-btn active" onclick="filterCat('all', this)">All Perks</button>
+          <button class="p-btn" onclick="filterCat('lounges', this)">✈️ Lounges</button>
+          <button class="p-btn" onclick="filterCat('movies', this)">🎬 BOGO Movies</button>
+          <button class="p-btn" onclick="filterCat('shopping', this)">🛒 10% Bank Sales</button>
+          <button class="p-btn" onclick="filterCat('dining', this)">🍽️ Dining</button>
+        </div>
+        <input type="text" id="search" class="search-box" placeholder="Search bank or offer..." oninput="render()" />
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <h3>Need a Bank Discount or BOGO Movie Slot?</h3>
+        <p>Reach out via the Contact page with the sale/event details and I’ll check availability.</p>
+      </div>
+      <a class="cta-link" href="https://sites.google.com/view/cmaankitshah/contact" target="_blank" rel="noopener noreferrer">
+        Contact Ankit →
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const PERKS = [
+      {
+        title: "Domestic & International Airport Lounges",
+        cat: "lounges",
+        catLabel: "Lounges",
+        desc: "Complimentary lounge access insights and QR/DreamFolks eligibility across major Indian airports.",
+        banks: ["HDFC Bank", "ICICI Bank", "Axis Bank", "SBI Card", "IDFC FIRST", "IndusInd"]
+      },
+      {
+        title: "Buy-One-Get-One (BOGO) Movie Tickets",
+        cat: "movies",
+        catLabel: "Movies",
+        desc: "Monthly BookMyShow & District BOGO movie ticket slots (subject to monthly quota availability).",
+        banks: ["ICICI Sapphiro/Coral", "Axis Bank", "IDFC FIRST", "IndusInd", "RBL Bank"]
+      },
+      {
+        title: "10% Instant E-Commerce Sale Discounts",
+        cat: "shopping",
+        catLabel: "Shopping",
+        desc: "Instant bank discounts during Amazon Great Indian Festival, Flipkart Big Billion Days, Myntra & Mi.com sales.",
+        banks: ["HDFC Bank", "SBI Card", "ICICI Bank", "Axis Bank", "Kotak", "HSBC", "OneCard"]
+      },
+      {
+        title: "Swiggy, Zomato & Fine Dining Privileges",
+        cat: "dining",
+        catLabel: "Dining",
+        desc: "Extra dining discounts via Swiggy Dineout, EazyDiner, and Zomato Gold partner offers.",
+        banks: ["Swiggy HDFC", "Axis Bank", "ICICI Bank", "IndusInd EazyDiner", "HSBC"]
+      }
+    ];
+
+    let activeCat = "all";
+
+    function filterCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".p-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      const filtered = PERKS.filter(p => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchQ = !q || `${p.title} ${p.desc} ${p.banks.join(" ")}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748B;padding:24px;">No matching perks found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="perk-card">
+          <div>
+            <div class="perk-top">
+              <h2>${p.title}</h2>
+              <span class="cat-tag">${p.catLabel}</span>
+            </div>
+            <p style="margin-top:8px;">${p.desc}</p>
+          </div>
+          <div class="banks">
+            ${p.banks.map(b => `<span class="bank-chip">${b}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
