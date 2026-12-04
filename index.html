@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CMA Ankit Shah | Finance Toolkit, Market Insights & Card Perks</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top Hero Banner */
+  .hero {
+    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%);
+    color: #FFFFFF;
+    padding: 48px 20px 44px;
+  }
+
+  .hero-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8EADD5;
+    background: rgba(142, 173, 213, 0.14);
+    border: 1px solid rgba(142, 173, 213, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 15.5px;
+    color: #CBD5E1;
+    max-width: 680px;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1080px;
+    margin: -22px auto 0;
+    padding: 0 20px 40px;
+  }
+
+  /* 6-Card Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    text-decoration: none;
+    color: #1E293B;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 22px rgba(20, 41, 66, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #8EADD5;
+    box-shadow: 0 12px 26px rgba(20, 41, 66, 0.09);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #F5F7FA;
+    color: #142942;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #142942;
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: #64748B;
+    margin-bottom: 14px;
+  }
+
+  .cta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  /* Highlighted Green Card */
+  .card-green {
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    border-color: #34D399;
+  }
+
+  .card-green:hover {
+    border-color: #059669;
+  }
+
+  .card-green .icon-box {
+    background: #059669;
+    color: #FFFFFF;
+    border-color: #059669;
+  }
+
+  .card-green h2, .card-green .cta { color: #065F46; }
+  .card-green p { color: #047857; }
+
+  .tag-green {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #059669;
+    color: #FFFFFF;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  /* Quick Share Footer */
+  .share-box {
+    margin-top: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .share-box h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    color: #142942;
+  }
+
+  .share-box p {
+    font-size: 12.5px;
+    color: #64748B;
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .s-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #E2E8F0;
+    background: #F5F7FA;
+    color: #142942;
+    cursor: pointer;
+  }
+
+  .s-btn.primary {
+    background: #142942;
+    color: #FFFFFF;
+    border-color: #142942;
+  }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 16px 36px; }
+    .hero h1 { font-size: 24px; }
+    .hero p { font-size: 13.5px; }
+    .container { padding: 0 12px 28px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { padding: 14px 12px; border-radius: 12px; }
+    .icon-box { width: 30px; height: 30px; font-size: 14px; }
+    .card h2 { font-size: 13.5px; }
+    .card p { font-size: 11px; line-height: 1.38; margin-bottom: 10px; }
+    .cta { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">CMA Ankit Shah • Finance & Utility Hub</span>
+      <h1>Practical Finance Tools, Market Notes & Card Perks.</h1>
+      <p>Ad-free, subscription-free calculators, private browser utilities, and shared credit card benefits—built for everyday clarity.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <a class="card" href="https://sites.google.com/view/cmaankitshah/toolkit" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top"><div class="icon-box">🧮</div></div>
+          <h2>My Toolkit</h2>
+          <p>SIP, EMI, CAGR, and New Regime Tax calculators plus private browser PDF tools.</p>
+        </div>
+        <span class="cta">Open Toolkit →</span>
+      </a>
+
+      <a class="card card-green" href="https://sites.google.com/view/cmaankitshah/credit-cards" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">💳</div>
+            <span class="tag-green">Perks</span>
+          </div>
+          <h2>Credit Card Perks</h2>
+          <p>25+ Indian bank cards for lounges, dining, BOGO movies & sale offers (personal use).</p>
+        </div>
+        <span class="cta">Explore Perks →</span>
+      </a>
+
+      <a class="card" href="https://sites.google.com/view/cmaankitshah/investments" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top"><div class="icon-box">📈</div></div>
+          <h2>Investment Corner</h2>
+          <p>IPO notes, equity research, gold & silver market pulse, and portfolio ideas.</p>
+        </div>
+        <span class="cta">Explore Research →</span>
+      </a>
+
+      <a class="card" href="https://sites.google.com/view/cmaankitshah/knowledge-hub" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top"><div class="icon-box">📚</div></div>
+          <h2>Knowledge Hub</h2>
+          <p>Finance, Excel, Power BI, and AI guides plus the Community Movie Watchlist.</p>
+        </div>
+        <span class="cta">Browse Hub →</span>
+      </a>
+
+      <a class="card" href="https://sites.google.com/view/cmaankitshah/about-me" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top"><div class="icon-box">💼</div></div>
+          <h2>About Me & Profile</h2>
+          <p>12+ years in corporate finance, FP&A, business partnering, and CMA background.</p>
+        </div>
+        <span class="cta">View Profile →</span>
+      </a>
+
+      <a class="card" href="https://sites.google.com/view/cmaankitshah/contact" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-top"><div class="icon-box">✉️</div></div>
+          <h2>Contact & Connect</h2>
+          <p>Reach out for collaborations, feedback, or personal perk requests.</p>
+        </div>
+        <span class="cta">Get in Touch →</span>
+      </a>
+    </section>
+
+    <section class="share-box">
+      <div>
+        <h3>Share With Friends & Colleagues</h3>
+        <p>Spread the word if these free finance tools or card perks help someone save time or money.</p>
+      </div>
+      <div class="share-actions">
+        <a class="s-btn" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%20Shah%27s%20Finance%20Toolkit%20and%20Credit%20Card%20Perks%3A%20https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="s-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="s-btn primary" id="copyBtn" onclick="copyUrl()">Copy Link</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function copyUrl() {
+      const url = "https://ankitkrshah.github.io";
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard?.writeText(url).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Link"; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
