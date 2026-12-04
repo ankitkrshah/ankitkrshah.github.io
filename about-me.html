@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Me | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top Nav */
+  .top-nav {
+    background: #142942;
+    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(142, 173, 213, 0.25);
+  }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .nav-btn.accent {
+    background: #FFFFFF;
+    color: #142942;
+    border-color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  .page-wrap {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* Hero Profile Card */
+  .hero-card {
+    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 34px 32px;
+    box-shadow: 0 14px 32px rgba(20, 41, 66, 0.09);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8EADD5;
+    background: rgba(142, 173, 213, 0.14);
+    border: 1px solid rgba(142, 173, 213, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .hero-card h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.22;
+    margin-bottom: 12px;
+  }
+
+  .hero-card p {
+    font-size: 15px;
+    color: #CBD5E1;
+    max-width: 760px;
+  }
+
+  /* Stats Strip */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(20, 41, 66, 0.04);
+  }
+
+  .stat-card strong {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #142942;
+    margin-bottom: 2px;
+  }
+
+  .stat-card span {
+    font-size: 12.5px;
+    color: #64748B;
+  }
+
+  /* Content Sections */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+  }
+
+  .section-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 8px 24px rgba(20, 41, 66, 0.04);
+  }
+
+  .section-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #142942;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .exp-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .exp-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .exp-item strong {
+    display: block;
+    font-size: 14.5px;
+    color: #142942;
+    margin-bottom: 2px;
+  }
+
+  .exp-item p {
+    font-size: 13px;
+    color: #475569;
+  }
+
+  /* Skills Pills */
+  .skill-group { margin-bottom: 16px; }
+  .skill-group:last-child { margin-bottom: 0; }
+
+  .skill-group h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    margin-bottom: 8px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: #142942;
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  /* Philosophy / Why This Site Banner */
+  .why-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #142942;
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .why-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    color: #142942;
+    margin-bottom: 4px;
+  }
+
+  .why-card p {
+    font-size: 13.5px;
+    color: #475569;
+    max-width: 680px;
+  }
+
+  .cta-btn {
+    background: #142942;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+
+  .cta-btn:hover { opacity: 0.92; }
+
+  @media (max-width: 860px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .nav-brand { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 16px; }
+    .hero-card { padding: 22px 18px; }
+    .hero-card h1 { font-size: 22px; }
+    .hero-card p { font-size: 13.5px; }
+    .stat-card { padding: 14px; }
+    .stat-card strong { font-size: 19px; }
+    .section-card { padding: 18px; }
+    .cta-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-btn" href="index.html">← Back to Home</a>
+      <span class="nav-brand">CMA Ankit Shah • About Me</span>
+      <a class="nav-btn accent" href="contact.html">Contact &amp; Connect →</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <!-- Hero -->
+    <section class="hero-card">
+      <span class="eyebrow">Cost &amp; Management Accountant (CMA) • Corporate Finance</span>
+      <h1>Hi, I’m Ankit Kumar Shah.</h1>
+      <p>
+        A corporate finance professional with over 12 years of experience in Financial Planning &amp; Analysis (FP&amp;A) and business partnering. Outside the boardroom, I build ad-free financial utilities, research Indian equity markets, and share personal credit card perks with my network.
+      </p>
+    </section>
+
+    <!-- Quick Highlights -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <strong>12+ Years</strong>
+        <span>Corporate Finance &amp; FP&amp;A</span>
+      </div>
+      <div class="stat-card">
+        <strong>CMA</strong>
+        <span>Cost &amp; Management Accountant</span>
+      </div>
+      <div class="stat-card">
+        <strong>25+ Cards</strong>
+        <span>Indian Bank Perks Tracked</span>
+      </div>
+      <div class="stat-card">
+        <strong>100% Free</strong>
+        <span>Ad-Free Browser Utilities</span>
+      </div>
+    </section>
+
+    <!-- Expertise + Toolkit -->
+    <section class="two-col">
+      <div class="section-card">
+        <h2>Core Focus Areas</h2>
+        <ul class="exp-list">
+          <li class="exp-item">
+            <div class="exp-dot">📊</div>
+            <div>
+              <strong>FP&amp;A &amp; Business Partnering</strong>
+              <p>Budgeting, variance analysis, management reporting, and turning complex operational numbers into clear executive decisions.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot">⚙️</div>
+            <div>
+              <strong>Analytics &amp; AI Productivity</strong>
+              <p>Automating repetitive reporting workflows using Advanced Excel, Power BI dashboards, and modern AI tools.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot">📈</div>
+            <div>
+              <strong>Personal Finance &amp; Markets</strong>
+              <p>Tracking Indian listed equities, IPOs, mutual funds, and gold/silver trends with a disciplined, long-term lens.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <div class="exp-dot">💳</div>
+            <div>
+              <strong>Credit Card Optimization</strong>
+              <p>Maximizing everyday value across 25+ Indian bank cards—from airport lounges and dining to BOGO movies and sale offers.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>Skills &amp; Tech Stack</h2>
+        <div class="skill-group">
+          <h3>Finance &amp; Strategy</h3>
+          <div class="pills">
+            <span class="pill">FP&amp;A</span>
+            <span class="pill">Business Partnering</span>
+            <span class="pill">Budgeting &amp; Forecasting</span>
+            <span class="pill">Cost Management</span>
+            <span class="pill">Financial Modeling</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Automation</h3>
+          <div class="pills">
+            <span class="pill">Advanced Excel</span>
+            <span class="pill">Pivot Tables</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">AI Workflows</span>
+            <span class="pill">HTML / Browser Utilities</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Off the Clock</h3>
+          <div class="pills">
+            <span class="pill">Cricket</span>
+            <span class="pill">Equity &amp; IPO Research</span>
+            <span class="pill">Movies &amp; Web Series</span>
+            <span class="pill">DIY Tech</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why This Portal -->
+    <section class="why-card">
+      <div>
+        <h3>Why I Built This Portal</h3>
+        <p>
+          Most everyday online tools—whether it’s merging a PDF or checking a tax slab—are buried under pop-ups, paywalls, or file-upload privacy risks. This site is my way of packaging clean, private, zero-ad tools and shared perks in one fast place.
+        </p>
+      </div>
+      <a class="cta-btn" href="contact.html">Let’s Connect →</a>
+    </section>
+  </main>
+</body>
+</html>
