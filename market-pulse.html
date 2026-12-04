@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Market Pulse | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: #1E293B;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Top Nav */
+  .top-nav {
+    background: #142942;
+    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+    padding: 12px 20px;
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(142, 173, 213, 0.25);
+  }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .nav-btn.accent {
+    background: #FFFFFF;
+    color: #142942;
+    border-color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #CBD5E1;
+  }
+
+  /* Live Ticker Wrapper */
+  .ticker-wrap {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    min-height: 46px;
+  }
+
+  .page-wrap {
+    max-width: 1080px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Hero */
+  .hero-card {
+    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FDE68A;
+    background: rgba(253, 230, 138, 0.14);
+    border: 1px solid rgba(253, 230, 138, 0.3);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero-card h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .hero-card p { font-size: 14.5px; color: #CBD5E1; max-width: 740px; }
+
+  /* One-Click Selection Panel */
+  .selector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .sel-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 13px;
+    padding: 15px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sel-card:hover { border-color: #8EADD5; transform: translateY(-2px); }
+
+  .sel-card.active {
+    background: #142942;
+    border-color: #142942;
+    color: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(20, 41, 66, 0.15);
+  }
+
+  .sel-icon { font-size: 20px; margin-bottom: 4px; }
+
+  .sel-card strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .sel-card span { font-size: 11.5px; color: #64748B; line-height: 1.35; }
+  .sel-card.active strong { color: #FFFFFF; }
+  .sel-card.active span { color: #CBD5E1; }
+
+  /* Workspace Panels */
+  .workspace {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .panel-head {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .panel-head h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .panel-head p { font-size: 13px; color: #64748B; margin-top: 3px; }
+
+  /* Note Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .note-card {
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    border-radius: 13px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .note-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .note-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #E2E8F0;
+    color: #142942;
+    white-space: nowrap;
+  }
+
+  .tag.green { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .tag.gold { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+
+  .note-card p { font-size: 13px; color: #475569; }
+
+  .metric-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #334155;
+    border-top: 1px dashed #CBD5E1;
+    padding-top: 10px;
+  }
+
+  .metric-list li strong { color: #142942; }
+
+  /* Interactive 6-Point Fundamental Scorer */
+  .scorer-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 8px 24px rgba(20, 41, 66, 0.04);
+  }
+
+  .scorer-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .scorer-head h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    color: #142942;
+  }
+
+  .scorer-head p { font-size: 12.5px; color: #64748B; }
+
+  .score-badge {
+    background: #142942;
+    color: #FDE68A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+  }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: #F5F7FA;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: #334155;
+    transition: border-color 0.15s ease;
+  }
+
+  .chk-item:hover { border-color: #142942; }
+  .chk-item input { margin-top: 3px; accent-color: #142942; width: 15px; height: 15px; }
+  .chk-item strong { display: block; color: #142942; font-size: 13px; }
+
+  /* Tools & Disclaimer */
+  .cta-strip {
+    background: radial-gradient(circle at 90% 20%, #1F3E63 0%, #142942 65%);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+  }
+
+  .cta-strip h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; }
+  .cta-strip p { font-size: 12.5px; color: #CBD5E1; }
+
+  .cta-btn {
+    background: #FFFFFF;
+    color: #142942;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 17px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .disclaimer {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #8EADD5;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #64748B;
+  }
+
+  .disclaimer strong { color: #142942; }
+
+  @media (max-width: 860px) {
+    .selector-grid { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid, .check-grid { grid-template-columns: 1fr; }
+    .nav-brand { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 14px; }
+    .hero-card { padding: 20px 16px; }
+    .hero-card h1 { font-size: 21px; }
+    .sel-card { padding: 11px 12px; }
+    .sel-card strong { font-size: 13px; }
+    .sel-card span { display: none; }
+    .workspace, .scorer-box { padding: 16px; }
+    .cta-btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-btn" href="index.html">← Back to Home</a>
+      <span class="nav-brand">CMA Ankit Shah • Market Pulse</span>
+      <a class="nav-btn accent" href="calculators.html">📊 SIP &amp; CAGR →</a>
+    </div>
+  </nav>
+
+  <!-- Live TradingView Ticker Tape -->
+  <div class="ticker-wrap">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {
+        "symbols": [
+          { "proName": "BSE:SENSEX", "title": "BSE SENSEX" },
+          { "proName": "OANDA:XAUUSD", "title": "Gold (USD)" },
+          { "proName": "OANDA:XAGUSD", "title": "Silver (USD)" },
+          { "proName": "FX_IDC:USDINR", "title": "USD / INR" },
+          { "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" }
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": true,
+        "displayMode": "adaptive",
+        "colorTheme": "light",
+        "locale": "en"
+      }
+      </script>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="hero-card">
+      <span class="eyebrow">📈 Equity, IPO &amp; Asset Allocation Desk</span>
+      <h1>Market Pulse</h1>
+      <p>Structured frameworks, personal research notes, and practical checklists across Indian equities, IPOs, mutual funds, and precious metals—approached with a corporate finance lens.</p>
+    </section>
+
+    <!-- One-Click Selection Panel -->
+    <section class="selector-grid">
+      <button class="sel-card active" onclick="openTab('ipo', this)">
+        <div class="sel-icon">🚀</div>
+        <strong>IPO Watch</strong>
+        <span>RHP checklist, OFS vs. Fresh Issue &amp; GMP reality</span>
+      </button>
+      <button class="sel-card" onclick="openTab('equity', this)">
+        <div class="sel-icon">🏢</div>
+        <strong>Listed Equities</strong>
+        <span>CMA fundamental filters, cash flows &amp; moats</span>
+      </button>
+      <button class="sel-card" onclick="openTab('mf', this)">
+        <div class="sel-icon">🧺</div>
+        <strong>Mutual Funds</strong>
+        <span>Core-satellite allocation &amp; expense ratios</span>
+      </button>
+      <button class="sel-card" onclick="openTab('gold', this)">
+        <div class="sel-icon">🪙</div>
+        <strong>Gold &amp; Silver</strong>
+        <span>ETFs vs. Mutual Funds &amp; portfolio hedging</span>
+      </button>
+    </section>
+
+    <!-- Dynamic Workspace -->
+    <section class="workspace">
+      <!-- 1. IPO Watch -->
+      <div class="panel active" id="tab-ipo">
+        <div class="panel-head">
+          <h2>IPO Evaluation Framework</h2>
+          <p>Before applying for any Mainboard or SME IPO, look beyond Grey Market Premium (GMP) and check these core RHP fundamentals.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Fresh Issue vs. Offer for Sale (OFS)</h3>
+                <span class="tag green">Capital Use</span>
+              </div>
+              <p style="margin-top:8px;">Check where your money is actually going. A high Fresh Issue funds capex or debt reduction; a 100% OFS only provides an exit to existing investors.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Ideal Signal:</strong> Majority Fresh Issue aimed at capacity expansion or debt payoff.</li>
+              <li><strong>Red Flag:</strong> Sudden pre-IPO profit jump paired with heavy promoter exit.</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Valuation &amp; Anchor Book Quality</h3>
+                <span class="tag">Pricing</span>
+              </div>
+              <p style="margin-top:8px;">Compare the upper price band P/E and EV/EBITDA against listed peers with similar growth and return ratios.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Check:</strong> QIB subscription on Day 3 &amp; marquee domestic mutual fund anchor participation.</li>
+              <li><strong>Rule:</strong> Never chase listing gains if you wouldn't hold the business for 3 years.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Listed Equities -->
+      <div class="panel" id="tab-equity">
+        <div class="panel-head">
+          <h2>Listed Equity Research Lens</h2>
+          <p>Key financial ratios and quality filters used to separate compounding businesses from value traps.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Earnings Quality &amp; Cash Conversion</h3>
+                <span class="tag green">CMA Lens</span>
+              </div>
+              <p style="margin-top:8px;">Accounting profits can be dressed up; operating cash flow (CFO) rarely lies. Track cumulative CFO vs. PAT over a 5-year cycle.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Target:</strong> Cumulative CFO / PAT ≥ 80% over 5 years.</li>
+              <li><strong>Watch:</strong> Rising receivables or inventory growing faster than sales.</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Capital Efficiency (ROCE &amp; Debt)</h3>
+                <span class="tag">Balance Sheet</span>
+              </div>
+              <p style="margin-top:8px;">High Return on Capital Employed (ROCE) paired with conservative leverage gives a company room to compound without equity dilution.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Target:</strong> Consistent ROCE &gt; 15% and Debt/Equity &lt; 0.5 (ex-financials).</li>
+              <li><strong>Governance:</strong> Zero or minimal promoter share pledging.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Mutual Funds -->
+      <div class="panel" id="tab-mf">
+        <div class="panel-head">
+          <h2>Mutual Fund Portfolio Architecture</h2>
+          <p>Keep it simple: 4–5 well-chosen funds usually outperform a cluttered 15-fund portfolio with overlapping holdings.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Core vs. Satellite Allocation</h3>
+                <span class="tag green">Structure</span>
+              </div>
+              <p style="margin-top:8px;">Anchor 65–75% of equity SIPs in Nifty 50 Index or Flexi-Cap funds, and reserve 25–35% for Mid/Small-Cap or thematic satellite bets.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Direct vs. Regular:</strong> Direct plans save ~0.7%–1.0% annually in compounding drag.</li>
+              <li><strong>Rebalancing:</strong> Review asset allocation once a year, not every week.</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Risk-Adjusted Metrics</h3>
+                <span class="tag">Selection</span>
+              </div>
+              <p style="margin-top:8px;">Don't pick funds purely on 1-year trailing returns. Look at 5-year rolling returns and downside capture during market corrections.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Key Ratios:</strong> Rolling Return consistency, Sharpe Ratio, and Portfolio Overlap %.</li>
+              <li><strong>Exit Load &amp; Tax:</strong> Factor in STCG/LTCG before switching funds.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Gold & Silver -->
+      <div class="panel" id="tab-gold">
+        <div class="panel-head">
+          <h2>Gold &amp; Silver as Portfolio Hedges</h2>
+          <p>Precious metals act as a currency and inflation hedge (typically 10–15% of a long-term portfolio) rather than a high-growth equity replacement.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Gold ETFs vs. Gold Mutual Funds</h3>
+                <span class="tag gold">Gold</span>
+              </div>
+              <p style="margin-top:8px;">Gold ETFs offer lower expense ratios and real-time demat liquidity, while Gold Mutual Funds allow automated monthly SIPs without a demat account.</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Watch:</strong> Check ETF tracking error and bid-ask liquidity before placing large orders.</li>
+              <li><strong>Role:</strong> Stabilizes portfolio drawdowns during equity volatility or INR depreciation.</li>
+            </ul>
+          </div>
+
+          <div class="note-card">
+            <div>
+              <div class="note-top">
+                <h3>Silver: Dual Monetary &amp; Industrial Play</h3>
+                <span class="tag">Silver</span>
+              </div>
+              <p style="margin-top:8px;">Silver is more volatile than gold because over half its demand comes from industrial uses (solar panels, EVs, electronics).</p>
+            </div>
+            <ul class="metric-list">
+              <li><strong>Approach:</strong> Staggered allocation via Silver ETFs/FoFs rather than lump-sum chasing.</li>
+              <li><strong>Ratio:</strong> Track the Gold-to-Silver ratio for relative valuation cues.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Point Fundamental Scorer -->
+    <section class="scorer-box">
+      <div class="scorer-head">
+        <div>
+          <h2>Quick 6-Point Fundamental Readiness Check</h2>
+          <p>Evaluating a stock or IPO? Tick the criteria it passes to get an instant quality score.</p>
+        </div>
+        <div class="score-badge" id="score-badge">Score: 0 / 6 — Start Checking</div>
+      </div>
+      <div class="check-grid">
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>Revenue Growth &gt; 12–15%</strong>Consistent 3–5 year top-line expansion.</div>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>ROCE &gt; 15%</strong>Efficient use of capital across cycles.</div>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>Low Leverage (D/E &lt; 0.5)</strong>Comfortable interest coverage &amp; balance sheet.</div>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>Strong Cash Flow</strong>Operating cash flow tracks net profits closely.</div>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>Reasonable Valuation</strong>P/E or EV/EBITDA justified vs. growth &amp; peers.</div>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" class="f-chk" onchange="updateScore()" />
+          <div><strong>Clean Governance</strong>No high promoter pledging or auditor red flags.</div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Calculator Bridge -->
+    <section class="cta-strip">
+      <div>
+        <h3>Run Your Own Compounding &amp; Return Numbers</h3>
+        <p>Use the ad-free SIP and CAGR calculators to model your long-term investment goals.</p>
+      </div>
+      <a class="cta-btn" href="calculators.html">Open Financial Calculators →</a>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> All frameworks, notes, and tools on Market Pulse are shared strictly for personal research and educational discussion. I am not a SEBI-registered investment advisor—please consult a qualified financial advisor and do your own due diligence before making investment decisions.
+    </div>
+  </main>
+
+  <script>
+    function openTab(name, btn) {
+      document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + name).classList.add("active");
+    }
+
+    function updateScore() {
+      const count = document.querySelectorAll(".f-chk:checked").length;
+      const badge = document.getElementById("score-badge");
+      let verdict = "Start Checking";
+      if (count >= 5) verdict = "Strong Candidate";
+      else if (count >= 3) verdict = "Needs Deeper Review";
+      else if (count >= 1) verdict = "High Caution";
+      badge.textContent = `Score: ${count} / 6 — ${verdict}`;
+    }
+  </script>
+</body>
+</html>
