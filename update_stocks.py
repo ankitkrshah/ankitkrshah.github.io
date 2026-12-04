@@ -13,8 +13,7 @@ def main():
 
     prompt = f"""
     Today is {today_str}. Act as a senior Indian Cost & Management Accountant (CMA) and equity research analyst.
-    Using Google Search for the latest Indian stock market prices (CMP), earnings, corporate events, and news,
-    select 20 diversified Indian stocks strictly from the NSE 500 index across multiple sectors
+    Select 20 diversified Indian stocks strictly from the NSE 500 index across multiple sectors
     (Banking, IT, Pharma, Auto, FMCG, Infra/EPC, Capital Goods, Energy, Financial Services, Chemicals, Consumer Tech, etc.)
     that show strong fundamental quality, growth catalysts, or attractive risk-reward for educational study.
 
@@ -25,21 +24,32 @@ def main():
     - "symbol": BSE TradingView ticker (e.g., "BSE:HDFCBANK", or "NSE:CDSL" only if NSE-only)
     - "tvUrl": TradingView URL (e.g., "https://in.tradingview.com/symbols/NSE-HDFCBANK/")
     - "sector": sector name (e.g., "Private Banking", "IT Services", "Pharma", "Infra & EPC")
-    - "cmp": latest approximate share price in INR as a string (e.g., "₹1,720")
+    - "cmp": approximate reference share price in INR as a string (e.g., "₹1,720")
     - "stance": 2-3 word educational label (e.g., "Core Compounder", "Growth Catalyst", "Value Play", "Momentum Watch")
-    - "thesis": 1-2 crisp sentences on business moat, recent earnings, or news catalyst
+    - "thesis": 1-2 crisp sentences on business moat, recent earnings, or growth catalyst
     - "risks": 1 crisp sentence on key downside risks
     - "metric": 1 key CMA metric to track (e.g., "Focus: ROCE & Deposit Growth")
     """
 
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[{"google_search": {}}],
-            temperature=0.3,
-        ),
-    )
+    try:
+        # Try with Google Search grounding first (works on Paid Tier)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[{"google_search": {}}],
+                temperature=0.3,
+            ),
+        )
+    except Exception:
+        # Fallback for Free Tier (runs cleanly without Search grounding)
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=0.3,
+            ),
+        )
 
     raw_text = response.text.strip()
     match = re.search(r"\[.*\]", raw_text, re.DOTALL)
