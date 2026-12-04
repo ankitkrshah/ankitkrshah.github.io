@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Market Pulse | Live Watchlist & Equity Research — CMA Ankit Shah</title>
-<meta name="description" content="Auto-refreshing Indian equity watchlist, detailed CMA stock research notes, live 360-degree stock analyzer, and fundamental checklists by CMA Ankit Shah." />
+<title>Market Pulse | AI-Screened NSE 500 Watchlist — CMA Ankit Shah</title>
+<meta name="description" content="Daily auto-refreshing AI-screened NSE 500 watchlist, live 360-degree stock analyzer, and fundamental checklists by CMA Ankit Shah." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,9 +67,6 @@
     font-size: 14.5px;
     font-weight: 700;
     color: #E2E8F0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
   /* Live Ticker Tape */
@@ -216,7 +213,7 @@
   .view-btn.active strong { color: #FFFFFF; }
   .view-btn.active span { color: #CBD5E1; }
 
-  /* View Panels with Smooth Fade-In */
+  /* View Panels */
   .view-panel {
     display: none;
     animation: fadeUp 0.28s ease;
@@ -276,7 +273,7 @@
     font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 600;
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -291,7 +288,7 @@
     border-radius: 8px;
     font-family: 'Inter', sans-serif;
     font-size: 13px;
-    width: 220px;
+    width: 230px;
     outline: none;
   }
 
@@ -338,24 +335,39 @@
     line-height: 1.2;
   }
 
-  .r-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+  .r-sub { font-size: 12px; color: #64748B; margin-top: 3px; }
 
-  .stance {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 4px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
+  .right-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
     flex-shrink: 0;
   }
 
-  .st-core { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-  .st-hedge { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-  .st-growth { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
-  .st-value { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
-  .st-tactical { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+  .cmp-pill {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #142942;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+
+  .stance {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    white-space: nowrap;
+  }
 
   .r-points {
     display: flex;
@@ -631,8 +643,7 @@
           { "proName": "BSE:SILVERBEES", "title": "SILVERBEES" },
           { "proName": "BSE:RELIANCE", "title": "RELIANCE" },
           { "proName": "BSE:HDFCBANK", "title": "HDFC BANK" },
-          { "proName": "BSE:TCS", "title": "TCS" },
-          { "proName": "BSE:ITC", "title": "ITC" }
+          { "proName": "BSE:TCS", "title": "TCS" }
         ],
         "showSymbolLogo": true,
         "isTransparent": true,
@@ -648,33 +659,33 @@
     <!-- Hero Card -->
     <section class="hero-card">
       <div class="hero-left">
-        <span class="live-badge"><span class="pulse-dot"></span> Auto-Refreshing Daily &amp; Live Market Feed</span>
-        <h1>Market Pulse &amp; Equity Research Desk</h1>
-        <p>Curated CMA research notes, dynamic live watchlist, and 360° stock analysis across Nifty, Bank Nifty, Gold/Silver ETFs, and 10 high-interest Indian stocks.</p>
+        <span class="live-badge"><span class="pulse-dot"></span> Daily AI-Screened NSE 500 Feed</span>
+        <h1>Market Pulse by CMA Ankit</h1>
+        <p>Automated daily screening of 20 diversified NSE 500 stocks across sectors—paired with live TradingView charts, technical gauges, and CMA Ankit’s fundamental checklist.</p>
       </div>
       <div class="hero-meta">
-        <span class="date-pill" id="today-date">Market Feed Active</span>
-        <span>14 Tracked Symbols • Zero Ads</span>
+        <span class="date-pill" id="ai-updated">Syncing latest AI screen...</span>
+        <span id="ai-count">Loading NSE 500 Watchlist • Zero Ads</span>
       </div>
     </section>
 
     <!-- Quick Risk & SEBI Notice Strip -->
     <div class="sebi-strip">
-      <span><strong>⚠️ Educational Research Only (Not SEBI Registered):</strong> Stock investments are subject to market risks. Read full disclosures before acting.</span>
+      <span><strong>⚠️ Educational Study Only (Not SEBI Registered):</strong> Stock market investments carry risk of capital loss. Read full disclosures before acting.</span>
       <a href="#sebi-disclaimer">Read Full SEBI Disclaimer ↓</a>
     </div>
 
     <!-- 4-View Multi-Dashboard Switcher -->
     <section class="view-grid">
       <button class="view-btn active" id="btn-research" onclick="switchView('research', this)">
-        <div class="v-icon">🎯</div>
-        <strong>Stock Analysis &amp; Notes</strong>
-        <span>Detailed CMA thesis, risks &amp; stance on all 14 picks</span>
+        <div class="v-icon">🤖</div>
+        <strong>AI-Screened NSE 500 (20)</strong>
+        <span>Daily diversified picks, thesis, risks &amp; CMP</span>
       </button>
       <button class="view-btn" id="btn-watchlist" onclick="switchView('watchlist', this)">
         <div class="v-icon">📡</div>
-        <strong>Dynamic Live Watchlist</strong>
-        <span>Auto-updated daily prices, sparklines &amp; market board</span>
+        <strong>Indices &amp; ETFs Board</strong>
+        <span>Live Nifty, Bank Nifty, Gold &amp; Silver ETFs</span>
       </button>
       <button class="view-btn" id="btn-analyzer" onclick="switchView('analyzer', this)">
         <div class="v-icon">🔬</div>
@@ -683,52 +694,49 @@
       </button>
       <button class="view-btn" id="btn-playbook" onclick="switchView('playbook', this)">
         <div class="v-icon">🧭</div>
-        <strong>Stock-Picking Playbook</strong>
-        <span>CMA selection rules &amp; 6-point conviction meter</span>
+        <strong>CMA Ankit’s Playbook</strong>
+        <span>Selection rules &amp; 6-point conviction meter</span>
       </button>
     </section>
 
-    <!-- VIEW 1: DETAILED STOCK RESEARCH & ANALYSIS -->
+    <!-- VIEW 1: AI-SCREENED NSE 500 WATCHLIST (FROM stocks.json) -->
     <section class="view-panel active" id="view-research">
       <div class="shell">
         <div class="sec-head">
           <div>
-            <h2>Detailed Equity &amp; ETF Research Notes (14 Tracked)</h2>
-            <p>Personal fundamental study covering business moats, key catalysts, and downside risks. Click <strong>Analyze Live</strong> on any card to open its live chart &amp; technicals.</p>
+            <h2>AI-Screened NSE 500 Watchlist (Educational Study)</h2>
+            <p>Automatically refreshed every weekday at 8:30 AM IST. Filter by sector or click <strong>Analyze Live</strong> on any stock to inspect its real-time chart and financials.</p>
           </div>
         </div>
 
         <div class="filter-bar">
-          <div class="pills">
-            <button class="f-pill active" onclick="filterCards('all', this)">All (14)</button>
-            <button class="f-pill" onclick="filterCards('index-etf', this)">Indices &amp; ETFs (4)</button>
-            <button class="f-pill" onclick="filterCards('core', this)">Core Bluechips (5)</button>
-            <button class="f-pill" onclick="filterCards('growth', this)">Infra &amp; Growth (3)</button>
-            <button class="f-pill" onclick="filterCards('value', this)">Value &amp; Tactical (2)</button>
+          <div class="pills" id="sector-pills">
+            <button class="f-pill active" onclick="filterSector('all', this)">All Sectors</button>
           </div>
-          <input type="text" id="card-search" class="search-box" placeholder="Search stock or sector..." oninput="renderResearch()" />
+          <input type="text" id="card-search" class="search-box" placeholder="Search stock, sector or stance..." oninput="renderResearch()" />
         </div>
 
-        <div class="research-grid" id="research-grid"></div>
+        <div class="research-grid" id="research-grid">
+          <p style="grid-column:1/-1;text-align:center;color:#64748B;padding:32px;">Loading today’s AI-screened NSE 500 watchlist...</p>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 2: DYNAMIC LIVE WATCHLIST -->
+    <!-- VIEW 2: INDICES & METALS LIVE BOARD -->
     <section class="view-panel" id="view-watchlist">
       <div class="shell">
         <div class="sec-head">
           <div>
-            <h2>Automated Dynamic Watchlist</h2>
-            <p>Refreshes automatically with daily/live market movements—organized into Indices &amp; ETFs, Bluechips &amp; IT, and Infra &amp; New-Age Growth.</p>
+            <h2>Live Market Benchmarks &amp; Precious Metals</h2>
+            <p>Track India’s core index ETFs, Gold, Silver, and key large-cap bellwethers in real time.</p>
           </div>
         </div>
 
         <div class="wl-grid">
-          <!-- Left: TradingView Market Overview with Sparkline Chart -->
           <div class="widget-card">
             <div class="widget-bar">
-              <span>Interactive Watchlist &amp; Sparklines</span>
-              <span style="font-size:11px;color:#059669;">● Auto-Sync</span>
+              <span>Interactive Benchmarks &amp; Sparklines</span>
+              <span style="font-size:11px;color:#059669;">● Live Feed</span>
             </div>
             <div class="tradingview-widget-container">
               <div class="tradingview-widget-container__widget"></div>
@@ -739,16 +747,11 @@
                 "showChart": true,
                 "locale": "en",
                 "width": "100%",
-                "height": "540",
-                "largeChartUrl": "",
+                "height": "520",
                 "isTransparent": true,
                 "showSymbolLogo": true,
                 "plotLineColorGrowing": "rgba(5, 150, 105, 1)",
                 "plotLineColorFalling": "rgba(220, 38, 38, 1)",
-                "gridLineColor": "rgba(226, 232, 240, 0.6)",
-                "scaleFontColor": "rgba(71, 85, 105, 1)",
-                "belowLineFillColorGrowing": "rgba(16, 185, 129, 0.12)",
-                "belowLineFillColorFalling": "rgba(239, 68, 68, 0.12)",
                 "tabs": [
                   {
                     "title": "Indices & ETFs",
@@ -761,23 +764,13 @@
                     ]
                   },
                   {
-                    "title": "Bluechips & IT",
+                    "title": "Bellwethers",
                     "symbols": [
                       { "s": "BSE:RELIANCE", "d": "Reliance Industries" },
                       { "s": "BSE:HDFCBANK", "d": "HDFC Bank" },
                       { "s": "BSE:TCS", "d": "TCS" },
-                      { "s": "BSE:WIPRO", "d": "Wipro" },
                       { "s": "BSE:ITC", "d": "ITC" },
                       { "s": "BSE:ONGC", "d": "ONGC" }
-                    ]
-                  },
-                  {
-                    "title": "Infra & Growth",
-                    "symbols": [
-                      { "s": "BSE:NBCC", "d": "NBCC (India)" },
-                      { "s": "BSE:CEIGALL", "d": "Ceigall India" },
-                      { "s": "BSE:SWIGGY", "d": "Swiggy" },
-                      { "s": "NSE:CDSL", "d": "CDSL (NSE)" }
                     ]
                   }
                 ]
@@ -786,18 +779,17 @@
             </div>
           </div>
 
-          <!-- Right: TradingView Market Quotes Table -->
           <div class="widget-card">
             <div class="widget-bar">
-              <span>Daily Snapshot Board (All 14 Symbols)</span>
-              <span style="font-size:11px;color:#64748B;">Live / EOD</span>
+              <span>Daily Snapshot Board</span>
+              <span style="font-size:11px;color:#64748B;">Auto-Sync</span>
             </div>
             <div class="tradingview-widget-container">
               <div class="tradingview-widget-container__widget"></div>
               <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
               {
                 "width": "100%",
-                "height": "540",
+                "height": "520",
                 "symbolsGroups": [
                   {
                     "name": "Indices & Precious Metals",
@@ -809,23 +801,13 @@
                     ]
                   },
                   {
-                    "name": "Core & Dividend Equities",
+                    "name": "Market Leaders",
                     "symbols": [
                       { "name": "BSE:RELIANCE", "displayName": "RELIANCE" },
                       { "name": "BSE:HDFCBANK", "displayName": "HDFC BANK" },
                       { "name": "BSE:TCS", "displayName": "TCS" },
-                      { "name": "BSE:WIPRO", "displayName": "WIPRO" },
                       { "name": "BSE:ITC", "displayName": "ITC" },
-                      { "name": "BSE:ONGC", "displayName": "ONGC" }
-                    ]
-                  },
-                  {
-                    "name": "Growth, Infra & Market Infra",
-                    "symbols": [
-                      { "name": "BSE:NBCC", "displayName": "NBCC" },
-                      { "name": "BSE:CEIGALL", "displayName": "CEIGALL" },
-                      { "name": "BSE:SWIGGY", "displayName": "SWIGGY" },
-                      { "name": "NSE:CDSL", "displayName": "CDSL" }
+                      { "name": "BSE:INFY", "displayName": "INFOSYS" }
                     ]
                   }
                 ],
@@ -846,8 +828,8 @@
       <div class="shell">
         <div class="sec-head">
           <div>
-            <h2>360° Live Stock &amp; ETF Analyzer</h2>
-            <p>Select any symbol below to load its interactive price chart, technical Buy/Sell speedometer, and live fundamental financial ratios.</p>
+            <h2>360° Live Stock Analyzer</h2>
+            <p>Click any of today’s 20 AI-screened stocks below to load its interactive chart, technical Buy/Sell gauge, and live fundamental ratios.</p>
           </div>
         </div>
 
@@ -855,10 +837,10 @@
 
         <div class="analyzer-banner">
           <div>
-            <strong id="az-title">Reliance Industries (BSE:RELIANCE)</strong>
-            <p id="az-note">Conglomerate cash engine combining O2C, Jio telecom, and Retail scale.</p>
+            <strong id="az-title">Select a stock above</strong>
+            <p id="az-note">Live TradingView chart, technical sentiment, and financials will load below.</p>
           </div>
-          <a id="az-ext" class="tv-ext" href="https://in.tradingview.com/symbols/BSE-RELIANCE/" target="_blank" rel="noopener noreferrer">Open Full Chart on TradingView ↗</a>
+          <a id="az-ext" class="tv-ext" href="https://in.tradingview.com/" target="_blank" rel="noopener noreferrer">Open Full Chart on TradingView ↗</a>
         </div>
 
         <div class="analyzer-split">
@@ -879,47 +861,47 @@
       </div>
     </section>
 
-    <!-- VIEW 4: CMA STOCK-PICKING PLAYBOOK -->
+    <!-- VIEW 4: CMA ANKIT'S PLAYBOOK -->
     <section class="view-panel" id="view-playbook">
       <div class="shell">
         <div class="sec-head">
           <div>
-            <h2>CMA Stock-Picking Playbook &amp; Conviction Meter</h2>
-            <p>How I filter businesses using corporate finance fundamentals before adding them to my personal watchlist.</p>
+            <h2>CMA Ankit’s Stock-Picking Playbook &amp; Conviction Meter</h2>
+            <p>Core corporate finance principles used to evaluate businesses before committing long-term capital.</p>
           </div>
         </div>
 
         <div class="style-grid">
           <div class="style-card">
-            <h3>🏛️ Core Compounders (e.g., HDFC Bank, TCS, Reliance, ITC)</h3>
-            <p>Anchor 60–70% of long-term equity capital in market leaders with durable balance sheets and pricing power.</p>
+            <h3>🏛️ Core Compounders (60–70% Weight)</h3>
+            <p>Anchor your portfolio in sector leaders with durable balance sheets, pricing power, and consistent cash conversion.</p>
             <ul>
               <li>• <strong>Check:</strong> Consistent ROCE &gt; 15% and steady operating cash flows.</li>
               <li>• <strong>Entry Rule:</strong> Accumulate staggered via SIPs or during broad market pullbacks.</li>
             </ul>
           </div>
           <div class="style-card">
-            <h3>🏗️ Infra &amp; High-Growth (e.g., NBCC, Ceigall, CDSL, Swiggy)</h3>
-            <p>Reserve 15–25% for structural growth themes with higher beta and earnings sensitivity.</p>
+            <h3>🚀 High-Growth &amp; Sectoral Themes (15–25% Weight)</h3>
+            <p>Capture structural growth stories (Infra, Capital Goods, Market Infra, Consumer Tech) with disciplined position sizing.</p>
             <ul>
-              <li>• <strong>Check:</strong> Order-book-to-revenue ratio (for EPC/Infra) &amp; working capital days.</li>
-              <li>• <strong>Risk Rule:</strong> Strict position sizing—never let a single high-beta bet exceed 5–7% of portfolio.</li>
+              <li>• <strong>Check:</strong> Order-book visibility, working capital days, and margin trajectory.</li>
+              <li>• <strong>Risk Rule:</strong> Cap single high-beta positions at 5–7% of total equity allocation.</li>
             </ul>
           </div>
           <div class="style-card">
-            <h3>💰 Deep Value &amp; Dividend (e.g., ONGC, Wipro)</h3>
-            <p>Cyclical or out-of-favor cash generators offering margin of safety and regular dividend cushion.</p>
+            <h3>💰 Deep Value &amp; Dividend Cushion</h3>
+            <p>Out-of-favor cash generators offering margin of safety and steady dividend yields during volatile cycles.</p>
             <ul>
-              <li>• <strong>Check:</strong> Dividend yield, Free Cash Flow (FCF) yield, and P/B vs. historical median.</li>
-              <li>• <strong>Trap Alert:</strong> Avoid low P/E stocks with shrinking core business or rising debt.</li>
+              <li>• <strong>Check:</strong> Free Cash Flow (FCF) yield and P/B vs. 5-year historical median.</li>
+              <li>• <strong>Trap Alert:</strong> Avoid cheap P/E stocks with shrinking core revenue or rising debt.</li>
             </ul>
           </div>
           <div class="style-card">
-            <h3>🪙 Index &amp; Metal ETFs (Nifty, Bank Nifty, Gold, Silver)</h3>
-            <p>Use low-cost ETFs to capture broad India growth and hedge currency/inflation shocks.</p>
+            <h3>🪙 Index &amp; Metal ETFs (10–15% Hedge)</h3>
+            <p>Use low-cost ETFs (NIFTYBEES, GOLDBEES, SILVERBEES) to capture broad growth and cushion equity drawdowns.</p>
             <ul>
-              <li>• <strong>Allocation:</strong> 10–15% Gold/Silver hedge helps reduce portfolio drawdowns.</li>
-              <li>• <strong>Check:</strong> Expense ratio, liquidity, and tracking error vs. NAV.</li>
+              <li>• <strong>Role:</strong> Gold &amp; Silver hedge inflation, currency depreciation, and macro shocks.</li>
+              <li>• <strong>Check:</strong> Expense ratio, bid-ask liquidity, and tracking error.</li>
             </ul>
           </div>
         </div>
@@ -928,8 +910,8 @@
         <div style="border-top:1px solid #E2E8F0;padding-top:20px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;color:#142942;">Interactive 6-Point Conviction Meter</h3>
-              <p style="font-size:12.5px;color:#64748B;">Evaluating a stock before buying? Tick each CMA criterion it passes:</p>
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;color:#142942;">CMA Ankit’s 6-Point Conviction Meter</h3>
+              <p style="font-size:12.5px;color:#64748B;">Evaluating a stock? Tick each fundamental criterion it passes:</p>
             </div>
             <strong id="score-text" style="background:#142942;color:#FDE68A;padding:7px 14px;border-radius:8px;font-size:13.5px;">0 / 6 — Start Evaluating</strong>
           </div>
@@ -949,134 +931,59 @@
     <!-- Comprehensive Risk & SEBI Disclaimer -->
     <section class="disclaimer-box" id="sebi-disclaimer">
       <h3>⚠️ Mandatory Stock Market Risk &amp; SEBI Disclaimer</h3>
-      <p><strong>Not a SEBI-Registered Advisor:</strong> CMA Ankit Shah is <strong>not</strong> a SEBI-registered Investment Adviser (RIA) or Research Analyst (RA). All stock research notes, stances, watchlists, technical gauges, and checklists on this page are published strictly for <strong>personal study and educational awareness</strong>.</p>
-      <p><strong>Market Risks &amp; Capital Loss:</strong> Investments in the securities market—including equities, ETFs, and commodities—are subject to market risks, volatility, and potential loss of principal. Past performance does not guarantee future results. Automated third-party widgets (TradingView) may reflect delayed or EOD exchange feeds.</p>
-      <p><strong>Do Your Own Due Diligence:</strong> Nothing on this website constitutes a solicitation, tip, or recommendation to buy, sell, or hold any security. Please consult a SEBI-registered financial advisor and evaluate your own risk tolerance before making any financial decision. The author may hold personal positions in some of the tracked securities.</p>
+      <p><strong>Not a SEBI-Registered Advisor:</strong> CMA Ankit Shah is <strong>not</strong> a SEBI-registered Investment Adviser (RIA) or Research Analyst (RA). All AI-screened watchlists, research notes, technical gauges, and checklists on this page are published strictly for <strong>personal study and educational awareness</strong>.</p>
+      <p><strong>Market Risks &amp; Capital Loss:</strong> Investments in the securities market—including equities, ETFs, and commodities—are subject to market risks, volatility, and potential loss of principal. Past performance does not guarantee future results. Automated AI summaries and third-party widgets (TradingView) may contain delayed or approximate reference prices.</p>
+      <p><strong>Do Your Own Due Diligence:</strong> Nothing on this website constitutes a solicitation, tip, or recommendation to buy, sell, or hold any security. Please consult a SEBI-registered financial advisor and evaluate your own risk tolerance before making any financial decision.</p>
     </section>
   </main>
 
   <script>
-    // Display Today's Date
-    document.getElementById("today-date").textContent =
-      "Updated: " + new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    let STOCKS = [];
+    let activeSector = "all";
+    let currentAnalyzerStock = null;
 
-    // Master Dataset of Your 14 Tracked Symbols
-    const STOCKS = [
-      {
-        id: "NIFTY", name: "NIFTY 50 (via NIFTYBEES)", symbol: "BSE:NIFTYBEES", tvUrl: "https://in.tradingview.com/symbols/NSE-NIFTY/",
-        group: "index-etf", sector: "Benchmark Index ETF", stance: "Core SIP Anchor", stanceClass: "st-core",
-        thesis: "Captures India's top 50 bluechip leaders automatically—low expense ratio (0.05%) and zero single-stock risk.",
-        risks: "FII outflows, valuation mean-reversion during global rate shocks or earnings slowdowns.",
-        metric: "Focus: Nifty P/E & Earnings Growth"
-      },
-      {
-        id: "BANKNIFTY", name: "BANK NIFTY (via BANKBEES)", symbol: "BSE:BANKBEES", tvUrl: "https://in.tradingview.com/symbols/NSE-BANKNIFTY/",
-        group: "index-etf", sector: "Banking Index ETF", stance: "Core Cyclical", stanceClass: "st-core",
-        thesis: "High-liquidity proxy for India's credit expansion across leading private and PSU banks.",
-        risks: "NIM compression during deposit competition, unsecured retail NPA spikes, and RBI policy shifts.",
-        metric: "Focus: Credit-Deposit Ratio & NIMs"
-      },
-      {
-        id: "GOLDBEES", name: "GOLDBEES (Gold ETF)", symbol: "BSE:GOLDBEES", tvUrl: "https://in.tradingview.com/symbols/BSE-GOLDBEES/",
-        group: "index-etf", sector: "Precious Metals ETF", stance: "Portfolio Hedge", stanceClass: "st-hedge",
-        thesis: "Liquid, demat-backed hedge against geopolitical stress, inflation, and INR depreciation—no making charges.",
-        risks: "Sharp pullbacks when US real yields rise or USD strengthens; zero dividend/cash-flow yield.",
-        metric: "Focus: 10–15% Hedge Allocation"
-      },
-      {
-        id: "SILVERBEES", name: "SILVERBEES (Silver ETF)", symbol: "BSE:SILVERBEES", tvUrl: "https://in.tradingview.com/symbols/BSE-SILVERBEES/",
-        group: "index-etf", sector: "Precious & Industrial ETF", stance: "Tactical Hedge", stanceClass: "st-hedge",
-        thesis: "Dual demand driver: monetary hedge like gold plus structural industrial demand from solar PV & EVs.",
-        risks: "Much higher volatility and deeper drawdowns than gold during global manufacturing slowdowns.",
-        metric: "Focus: Gold-to-Silver Ratio"
-      },
-      {
-        id: "RELIANCE", name: "Reliance Industries", symbol: "BSE:RELIANCE", tvUrl: "https://in.tradingview.com/symbols/BSE-RELIANCE/",
-        group: "core", sector: "Conglomerate / Energy / Telecom", stance: "Core Compounder", stanceClass: "st-core",
-        thesis: "Cash-generating O2C backbone funding high-growth Jio telecom ARPU expansion, Retail scale, and New Energy.",
-        risks: "Heavy capex cycles, refining margin volatility, and potential delays in Jio/Retail value unlocking.",
-        metric: "Focus: Jio ARPU & Retail EBITDA"
-      },
-      {
-        id: "HDFCBANK", name: "HDFC Bank", symbol: "BSE:HDFCBANK", tvUrl: "https://in.tradingview.com/symbols/BSE-HDFCBANK/",
-        group: "core", sector: "Private Banking", stance: "Core Accumulation", stanceClass: "st-core",
-        thesis: "India's premier private banking franchise with industry-leading asset quality normalizing post-HDFC merger.",
-        risks: "Elevated Credit-to-Deposit (CD) ratio requiring disciplined deposit mobilization over loan growth.",
-        metric: "Focus: Deposit Growth & RoA"
-      },
-      {
-        id: "TCS", name: "Tata Consultancy Services", symbol: "BSE:TCS", tvUrl: "https://in.tradingview.com/symbols/BSE-TCS/",
-        group: "core", sector: "IT Services", stance: "Quality Compounder", stanceClass: "st-core",
-        thesis: "Best-in-class operating margins (~24%+), high ROCE, strong deal TCV pipeline, and generous buybacks/dividends.",
-        risks: "US/Europe BFSI discretionary tech spend slowdown and AI-led pricing transitions.",
-        metric: "Focus: Deal TCV & EBIT Margin"
-      },
-      {
-        id: "ITC", name: "ITC Limited", symbol: "BSE:ITC", tvUrl: "https://in.tradingview.com/symbols/BSE-ITC/",
-        group: "core", sector: "FMCG & Diversified", stance: "Defensive Dividend", stanceClass: "st-core",
-        thesis: "High free cash flow generation, strong dividend yield, and steady margin expansion in scaled FMCG brands.",
-        risks: "Excise/taxation hikes on cigarettes and rural consumption sluggishness impacting FMCG volume.",
-        metric: "Focus: FCF Yield & FMCG EBIT"
-      },
-      {
-        id: "CDSL", name: "CDSL (Central Depository)", symbol: "NSE:CDSL", tvUrl: "https://in.tradingview.com/symbols/NSE-CDSL/",
-        group: "core", sector: "Capital Market Infra", stance: "Structural Duopoly", stanceClass: "st-growth",
-        thesis: "Asset-light duopoly benefiting directly from India's structural demat account & retail market penetration.",
-        risks: "Transaction-linked revenue dips sharply during bear markets; premium valuation multiples.",
-        metric: "Focus: Annuity vs. Transaction Mix"
-      },
-      {
-        id: "NBCC", name: "NBCC (India)", symbol: "BSE:NBCC", tvUrl: "https://in.tradingview.com/symbols/BSE-NBCC/",
-        group: "growth", sector: "PSU Infra / PMC", stance: "Order-Book Growth", stanceClass: "st-growth",
-        thesis: "Asset-light Project Management Consultancy (PMC) model with debt-free balance sheet and massive govt redevelopment order book.",
-        risks: "Execution delays on large PSU/redevelopment projects and valuation sensitivity to order execution pace.",
-        metric: "Focus: Order Book Execution & Margins"
-      },
-      {
-        id: "CEIGALL", name: "Ceigall India", symbol: "BSE:CEIGALL", tvUrl: "https://in.tradingview.com/symbols/BSE-CEIGALL/",
-        group: "growth", sector: "EPC / Highways & Infra", stance: "High-Growth Watch", stanceClass: "st-growth",
-        thesis: "Fast-growing specialized EPC contractor (elevated roads, flyovers, highways, transmission) with strong order book visibility.",
-        risks: "Working capital intensity, project execution bottlenecks, and equity dilution/leverage from HAM/SPV bids.",
-        metric: "Focus: Working Capital Days & OCF"
-      },
-      {
-        id: "SWIGGY", name: "Swiggy Limited", symbol: "BSE:SWIGGY", tvUrl: "https://in.tradingview.com/symbols/BSE-SWIGGY/",
-        group: "growth", sector: "Consumer Tech / Quick Comm", stance: "High-Beta Tactical", stanceClass: "st-tactical",
-        thesis: "Strong #2 player in food delivery with high-growth optionality in Instamart quick commerce as dark stores mature.",
-        risks: "Intense quick-commerce cash burn against Blinkit/Zepto; profitability timeline & high price volatility.",
-        metric: "Focus: Instamart Contribution Margin"
-      },
-      {
-        id: "WIPRO", name: "Wipro Limited", symbol: "BSE:WIPRO", tvUrl: "https://in.tradingview.com/symbols/BSE-WIPRO/",
-        group: "value", sector: "IT Services", stance: "Value / Turnaround", stanceClass: "st-value",
-        thesis: "Reasonable valuation relative to Tier-1 IT peers, healthy cash reserves, and ongoing leadership turnaround focus.",
-        risks: "Historically slower organic revenue growth vs. TCS/Infosys and consulting demand sensitivity.",
-        metric: "Focus: Sequential Revenue Growth"
-      },
-      {
-        id: "ONGC", name: "ONGC", symbol: "BSE:ONGC", tvUrl: "https://in.tradingview.com/symbols/BSE-ONGC/",
-        group: "value", sector: "PSU Oil & Gas", stance: "Deep Value / Dividend", stanceClass: "st-value",
-        thesis: "Attractive dividend yield and low P/E multiple backed by domestic oil/gas reserves and KG-basin ramp-up.",
-        risks: "Crude oil price volatility, government policy/windfall tax interventions, and energy transition capex.",
-        metric: "Focus: Realized Crude Price & Yield"
-      }
-    ];
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    let activeGroup = "all";
-    let currentAnalyzerStock = STOCKS[4]; // Default: RELIANCE
+    async function loadStocks() {
+      try {
+        const res = await fetch("stocks.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        STOCKS = Array.isArray(data.stocks) ? data.stocks : [];
 
-    function switchView(viewId, btn) {
-      document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("view-" + viewId).classList.add("active");
-      if (viewId === "analyzer" && !document.getElementById("tv-chart-box").hasChildNodes()) {
-        loadAnalyzer(currentAnalyzerStock);
+        document.getElementById("ai-updated").textContent = "Last AI Screen: " + (data.updated_at || "Today");
+        document.getElementById("ai-count").textContent = `${STOCKS.length} Diversified NSE 500 Stocks • Zero Ads`;
+
+        buildSectorPills();
+        renderResearch();
+        buildAnalyzerPills();
+        if (STOCKS.length > 0) currentAnalyzerStock = STOCKS[0];
+      } catch (err) {
+        document.getElementById("ai-updated").textContent = "Sync Unavailable";
+        document.getElementById("research-grid").innerHTML =
+          `<p style="grid-column:1/-1;text-align:center;color:#DC2626;padding:28px;">Could not load stocks.json. Ensure the daily GitHub Action has generated stocks.json in your repository.</p>`;
       }
     }
 
-    function filterCards(group, btn) {
-      activeGroup = group;
+    function buildSectorPills() {
+      const sectors = [...new Set(STOCKS.map(s => s.sector).filter(Boolean))].sort();
+      const wrap = document.getElementById("sector-pills");
+      wrap.innerHTML = `<button class="f-pill active" onclick="filterSector('all', this)">All Sectors (${STOCKS.length})</button>` +
+        sectors.map(sec => {
+          const safe = escapeHTML(sec);
+          const jsSafe = sec.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          return `<button class="f-pill" onclick="filterSector('${jsSafe}', this)">${safe}</button>`;
+        }).join("");
+    }
+
+    function filterSector(sec, btn) {
+      activeSector = sec;
       document.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderResearch();
@@ -1086,9 +993,9 @@
       const q = (document.getElementById("card-search").value || "").trim().toLowerCase();
       const grid = document.getElementById("research-grid");
       const list = STOCKS.filter(s => {
-        const mGroup = activeGroup === "all" || s.group === activeGroup;
+        const mSec = activeSector === "all" || (s.sector || "").toLowerCase() === activeSector.toLowerCase();
         const mQ = !q || `${s.name} ${s.id} ${s.sector} ${s.thesis} ${s.stance}`.toLowerCase().includes(q);
-        return mGroup && mQ;
+        return mSec && mQ;
       });
 
       if (!list.length) {
@@ -1101,28 +1008,41 @@
           <div>
             <div class="r-top">
               <div>
-                <div class="r-ticker">${s.name}</div>
-                <div class="r-sub">${s.sector} • ${s.symbol}</div>
+                <div class="r-ticker">${escapeHTML(s.name)}</div>
+                <div class="r-sub">${escapeHTML(s.sector)} • ${escapeHTML(s.id)}</div>
               </div>
-              <span class="stance ${s.stanceClass}">${s.stance}</span>
+              <div class="right-badges">
+                ${s.cmp ? `<span class="cmp-pill">${escapeHTML(s.cmp)}</span>` : ""}
+                <span class="stance">${escapeHTML(s.stance || "Watchlist")}</span>
+              </div>
             </div>
             <div class="r-points" style="margin-top:12px;">
-              <div><strong>Bull Thesis:</strong> ${s.thesis}</div>
-              <div><strong>Key Risks:</strong> ${s.risks}</div>
+              <div><strong>Bull Thesis:</strong> ${escapeHTML(s.thesis)}</div>
+              <div><strong>Key Risks:</strong> ${escapeHTML(s.risks)}</div>
             </div>
           </div>
           <div class="r-foot">
-            <span class="metric-chip">${s.metric}</span>
-            <button class="analyze-btn" onclick="jumpToAnalyzer('${s.id}')">Analyze Live →</button>
+            <span class="metric-chip">${escapeHTML(s.metric || "Fundamental Watch")}</span>
+            <button class="analyze-btn" onclick="jumpToAnalyzer('${escapeHTML(s.id)}')">Analyze Live →</button>
           </div>
         </div>
       `).join("");
     }
 
+    function switchView(viewId, btn) {
+      document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + viewId).classList.add("active");
+      if (viewId === "analyzer" && currentAnalyzerStock && !document.getElementById("tv-chart-box").hasChildNodes()) {
+        loadAnalyzer(currentAnalyzerStock);
+      }
+    }
+
     function buildAnalyzerPills() {
       const wrap = document.getElementById("analyzer-pills");
-      wrap.innerHTML = STOCKS.map(s => `
-        <button class="s-pill ${s.id === currentAnalyzerStock.id ? 'active' : ''}" id="pill-${s.id}" onclick="selectAnalyzer('${s.id}')">${s.id}</button>
+      wrap.innerHTML = STOCKS.map((s, idx) => `
+        <button class="s-pill ${idx === 0 ? 'active' : ''}" id="pill-${escapeHTML(s.id)}" onclick="selectAnalyzer('${escapeHTML(s.id)}')">${escapeHTML(s.id)}</button>
       `).join("");
     }
 
@@ -1164,13 +1084,13 @@
       const activePill = document.getElementById("pill-" + stock.id);
       if (activePill) activePill.classList.add("active");
 
-      document.getElementById("az-title").textContent = `${stock.name} (${stock.symbol})`;
+      const tvSym = stock.symbol || ("BSE:" + stock.id);
+      document.getElementById("az-title").textContent = `${stock.name} (${tvSym})`;
       document.getElementById("az-note").textContent = `${stock.stance} — ${stock.thesis}`;
-      document.getElementById("az-ext").href = stock.tvUrl;
+      document.getElementById("az-ext").href = stock.tvUrl || `https://in.tradingview.com/symbols/NSE-${stock.id}/`;
 
-      // 1. Symbol Overview Chart
       injectTVWidget("tv-chart-box", "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js", {
-        symbols: [[stock.name, stock.symbol + "|3M"]],
+        symbols: [[stock.name, tvSym + "|3M"]],
         chartOnly: false,
         width: "100%",
         height: 380,
@@ -1184,20 +1104,18 @@
         dateRanges: ["1d|5", "1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"]
       });
 
-      // 2. Technical Analysis Gauge
       injectTVWidget("tv-tech-box", "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js", {
         interval: "1D",
         width: "100%",
         isTransparent: true,
         height: 380,
-        symbol: stock.symbol,
+        symbol: tvSym,
         showIntervalTabs: true,
         displayMode: "single",
         locale: "en",
         colorTheme: "light"
       });
 
-      // 3. Fundamental Financials Widget
       injectTVWidget("tv-fund-box", "https://s3.tradingview.com/external-embedding/embed-widget-financials.js", {
         isTransparent: true,
         largeChartUrl: "",
@@ -1205,7 +1123,7 @@
         width: "100%",
         height: 460,
         colorTheme: "light",
-        symbol: stock.symbol,
+        symbol: tvSym,
         locale: "en"
       });
     }
@@ -1221,8 +1139,7 @@
       document.getElementById("score-text").textContent = `${count} / 6 — ${verdict}`;
     }
 
-    renderResearch();
-    buildAnalyzerPills();
+    loadStocks();
   </script>
 </body>
 </html>
