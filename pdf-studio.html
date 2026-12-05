@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Private PDF Studio | CMA Ankit Shah</title>
+<title>Private PDF & Image Studio | CMA Ankit Shah</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -102,10 +102,46 @@
 
   .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 760px; }
 
+  /* Studio Switcher */
+  .studio-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #E2E8F0;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .studio-tab {
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .studio-tab.active {
+    background: #142942;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(20, 41, 66, 0.18);
+  }
+
+  .studio-section { display: none; flex-direction: column; gap: 20px; }
+  .studio-section.active { display: flex; }
+
   /* One-Click Selection Panel */
   .selector-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
   }
 
@@ -224,7 +260,7 @@
 
   .file-item strong { color: #142942; word-break: break-word; }
 
-  .mini-btns { display: flex; gap: 5px; flex-shrink: 0; }
+  .mini-btns { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; }
 
   .mini-btn {
     border: 1px solid #CBD5E1;
@@ -232,7 +268,7 @@
     color: #142942;
     font-size: 12px;
     font-weight: 700;
-    padding: 4px 8px;
+    padding: 5px 9px;
     border-radius: 6px;
     cursor: pointer;
   }
@@ -248,7 +284,7 @@
     margin-bottom: 18px;
   }
 
-  .ctrl-field { flex: 1; min-width: 180px; }
+  .ctrl-field { flex: 1; min-width: 170px; }
   .ctrl-field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
 
   .txt-input, .sel-input {
@@ -304,7 +340,7 @@
 
   .status-msg.err { color: #DC2626; }
 
-  /* Visual Preview Grid (Page Organizer & PDF to Images) */
+  /* Visual Preview Grid */
   .preview-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -416,10 +452,91 @@
     align-items: start;
   }
 
+  /* Image Editor Specific Styles */
+  .ie-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .ie-canvas-box {
+    background: repeating-conic-gradient(#E2E8F0 0% 25%, #F8FAFC 0% 50%) 50% / 16px 16px;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-height: 320px;
+    justify-content: center;
+  }
+
+  .ie-stats {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ie-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+  }
+
+  .ie-subtab {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .ie-subtab.active {
+    background: #142942;
+    color: #FFFFFF;
+    border-color: #142942;
+  }
+
+  .ie-pane { display: none; flex-direction: column; gap: 14px; }
+  .ie-pane.active { display: flex; }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .slider-row input[type="range"] { width: 100%; accent-color: #142942; }
+
   @media (max-width: 860px) {
     .selector-grid { grid-template-columns: repeat(2, 1fr); }
     .nav-brand { display: none; }
-    .split-layout { grid-template-columns: 1fr; }
+    .split-layout, .ie-layout { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 560px) {
@@ -438,7 +555,7 @@
   <nav class="top-nav">
     <div class="nav-inner">
       <a class="nav-btn" href="index.html">← Back to Home</a>
-      <span class="nav-brand">CMA Ankit Shah • Private PDF Studio</span>
+      <span class="nav-brand">CMA Ankit Shah • Private PDF &amp; Image Studio</span>
       <a class="nav-btn accent" href="calculators.html">📊 Calculators →</a>
     </div>
   </nav>
@@ -446,307 +563,531 @@
   <main class="page-wrap">
     <section class="hero-card">
       <span class="privacy-badge">🔒 100% Browser-Based • Files Never Leave Your Device</span>
-      <h1>Private PDF Studio</h1>
-      <p>Merge, organize, split, rotate, compress, watermark, number, sign, and convert PDFs with live visual previews—without uploading sensitive documents to any server.</p>
+      <h1>Private PDF &amp; Image Studio</h1>
+      <p>Edit PDFs and images locally with live visual previews—merge, unlock, compress, watermark, sign, crop, resize, filter, and convert without uploading sensitive files to any server.</p>
     </section>
 
-    <!-- One-Click Selection Panel -->
-    <section class="selector-grid">
-      <button class="sel-card active" onclick="openTool('merge', this)">
-        <div class="sel-icon">📑</div>
-        <strong>Merge PDFs</strong>
-        <span>Combine &amp; reorder multiple PDFs with previews</span>
-      </button>
-      <button class="sel-card" onclick="openTool('organize', this)">
-        <div class="sel-icon">✂️</div>
-        <strong>Organize / Split</strong>
-        <span>Visual page reorder, rotate, delete &amp; extract</span>
-      </button>
-      <button class="sel-card" onclick="openTool('img2pdf', this)">
-        <div class="sel-icon">🖼️</div>
-        <strong>Images to PDF</strong>
-        <span>Convert JPG &amp; PNG photos into a clean PDF</span>
-      </button>
-      <button class="sel-card" onclick="openTool('pdf2img', this)">
-        <div class="sel-icon">📷</div>
-        <strong>PDF to Images</strong>
-        <span>Export PDF pages as PNG/JPG or ZIP</span>
-      </button>
-      <button class="sel-card" onclick="openTool('compress', this)">
-        <div class="sel-icon">🗜️</div>
-        <strong>Compress PDF</strong>
-        <span>Shrink file size for email &amp; portals</span>
-      </button>
-      <button class="sel-card" onclick="openTool('watermark', this)">
-        <div class="sel-icon">💧</div>
-        <strong>Add Watermark</strong>
-        <span>Live preview custom text stamp on pages</span>
-      </button>
-      <button class="sel-card" onclick="openTool('pagenum', this)">
-        <div class="sel-icon">🔢</div>
-        <strong>Page Numbers</strong>
-        <span>Add clean page numbering with live preview</span>
-      </button>
-      <button class="sel-card" onclick="openTool('sign', this)">
-        <div class="sel-icon">✍️</div>
-        <strong>Sign PDF</strong>
-        <span>Draw signature &amp; click on page to place</span>
-      </button>
-    </section>
+    <!-- Studio Mode Switcher -->
+    <div class="studio-switcher">
+      <button class="studio-tab active" onclick="switchStudio('pdf', this)">📄 PDF Studio (9 Tools)</button>
+      <button class="studio-tab" onclick="switchStudio('image', this)">🎨 Image Editor (All-in-One)</button>
+    </div>
 
-    <section class="workspace">
-      <!-- 1. MERGE PDFs -->
-      <div class="panel active" id="tool-merge">
-        <div class="panel-head">
-          <h2>Merge Multiple PDFs</h2>
-          <p>Select 2 or more PDF files. Preview cover pages and use arrows to set the exact order.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="merge-input" accept="application/pdf" multiple onchange="addMergeFiles(this.files)" />
-        </div>
-        <ul class="file-list" id="merge-list"></ul>
-        <button class="action-btn" id="merge-btn" onclick="runMerge()" disabled>Merge &amp; Download PDF</button>
-        <div class="status-msg" id="merge-status"></div>
-      </div>
+    <!-- ==================== PDF STUDIO SECTION ==================== -->
+    <div class="studio-section active" id="studio-pdf">
+      <section class="selector-grid">
+        <button class="sel-card active" onclick="openTool('merge', this)">
+          <div class="sel-icon">📑</div>
+          <strong>Merge PDFs</strong>
+          <span>Combine &amp; reorder multiple PDFs with previews</span>
+        </button>
+        <button class="sel-card" onclick="openTool('organize', this)">
+          <div class="sel-icon">✂️</div>
+          <strong>Organize / Split</strong>
+          <span>Visual page reorder, rotate, delete &amp; extract</span>
+        </button>
+        <button class="sel-card" onclick="openTool('unlock', this)">
+          <div class="sel-icon">🔓</div>
+          <strong>Unlock PDF</strong>
+          <span>Remove password protection permanently</span>
+        </button>
+        <button class="sel-card" onclick="openTool('img2pdf', this)">
+          <div class="sel-icon">🖼️</div>
+          <strong>Images to PDF</strong>
+          <span>Convert JPG &amp; PNG photos into a clean PDF</span>
+        </button>
+        <button class="sel-card" onclick="openTool('pdf2img', this)">
+          <div class="sel-icon">📷</div>
+          <strong>PDF to Images</strong>
+          <span>Export PDF pages as PNG/JPG or ZIP</span>
+        </button>
+        <button class="sel-card" onclick="openTool('compress', this)">
+          <div class="sel-icon">🗜️</div>
+          <strong>Compress PDF</strong>
+          <span>Shrink file size for email &amp; portals</span>
+        </button>
+        <button class="sel-card" onclick="openTool('watermark', this)">
+          <div class="sel-icon">💧</div>
+          <strong>Add Watermark</strong>
+          <span>Live preview custom text stamp on pages</span>
+        </button>
+        <button class="sel-card" onclick="openTool('pagenum', this)">
+          <div class="sel-icon">🔢</div>
+          <strong>Page Numbers</strong>
+          <span>Add clean page numbering with live preview</span>
+        </button>
+        <button class="sel-card" onclick="openTool('sign', this)">
+          <div class="sel-icon">✍️</div>
+          <strong>Sign PDF</strong>
+          <span>Draw signature &amp; click on page to place</span>
+        </button>
+      </section>
 
-      <!-- 2. ORGANIZE / SPLIT / ROTATE -->
-      <div class="panel" id="tool-organize">
-        <div class="panel-head">
-          <h2>Organize, Split &amp; Rotate Pages</h2>
-          <p>Click pages to select for extraction, or rotate, reorder, and delete individual pages visually.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="org-input" accept="application/pdf" onchange="loadOrganizePdf()" />
-          <p id="org-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p>
-        </div>
-        <div class="control-row" id="org-controls" style="display:none;">
-          <div class="ctrl-field">
-            <label>Quick Select Range (e.g., 1-3, 5)</label>
-            <input type="text" id="org-range" class="txt-input" placeholder="e.g., 1-3, 5" oninput="applyOrgRange()" />
+      <section class="workspace">
+        <!-- 1. MERGE PDFs -->
+        <div class="panel active" id="tool-merge">
+          <div class="panel-head">
+            <h2>Merge Multiple PDFs</h2>
+            <p>Select 2 or more PDF files. Preview cover pages and use arrows to set the exact order.</p>
           </div>
-          <button class="action-btn secondary" onclick="orgRotateAll(90)">Rotate All +90°</button>
-          <button class="action-btn secondary" onclick="orgSelectAll(true)">Select All</button>
-          <button class="action-btn secondary" onclick="orgSelectAll(false)">Clear Selection</button>
+          <div class="drop-zone">
+            <input type="file" id="merge-input" accept="application/pdf" multiple onchange="addMergeFiles(this.files)" />
+          </div>
+          <ul class="file-list" id="merge-list"></ul>
+          <button class="action-btn" id="merge-btn" onclick="runMerge()" disabled>Merge &amp; Download PDF</button>
+          <div class="status-msg" id="merge-status"></div>
         </div>
-        <div class="preview-grid" id="org-grid"></div>
-        <div class="btn-row" id="org-actions" style="display:none;">
-          <button class="action-btn" onclick="exportOrganized(false)">Download Modified PDF</button>
-          <button class="action-btn secondary" onclick="exportOrganized(true)">Extract Selected Pages Only</button>
-        </div>
-        <div class="status-msg" id="org-status"></div>
-      </div>
 
-      <!-- 3. IMAGES TO PDF -->
-      <div class="panel" id="tool-img2pdf">
-        <div class="panel-head">
-          <h2>Convert Images (JPG / PNG) to PDF</h2>
-          <p>Preview and reorder your photos or scanned receipts before combining into a PDF.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" multiple onchange="addImgFiles(this.files)" />
-        </div>
-        <div class="control-row">
-          <div class="ctrl-field">
-            <label>Page Size</label>
-            <select id="img-size" class="sel-input">
-              <option value="fit">Fit to Image Dimensions</option>
-              <option value="a4">Standard A4 (Centered with Margin)</option>
-            </select>
+        <!-- 2. ORGANIZE / SPLIT / ROTATE -->
+        <div class="panel" id="tool-organize">
+          <div class="panel-head">
+            <h2>Organize, Split &amp; Rotate Pages</h2>
+            <p>Click pages to select for extraction, or rotate, reorder, and delete individual pages visually.</p>
           </div>
+          <div class="drop-zone">
+            <input type="file" id="org-input" accept="application/pdf" onchange="loadOrganizePdf()" />
+            <p id="org-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p>
+          </div>
+          <div class="control-row" id="org-controls" style="display:none;">
+            <div class="ctrl-field">
+              <label>Quick Select Range (e.g., 1-3, 5)</label>
+              <input type="text" id="org-range" class="txt-input" placeholder="e.g., 1-3, 5" oninput="applyOrgRange()" />
+            </div>
+            <button class="action-btn secondary" onclick="orgRotateAll(90)">Rotate All +90°</button>
+            <button class="action-btn secondary" onclick="orgSelectAll(true)">Select All</button>
+            <button class="action-btn secondary" onclick="orgSelectAll(false)">Clear Selection</button>
+          </div>
+          <div class="preview-grid" id="org-grid"></div>
+          <div class="btn-row" id="org-actions" style="display:none;">
+            <button class="action-btn" onclick="exportOrganized(false)">Download Modified PDF</button>
+            <button class="action-btn secondary" onclick="exportOrganized(true)">Extract Selected Pages Only</button>
+          </div>
+          <div class="status-msg" id="org-status"></div>
         </div>
-        <ul class="file-list" id="img-list"></ul>
-        <button class="action-btn" id="img-btn" onclick="runImg2Pdf()" disabled>Create &amp; Download PDF</button>
-        <div class="status-msg" id="img-status"></div>
-      </div>
 
-      <!-- 4. PDF TO IMAGES -->
-      <div class="panel" id="tool-pdf2img">
-        <div class="panel-head">
-          <h2>Convert PDF Pages to Images</h2>
-          <p>Render every page as a crisp PNG or JPG image. Download individually or all at once as a ZIP.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="p2i-input" accept="application/pdf" onchange="loadPdf2Img()" />
-        </div>
-        <div class="control-row">
-          <div class="ctrl-field">
-            <label>Output Format</label>
-            <select id="p2i-fmt" class="sel-input">
-              <option value="image/png">PNG (Lossless)</option>
-              <option value="image/jpeg">JPG (Smaller Size)</option>
-            </select>
+        <!-- 3. UNLOCK PDF (PASSWORD REMOVER) -->
+        <div class="panel" id="tool-unlock">
+          <div class="panel-head">
+            <h2>Unlock PDF (Password Remover)</h2>
+            <p>Remove password protection from bank statements, e-Aadhaar, or tax PDFs you own. Enter the current password to unlock and save a clean copy.</p>
           </div>
-          <div class="ctrl-field">
-            <label>Resolution Scale</label>
-            <select id="p2i-scale" class="sel-input">
-              <option value="1.5">Standard (1.5x)</option>
-              <option value="2" selected>High (2x)</option>
-              <option value="3">Print Quality (3x)</option>
-            </select>
+          <div class="drop-zone">
+            <input type="file" id="unlock-input" accept="application/pdf" onchange="resetUnlock()" />
           </div>
-          <button class="action-btn" id="p2i-zip-btn" onclick="downloadAllImagesZip()" disabled>Download All as ZIP</button>
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Current PDF Password</label>
+              <input type="password" id="unlock-pass" class="txt-input" placeholder="Enter PDF password" />
+            </div>
+            <button class="action-btn secondary" onclick="previewUnlockPdf()">Verify &amp; Preview</button>
+            <button class="action-btn" id="unlock-btn" onclick="runUnlockPdf()" disabled>Download Unlocked PDF</button>
+          </div>
+          <div class="preview-stage" id="unlock-stage">
+            <span class="preview-label" id="unlock-preview-label">Unlocked Preview (Page 1)</span>
+            <canvas id="unlock-canvas" class="preview-canvas"></canvas>
+          </div>
+          <div class="status-msg" id="unlock-status"></div>
         </div>
-        <div class="preview-grid" id="p2i-grid"></div>
-        <div class="status-msg" id="p2i-status"></div>
-      </div>
 
-      <!-- 5. COMPRESS PDF -->
-      <div class="panel" id="tool-compress">
-        <div class="panel-head">
-          <h2>Compress PDF</h2>
-          <p>Reduce PDF file size for email attachments or government/tax portals by optimizing page rendering locally.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="comp-input" accept="application/pdf" onchange="previewCompress()" />
-          <p id="comp-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p>
-        </div>
-        <div class="control-row">
-          <div class="ctrl-field">
-            <label>Compression Level</label>
-            <select id="comp-level" class="sel-input">
-              <option value="0.75|1.5">Balanced (Good quality, medium size)</option>
-              <option value="0.55|1.2" selected>Strong (Recommended for scans)</option>
-              <option value="0.35|1.0">Extreme (Smallest possible size)</option>
-            </select>
+        <!-- 4. IMAGES TO PDF -->
+        <div class="panel" id="tool-img2pdf">
+          <div class="panel-head">
+            <h2>Convert Images (JPG / PNG / WebP) to PDF</h2>
+            <p>Preview and reorder your photos or scanned receipts before combining into a PDF.</p>
           </div>
-          <button class="action-btn" id="comp-btn" onclick="runCompress()" disabled>Compress &amp; Download PDF</button>
+          <div class="drop-zone">
+            <input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" multiple onchange="addImgFiles(this.files)" />
+          </div>
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Page Size</label>
+              <select id="img-size" class="sel-input">
+                <option value="fit">Fit to Image Dimensions</option>
+                <option value="a4">Standard A4 (Centered with Margin)</option>
+              </select>
+            </div>
+          </div>
+          <ul class="file-list" id="img-list"></ul>
+          <button class="action-btn" id="img-btn" onclick="runImg2Pdf()" disabled>Create &amp; Download PDF</button>
+          <div class="status-msg" id="img-status"></div>
         </div>
-        <div class="preview-stage" id="comp-stage">
-          <span class="preview-label">Page 1 Preview</span>
-          <canvas id="comp-canvas" class="preview-canvas"></canvas>
-        </div>
-        <div class="status-msg" id="comp-status"></div>
-      </div>
 
-      <!-- 6. WATERMARK -->
-      <div class="panel" id="tool-watermark">
-        <div class="panel-head">
-          <h2>Add Watermark</h2>
-          <p>Stamp "CONFIDENTIAL", "DRAFT", or your name across all pages with an instant live preview.</p>
+        <!-- 5. PDF TO IMAGES -->
+        <div class="panel" id="tool-pdf2img">
+          <div class="panel-head">
+            <h2>Convert PDF Pages to Images</h2>
+            <p>Render every page as a crisp PNG or JPG image. Download individually or all at once as a ZIP.</p>
+          </div>
+          <div class="drop-zone">
+            <input type="file" id="p2i-input" accept="application/pdf" onchange="loadPdf2Img()" />
+          </div>
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Output Format</label>
+              <select id="p2i-fmt" class="sel-input">
+                <option value="image/png">PNG (Lossless)</option>
+                <option value="image/jpeg">JPG (Smaller Size)</option>
+              </select>
+            </div>
+            <div class="ctrl-field">
+              <label>Resolution Scale</label>
+              <select id="p2i-scale" class="sel-input">
+                <option value="1.5">Standard (1.5x)</option>
+                <option value="2" selected>High (2x)</option>
+                <option value="3">Print Quality (3x)</option>
+              </select>
+            </div>
+            <button class="action-btn" id="p2i-zip-btn" onclick="downloadAllImagesZip()" disabled>Download All as ZIP</button>
+          </div>
+          <div class="preview-grid" id="p2i-grid"></div>
+          <div class="status-msg" id="p2i-status"></div>
         </div>
-        <div class="drop-zone">
-          <input type="file" id="wm-input" accept="application/pdf" onchange="loadWatermarkPdf()" />
-        </div>
-        <div class="control-row">
-          <div class="ctrl-field">
-            <label>Watermark Text</label>
-            <input type="text" id="wm-text" class="txt-input" value="CONFIDENTIAL" oninput="renderWatermarkPreview()" />
-          </div>
-          <div class="ctrl-field">
-            <label>Position</label>
-            <select id="wm-pos" class="sel-input" onchange="renderWatermarkPreview()">
-              <option value="diagonal">Center Diagonal</option>
-              <option value="center">Center Horizontal</option>
-              <option value="top">Top Header</option>
-              <option value="bottom">Bottom Footer</option>
-            </select>
-          </div>
-          <div class="ctrl-field">
-            <label>Font Size</label>
-            <input type="number" id="wm-size" class="txt-input" value="48" min="12" max="120" oninput="renderWatermarkPreview()" />
-          </div>
-          <div class="ctrl-field">
-            <label>Opacity (0.1 – 1.0)</label>
-            <input type="number" id="wm-opacity" class="txt-input" value="0.3" step="0.05" min="0.05" max="1" oninput="renderWatermarkPreview()" />
-          </div>
-          <div class="ctrl-field" style="max-width:110px;">
-            <label>Color</label>
-            <input type="color" id="wm-color" class="txt-input" value="#DC2626" style="height:40px;padding:4px;" oninput="renderWatermarkPreview()" />
-          </div>
-        </div>
-        <div class="preview-stage" id="wm-stage">
-          <span class="preview-label">Live Preview (Page 1)</span>
-          <canvas id="wm-canvas" class="preview-canvas"></canvas>
-        </div>
-        <button class="action-btn" id="wm-btn" onclick="runWatermark()" disabled>Apply Watermark &amp; Download</button>
-        <div class="status-msg" id="wm-status"></div>
-      </div>
 
-      <!-- 7. PAGE NUMBERS -->
-      <div class="panel" id="tool-pagenum">
-        <div class="panel-head">
-          <h2>Add Page Numbers</h2>
-          <p>Insert clean page numbers onto every page with a live placement preview.</p>
-        </div>
-        <div class="drop-zone">
-          <input type="file" id="pn-input" accept="application/pdf" onchange="loadPageNumPdf()" />
-        </div>
-        <div class="control-row">
-          <div class="ctrl-field">
-            <label>Position</label>
-            <select id="pn-pos" class="sel-input" onchange="renderPageNumPreview()">
-              <option value="bc">Bottom Center</option>
-              <option value="br">Bottom Right</option>
-              <option value="bl">Bottom Left</option>
-              <option value="tr">Top Right</option>
-            </select>
+        <!-- 6. COMPRESS PDF -->
+        <div class="panel" id="tool-compress">
+          <div class="panel-head">
+            <h2>Compress PDF</h2>
+            <p>Reduce PDF file size for email attachments or government/tax portals by optimizing page rendering locally.</p>
           </div>
-          <div class="ctrl-field">
-            <label>Format</label>
-            <select id="pn-fmt" class="sel-input" onchange="renderPageNumPreview()">
-              <option value="n">1, 2, 3</option>
-              <option value="page">Page 1, Page 2</option>
-              <option value="of" selected>1 / N</option>
-            </select>
+          <div class="drop-zone">
+            <input type="file" id="comp-input" accept="application/pdf" onchange="previewCompress()" />
+            <p id="comp-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p>
           </div>
-          <div class="ctrl-field">
-            <label>Font Size</label>
-            <input type="number" id="pn-size" class="txt-input" value="12" min="8" max="28" oninput="renderPageNumPreview()" />
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Compression Level</label>
+              <select id="comp-level" class="sel-input">
+                <option value="0.75|1.5">Balanced (Good quality, medium size)</option>
+                <option value="0.55|1.2" selected>Strong (Recommended for scans)</option>
+                <option value="0.35|1.0">Extreme (Smallest possible size)</option>
+              </select>
+            </div>
+            <button class="action-btn" id="comp-btn" onclick="runCompress()" disabled>Compress &amp; Download PDF</button>
           </div>
+          <div class="preview-stage" id="comp-stage">
+            <span class="preview-label">Page 1 Preview</span>
+            <canvas id="comp-canvas" class="preview-canvas"></canvas>
+          </div>
+          <div class="status-msg" id="comp-status"></div>
         </div>
-        <div class="preview-stage" id="pn-stage">
-          <span class="preview-label">Live Preview (Page 1)</span>
-          <canvas id="pn-canvas" class="preview-canvas"></canvas>
-        </div>
-        <button class="action-btn" id="pn-btn" onclick="runPageNumbers()" disabled>Add Page Numbers &amp; Download</button>
-        <div class="status-msg" id="pn-status"></div>
-      </div>
 
-      <!-- 8. SIGN PDF -->
-      <div class="panel" id="tool-sign">
+        <!-- 7. WATERMARK -->
+        <div class="panel" id="tool-watermark">
+          <div class="panel-head">
+            <h2>Add Watermark</h2>
+            <p>Stamp "CONFIDENTIAL", "DRAFT", or your name across all pages with an instant live preview.</p>
+          </div>
+          <div class="drop-zone">
+            <input type="file" id="wm-input" accept="application/pdf" onchange="loadWatermarkPdf()" />
+          </div>
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Watermark Text</label>
+              <input type="text" id="wm-text" class="txt-input" value="CONFIDENTIAL" oninput="renderWatermarkPreview()" />
+            </div>
+            <div class="ctrl-field">
+              <label>Position</label>
+              <select id="wm-pos" class="sel-input" onchange="renderWatermarkPreview()">
+                <option value="diagonal">Center Diagonal</option>
+                <option value="center">Center Horizontal</option>
+                <option value="top">Top Header</option>
+                <option value="bottom">Bottom Footer</option>
+              </select>
+            </div>
+            <div class="ctrl-field">
+              <label>Font Size</label>
+              <input type="number" id="wm-size" class="txt-input" value="48" min="12" max="120" oninput="renderWatermarkPreview()" />
+            </div>
+            <div class="ctrl-field">
+              <label>Opacity (0.1 – 1.0)</label>
+              <input type="number" id="wm-opacity" class="txt-input" value="0.3" step="0.05" min="0.05" max="1" oninput="renderWatermarkPreview()" />
+            </div>
+            <div class="ctrl-field" style="max-width:110px;">
+              <label>Color</label>
+              <input type="color" id="wm-color" class="txt-input" value="#DC2626" style="height:40px;padding:4px;" oninput="renderWatermarkPreview()" />
+            </div>
+          </div>
+          <div class="preview-stage" id="wm-stage">
+            <span class="preview-label">Live Preview (Page 1)</span>
+            <canvas id="wm-canvas" class="preview-canvas"></canvas>
+          </div>
+          <button class="action-btn" id="wm-btn" onclick="runWatermark()" disabled>Apply Watermark &amp; Download</button>
+          <div class="status-msg" id="wm-status"></div>
+        </div>
+
+        <!-- 8. PAGE NUMBERS -->
+        <div class="panel" id="tool-pagenum">
+          <div class="panel-head">
+            <h2>Add Page Numbers</h2>
+            <p>Insert clean page numbers onto every page with a live placement preview.</p>
+          </div>
+          <div class="drop-zone">
+            <input type="file" id="pn-input" accept="application/pdf" onchange="loadPageNumPdf()" />
+          </div>
+          <div class="control-row">
+            <div class="ctrl-field">
+              <label>Position</label>
+              <select id="pn-pos" class="sel-input" onchange="renderPageNumPreview()">
+                <option value="bc">Bottom Center</option>
+                <option value="br">Bottom Right</option>
+                <option value="bl">Bottom Left</option>
+                <option value="tr">Top Right</option>
+              </select>
+            </div>
+            <div class="ctrl-field">
+              <label>Format</label>
+              <select id="pn-fmt" class="sel-input" onchange="renderPageNumPreview()">
+                <option value="n">1, 2, 3</option>
+                <option value="page">Page 1, Page 2</option>
+                <option value="of" selected>1 / N</option>
+              </select>
+            </div>
+            <div class="ctrl-field">
+              <label>Font Size</label>
+              <input type="number" id="pn-size" class="txt-input" value="12" min="8" max="28" oninput="renderPageNumPreview()" />
+            </div>
+          </div>
+          <div class="preview-stage" id="pn-stage">
+            <span class="preview-label">Live Preview (Page 1)</span>
+            <canvas id="pn-canvas" class="preview-canvas"></canvas>
+          </div>
+          <button class="action-btn" id="pn-btn" onclick="runPageNumbers()" disabled>Add Page Numbers &amp; Download</button>
+          <div class="status-msg" id="pn-status"></div>
+        </div>
+
+        <!-- 9. SIGN PDF -->
+        <div class="panel" id="tool-sign">
+          <div class="panel-head">
+            <h2>Sign PDF</h2>
+            <p>Draw your signature below, then click anywhere on the PDF preview to position it.</p>
+          </div>
+          <div class="drop-zone">
+            <input type="file" id="sign-input" accept="application/pdf" onchange="loadSignPdf()" />
+          </div>
+          <div class="split-layout">
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px;">1. Draw Your Signature</label>
+              <div class="sig-pad-wrap">
+                <canvas id="sig-pad" width="420" height="150"></canvas>
+              </div>
+              <div class="btn-row" style="margin-bottom:16px;">
+                <button class="mini-btn" onclick="clearSigPad()">Clear Pad</button>
+                <label style="font-size:12px;color:#475569;display:flex;align-items:center;gap:6px;">
+                  Ink: <input type="color" id="sig-color" value="#142942" />
+                </label>
+              </div>
+              <div class="control-row">
+                <div class="ctrl-field">
+                  <label>Target Page</label>
+                  <select id="sign-page-sel" class="sel-input" onchange="renderSignPreview()"></select>
+                </div>
+                <div class="ctrl-field">
+                  <label>Signature Width (%)</label>
+                  <input type="range" id="sign-scale" min="10" max="45" value="22" oninput="renderSignPreview()" style="width:100%;" />
+                </div>
+              </div>
+              <button class="action-btn" id="sign-btn" onclick="runSignPdf()" disabled style="width:100%;">Embed Signature &amp; Download</button>
+              <div class="status-msg" id="sign-status"></div>
+            </div>
+            <div class="preview-stage" id="sign-stage" style="margin-bottom:0;">
+              <span class="preview-label">2. Click on Page to Place Signature</span>
+              <canvas id="sign-canvas" class="preview-canvas" style="cursor:crosshair;"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== IMAGE EDITOR SECTION ==================== -->
+    <div class="studio-section" id="studio-image">
+      <section class="workspace">
         <div class="panel-head">
-          <h2>Sign PDF</h2>
-          <p>Draw your signature below, then click anywhere on the PDF preview to position it.</p>
+          <h2>All-in-One Private Image Editor</h2>
+          <p>Crop, resize, rotate, flip, apply filters, add watermarks, compress, and convert between JPG, PNG, and WebP with real-time preview.</p>
         </div>
+
         <div class="drop-zone">
-          <input type="file" id="sign-input" accept="application/pdf" onchange="loadSignPdf()" />
+          <input type="file" id="ie-input" accept="image/*" onchange="loadImageEditor()" />
         </div>
-        <div class="split-layout">
+
+        <div class="ie-layout" id="ie-workspace" style="display:none;">
+          <!-- Left: Live Preview -->
           <div>
-            <label style="display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px;">1. Draw Your Signature</label>
-            <div class="sig-pad-wrap">
-              <canvas id="sig-pad" width="420" height="150"></canvas>
+            <div class="ie-canvas-box">
+              <canvas id="ie-canvas" class="preview-canvas"></canvas>
             </div>
-            <div class="btn-row" style="margin-bottom:16px;">
-              <button class="mini-btn" onclick="clearSigPad()">Clear Pad</button>
-              <label style="font-size:12px;color:#475569;display:flex;align-items:center;gap:6px;">
-                Ink: <input type="color" id="sig-color" value="#142942" />
-              </label>
+            <div class="ie-stats" style="margin-top:10px;">
+              <span id="ie-dim-stat">Dimensions: —</span>
+              <span id="ie-size-stat">Est. Output: —</span>
             </div>
-            <div class="control-row">
-              <div class="ctrl-field">
-                <label>Target Page</label>
-                <select id="sign-page-sel" class="sel-input" onchange="renderSignPreview()"></select>
-              </div>
-              <div class="ctrl-field">
-                <label>Signature Width (%)</label>
-                <input type="range" id="sign-scale" min="10" max="45" value="22" oninput="renderSignPreview()" style="width:100%;" />
-              </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button class="action-btn secondary" onclick="ieResetAll()">↺ Reset All Edits</button>
+              <button class="action-btn" onclick="ieDownload()">⬇ Download Edited Image</button>
             </div>
-            <button class="action-btn" id="sign-btn" onclick="runSignPdf()" disabled style="width:100%;">Embed Signature &amp; Download</button>
-            <div class="status-msg" id="sign-status"></div>
+            <div class="status-msg" id="ie-status"></div>
           </div>
-          <div class="preview-stage" id="sign-stage" style="margin-bottom:0;">
-            <span class="preview-label">2. Click on Page to Place Signature</span>
-            <canvas id="sign-canvas" class="preview-canvas" style="cursor:crosshair;"></canvas>
+
+          <!-- Right: Editor Controls -->
+          <div>
+            <div class="ie-subtabs">
+              <button class="ie-subtab active" onclick="openIeTab('transform', this)">✂️ Crop &amp; Rotate</button>
+              <button class="ie-subtab" onclick="openIeTab('resize', this)">📐 Resize</button>
+              <button class="ie-subtab" onclick="openIeTab('filters', this)">🎨 Filters</button>
+              <button class="ie-subtab" onclick="openIeTab('watermark', this)">💧 Text</button>
+              <button class="ie-subtab" onclick="openIeTab('export', this)">🗜️ Convert &amp; Save</button>
+            </div>
+
+            <!-- 1. Transform & Crop -->
+            <div class="ie-pane active" id="ie-pane-transform">
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieRotate(-90)">↺ Rotate -90°</button>
+                <button class="mini-btn" onclick="ieRotate(90)">↻ Rotate +90°</button>
+                <button class="mini-btn" onclick="ieFlip('h')">⇄ Flip H</button>
+                <button class="mini-btn" onclick="ieFlip('v')">⇅ Flip V</button>
+              </div>
+              <hr style="border:none;border-top:1px solid #E2E8F0;" />
+              <label style="font-size:12.5px;font-weight:700;color:#142942;">Crop Frame (%)</label>
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieSetCropPreset('full')">Full</button>
+                <button class="mini-btn" onclick="ieSetCropPreset('1:1')">1:1 Square</button>
+                <button class="mini-btn" onclick="ieSetCropPreset('4:3')">4:3</button>
+                <button class="mini-btn" onclick="ieSetCropPreset('16:9')">16:9</button>
+              </div>
+              <div class="slider-row">
+                <label><span>Left Trim</span><span id="val-cl">0%</span></label>
+                <input type="range" id="ie-cl" min="0" max="45" value="0" oninput="ieUpdateCrop()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Right Trim</span><span id="val-cr">0%</span></label>
+                <input type="range" id="ie-cr" min="0" max="45" value="0" oninput="ieUpdateCrop()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Top Trim</span><span id="val-ct">0%</span></label>
+                <input type="range" id="ie-ct" min="0" max="45" value="0" oninput="ieUpdateCrop()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Bottom Trim</span><span id="val-cb">0%</span></label>
+                <input type="range" id="ie-cb" min="0" max="45" value="0" oninput="ieUpdateCrop()" />
+              </div>
+            </div>
+
+            <!-- 2. Resize -->
+            <div class="ie-pane" id="ie-pane-resize">
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field">
+                  <label>Width (px)</label>
+                  <input type="number" id="ie-w" class="txt-input" min="16" max="8000" oninput="ieOnDimChange('w')" />
+                </div>
+                <div class="ctrl-field">
+                  <label>Height (px)</label>
+                  <input type="number" id="ie-h" class="txt-input" min="16" max="8000" oninput="ieOnDimChange('h')" />
+                </div>
+              </div>
+              <label style="font-size:12.5px;display:flex;align-items:center;gap:7px;color:#334155;font-weight:600;">
+                <input type="checkbox" id="ie-lock" checked /> Lock Aspect Ratio
+              </label>
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieScalePct(0.5)">50%</button>
+                <button class="mini-btn" onclick="ieScalePct(0.75)">75%</button>
+                <button class="mini-btn" onclick="ieScalePct(1)">Original</button>
+                <button class="mini-btn" onclick="ieSetFixedWidth(1080)">1080px Wide</button>
+                <button class="mini-btn" onclick="ieSetFixedWidth(800)">800px Wide</button>
+              </div>
+            </div>
+
+            <!-- 3. Filters -->
+            <div class="ie-pane" id="ie-pane-filters">
+              <div class="slider-row">
+                <label><span>Brightness</span><span id="val-br">100%</span></label>
+                <input type="range" id="ie-br" min="20" max="200" value="100" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Contrast</span><span id="val-co">100%</span></label>
+                <input type="range" id="ie-co" min="20" max="200" value="100" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Saturation</span><span id="val-sa">100%</span></label>
+                <input type="range" id="ie-sa" min="0" max="200" value="100" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Grayscale</span><span id="val-gr">0%</span></label>
+                <input type="range" id="ie-gr" min="0" max="100" value="0" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Sepia</span><span id="val-se">0%</span></label>
+                <input type="range" id="ie-se" min="0" max="100" value="0" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Blur</span><span id="val-bl">0px</span></label>
+                <input type="range" id="ie-bl" min="0" max="15" value="0" oninput="ieRender()" />
+              </div>
+              <button class="mini-btn" onclick="ieResetFilters()" style="align-self:flex-start;">Reset Filters</button>
+            </div>
+
+            <!-- 4. Watermark / Text -->
+            <div class="ie-pane" id="ie-pane-watermark">
+              <div class="ctrl-field">
+                <label>Overlay Text (leave empty for none)</label>
+                <input type="text" id="ie-wm-text" class="txt-input" placeholder="e.g., © CMA Ankit Shah" oninput="ieRender()" />
+              </div>
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field">
+                  <label>Position</label>
+                  <select id="ie-wm-pos" class="sel-input" onchange="ieRender()">
+                    <option value="br">Bottom Right</option>
+                    <option value="bc">Bottom Center</option>
+                    <option value="center">Center</option>
+                    <option value="diagonal">Center Diagonal</option>
+                  </select>
+                </div>
+                <div class="ctrl-field">
+                  <label>Font Size (px)</label>
+                  <input type="number" id="ie-wm-size" class="txt-input" value="36" min="10" max="200" oninput="ieRender()" />
+                </div>
+              </div>
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field">
+                  <label>Opacity</label>
+                  <input type="range" id="ie-wm-op" min="0.1" max="1" step="0.05" value="0.7" oninput="ieRender()" style="width:100%;" />
+                </div>
+                <div class="ctrl-field" style="max-width:100px;">
+                  <label>Color</label>
+                  <input type="color" id="ie-wm-col" class="txt-input" value="#FFFFFF" style="height:38px;padding:3px;" oninput="ieRender()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Convert & Compress -->
+            <div class="ie-pane" id="ie-pane-export">
+              <div class="ctrl-field">
+                <label>Output Format</label>
+                <select id="ie-fmt" class="sel-input" onchange="ieUpdateSizeEstimate()">
+                  <option value="image/jpeg">JPG (Best for photos &amp; small size)</option>
+                  <option value="image/png">PNG (Lossless / Transparency)</option>
+                  <option value="image/webp">WebP (Modern web format)</option>
+                </select>
+              </div>
+              <div class="slider-row">
+                <label><span>Compression Quality (JPG / WebP)</span><span id="val-qual">85%</span></label>
+                <input type="range" id="ie-qual" min="10" max="100" value="85" oninput="ieUpdateSizeEstimate()" />
+              </div>
+              <p style="font-size:12px;color:#64748B;">Tip: Lowering quality to 70–80% in JPG or WebP usually cuts file size by 60–80% with minimal visible change.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    function switchStudio(mode, btn) {
+      document.querySelectorAll(".studio-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".studio-section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("studio-" + mode).classList.add("active");
+    }
 
     function openTool(name, btn) {
       document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
@@ -848,13 +1189,13 @@
         st.textContent = "Success! Merged PDF downloaded.";
       } catch (e) {
         st.className = "status-msg err";
-        st.textContent = "Error: Ensure none of the PDFs are password-protected.";
+        st.textContent = "Error: Ensure none of the PDFs are password-protected (use Unlock PDF first).";
       }
     }
 
     /* ==================== 2. ORGANIZE / SPLIT / ROTATE ==================== */
     let orgFileBytes = null;
-    let orgPages = []; // { origIndex, thumb, rotation, selected }
+    let orgPages = [];
 
     async function loadOrganizePdf() {
       const file = document.getElementById("org-input").files[0];
@@ -874,7 +1215,7 @@
         document.getElementById("org-actions").style.display = "flex";
         renderOrgGrid();
       } catch (e) {
-        info.textContent = "Could not read PDF (check if password-protected).";
+        info.textContent = "Could not read PDF (if password-protected, use Unlock PDF first).";
       }
     }
 
@@ -956,7 +1297,69 @@
       }
     }
 
-    /* ==================== 3. IMAGES TO PDF ==================== */
+    /* ==================== 3. UNLOCK PDF (PASSWORD REMOVER) ==================== */
+    let unlockedDoc = null;
+
+    function resetUnlock() {
+      unlockedDoc = null;
+      document.getElementById("unlock-btn").disabled = true;
+      document.getElementById("unlock-stage").classList.remove("visible");
+      document.getElementById("unlock-status").textContent = "";
+    }
+
+    async function previewUnlockPdf() {
+      const file = document.getElementById("unlock-input").files[0];
+      const password = document.getElementById("unlock-pass").value;
+      const st = document.getElementById("unlock-status");
+      st.className = "status-msg";
+      if (!file) { st.className = "status-msg err"; st.textContent = "Please select a PDF first."; return; }
+      st.textContent = "Verifying password...";
+      try {
+        const buf = await file.arrayBuffer();
+        unlockedDoc = await pdfjsLib.getDocument({ data: buf, password }).promise;
+        const page = await unlockedDoc.getPage(1);
+        const vp = page.getViewport({ scale: 0.85 });
+        const canvas = document.getElementById("unlock-canvas");
+        canvas.width = vp.width; canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+        document.getElementById("unlock-preview-label").textContent = `Unlocked Preview (Page 1 of ${unlockedDoc.numPages})`;
+        document.getElementById("unlock-stage").classList.add("visible");
+        document.getElementById("unlock-btn").disabled = false;
+        st.textContent = "Password verified! Click 'Download Unlocked PDF' to save a password-free copy.";
+      } catch (e) {
+        st.className = "status-msg err";
+        st.textContent = "Incorrect password or unreadable PDF. Please try again.";
+      }
+    }
+
+    async function runUnlockPdf() {
+      if (!unlockedDoc) return;
+      const st = document.getElementById("unlock-status");
+      st.className = "status-msg";
+      st.textContent = `Rebuilding unlocked PDF (${unlockedDoc.numPages} page(s))...`;
+      try {
+        const out = await PDFLib.PDFDocument.create();
+        const scale = 2.0;
+        for (let i = 1; i <= unlockedDoc.numPages; i++) {
+          const page = await unlockedDoc.getPage(i);
+          const vp = page.getViewport({ scale });
+          const c = document.createElement("canvas");
+          c.width = vp.width; c.height = vp.height;
+          await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          const jpgBytes = await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer();
+          const img = await out.embedJpg(jpgBytes);
+          const p = out.addPage([vp.width / scale, vp.height / scale]);
+          p.drawImage(img, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() });
+        }
+        downloadBytes(await out.save(), "unlocked-document.pdf");
+        st.textContent = "Success! Password-free PDF downloaded.";
+      } catch (e) {
+        st.className = "status-msg err";
+        st.textContent = "Error creating unlocked PDF.";
+      }
+    }
+
+    /* ==================== 4. IMAGES TO PDF ==================== */
     let imgItems = [];
 
     function addImgFiles(fileList) {
@@ -1009,7 +1412,6 @@
           if (item.file.type === "image/png") img = await pdf.embedPng(bytes);
           else if (item.file.type === "image/jpeg") img = await pdf.embedJpg(bytes);
           else {
-            // Convert WebP to PNG via canvas
             const bmp = await createImageBitmap(item.file);
             const c = document.createElement("canvas");
             c.width = bmp.width; c.height = bmp.height;
@@ -1037,7 +1439,7 @@
       }
     }
 
-    /* ==================== 4. PDF TO IMAGES ==================== */
+    /* ==================== 5. PDF TO IMAGES ==================== */
     let p2iDoc = null;
 
     async function loadPdf2Img() {
@@ -1104,7 +1506,7 @@
       st.textContent = "Success! ZIP downloaded.";
     }
 
-    /* ==================== 5. COMPRESS PDF ==================== */
+    /* ==================== 6. COMPRESS PDF ==================== */
     let compFile = null;
 
     async function previewCompress() {
@@ -1150,7 +1552,7 @@
       }
     }
 
-    /* ==================== 6. WATERMARK (LIVE PREVIEW) ==================== */
+    /* ==================== 7. WATERMARK (LIVE PREVIEW) ==================== */
     let wmBytes = null, wmBaseImg = null, wmPageW = 0, wmPageH = 0;
 
     async function loadWatermarkPdf() {
@@ -1237,7 +1639,7 @@
       }
     }
 
-    /* ==================== 7. PAGE NUMBERS (LIVE PREVIEW) ==================== */
+    /* ==================== 8. PAGE NUMBERS (LIVE PREVIEW) ==================== */
     let pnBytes = null, pnBaseImg = null, pnTotal = 1;
 
     async function loadPageNumPdf() {
@@ -1314,12 +1716,12 @@
       }
     }
 
-    /* ==================== 8. SIGN PDF (DRAW + CLICK-TO-PLACE) ==================== */
+    /* ==================== 9. SIGN PDF ==================== */
     const sigPad = document.getElementById("sig-pad");
     const sigCtx = sigPad.getContext("2d");
     let drawing = false, hasSig = false;
-    let signBytes = null, signDoc = null, signBaseImg = null;
-    let sigPosNorm = { x: 0.72, y: 0.85 }; // normalized center
+    let signBytes = null, signDoc = null;
+    let sigPosNorm = { x: 0.72, y: 0.85 };
 
     function getPadCoords(e) {
       const r = sigPad.getBoundingClientRect();
@@ -1417,6 +1819,242 @@
         st.className = "status-msg err";
         st.textContent = "Error signing PDF.";
       }
+    }
+
+    /* ==================== ALL-IN-ONE IMAGE EDITOR ==================== */
+    let ieImg = null;
+    let ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: 0, outH: 0 };
+
+    function openIeTab(name, btn) {
+      document.querySelectorAll(".ie-subtab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".ie-pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("ie-pane-" + name).classList.add("active");
+    }
+
+    function loadImageEditor() {
+      const file = document.getElementById("ie-input").files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        ieImg = img;
+        document.getElementById("ie-workspace").style.display = "grid";
+        ieResetAll();
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function ieResetAll() {
+      if (!ieImg) return;
+      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height };
+      ["cl", "cr", "ct", "cb"].forEach(k => { document.getElementById("ie-" + k).value = 0; document.getElementById("val-" + k).textContent = "0%"; });
+      document.getElementById("ie-w").value = ieImg.width;
+      document.getElementById("ie-h").value = ieImg.height;
+      document.getElementById("ie-wm-text").value = "";
+      ieResetFilters(false);
+      ieRender();
+    }
+
+    function ieResetFilters(doRender = true) {
+      document.getElementById("ie-br").value = 100;
+      document.getElementById("ie-co").value = 100;
+      document.getElementById("ie-sa").value = 100;
+      document.getElementById("ie-gr").value = 0;
+      document.getElementById("ie-se").value = 0;
+      document.getElementById("ie-bl").value = 0;
+      if (doRender) ieRender();
+    }
+
+    function ieRotate(deg) {
+      ieState.rot = (ieState.rot + deg + 360) % 360;
+      const tmp = ieState.outW; ieState.outW = ieState.outH; ieState.outH = tmp;
+      document.getElementById("ie-w").value = ieState.outW;
+      document.getElementById("ie-h").value = ieState.outH;
+      ieRender();
+    }
+
+    function ieFlip(axis) {
+      if (axis === "h") ieState.flipH *= -1;
+      else ieState.flipV *= -1;
+      ieRender();
+    }
+
+    function ieUpdateCrop() {
+      ["cl", "cr", "ct", "cb"].forEach(k => {
+        ieState[k] = parseInt(document.getElementById("ie-" + k).value, 10);
+        document.getElementById("val-" + k).textContent = ieState[k] + "%";
+      });
+      ieSyncNaturalDims();
+      ieRender();
+    }
+
+    function ieSetCropPreset(ratio) {
+      if (!ieImg) return;
+      const w = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
+      const h = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      let cl = 0, cr = 0, ct = 0, cb = 0;
+      if (ratio !== "full") {
+        const [rw, rh] = ratio.split(":").map(Number);
+        const target = rw / rh;
+        const curr = w / h;
+        if (curr > target) {
+          const trim = Math.round(((1 - target / curr) / 2) * 100);
+          cl = cr = Math.min(45, trim);
+        } else {
+          const trim = Math.round(((1 - curr / target) / 2) * 100);
+          ct = cb = Math.min(45, trim);
+        }
+      }
+      ["cl", "cr", "ct", "cb"].forEach((k, i) => {
+        const v = [cl, cr, ct, cb][i];
+        document.getElementById("ie-" + k).value = v;
+        document.getElementById("val-" + k).textContent = v + "%";
+        ieState[k] = v;
+      });
+      ieSyncNaturalDims();
+      ieRender();
+    }
+
+    function ieGetCroppedBaseSize() {
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
+      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      return {
+        w: Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100))),
+        h: Math.max(16, Math.round(rh * (1 - (ieState.ct + ieState.cb) / 100)))
+      };
+    }
+
+    function ieSyncNaturalDims() {
+      const base = ieGetCroppedBaseSize();
+      ieState.outW = base.w;
+      ieState.outH = base.h;
+      document.getElementById("ie-w").value = base.w;
+      document.getElementById("ie-h").value = base.h;
+    }
+
+    function ieOnDimChange(changed) {
+      const base = ieGetCroppedBaseSize();
+      const lock = document.getElementById("ie-lock").checked;
+      let w = parseInt(document.getElementById("ie-w").value, 10) || base.w;
+      let h = parseInt(document.getElementById("ie-h").value, 10) || base.h;
+      if (lock) {
+        if (changed === "w") { h = Math.max(16, Math.round(w * (base.h / base.w))); document.getElementById("ie-h").value = h; }
+        else { w = Math.max(16, Math.round(h * (base.w / base.h))); document.getElementById("ie-w").value = w; }
+      }
+      ieState.outW = w; ieState.outH = h;
+      ieRender();
+    }
+
+    function ieScalePct(pct) {
+      const base = ieGetCroppedBaseSize();
+      ieState.outW = Math.max(16, Math.round(base.w * pct));
+      ieState.outH = Math.max(16, Math.round(base.h * pct));
+      document.getElementById("ie-w").value = ieState.outW;
+      document.getElementById("ie-h").value = ieState.outH;
+      ieRender();
+    }
+
+    function ieSetFixedWidth(targetW) {
+      document.getElementById("ie-w").value = targetW;
+      ieOnDimChange("w");
+    }
+
+    function ieRender() {
+      if (!ieImg) return;
+      // 1. Rotate & Flip onto intermediate canvas
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
+      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      const mid = document.createElement("canvas");
+      mid.width = rw; mid.height = rh;
+      const mctx = mid.getContext("2d");
+      mctx.translate(rw / 2, rh / 2);
+      mctx.rotate(ieState.rot * Math.PI / 180);
+      mctx.scale(ieState.flipH, ieState.flipV);
+      mctx.drawImage(ieImg, -ieImg.width / 2, -ieImg.height / 2);
+
+      // 2. Crop & Resize onto final canvas with filters
+      const sx = rw * (ieState.cl / 100);
+      const sy = rh * (ieState.ct / 100);
+      const sw = rw * (1 - (ieState.cl + ieState.cr) / 100);
+      const sh = rh * (1 - (ieState.ct + ieState.cb) / 100);
+
+      const canvas = document.getElementById("ie-canvas");
+      canvas.width = ieState.outW;
+      canvas.height = ieState.outH;
+      const ctx = canvas.getContext("2d");
+
+      const br = document.getElementById("ie-br").value;
+      const co = document.getElementById("ie-co").value;
+      const sa = document.getElementById("ie-sa").value;
+      const gr = document.getElementById("ie-gr").value;
+      const se = document.getElementById("ie-se").value;
+      const bl = document.getElementById("ie-bl").value;
+      document.getElementById("val-br").textContent = br + "%";
+      document.getElementById("val-co").textContent = co + "%";
+      document.getElementById("val-sa").textContent = sa + "%";
+      document.getElementById("val-gr").textContent = gr + "%";
+      document.getElementById("val-se").textContent = se + "%";
+      document.getElementById("val-bl").textContent = bl + "px";
+
+      ctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) grayscale(${gr}%) sepia(${se}%) blur(${bl}px)`;
+      ctx.drawImage(mid, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      ctx.filter = "none";
+
+      // 3. Watermark text
+      const wm = document.getElementById("ie-wm-text").value;
+      if (wm.trim()) {
+        const pos = document.getElementById("ie-wm-pos").value;
+        const size = parseFloat(document.getElementById("ie-wm-size").value) || 36;
+        const op = parseFloat(document.getElementById("ie-wm-op").value);
+        const col = document.getElementById("ie-wm-col").value;
+        ctx.save();
+        ctx.globalAlpha = op;
+        ctx.fillStyle = col;
+        ctx.font = `700 ${size}px Inter, Arial, sans-serif`;
+        ctx.textBaseline = "middle";
+        if (pos === "diagonal") {
+          ctx.textAlign = "center";
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(-Math.PI / 4);
+          ctx.fillText(wm, 0, 0);
+        } else if (pos === "center") {
+          ctx.textAlign = "center";
+          ctx.fillText(wm, canvas.width / 2, canvas.height / 2);
+        } else if (pos === "bc") {
+          ctx.textAlign = "center";
+          ctx.fillText(wm, canvas.width / 2, canvas.height - size);
+        } else {
+          ctx.textAlign = "right";
+          ctx.fillText(wm, canvas.width - 24, canvas.height - size);
+        }
+        ctx.restore();
+      }
+
+      document.getElementById("ie-dim-stat").textContent = `Dimensions: ${canvas.width} × ${canvas.height} px`;
+      ieUpdateSizeEstimate();
+    }
+
+    function ieUpdateSizeEstimate() {
+      const qual = parseInt(document.getElementById("ie-qual").value, 10);
+      document.getElementById("val-qual").textContent = qual + "%";
+      if (!ieImg) return;
+      const canvas = document.getElementById("ie-canvas");
+      const fmt = document.getElementById("ie-fmt").value;
+      canvas.toBlob(blob => {
+        if (blob) document.getElementById("ie-size-stat").textContent = `Est. Output: ${(blob.size / 1024).toFixed(1)} KB`;
+      }, fmt, qual / 100);
+    }
+
+    function ieDownload() {
+      if (!ieImg) return;
+      const canvas = document.getElementById("ie-canvas");
+      const fmt = document.getElementById("ie-fmt").value;
+      const qual = parseInt(document.getElementById("ie-qual").value, 10) / 100;
+      const ext = fmt === "image/png" ? "png" : (fmt === "image/webp" ? "webp" : "jpg");
+      canvas.toBlob(blob => {
+        downloadBlob(blob, `edited-image.${ext}`);
+        document.getElementById("ie-status").textContent = `Downloaded edited-image.${ext} (${(blob.size / 1024).toFixed(1)} KB).`;
+      }, fmt, qual);
     }
   </script>
 </body>
