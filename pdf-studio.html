@@ -8,6 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -100,7 +101,7 @@
     margin-bottom: 6px;
   }
 
-  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 780px; }
+  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 720px; }
 
   /* Studio Switcher */
   .studio-switcher {
@@ -590,13 +591,13 @@
     <section class="hero-card">
       <span class="privacy-badge">🔒 100% Browser-Based • Files Never Leave Your Device</span>
       <h1>Private PDF &amp; Image Studio</h1>
-      <p>Edit PDFs and images locally with live visual previews—merge, unlock, compress, watermark, sign, fit into blurred/colored frames, make passport &amp; stamp photos, remove backgrounds, and hit exact KB limits.</p>
+      <p>Fast, secure document and photo utilities built for everyday privacy—process PDFs and polish images locally with live previews and zero server uploads.</p>
     </section>
 
     <!-- Studio Mode Switcher -->
     <div class="studio-switcher">
       <button class="studio-tab active" onclick="switchStudio('pdf', this)">📄 PDF Studio (9 Tools)</button>
-      <button class="studio-tab" onclick="switchStudio('image', this)">🎨 Image Editor &amp; Passport Maker</button>
+      <button class="studio-tab" onclick="switchStudio('image', this)">🎨 Private Image Studio</button>
     </div>
 
     <!-- ==================== PDF STUDIO SECTION ==================== -->
@@ -691,7 +692,7 @@
           <div class="status-msg" id="org-status"></div>
         </div>
 
-        <!-- 3. UNLOCK PDF (PASSWORD REMOVER) -->
+        <!-- 3. UNLOCK PDF -->
         <div class="panel" id="tool-unlock">
           <div class="panel-head">
             <h2>Unlock PDF (Password Remover)</h2>
@@ -928,8 +929,8 @@
     <div class="studio-section" id="studio-image">
       <section class="workspace">
         <div class="panel-head">
-          <h2>All-in-One Private Image Editor &amp; Passport Studio</h2>
-          <p>Fit into 1:1 / 16:9 frames with blurred, colored, or custom backgrounds; create Passport &amp; Stamp photos with background removal; apply filters; and compress to exact KB limits.</p>
+          <h2>Private Image Studio</h2>
+          <p>Studio-grade photo editing, instant AI background cutouts, and print-ready exports—crafted right in your browser with zero uploads.</p>
         </div>
 
         <div class="drop-zone">
@@ -941,9 +942,6 @@
           <div>
             <div class="ie-canvas-box">
               <canvas id="ie-canvas" class="preview-canvas"></canvas>
-              <span id="ie-pick-hint" style="display:none;font-size:11.5px;font-weight:700;color:#142942;background:#EFF6FF;padding:4px 10px;border-radius:999px;border:1px solid #93C5FD;">
-                🎯 Click on the background area in the image to sample &amp; remove it
-              </span>
             </div>
             <div class="ie-stats" style="margin-top:10px;">
               <span id="ie-dim-stat">Dimensions: —</span>
@@ -961,14 +959,14 @@
           <div>
             <div class="ie-subtabs">
               <button class="ie-subtab active" onclick="openIeTab('frame', this)">🖼️ Frame &amp; BG</button>
-              <button class="ie-subtab" onclick="openIeTab('passport', this)">🪪 Passport / Stamp</button>
+              <button class="ie-subtab" onclick="openIeTab('passport', this)">✨ AI Cutout &amp; ID</button>
               <button class="ie-subtab" onclick="openIeTab('transform', this)">✂️ Crop &amp; Resize</button>
               <button class="ie-subtab" onclick="openIeTab('filters', this)">🎨 Filters</button>
               <button class="ie-subtab" onclick="openIeTab('watermark', this)">💧 Text</button>
               <button class="ie-subtab" onclick="openIeTab('export', this)">🗜️ Target KB &amp; Save</button>
             </div>
 
-            <!-- 1. FRAME & BACKGROUND (1:1 Blur / Color / Custom Image) -->
+            <!-- 1. FRAME & BACKGROUND -->
             <div class="ie-pane active" id="ie-pane-frame">
               <div class="ctrl-field">
                 <label>Frame Aspect Ratio (Fit Image Inside)</label>
@@ -1039,7 +1037,7 @@
               </label>
             </div>
 
-            <!-- 2. PASSPORT, STAMP & BACKGROUND REMOVER -->
+            <!-- 2. AI BACKGROUND REMOVER & PASSPORT / STAMP MAKER -->
             <div class="ie-pane" id="ie-pane-passport">
               <div class="ctrl-field">
                 <label>1. Choose ID / Photo Size Preset (300 DPI)</label>
@@ -1052,21 +1050,18 @@
               </div>
 
               <div class="info-box">
-                <strong>2. Smart Background Remover:</strong> Toggle on to automatically remove plain/light backgrounds (samples top corners, or <strong>click any background pixel</strong> on the preview to refine).
+                <strong>2. On-Device AI Background Remover:</strong> Uses neural person-segmentation locally in your browser to cleanly isolate the subject without erasing faces or clothing.
               </div>
 
-              <label style="font-size:13px;display:flex;align-items:center;gap:8px;color:#142942;font-weight:700;">
-                <input type="checkbox" id="ie-rmbg-on" onchange="ieToggleRmBg()" /> Enable Background Remover
-              </label>
+              <div class="btn-row">
+                <button class="action-btn" id="ie-ai-btn" onclick="ieRunAiBgRemoval()">✨ Remove Background with AI</button>
+                <button class="action-btn secondary" id="ie-ai-clear-btn" onclick="ieClearAiMask()" style="display:none;">Restore Original BG</button>
+              </div>
 
               <div id="ie-rmbg-controls" style="display:none;flex-direction:column;gap:11px;">
                 <div class="slider-row">
-                  <label><span>Removal Tolerance</span><span id="val-tol">38</span></label>
-                  <input type="range" id="ie-rmbg-tol" min="5" max="110" value="38" oninput="ieRender()" />
-                </div>
-                <div class="slider-row">
-                  <label><span>Edge Softness</span><span id="val-soft">12</span></label>
-                  <input type="range" id="ie-rmbg-soft" min="0" max="40" value="12" oninput="ieRender()" />
+                  <label><span>Edge Smoothness</span><span id="val-feather">1.5px</span></label>
+                  <input type="range" id="ie-ai-feather" min="0" max="5" step="0.5" value="1.5" oninput="ieRender()" />
                 </div>
                 <div>
                   <label style="font-size:12.5px;font-weight:600;color:#334155;display:block;margin-bottom:6px;">Replacement Background Color</label>
@@ -1621,12 +1616,15 @@
       } catch (e) { st.className = "status-msg err"; st.textContent = "Error signing PDF."; }
     }
 
-    /* ==================== ALL-IN-ONE IMAGE EDITOR ==================== */
+    /* ==================== PRIVATE IMAGE STUDIO + AI CUTOUT ==================== */
     let ieImg = null, ieCustomBgImg = null;
+    let ieAiMaskCanvas = null; // Stores neural segmentation mask matching original ieImg dimensions
+    let selfieSeg = null;
+
     let ieState = {
       rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0,
       outW: 0, outH: 0, frame: "none",
-      rmBg: false, sampledRgb: null, idBgColor: "#FFFFFF", idPresetName: null
+      idBgColor: "#FFFFFF"
     };
 
     function openIeTab(name, btn) {
@@ -1642,6 +1640,7 @@
       const img = new Image();
       img.onload = () => {
         ieImg = img;
+        ieAiMaskCanvas = null;
         document.getElementById("ie-workspace").style.display = "grid";
         ieResetAll();
       };
@@ -1650,7 +1649,8 @@
 
     function ieResetAll() {
       if (!ieImg) return;
-      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height, frame: "none", rmBg: false, sampledRgb: null, idBgColor: "#FFFFFF", idPresetName: null };
+      ieAiMaskCanvas = null;
+      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height, frame: "none", idBgColor: "#FFFFFF" };
       ["cl", "cr", "ct", "cb"].forEach(k => { document.getElementById("ie-" + k).value = 0; document.getElementById("val-" + k).textContent = "0%"; });
       document.getElementById("ie-w").value = ieImg.width;
       document.getElementById("ie-h").value = ieImg.height;
@@ -1658,9 +1658,9 @@
       document.getElementById("ie-fg-scale").value = 100;
       document.getElementById("ie-fg-rad").value = 0;
       document.getElementById("ie-fg-shadow").checked = false;
-      document.getElementById("ie-rmbg-on").checked = false;
       document.getElementById("ie-rmbg-controls").style.display = "none";
-      document.getElementById("ie-pick-hint").style.display = "none";
+      document.getElementById("ie-ai-clear-btn").style.display = "none";
+      document.getElementById("ie-status").textContent = "";
       document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("fr-none").classList.add("active");
       ieFilterPreset("normal", false);
@@ -1675,10 +1675,66 @@
       c.getContext("2d").drawImage(ieImg, 0, 0);
     }
 
+    /* On-Device AI Background Removal (MediaPipe Selfie Segmentation) */
+    async function ieRunAiBgRemoval() {
+      if (!ieImg) return;
+      const btn = document.getElementById("ie-ai-btn");
+      const st = document.getElementById("ie-status");
+      st.className = "status-msg";
+      btn.disabled = true;
+      btn.textContent = "⏳ Running AI Cutout...";
+      st.textContent = "Loading on-device AI model (first run takes a few seconds)...";
+
+      try {
+        if (!selfieSeg) {
+          selfieSeg = new SelfieSegmentation({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+          });
+          selfieSeg.setOptions({ modelSelection: 1 });
+        }
+
+        const maskCanvas = await new Promise((resolve, reject) => {
+          selfieSeg.onResults((results) => {
+            const mc = document.createElement("canvas");
+            mc.width = ieImg.width;
+            mc.height = ieImg.height;
+            mc.getContext("2d").drawImage(results.segmentationMask, 0, 0, mc.width, mc.height);
+            resolve(mc);
+          });
+          selfieSeg.send({ image: ieImg }).catch(reject);
+        });
+
+        ieAiMaskCanvas = maskCanvas;
+        document.getElementById("ie-rmbg-controls").style.display = "flex";
+        document.getElementById("ie-ai-clear-btn").style.display = "inline-block";
+        st.textContent = "AI cutout complete! Pick a background color or Transparent PNG below.";
+        ieRender();
+      } catch (e) {
+        st.className = "status-msg err";
+        st.textContent = "AI model failed to load. Please check your internet connection and try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Remove Background with AI";
+      }
+    }
+
+    function ieClearAiMask() {
+      ieAiMaskCanvas = null;
+      document.getElementById("ie-rmbg-controls").style.display = "none";
+      document.getElementById("ie-ai-clear-btn").style.display = "none";
+      document.getElementById("ie-status").textContent = "Original background restored.";
+      ieRender();
+    }
+
+    function ieSetIdBg(col) {
+      ieState.idBgColor = col;
+      if (col === "transparent") document.getElementById("ie-fmt").value = "image/png";
+      ieRender();
+    }
+
     /* Frame & Background Controls */
     function ieSetFrame(ratio, btn) {
       ieState.frame = ratio;
-      ieState.idPresetName = null;
       document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       ieSyncDimsForFrame();
@@ -1718,12 +1774,9 @@
       img.src = URL.createObjectURL(f);
     }
 
-    /* Passport, Stamp & Background Remover */
     function ieApplyIdPreset(w, h, label) {
       if (!ieImg) return;
       ieState.frame = "none";
-      ieState.idPresetName = label;
-      // Auto center-crop to match target aspect ratio cleanly
       const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
       const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
       const target = w / h, curr = rw / rh;
@@ -1741,39 +1794,11 @@
       ieRender();
     }
 
-    function ieToggleRmBg() {
-      ieState.rmBg = document.getElementById("ie-rmbg-on").checked;
-      document.getElementById("ie-rmbg-controls").style.display = ieState.rmBg ? "flex" : "none";
-      document.getElementById("ie-pick-hint").style.display = ieState.rmBg ? "inline-block" : "none";
-      document.getElementById("ie-canvas").style.cursor = ieState.rmBg ? "crosshair" : "default";
-      ieRender();
-    }
-
-    function ieSetIdBg(col) {
-      ieState.idBgColor = col;
-      if (col === "transparent") document.getElementById("ie-fmt").value = "image/png";
-      ieRender();
-    }
-
-    document.getElementById("ie-canvas").addEventListener("click", e => {
-      if (!ieState.rmBg || !ieImg) return;
-      // Sample pixel from original transformed foreground
-      const c = e.target, r = c.getBoundingClientRect();
-      const x = Math.floor((e.clientX - r.left) * (c.width / r.width));
-      const y = Math.floor((e.clientY - r.top) * (c.height / r.height));
-      const raw = buildCroppedForeground(false);
-      const sx = Math.min(raw.width - 1, Math.max(0, Math.floor((x / c.width) * raw.width)));
-      const sy = Math.min(raw.height - 1, Math.max(0, Math.floor((y / c.height) * raw.height)));
-      const px = raw.getContext("2d").getImageData(sx, sy, 1, 1).data;
-      ieState.sampledRgb = [px[0], px[1], px[2]];
-      ieRender();
-    });
-
     function ieDownloadPrintSheet() {
       if (!ieImg) return;
       const src = document.getElementById("ie-canvas");
       const sheet = document.createElement("canvas");
-      sheet.width = 1800; sheet.height = 1200; // 6x4 inch @ 300 DPI
+      sheet.width = 1800; sheet.height = 1200;
       const ctx = sheet.getContext("2d");
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, sheet.width, sheet.height);
@@ -1837,13 +1862,35 @@
       if (doRender) ieRender();
     }
 
-    function buildCroppedForeground(applyBgRemoval = true) {
-      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
-      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+    function buildSourceWithAiCutout() {
+      const base = document.createElement("canvas");
+      base.width = ieImg.width; base.height = ieImg.height;
+      const bctx = base.getContext("2d");
+
+      if (ieAiMaskCanvas) {
+        const feather = parseFloat(document.getElementById("ie-ai-feather").value) || 0;
+        document.getElementById("val-feather").textContent = feather + "px";
+        bctx.save();
+        if (feather > 0) bctx.filter = `blur(${feather}px)`;
+        bctx.drawImage(ieAiMaskCanvas, 0, 0, base.width, base.height);
+        bctx.restore();
+        bctx.globalCompositeOperation = "source-in";
+        bctx.drawImage(ieImg, 0, 0);
+        bctx.globalCompositeOperation = "source-over";
+      } else {
+        bctx.drawImage(ieImg, 0, 0);
+      }
+      return base;
+    }
+
+    function buildCroppedForeground() {
+      const src = buildSourceWithAiCutout();
+      const rw = (ieState.rot % 180 === 0) ? src.width : src.height;
+      const rh = (ieState.rot % 180 === 0) ? src.height : src.width;
       const mid = document.createElement("canvas"); mid.width = rw; mid.height = rh;
       const mctx = mid.getContext("2d");
       mctx.translate(rw / 2, rh / 2); mctx.rotate(ieState.rot * Math.PI / 180); mctx.scale(ieState.flipH, ieState.flipV);
-      mctx.drawImage(ieImg, -ieImg.width / 2, -ieImg.height / 2);
+      mctx.drawImage(src, -src.width / 2, -src.height / 2);
 
       const sx = rw * (ieState.cl / 100), sy = rh * (ieState.ct / 100);
       const sw = Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100)));
@@ -1856,29 +1903,6 @@
       fctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) grayscale(${gr}%) sepia(${se}%) blur(${bl}px)`;
       fctx.drawImage(mid, sx, sy, sw, sh, 0, 0, sw, sh);
       fctx.filter = "none";
-
-      if (applyBgRemoval && ieState.rmBg) {
-        const imgData = fctx.getImageData(0, 0, sw, sh);
-        const d = imgData.data;
-        const tol = parseInt(document.getElementById("ie-rmbg-tol").value, 10);
-        const soft = parseInt(document.getElementById("ie-rmbg-soft").value, 10);
-        document.getElementById("val-tol").textContent = tol;
-        document.getElementById("val-soft").textContent = soft;
-
-        let ref = ieState.sampledRgb;
-        if (!ref) {
-          // Average top-left and top-right corners
-          const i1 = 0, i2 = (sw - 1) * 4;
-          ref = [Math.round((d[i1] + d[i2]) / 2), Math.round((d[i1+1] + d[i2+1]) / 2), Math.round((d[i1+2] + d[i2+2]) / 2)];
-        }
-        const maxDist = tol * 2.2, softBand = Math.max(1, soft * 2.2);
-        for (let i = 0; i < d.length; i += 4) {
-          const dist = Math.hypot(d[i] - ref[0], d[i+1] - ref[1], d[i+2] - ref[2]);
-          if (dist < maxDist) d[i+3] = 0;
-          else if (dist < maxDist + softBand) d[i+3] = Math.round(255 * ((dist - maxDist) / softBand));
-        }
-        fctx.putImageData(imgData, 0, 0);
-      }
       return fg;
     }
 
@@ -1901,23 +1925,23 @@
       document.getElementById("val-pad").textContent = document.getElementById("ie-fg-scale").value + "%";
       document.getElementById("val-rad").textContent = document.getElementById("ie-fg-rad").value + "px";
 
-      const fg = buildCroppedForeground(true);
+      const fg = buildCroppedForeground();
       const canvas = document.getElementById("ie-canvas");
       canvas.width = ieState.outW;
       canvas.height = ieState.outH;
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // 1. Background Layer (when Frame mode is active OR Background Remover is active)
+      // 1. Background Layer
       if (ieState.frame !== "none") {
         const bgMode = document.getElementById("ie-bg-mode").value;
         if (bgMode === "blur") {
           const blurPx = document.getElementById("ie-bg-blur").value;
-          const coverScale = Math.max(canvas.width / fg.width, canvas.height / fg.height) * 1.1;
-          const bw = fg.width * coverScale, bh = fg.height * coverScale;
+          const coverScale = Math.max(canvas.width / ieImg.width, canvas.height / ieImg.height) * 1.1;
+          const bw = ieImg.width * coverScale, bh = ieImg.height * coverScale;
           ctx.save();
           ctx.filter = `blur(${blurPx}px) brightness(92%)`;
-          ctx.drawImage(fg, (canvas.width - bw) / 2, (canvas.height - bh) / 2, bw, bh);
+          ctx.drawImage(ieImg, (canvas.width - bw) / 2, (canvas.height - bh) / 2, bw, bh);
           ctx.restore();
         } else if (bgMode === "color") {
           ctx.fillStyle = document.getElementById("ie-bg-col").value;
@@ -1936,7 +1960,7 @@
           ctx.fillStyle = "#F1F5F9";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
-      } else if (ieState.rmBg && ieState.idBgColor !== "transparent") {
+      } else if (ieAiMaskCanvas && ieState.idBgColor !== "transparent") {
         ctx.fillStyle = ieState.idBgColor;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
