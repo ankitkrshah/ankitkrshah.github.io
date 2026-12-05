@@ -100,7 +100,7 @@
     margin-bottom: 6px;
   }
 
-  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 760px; }
+  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 780px; }
 
   /* Studio Switcher */
   .studio-switcher {
@@ -274,6 +274,7 @@
   }
 
   .mini-btn:hover { background: #E2E8F0; }
+  .mini-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
   .mini-btn.danger:hover { background: #FEE2E2; color: #DC2626; border-color: #FCA5A5; }
 
   .control-row {
@@ -284,7 +285,7 @@
     margin-bottom: 18px;
   }
 
-  .ctrl-field { flex: 1; min-width: 170px; }
+  .ctrl-field { flex: 1; min-width: 150px; }
   .ctrl-field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
 
   .txt-input, .sel-input {
@@ -304,7 +305,7 @@
   .btn-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
   }
 
@@ -313,9 +314,9 @@
     color: #FFFFFF;
     border: none;
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
-    padding: 11px 20px;
+    padding: 10px 18px;
     border-radius: 9px;
     cursor: pointer;
   }
@@ -423,7 +424,7 @@
 
   .preview-canvas {
     max-width: 100%;
-    max-height: 480px;
+    max-height: 460px;
     background: #FFFFFF;
     border-radius: 6px;
     box-shadow: 0 6px 20px rgba(20, 41, 66, 0.12);
@@ -455,7 +456,7 @@
   /* Image Editor Specific Styles */
   .ie-layout {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 22px;
     align-items: start;
   }
@@ -469,8 +470,9 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    min-height: 320px;
+    min-height: 340px;
     justify-content: center;
+    position: relative;
   }
 
   .ie-stats {
@@ -501,9 +503,9 @@
     border: 1px solid #CBD5E1;
     background: #F8FAFC;
     color: #334155;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 7px 11px;
+    padding: 7px 10px;
     border-radius: 8px;
     cursor: pointer;
   }
@@ -514,7 +516,7 @@
     border-color: #142942;
   }
 
-  .ie-pane { display: none; flex-direction: column; gap: 14px; }
+  .ie-pane { display: none; flex-direction: column; gap: 13px; }
   .ie-pane.active { display: flex; }
 
   .slider-row {
@@ -532,6 +534,30 @@
   }
 
   .slider-row input[type="range"] { width: 100%; accent-color: #142942; }
+
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1.5px solid #94A3B8;
+    cursor: pointer;
+  }
+
+  .info-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #475569;
+  }
 
   @media (max-width: 860px) {
     .selector-grid { grid-template-columns: repeat(2, 1fr); }
@@ -564,13 +590,13 @@
     <section class="hero-card">
       <span class="privacy-badge">🔒 100% Browser-Based • Files Never Leave Your Device</span>
       <h1>Private PDF &amp; Image Studio</h1>
-      <p>Edit PDFs and images locally with live visual previews—merge, unlock, compress, watermark, sign, crop, resize, filter, and convert without uploading sensitive files to any server.</p>
+      <p>Edit PDFs and images locally with live visual previews—merge, unlock, compress, watermark, sign, fit into blurred/colored frames, make passport &amp; stamp photos, remove backgrounds, and hit exact KB limits.</p>
     </section>
 
     <!-- Studio Mode Switcher -->
     <div class="studio-switcher">
       <button class="studio-tab active" onclick="switchStudio('pdf', this)">📄 PDF Studio (9 Tools)</button>
-      <button class="studio-tab" onclick="switchStudio('image', this)">🎨 Image Editor (All-in-One)</button>
+      <button class="studio-tab" onclick="switchStudio('image', this)">🎨 Image Editor &amp; Passport Maker</button>
     </div>
 
     <!-- ==================== PDF STUDIO SECTION ==================== -->
@@ -902,8 +928,8 @@
     <div class="studio-section" id="studio-image">
       <section class="workspace">
         <div class="panel-head">
-          <h2>All-in-One Private Image Editor</h2>
-          <p>Crop, resize, rotate, flip, apply filters, add watermarks, compress, and convert between JPG, PNG, and WebP with real-time preview.</p>
+          <h2>All-in-One Private Image Editor &amp; Passport Studio</h2>
+          <p>Fit into 1:1 / 16:9 frames with blurred, colored, or custom backgrounds; create Passport &amp; Stamp photos with background removal; apply filters; and compress to exact KB limits.</p>
         </div>
 
         <div class="drop-zone">
@@ -915,14 +941,18 @@
           <div>
             <div class="ie-canvas-box">
               <canvas id="ie-canvas" class="preview-canvas"></canvas>
+              <span id="ie-pick-hint" style="display:none;font-size:11.5px;font-weight:700;color:#142942;background:#EFF6FF;padding:4px 10px;border-radius:999px;border:1px solid #93C5FD;">
+                🎯 Click on the background area in the image to sample &amp; remove it
+              </span>
             </div>
             <div class="ie-stats" style="margin-top:10px;">
               <span id="ie-dim-stat">Dimensions: —</span>
               <span id="ie-size-stat">Est. Output: —</span>
             </div>
             <div class="btn-row" style="margin-top:12px;">
-              <button class="action-btn secondary" onclick="ieResetAll()">↺ Reset All Edits</button>
-              <button class="action-btn" onclick="ieDownload()">⬇ Download Edited Image</button>
+              <button class="action-btn secondary" onpointerdown="ieShowOriginal(true)" onpointerup="ieShowOriginal(false)" onpointerleave="ieShowOriginal(false)">👁 Hold to Compare</button>
+              <button class="action-btn secondary" onclick="ieResetAll()">↺ Reset</button>
+              <button class="action-btn" onclick="ieDownload()">⬇ Download Image</button>
             </div>
             <div class="status-msg" id="ie-status"></div>
           </div>
@@ -930,28 +960,141 @@
           <!-- Right: Editor Controls -->
           <div>
             <div class="ie-subtabs">
-              <button class="ie-subtab active" onclick="openIeTab('transform', this)">✂️ Crop &amp; Rotate</button>
-              <button class="ie-subtab" onclick="openIeTab('resize', this)">📐 Resize</button>
+              <button class="ie-subtab active" onclick="openIeTab('frame', this)">🖼️ Frame &amp; BG</button>
+              <button class="ie-subtab" onclick="openIeTab('passport', this)">🪪 Passport / Stamp</button>
+              <button class="ie-subtab" onclick="openIeTab('transform', this)">✂️ Crop &amp; Resize</button>
               <button class="ie-subtab" onclick="openIeTab('filters', this)">🎨 Filters</button>
               <button class="ie-subtab" onclick="openIeTab('watermark', this)">💧 Text</button>
-              <button class="ie-subtab" onclick="openIeTab('export', this)">🗜️ Convert &amp; Save</button>
+              <button class="ie-subtab" onclick="openIeTab('export', this)">🗜️ Target KB &amp; Save</button>
             </div>
 
-            <!-- 1. Transform & Crop -->
-            <div class="ie-pane active" id="ie-pane-transform">
+            <!-- 1. FRAME & BACKGROUND (1:1 Blur / Color / Custom Image) -->
+            <div class="ie-pane active" id="ie-pane-frame">
+              <div class="ctrl-field">
+                <label>Frame Aspect Ratio (Fit Image Inside)</label>
+                <div class="btn-row">
+                  <button class="mini-btn active" id="fr-none" onclick="ieSetFrame('none', this)">Original</button>
+                  <button class="mini-btn" onclick="ieSetFrame('1:1', this)">1:1 Square</button>
+                  <button class="mini-btn" onclick="ieSetFrame('4:5', this)">4:5 Portrait</button>
+                  <button class="mini-btn" onclick="ieSetFrame('16:9', this)">16:9 Wide</button>
+                  <button class="mini-btn" onclick="ieSetFrame('9:16', this)">9:16 Story</button>
+                  <button class="mini-btn" onclick="ieSetFrame('4:3', this)">4:3 Classic</button>
+                </div>
+              </div>
+
+              <div class="ctrl-field">
+                <label>Background Fill Type (for remaining frame area)</label>
+                <select id="ie-bg-mode" class="sel-input" onchange="ieUpdateBgControls()">
+                  <option value="blur">Blurred Same Image (Instagram Style)</option>
+                  <option value="color">Solid Color</option>
+                  <option value="gradient">Smooth Gradient</option>
+                  <option value="image">Custom Background Image</option>
+                </select>
+              </div>
+
+              <div id="ie-bg-blur-ctrl" class="slider-row">
+                <label><span>Background Blur Intensity</span><span id="val-bgblur">24px</span></label>
+                <input type="range" id="ie-bg-blur" min="4" max="60" value="24" oninput="ieRender()" />
+              </div>
+
+              <div id="ie-bg-color-ctrl" style="display:none;">
+                <label style="font-size:12.5px;font-weight:600;color:#334155;display:block;margin-bottom:6px;">Background Color</label>
+                <div class="swatch-row">
+                  <div class="swatch" style="background:#FFFFFF;" onclick="ieSetBgColor('#FFFFFF')"></div>
+                  <div class="swatch" style="background:#0F172A;" onclick="ieSetBgColor('#0F172A')"></div>
+                  <div class="swatch" style="background:#142942;" onclick="ieSetBgColor('#142942')"></div>
+                  <div class="swatch" style="background:#DBEAFE;" onclick="ieSetBgColor('#DBEAFE')"></div>
+                  <div class="swatch" style="background:#FEF3C7;" onclick="ieSetBgColor('#FEF3C7')"></div>
+                  <div class="swatch" style="background:#FCE7F3;" onclick="ieSetBgColor('#FCE7F3')"></div>
+                  <input type="color" id="ie-bg-col" value="#FFFFFF" oninput="ieRender()" style="height:28px;width:44px;border:none;cursor:pointer;" />
+                </div>
+              </div>
+
+              <div id="ie-bg-grad-ctrl" style="display:none;" class="control-row">
+                <div class="ctrl-field">
+                  <label>Gradient Start</label>
+                  <input type="color" id="ie-grad-1" class="txt-input" value="#142942" style="height:38px;padding:3px;" oninput="ieRender()" />
+                </div>
+                <div class="ctrl-field">
+                  <label>Gradient End</label>
+                  <input type="color" id="ie-grad-2" class="txt-input" value="#3B82F6" style="height:38px;padding:3px;" oninput="ieRender()" />
+                </div>
+              </div>
+
+              <div id="ie-bg-img-ctrl" style="display:none;">
+                <label style="font-size:12.5px;font-weight:600;color:#334155;display:block;margin-bottom:6px;">Upload Background Image</label>
+                <input type="file" id="ie-bg-file" accept="image/*" onchange="ieLoadCustomBg()" style="font-size:12.5px;" />
+              </div>
+
+              <div class="slider-row">
+                <label><span>Foreground Padding / Zoom</span><span id="val-pad">100%</span></label>
+                <input type="range" id="ie-fg-scale" min="50" max="100" value="100" oninput="ieRender()" />
+              </div>
+              <div class="slider-row">
+                <label><span>Rounded Corners</span><span id="val-rad">0px</span></label>
+                <input type="range" id="ie-fg-rad" min="0" max="120" value="0" oninput="ieRender()" />
+              </div>
+              <label style="font-size:12.5px;display:flex;align-items:center;gap:7px;color:#334155;font-weight:600;">
+                <input type="checkbox" id="ie-fg-shadow" onchange="ieRender()" /> Add Soft Drop Shadow to Foreground
+              </label>
+            </div>
+
+            <!-- 2. PASSPORT, STAMP & BACKGROUND REMOVER -->
+            <div class="ie-pane" id="ie-pane-passport">
+              <div class="ctrl-field">
+                <label>1. Choose ID / Photo Size Preset (300 DPI)</label>
+                <div class="btn-row">
+                  <button class="mini-btn" onclick="ieApplyIdPreset(413, 531, 'Indian Passport (35×45mm)')">🇮🇳 Passport (35×45mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(236, 295, 'Stamp Size (20×25mm)')">📮 Stamp (20×25mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(295, 413, 'PAN Card (25×35mm)')">💳 PAN (25×35mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(600, 600, 'US / OCI (2×2 in)')">🇺🇸 2×2 Inch</button>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <strong>2. Smart Background Remover:</strong> Toggle on to automatically remove plain/light backgrounds (samples top corners, or <strong>click any background pixel</strong> on the preview to refine).
+              </div>
+
+              <label style="font-size:13px;display:flex;align-items:center;gap:8px;color:#142942;font-weight:700;">
+                <input type="checkbox" id="ie-rmbg-on" onchange="ieToggleRmBg()" /> Enable Background Remover
+              </label>
+
+              <div id="ie-rmbg-controls" style="display:none;flex-direction:column;gap:11px;">
+                <div class="slider-row">
+                  <label><span>Removal Tolerance</span><span id="val-tol">38</span></label>
+                  <input type="range" id="ie-rmbg-tol" min="5" max="110" value="38" oninput="ieRender()" />
+                </div>
+                <div class="slider-row">
+                  <label><span>Edge Softness</span><span id="val-soft">12</span></label>
+                  <input type="range" id="ie-rmbg-soft" min="0" max="40" value="12" oninput="ieRender()" />
+                </div>
+                <div>
+                  <label style="font-size:12.5px;font-weight:600;color:#334155;display:block;margin-bottom:6px;">Replacement Background Color</label>
+                  <div class="swatch-row">
+                    <button class="mini-btn" onclick="ieSetIdBg('transparent')">Transparent</button>
+                    <div class="swatch" title="White" style="background:#FFFFFF;" onclick="ieSetIdBg('#FFFFFF')"></div>
+                    <div class="swatch" title="Light Blue" style="background:#DBEAFE;" onclick="ieSetIdBg('#DBEAFE')"></div>
+                    <div class="swatch" title="Sky Blue" style="background:#60A5FA;" onclick="ieSetIdBg('#60A5FA')"></div>
+                    <div class="swatch" title="Light Grey" style="background:#E2E8F0;" onclick="ieSetIdBg('#E2E8F0')"></div>
+                    <div class="swatch" title="Red" style="background:#DC2626;" onclick="ieSetIdBg('#DC2626')"></div>
+                    <input type="color" id="ie-id-col" value="#FFFFFF" oninput="ieSetIdBg(this.value)" style="height:28px;width:42px;border:none;cursor:pointer;" />
+                  </div>
+                </div>
+              </div>
+
+              <hr style="border:none;border-top:1px solid #E2E8F0;" />
+              <div class="btn-row">
+                <button class="action-btn secondary" onclick="ieDownloadPrintSheet()">🖨️ Download 4×6 Print Sheet (8 Copies)</button>
+              </div>
+            </div>
+
+            <!-- 3. CROP, ROTATE & RESIZE -->
+            <div class="ie-pane" id="ie-pane-transform">
               <div class="btn-row">
                 <button class="mini-btn" onclick="ieRotate(-90)">↺ Rotate -90°</button>
                 <button class="mini-btn" onclick="ieRotate(90)">↻ Rotate +90°</button>
                 <button class="mini-btn" onclick="ieFlip('h')">⇄ Flip H</button>
                 <button class="mini-btn" onclick="ieFlip('v')">⇅ Flip V</button>
-              </div>
-              <hr style="border:none;border-top:1px solid #E2E8F0;" />
-              <label style="font-size:12.5px;font-weight:700;color:#142942;">Crop Frame (%)</label>
-              <div class="btn-row">
-                <button class="mini-btn" onclick="ieSetCropPreset('full')">Full</button>
-                <button class="mini-btn" onclick="ieSetCropPreset('1:1')">1:1 Square</button>
-                <button class="mini-btn" onclick="ieSetCropPreset('4:3')">4:3</button>
-                <button class="mini-btn" onclick="ieSetCropPreset('16:9')">16:9</button>
               </div>
               <div class="slider-row">
                 <label><span>Left Trim</span><span id="val-cl">0%</span></label>
@@ -969,10 +1112,7 @@
                 <label><span>Bottom Trim</span><span id="val-cb">0%</span></label>
                 <input type="range" id="ie-cb" min="0" max="45" value="0" oninput="ieUpdateCrop()" />
               </div>
-            </div>
-
-            <!-- 2. Resize -->
-            <div class="ie-pane" id="ie-pane-resize">
+              <hr style="border:none;border-top:1px solid #E2E8F0;" />
               <div class="control-row" style="margin-bottom:0;">
                 <div class="ctrl-field">
                   <label>Width (px)</label>
@@ -986,17 +1126,17 @@
               <label style="font-size:12.5px;display:flex;align-items:center;gap:7px;color:#334155;font-weight:600;">
                 <input type="checkbox" id="ie-lock" checked /> Lock Aspect Ratio
               </label>
-              <div class="btn-row">
-                <button class="mini-btn" onclick="ieScalePct(0.5)">50%</button>
-                <button class="mini-btn" onclick="ieScalePct(0.75)">75%</button>
-                <button class="mini-btn" onclick="ieScalePct(1)">Original</button>
-                <button class="mini-btn" onclick="ieSetFixedWidth(1080)">1080px Wide</button>
-                <button class="mini-btn" onclick="ieSetFixedWidth(800)">800px Wide</button>
-              </div>
             </div>
 
-            <!-- 3. Filters -->
+            <!-- 4. FILTERS & PRESETS -->
             <div class="ie-pane" id="ie-pane-filters">
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieFilterPreset('normal')">Original</button>
+                <button class="mini-btn" onclick="ieFilterPreset('vivid')">Vivid</button>
+                <button class="mini-btn" onclick="ieFilterPreset('bw')">Crisp B&amp;W</button>
+                <button class="mini-btn" onclick="ieFilterPreset('warm')">Warm</button>
+                <button class="mini-btn" onclick="ieFilterPreset('doc')">📄 Document Scan</button>
+              </div>
               <div class="slider-row">
                 <label><span>Brightness</span><span id="val-br">100%</span></label>
                 <input type="range" id="ie-br" min="20" max="200" value="100" oninput="ieRender()" />
@@ -1021,10 +1161,9 @@
                 <label><span>Blur</span><span id="val-bl">0px</span></label>
                 <input type="range" id="ie-bl" min="0" max="15" value="0" oninput="ieRender()" />
               </div>
-              <button class="mini-btn" onclick="ieResetFilters()" style="align-self:flex-start;">Reset Filters</button>
             </div>
 
-            <!-- 4. Watermark / Text -->
+            <!-- 5. WATERMARK / TEXT -->
             <div class="ie-pane" id="ie-pane-watermark">
               <div class="ctrl-field">
                 <label>Overlay Text (leave empty for none)</label>
@@ -1057,21 +1196,30 @@
               </div>
             </div>
 
-            <!-- 5. Convert & Compress -->
+            <!-- 6. CONVERT & TARGET FILE SIZE -->
             <div class="ie-pane" id="ie-pane-export">
               <div class="ctrl-field">
                 <label>Output Format</label>
                 <select id="ie-fmt" class="sel-input" onchange="ieUpdateSizeEstimate()">
-                  <option value="image/jpeg">JPG (Best for photos &amp; small size)</option>
-                  <option value="image/png">PNG (Lossless / Transparency)</option>
-                  <option value="image/webp">WebP (Modern web format)</option>
+                  <option value="image/jpeg">JPG (Best for photos &amp; portals)</option>
+                  <option value="image/png">PNG (Lossless / Transparent BG)</option>
+                  <option value="image/webp">WebP (Smallest modern web format)</option>
                 </select>
               </div>
               <div class="slider-row">
                 <label><span>Compression Quality (JPG / WebP)</span><span id="val-qual">85%</span></label>
                 <input type="range" id="ie-qual" min="10" max="100" value="85" oninput="ieUpdateSizeEstimate()" />
               </div>
-              <p style="font-size:12px;color:#64748B;">Tip: Lowering quality to 70–80% in JPG or WebP usually cuts file size by 60–80% with minimal visible change.</p>
+              <hr style="border:none;border-top:1px solid #E2E8F0;" />
+              <div class="ctrl-field">
+                <label>Auto-Compress to Target Size (For Gov / Exam Portals)</label>
+                <div class="btn-row">
+                  <button class="mini-btn" onclick="ieCompressToKB(20)">Under 20 KB</button>
+                  <button class="mini-btn" onclick="ieCompressToKB(50)">Under 50 KB</button>
+                  <button class="mini-btn" onclick="ieCompressToKB(100)">Under 100 KB</button>
+                  <button class="mini-btn" onclick="ieCompressToKB(200)">Under 200 KB</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1124,9 +1272,8 @@
       return canvas.toDataURL("image/jpeg", 0.8);
     }
 
-    /* ==================== 1. MERGE PDFs ==================== */
+    /* ==================== PDF STUDIO (1–9) ==================== */
     let mergeFiles = [];
-
     async function addMergeFiles(fileList) {
       for (const f of Array.from(fileList)) {
         let thumb = "", pages = "?";
@@ -1140,19 +1287,8 @@
       }
       renderMergeList();
     }
-
-    function moveMerge(idx, dir) {
-      const t = idx + dir;
-      if (t < 0 || t >= mergeFiles.length) return;
-      [mergeFiles[idx], mergeFiles[t]] = [mergeFiles[t], mergeFiles[idx]];
-      renderMergeList();
-    }
-
-    function removeMerge(idx) {
-      mergeFiles.splice(idx, 1);
-      renderMergeList();
-    }
-
+    function moveMerge(idx, dir) { const t = idx + dir; if (t < 0 || t >= mergeFiles.length) return; [mergeFiles[idx], mergeFiles[t]] = [mergeFiles[t], mergeFiles[idx]]; renderMergeList(); }
+    function removeMerge(idx) { mergeFiles.splice(idx, 1); renderMergeList(); }
     function renderMergeList() {
       const list = document.getElementById("merge-list");
       document.getElementById("merge-btn").disabled = mergeFiles.length < 2;
@@ -1160,24 +1296,17 @@
         <li class="file-item">
           <div class="file-item-left">
             ${item.thumb ? `<img class="file-thumb" src="${item.thumb}" alt="Preview" />` : ""}
-            <div>
-              <strong>${i + 1}. ${item.file.name}</strong><br/>
-              <span style="color:#64748B;font-size:12px;">${item.pages} page(s) • ${(item.file.size/1024).toFixed(0)} KB</span>
-            </div>
+            <div><strong>${i + 1}. ${item.file.name}</strong><br/><span style="color:#64748B;font-size:12px;">${item.pages} page(s) • ${(item.file.size/1024).toFixed(0)} KB</span></div>
           </div>
           <div class="mini-btns">
             <button class="mini-btn" onclick="moveMerge(${i},-1)">↑</button>
             <button class="mini-btn" onclick="moveMerge(${i},1)">↓</button>
             <button class="mini-btn danger" onclick="removeMerge(${i})">✕</button>
           </div>
-        </li>
-      `).join("");
+        </li>`).join("");
     }
-
     async function runMerge() {
-      const st = document.getElementById("merge-status");
-      st.className = "status-msg";
-      st.textContent = "Merging locally...";
+      const st = document.getElementById("merge-status"); st.className = "status-msg"; st.textContent = "Merging locally...";
       try {
         const merged = await PDFLib.PDFDocument.create();
         for (const item of mergeFiles) {
@@ -1187,223 +1316,121 @@
         }
         downloadBytes(await merged.save(), "merged-document.pdf");
         st.textContent = "Success! Merged PDF downloaded.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error: Ensure none of the PDFs are password-protected (use Unlock PDF first).";
-      }
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error: Ensure none of the PDFs are password-protected."; }
     }
 
-    /* ==================== 2. ORGANIZE / SPLIT / ROTATE ==================== */
-    let orgFileBytes = null;
-    let orgPages = [];
-
+    let orgFileBytes = null, orgPages = [];
     async function loadOrganizePdf() {
-      const file = document.getElementById("org-input").files[0];
-      const info = document.getElementById("org-info");
+      const file = document.getElementById("org-input").files[0], info = document.getElementById("org-info");
       if (!file) return;
       info.textContent = "Rendering page previews...";
       try {
         orgFileBytes = await file.arrayBuffer();
         const doc = await pdfjsLib.getDocument({ data: orgFileBytes.slice(0) }).promise;
         orgPages = [];
-        for (let i = 1; i <= doc.numPages; i++) {
-          const thumb = await renderPageToDataUrl(doc, i, 0.45);
-          orgPages.push({ origIndex: i - 1, thumb, rotation: 0, selected: false });
-        }
+        for (let i = 1; i <= doc.numPages; i++) orgPages.push({ origIndex: i - 1, thumb: await renderPageToDataUrl(doc, i, 0.45), rotation: 0, selected: false });
         info.textContent = `Loaded "${file.name}" — ${doc.numPages} page(s).`;
         document.getElementById("org-controls").style.display = "flex";
         document.getElementById("org-actions").style.display = "flex";
         renderOrgGrid();
-      } catch (e) {
-        info.textContent = "Could not read PDF (if password-protected, use Unlock PDF first).";
-      }
+      } catch (e) { info.textContent = "Could not read PDF (use Unlock PDF first if protected)."; }
     }
-
     function renderOrgGrid() {
-      const grid = document.getElementById("org-grid");
-      grid.innerHTML = orgPages.map((p, i) => `
+      document.getElementById("org-grid").innerHTML = orgPages.map((p, i) => `
         <div class="page-card ${p.selected ? "selected" : ""}" onclick="toggleOrgSelect(${i})">
-          <div class="page-thumb-wrap">
-            <img src="${p.thumb}" style="transform: rotate(${p.rotation}deg);" alt="Page ${i+1}" />
-          </div>
-          <div class="page-meta">
-            <span>Page ${i + 1}</span>
-            <span style="font-size:11px;color:#64748B;">${p.rotation}°</span>
-          </div>
+          <div class="page-thumb-wrap"><img src="${p.thumb}" style="transform: rotate(${p.rotation}deg);" alt="Page ${i+1}" /></div>
+          <div class="page-meta"><span>Page ${i + 1}</span><span style="font-size:11px;color:#64748B;">${p.rotation}°</span></div>
           <div class="mini-btns" onclick="event.stopPropagation()">
-            <button class="mini-btn" title="Move Left" onclick="moveOrgPage(${i},-1)">←</button>
-            <button class="mini-btn" title="Rotate 90°" onclick="rotateOrgPage(${i},90)">↻</button>
-            <button class="mini-btn" title="Move Right" onclick="moveOrgPage(${i},1)">→</button>
-            <button class="mini-btn danger" title="Delete" onclick="deleteOrgPage(${i})">✕</button>
+            <button class="mini-btn" onclick="moveOrgPage(${i},-1)">←</button>
+            <button class="mini-btn" onclick="rotateOrgPage(${i},90)">↻</button>
+            <button class="mini-btn" onclick="moveOrgPage(${i},1)">→</button>
+            <button class="mini-btn danger" onclick="deleteOrgPage(${i})">✕</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
-
     function toggleOrgSelect(i) { orgPages[i].selected = !orgPages[i].selected; renderOrgGrid(); }
     function orgSelectAll(val) { orgPages.forEach(p => p.selected = val); renderOrgGrid(); }
     function rotateOrgPage(i, deg) { orgPages[i].rotation = (orgPages[i].rotation + deg) % 360; renderOrgGrid(); }
     function orgRotateAll(deg) { orgPages.forEach(p => p.rotation = (p.rotation + deg) % 360); renderOrgGrid(); }
     function deleteOrgPage(i) { orgPages.splice(i, 1); renderOrgGrid(); }
-    function moveOrgPage(i, dir) {
-      const t = i + dir;
-      if (t < 0 || t >= orgPages.length) return;
-      [orgPages[i], orgPages[t]] = [orgPages[t], orgPages[i]];
-      renderOrgGrid();
-    }
-
+    function moveOrgPage(i, dir) { const t = i + dir; if (t < 0 || t >= orgPages.length) return; [orgPages[i], orgPages[t]] = [orgPages[t], orgPages[i]]; renderOrgGrid(); }
     function applyOrgRange() {
-      const str = document.getElementById("org-range").value;
-      const set = new Set();
+      const str = document.getElementById("org-range").value, set = new Set();
       str.split(",").forEach(part => {
         const p = part.trim();
-        if (p.includes("-")) {
-          const [a, b] = p.split("-").map(n => parseInt(n.trim(), 10));
-          if (!isNaN(a) && !isNaN(b)) for (let i = Math.max(1, a); i <= Math.min(orgPages.length, b); i++) set.add(i - 1);
-        } else {
-          const n = parseInt(p, 10);
-          if (!isNaN(n) && n >= 1 && n <= orgPages.length) set.add(n - 1);
-        }
+        if (p.includes("-")) { const [a, b] = p.split("-").map(n => parseInt(n.trim(), 10)); if (!isNaN(a) && !isNaN(b)) for (let i = Math.max(1, a); i <= Math.min(orgPages.length, b); i++) set.add(i - 1); }
+        else { const n = parseInt(p, 10); if (!isNaN(n) && n >= 1 && n <= orgPages.length) set.add(n - 1); }
       });
       orgPages.forEach((p, idx) => p.selected = set.has(idx));
       renderOrgGrid();
     }
-
     async function exportOrganized(selectedOnly) {
-      const st = document.getElementById("org-status");
-      st.className = "status-msg";
+      const st = document.getElementById("org-status"); st.className = "status-msg";
       const list = selectedOnly ? orgPages.filter(p => p.selected) : orgPages;
-      if (!list.length) {
-        st.className = "status-msg err";
-        st.textContent = selectedOnly ? "Select at least one page to extract." : "No pages left to export.";
-        return;
-      }
+      if (!list.length) { st.className = "status-msg err"; st.textContent = "Select at least one page."; return; }
       try {
-        const src = await PDFLib.PDFDocument.load(orgFileBytes.slice(0));
-        const out = await PDFLib.PDFDocument.create();
+        const src = await PDFLib.PDFDocument.load(orgFileBytes.slice(0)), out = await PDFLib.PDFDocument.create();
         for (const item of list) {
           const [copied] = await out.copyPages(src, [item.origIndex]);
-          if (item.rotation) {
-            const curr = copied.getRotation().angle;
-            copied.setRotation(PDFLib.degrees((curr + item.rotation) % 360));
-          }
+          if (item.rotation) copied.setRotation(PDFLib.degrees((copied.getRotation().angle + item.rotation) % 360));
           out.addPage(copied);
         }
         downloadBytes(await out.save(), selectedOnly ? "extracted-pages.pdf" : "organized-document.pdf");
         st.textContent = `Success! Exported ${list.length} page(s).`;
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error exporting PDF.";
-      }
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error exporting PDF."; }
     }
 
-    /* ==================== 3. UNLOCK PDF (PASSWORD REMOVER) ==================== */
     let unlockedDoc = null;
-
-    function resetUnlock() {
-      unlockedDoc = null;
-      document.getElementById("unlock-btn").disabled = true;
-      document.getElementById("unlock-stage").classList.remove("visible");
-      document.getElementById("unlock-status").textContent = "";
-    }
-
+    function resetUnlock() { unlockedDoc = null; document.getElementById("unlock-btn").disabled = true; document.getElementById("unlock-stage").classList.remove("visible"); document.getElementById("unlock-status").textContent = ""; }
     async function previewUnlockPdf() {
-      const file = document.getElementById("unlock-input").files[0];
-      const password = document.getElementById("unlock-pass").value;
-      const st = document.getElementById("unlock-status");
+      const file = document.getElementById("unlock-input").files[0], password = document.getElementById("unlock-pass").value, st = document.getElementById("unlock-status");
       st.className = "status-msg";
-      if (!file) { st.className = "status-msg err"; st.textContent = "Please select a PDF first."; return; }
+      if (!file) { st.className = "status-msg err"; st.textContent = "Select a PDF first."; return; }
       st.textContent = "Verifying password...";
       try {
-        const buf = await file.arrayBuffer();
-        unlockedDoc = await pdfjsLib.getDocument({ data: buf, password }).promise;
-        const page = await unlockedDoc.getPage(1);
-        const vp = page.getViewport({ scale: 0.85 });
-        const canvas = document.getElementById("unlock-canvas");
+        unlockedDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), password }).promise;
+        const page = await unlockedDoc.getPage(1), vp = page.getViewport({ scale: 0.85 }), canvas = document.getElementById("unlock-canvas");
         canvas.width = vp.width; canvas.height = vp.height;
         await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
         document.getElementById("unlock-preview-label").textContent = `Unlocked Preview (Page 1 of ${unlockedDoc.numPages})`;
         document.getElementById("unlock-stage").classList.add("visible");
         document.getElementById("unlock-btn").disabled = false;
-        st.textContent = "Password verified! Click 'Download Unlocked PDF' to save a password-free copy.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Incorrect password or unreadable PDF. Please try again.";
-      }
+        st.textContent = "Password verified! Click 'Download Unlocked PDF'.";
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Incorrect password or unreadable PDF."; }
     }
-
     async function runUnlockPdf() {
       if (!unlockedDoc) return;
-      const st = document.getElementById("unlock-status");
-      st.className = "status-msg";
-      st.textContent = `Rebuilding unlocked PDF (${unlockedDoc.numPages} page(s))...`;
+      const st = document.getElementById("unlock-status"); st.className = "status-msg"; st.textContent = "Rebuilding unlocked PDF...";
       try {
-        const out = await PDFLib.PDFDocument.create();
-        const scale = 2.0;
+        const out = await PDFLib.PDFDocument.create(), scale = 2.0;
         for (let i = 1; i <= unlockedDoc.numPages; i++) {
-          const page = await unlockedDoc.getPage(i);
-          const vp = page.getViewport({ scale });
-          const c = document.createElement("canvas");
+          const page = await unlockedDoc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
           c.width = vp.width; c.height = vp.height;
           await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-          const jpgBytes = await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer();
-          const img = await out.embedJpg(jpgBytes);
+          const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
           const p = out.addPage([vp.width / scale, vp.height / scale]);
           p.drawImage(img, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() });
         }
         downloadBytes(await out.save(), "unlocked-document.pdf");
         st.textContent = "Success! Password-free PDF downloaded.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error creating unlocked PDF.";
-      }
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error creating unlocked PDF."; }
     }
 
-    /* ==================== 4. IMAGES TO PDF ==================== */
     let imgItems = [];
-
-    function addImgFiles(fileList) {
-      for (const f of Array.from(fileList)) {
-        imgItems.push({ file: f, url: URL.createObjectURL(f) });
-      }
-      renderImgList();
-    }
-
-    function moveImg(i, dir) {
-      const t = i + dir;
-      if (t < 0 || t >= imgItems.length) return;
-      [imgItems[i], imgItems[t]] = [imgItems[t], imgItems[i]];
-      renderImgList();
-    }
-
-    function removeImg(i) {
-      URL.revokeObjectURL(imgItems[i].url);
-      imgItems.splice(i, 1);
-      renderImgList();
-    }
-
+    function addImgFiles(fileList) { for (const f of Array.from(fileList)) imgItems.push({ file: f, url: URL.createObjectURL(f) }); renderImgList(); }
+    function moveImg(i, dir) { const t = i + dir; if (t < 0 || t >= imgItems.length) return; [imgItems[i], imgItems[t]] = [imgItems[t], imgItems[i]]; renderImgList(); }
+    function removeImg(i) { URL.revokeObjectURL(imgItems[i].url); imgItems.splice(i, 1); renderImgList(); }
     function renderImgList() {
       document.getElementById("img-btn").disabled = imgItems.length === 0;
       document.getElementById("img-list").innerHTML = imgItems.map((item, i) => `
         <li class="file-item">
-          <div class="file-item-left">
-            <img class="file-thumb" src="${item.url}" alt="Image" />
-            <div><strong>${i + 1}. ${item.file.name}</strong><br/><span style="color:#64748B;font-size:12px;">${(item.file.size/1024).toFixed(0)} KB</span></div>
-          </div>
-          <div class="mini-btns">
-            <button class="mini-btn" onclick="moveImg(${i},-1)">↑</button>
-            <button class="mini-btn" onclick="moveImg(${i},1)">↓</button>
-            <button class="mini-btn danger" onclick="removeImg(${i})">✕</button>
-          </div>
-        </li>
-      `).join("");
+          <div class="file-item-left"><img class="file-thumb" src="${item.url}" alt="Image" /><div><strong>${i + 1}. ${item.file.name}</strong><br/><span style="color:#64748B;font-size:12px;">${(item.file.size/1024).toFixed(0)} KB</span></div></div>
+          <div class="mini-btns"><button class="mini-btn" onclick="moveImg(${i},-1)">↑</button><button class="mini-btn" onclick="moveImg(${i},1)">↓</button><button class="mini-btn danger" onclick="removeImg(${i})">✕</button></div>
+        </li>`).join("");
     }
-
     async function runImg2Pdf() {
-      const st = document.getElementById("img-status");
-      const mode = document.getElementById("img-size").value;
-      st.className = "status-msg";
-      st.textContent = "Building PDF locally...";
+      const st = document.getElementById("img-status"), mode = document.getElementById("img-size").value;
+      st.className = "status-msg"; st.textContent = "Building PDF locally...";
       try {
         const pdf = await PDFLib.PDFDocument.create();
         for (const item of imgItems) {
@@ -1411,419 +1438,196 @@
           let img;
           if (item.file.type === "image/png") img = await pdf.embedPng(bytes);
           else if (item.file.type === "image/jpeg") img = await pdf.embedJpg(bytes);
-          else {
-            const bmp = await createImageBitmap(item.file);
-            const c = document.createElement("canvas");
-            c.width = bmp.width; c.height = bmp.height;
-            c.getContext("2d").drawImage(bmp, 0, 0);
-            const pngBytes = await (await fetch(c.toDataURL("image/png"))).arrayBuffer();
-            img = await pdf.embedPng(pngBytes);
-          }
+          else { const bmp = await createImageBitmap(item.file), c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0); img = await pdf.embedPng(await (await fetch(c.toDataURL("image/png"))).arrayBuffer()); }
           if (mode === "a4") {
-            const page = pdf.addPage([595.28, 841.89]);
-            const margin = 36;
-            const maxW = 595.28 - margin * 2, maxH = 841.89 - margin * 2;
-            const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
-            const w = img.width * ratio, h = img.height * ratio;
-            page.drawImage(img, { x: (595.28 - w) / 2, y: (841.89 - h) / 2, width: w, height: h });
-          } else {
-            const page = pdf.addPage([img.width, img.height]);
-            page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
-          }
+            const page = pdf.addPage([595.28, 841.89]), r = Math.min((595.28 - 72) / img.width, (841.89 - 72) / img.height, 1);
+            page.drawImage(img, { x: (595.28 - img.width * r) / 2, y: (841.89 - img.height * r) / 2, width: img.width * r, height: img.height * r });
+          } else { const page = pdf.addPage([img.width, img.height]); page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height }); }
         }
         downloadBytes(await pdf.save(), "images-combined.pdf");
         st.textContent = `Success! Combined ${imgItems.length} image(s) into PDF.`;
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error converting images. Use JPG, PNG, or WebP.";
-      }
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error converting images."; }
     }
 
-    /* ==================== 5. PDF TO IMAGES ==================== */
     let p2iDoc = null;
-
     async function loadPdf2Img() {
-      const file = document.getElementById("p2i-input").files[0];
-      const st = document.getElementById("p2i-status");
-      const grid = document.getElementById("p2i-grid");
+      const file = document.getElementById("p2i-input").files[0], st = document.getElementById("p2i-status"), grid = document.getElementById("p2i-grid");
       if (!file) return;
-      st.className = "status-msg";
-      st.textContent = "Rendering previews...";
-      grid.innerHTML = "";
+      st.className = "status-msg"; st.textContent = "Rendering previews..."; grid.innerHTML = "";
       try {
         p2iDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
         for (let i = 1; i <= p2iDoc.numPages; i++) {
-          const thumb = await renderPageToDataUrl(p2iDoc, i, 0.45);
-          const card = document.createElement("div");
+          const thumb = await renderPageToDataUrl(p2iDoc, i, 0.45), card = document.createElement("div");
           card.className = "page-card";
-          card.innerHTML = `
-            <div class="page-thumb-wrap"><img src="${thumb}" alt="Page ${i}" /></div>
-            <div class="page-meta">
-              <span>Page ${i}</span>
-              <button class="mini-btn" onclick="downloadSinglePageImg(${i})">Save</button>
-            </div>
-          `;
+          card.innerHTML = `<div class="page-thumb-wrap"><img src="${thumb}" alt="Page ${i}" /></div><div class="page-meta"><span>Page ${i}</span><button class="mini-btn" onclick="downloadSinglePageImg(${i})">Save</button></div>`;
           grid.appendChild(card);
         }
         document.getElementById("p2i-zip-btn").disabled = false;
         st.textContent = `Ready! ${p2iDoc.numPages} page(s) loaded.`;
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error reading PDF.";
-      }
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error reading PDF."; }
     }
-
     async function renderHighResPage(pageNum) {
-      const fmt = document.getElementById("p2i-fmt").value;
-      const scale = parseFloat(document.getElementById("p2i-scale").value);
-      const page = await p2iDoc.getPage(pageNum);
-      const vp = page.getViewport({ scale });
-      const c = document.createElement("canvas");
+      const fmt = document.getElementById("p2i-fmt").value, scale = parseFloat(document.getElementById("p2i-scale").value);
+      const page = await p2iDoc.getPage(pageNum), vp = page.getViewport({ scale }), c = document.createElement("canvas");
       c.width = vp.width; c.height = vp.height;
       await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
       return new Promise(res => c.toBlob(res, fmt, 0.92));
     }
-
-    async function downloadSinglePageImg(pageNum) {
-      const fmt = document.getElementById("p2i-fmt").value;
-      const ext = fmt === "image/png" ? "png" : "jpg";
-      const blob = await renderHighResPage(pageNum);
-      downloadBlob(blob, `page-${pageNum}.${ext}`);
-    }
-
+    async function downloadSinglePageImg(n) { const fmt = document.getElementById("p2i-fmt").value; downloadBlob(await renderHighResPage(n), `page-${n}.${fmt === "image/png" ? "png" : "jpg"}`); }
     async function downloadAllImagesZip() {
-      const st = document.getElementById("p2i-status");
-      const fmt = document.getElementById("p2i-fmt").value;
-      const ext = fmt === "image/png" ? "png" : "jpg";
-      st.textContent = "Generating ZIP archive...";
+      const st = document.getElementById("p2i-status"), fmt = document.getElementById("p2i-fmt").value, ext = fmt === "image/png" ? "png" : "jpg";
+      st.textContent = "Generating ZIP...";
       const zip = new JSZip();
-      for (let i = 1; i <= p2iDoc.numPages; i++) {
-        const blob = await renderHighResPage(i);
-        zip.file(`page-${i}.${ext}`, blob);
-      }
-      const content = await zip.generateAsync({ type: "blob" });
-      downloadBlob(content, "pdf-pages.zip");
+      for (let i = 1; i <= p2iDoc.numPages; i++) zip.file(`page-${i}.${ext}`, await renderHighResPage(i));
+      downloadBlob(await zip.generateAsync({ type: "blob" }), "pdf-pages.zip");
       st.textContent = "Success! ZIP downloaded.";
     }
 
-    /* ==================== 6. COMPRESS PDF ==================== */
     let compFile = null;
-
     async function previewCompress() {
-      compFile = document.getElementById("comp-input").files[0];
-      if (!compFile) return;
+      compFile = document.getElementById("comp-input").files[0]; if (!compFile) return;
       document.getElementById("comp-info").textContent = `Original size: ${(compFile.size / 1024).toFixed(1)} KB`;
       document.getElementById("comp-btn").disabled = false;
-      const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise;
-      const page = await doc.getPage(1);
-      const vp = page.getViewport({ scale: 0.7 });
-      const canvas = document.getElementById("comp-canvas");
-      canvas.width = vp.width; canvas.height = vp.height;
-      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise, page = await doc.getPage(1), vp = page.getViewport({ scale: 0.7 }), c = document.getElementById("comp-canvas");
+      c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
       document.getElementById("comp-stage").classList.add("visible");
     }
-
     async function runCompress() {
-      const st = document.getElementById("comp-status");
-      const [qual, scale] = document.getElementById("comp-level").value.split("|").map(Number);
-      st.className = "status-msg";
-      st.textContent = "Compressing pages locally...";
+      const st = document.getElementById("comp-status"), [qual, scale] = document.getElementById("comp-level").value.split("|").map(Number);
+      st.className = "status-msg"; st.textContent = "Compressing...";
       try {
-        const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise;
-        const out = await PDFLib.PDFDocument.create();
+        const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise, out = await PDFLib.PDFDocument.create();
         for (let i = 1; i <= doc.numPages; i++) {
-          const page = await doc.getPage(i);
-          const vp = page.getViewport({ scale });
-          const c = document.createElement("canvas");
+          const page = await doc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
           c.width = vp.width; c.height = vp.height;
           await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-          const jpgBytes = await (await fetch(c.toDataURL("image/jpeg", qual))).arrayBuffer();
-          const img = await out.embedJpg(jpgBytes);
-          const p = out.addPage([vp.width / scale, vp.height / scale]);
+          const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", qual))).arrayBuffer()), p = out.addPage([vp.width / scale, vp.height / scale]);
           p.drawImage(img, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() });
         }
-        const savedBytes = await out.save();
-        downloadBytes(savedBytes, "compressed-document.pdf");
-        const pct = Math.max(0, ((1 - savedBytes.length / compFile.size) * 100)).toFixed(1);
-        st.textContent = `Done! New size: ${(savedBytes.length/1024).toFixed(1)} KB (${pct}% smaller).`;
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error compressing PDF.";
-      }
+        const saved = await out.save(); downloadBytes(saved, "compressed-document.pdf");
+        st.textContent = `Done! New size: ${(saved.length/1024).toFixed(1)} KB (${Math.max(0, ((1 - saved.length / compFile.size) * 100)).toFixed(1)}% smaller).`;
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error compressing PDF."; }
     }
 
-    /* ==================== 7. WATERMARK (LIVE PREVIEW) ==================== */
     let wmBytes = null, wmBaseImg = null, wmPageW = 0, wmPageH = 0;
-
     async function loadWatermarkPdf() {
-      const f = document.getElementById("wm-input").files[0];
-      if (!f) return;
+      const f = document.getElementById("wm-input").files[0]; if (!f) return;
       wmBytes = await f.arrayBuffer();
-      const doc = await pdfjsLib.getDocument({ data: wmBytes.slice(0) }).promise;
-      const page = await doc.getPage(1);
-      const vp = page.getViewport({ scale: 0.9 });
+      const doc = await pdfjsLib.getDocument({ data: wmBytes.slice(0) }).promise, page = await doc.getPage(1), vp = page.getViewport({ scale: 0.9 });
       wmPageW = vp.width; wmPageH = vp.height;
-      const off = document.createElement("canvas");
-      off.width = vp.width; off.height = vp.height;
+      const off = document.createElement("canvas"); off.width = vp.width; off.height = vp.height;
       await page.render({ canvasContext: off.getContext("2d"), viewport: vp }).promise;
-      wmBaseImg = off;
-      document.getElementById("wm-stage").classList.add("visible");
-      document.getElementById("wm-btn").disabled = false;
-      renderWatermarkPreview();
+      wmBaseImg = off; document.getElementById("wm-stage").classList.add("visible"); document.getElementById("wm-btn").disabled = false; renderWatermarkPreview();
     }
-
     function renderWatermarkPreview() {
       if (!wmBaseImg) return;
-      const canvas = document.getElementById("wm-canvas");
-      canvas.width = wmPageW; canvas.height = wmPageH;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(wmBaseImg, 0, 0);
-
-      const text = document.getElementById("wm-text").value;
-      const pos = document.getElementById("wm-pos").value;
-      const size = parseFloat(document.getElementById("wm-size").value) * 0.9;
-      const opacity = parseFloat(document.getElementById("wm-opacity").value);
-      const color = document.getElementById("wm-color").value;
-
-      ctx.save();
-      ctx.globalAlpha = opacity;
-      ctx.fillStyle = color;
-      ctx.font = `700 ${size}px Helvetica, Arial, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      if (pos === "diagonal") {
-        ctx.translate(wmPageW / 2, wmPageH / 2);
-        ctx.rotate(-Math.PI / 4);
-        ctx.fillText(text, 0, 0);
-      } else if (pos === "center") {
-        ctx.fillText(text, wmPageW / 2, wmPageH / 2);
-      } else if (pos === "top") {
-        ctx.fillText(text, wmPageW / 2, 40);
-      } else {
-        ctx.fillText(text, wmPageW / 2, wmPageH - 40);
-      }
+      const c = document.getElementById("wm-canvas"); c.width = wmPageW; c.height = wmPageH;
+      const ctx = c.getContext("2d"); ctx.drawImage(wmBaseImg, 0, 0);
+      const text = document.getElementById("wm-text").value, pos = document.getElementById("wm-pos").value, size = parseFloat(document.getElementById("wm-size").value) * 0.9;
+      ctx.save(); ctx.globalAlpha = parseFloat(document.getElementById("wm-opacity").value); ctx.fillStyle = document.getElementById("wm-color").value;
+      ctx.font = `700 ${size}px Helvetica, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (pos === "diagonal") { ctx.translate(wmPageW / 2, wmPageH / 2); ctx.rotate(-Math.PI / 4); ctx.fillText(text, 0, 0); }
+      else if (pos === "center") ctx.fillText(text, wmPageW / 2, wmPageH / 2);
+      else if (pos === "top") ctx.fillText(text, wmPageW / 2, 40);
+      else ctx.fillText(text, wmPageW / 2, wmPageH - 40);
       ctx.restore();
     }
-
     async function runWatermark() {
-      const st = document.getElementById("wm-status");
-      st.className = "status-msg";
+      const st = document.getElementById("wm-status"); st.className = "status-msg";
       try {
-        const pdf = await PDFLib.PDFDocument.load(wmBytes.slice(0));
-        const font = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
-        const text = document.getElementById("wm-text").value;
-        const pos = document.getElementById("wm-pos").value;
-        const size = parseFloat(document.getElementById("wm-size").value);
-        const opacity = parseFloat(document.getElementById("wm-opacity").value);
-        const color = hexToRgbNorm(document.getElementById("wm-color").value);
-
+        const pdf = await PDFLib.PDFDocument.load(wmBytes.slice(0)), font = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        const text = document.getElementById("wm-text").value, pos = document.getElementById("wm-pos").value, size = parseFloat(document.getElementById("wm-size").value), opacity = parseFloat(document.getElementById("wm-opacity").value), color = hexToRgbNorm(document.getElementById("wm-color").value);
         pdf.getPages().forEach(p => {
-          const { width, height } = p.getSize();
-          const tw = font.widthOfTextAtSize(text, size);
-          if (pos === "diagonal") {
-            p.drawText(text, { x: width / 2 - tw * 0.35, y: height / 2 - tw * 0.35, size, font, color, opacity, rotate: PDFLib.degrees(45) });
-          } else if (pos === "center") {
-            p.drawText(text, { x: (width - tw) / 2, y: height / 2, size, font, color, opacity });
-          } else if (pos === "top") {
-            p.drawText(text, { x: (width - tw) / 2, y: height - 45, size, font, color, opacity });
-          } else {
-            p.drawText(text, { x: (width - tw) / 2, y: 30, size, font, color, opacity });
-          }
+          const { width, height } = p.getSize(), tw = font.widthOfTextAtSize(text, size);
+          if (pos === "diagonal") p.drawText(text, { x: width / 2 - tw * 0.35, y: height / 2 - tw * 0.35, size, font, color, opacity, rotate: PDFLib.degrees(45) });
+          else if (pos === "center") p.drawText(text, { x: (width - tw) / 2, y: height / 2, size, font, color, opacity });
+          else if (pos === "top") p.drawText(text, { x: (width - tw) / 2, y: height - 45, size, font, color, opacity });
+          else p.drawText(text, { x: (width - tw) / 2, y: 30, size, font, color, opacity });
         });
-        downloadBytes(await pdf.save(), "watermarked-document.pdf");
-        st.textContent = "Success! Watermarked PDF downloaded.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error applying watermark.";
-      }
+        downloadBytes(await pdf.save(), "watermarked-document.pdf"); st.textContent = "Success! Watermarked PDF downloaded.";
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error applying watermark."; }
     }
 
-    /* ==================== 8. PAGE NUMBERS (LIVE PREVIEW) ==================== */
     let pnBytes = null, pnBaseImg = null, pnTotal = 1;
-
     async function loadPageNumPdf() {
-      const f = document.getElementById("pn-input").files[0];
-      if (!f) return;
+      const f = document.getElementById("pn-input").files[0]; if (!f) return;
       pnBytes = await f.arrayBuffer();
-      const doc = await pdfjsLib.getDocument({ data: pnBytes.slice(0) }).promise;
-      pnTotal = doc.numPages;
-      const page = await doc.getPage(1);
-      const vp = page.getViewport({ scale: 0.9 });
-      const off = document.createElement("canvas");
+      const doc = await pdfjsLib.getDocument({ data: pnBytes.slice(0) }).promise; pnTotal = doc.numPages;
+      const page = await doc.getPage(1), vp = page.getViewport({ scale: 0.9 }), off = document.createElement("canvas");
       off.width = vp.width; off.height = vp.height;
       await page.render({ canvasContext: off.getContext("2d"), viewport: vp }).promise;
-      pnBaseImg = off;
-      document.getElementById("pn-stage").classList.add("visible");
-      document.getElementById("pn-btn").disabled = false;
-      renderPageNumPreview();
+      pnBaseImg = off; document.getElementById("pn-stage").classList.add("visible"); document.getElementById("pn-btn").disabled = false; renderPageNumPreview();
     }
-
-    function formatPageLabel(idx, total, fmt) {
-      if (fmt === "page") return `Page ${idx}`;
-      if (fmt === "of") return `${idx} / ${total}`;
-      return `${idx}`;
-    }
-
+    function formatPageLabel(idx, total, fmt) { return fmt === "page" ? `Page ${idx}` : (fmt === "of" ? `${idx} / ${total}` : `${idx}`); }
     function renderPageNumPreview() {
       if (!pnBaseImg) return;
-      const canvas = document.getElementById("pn-canvas");
-      canvas.width = pnBaseImg.width; canvas.height = pnBaseImg.height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(pnBaseImg, 0, 0);
-
-      const pos = document.getElementById("pn-pos").value;
-      const fmt = document.getElementById("pn-fmt").value;
-      const size = parseFloat(document.getElementById("pn-size").value) * 0.9;
-      const label = formatPageLabel(1, pnTotal, fmt);
-
-      ctx.fillStyle = "#1E293B";
-      ctx.font = `600 ${size}px Helvetica, Arial, sans-serif`;
-      let x = canvas.width / 2, y = canvas.height - 22;
-      ctx.textAlign = "center";
-      if (pos === "br") { x = canvas.width - 28; ctx.textAlign = "right"; }
-      else if (pos === "bl") { x = 28; ctx.textAlign = "left"; }
-      else if (pos === "tr") { x = canvas.width - 28; y = 28; ctx.textAlign = "right"; }
+      const c = document.getElementById("pn-canvas"); c.width = pnBaseImg.width; c.height = pnBaseImg.height;
+      const ctx = c.getContext("2d"); ctx.drawImage(pnBaseImg, 0, 0);
+      const pos = document.getElementById("pn-pos").value, label = formatPageLabel(1, pnTotal, document.getElementById("pn-fmt").value), size = parseFloat(document.getElementById("pn-size").value) * 0.9;
+      ctx.fillStyle = "#1E293B"; ctx.font = `600 ${size}px Helvetica, Arial, sans-serif`;
+      let x = c.width / 2, y = c.height - 22; ctx.textAlign = "center";
+      if (pos === "br") { x = c.width - 28; ctx.textAlign = "right"; } else if (pos === "bl") { x = 28; ctx.textAlign = "left"; } else if (pos === "tr") { x = c.width - 28; y = 28; ctx.textAlign = "right"; }
       ctx.fillText(label, x, y);
     }
-
     async function runPageNumbers() {
-      const st = document.getElementById("pn-status");
-      st.className = "status-msg";
+      const st = document.getElementById("pn-status"); st.className = "status-msg";
       try {
-        const pdf = await PDFLib.PDFDocument.load(pnBytes.slice(0));
-        const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
-        const pos = document.getElementById("pn-pos").value;
-        const fmt = document.getElementById("pn-fmt").value;
-        const size = parseFloat(document.getElementById("pn-size").value);
-        const pages = pdf.getPages();
-
+        const pdf = await PDFLib.PDFDocument.load(pnBytes.slice(0)), font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica), pos = document.getElementById("pn-pos").value, fmt = document.getElementById("pn-fmt").value, size = parseFloat(document.getElementById("pn-size").value), pages = pdf.getPages();
         pages.forEach((p, idx) => {
-          const { width, height } = p.getSize();
-          const label = formatPageLabel(idx + 1, pages.length, fmt);
-          const tw = font.widthOfTextAtSize(label, size);
+          const { width, height } = p.getSize(), label = formatPageLabel(idx + 1, pages.length, fmt), tw = font.widthOfTextAtSize(label, size);
           let x = (width - tw) / 2, y = 24;
-          if (pos === "br") x = width - tw - 30;
-          else if (pos === "bl") x = 30;
-          else if (pos === "tr") { x = width - tw - 30; y = height - 30; }
+          if (pos === "br") x = width - tw - 30; else if (pos === "bl") x = 30; else if (pos === "tr") { x = width - tw - 30; y = height - 30; }
           p.drawText(label, { x, y, size, font, color: PDFLib.rgb(0.12, 0.16, 0.23) });
         });
-        downloadBytes(await pdf.save(), "numbered-document.pdf");
-        st.textContent = "Success! Page numbers added.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error adding page numbers.";
-      }
+        downloadBytes(await pdf.save(), "numbered-document.pdf"); st.textContent = "Success! Page numbers added.";
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error adding page numbers."; }
     }
 
-    /* ==================== 9. SIGN PDF ==================== */
-    const sigPad = document.getElementById("sig-pad");
-    const sigCtx = sigPad.getContext("2d");
-    let drawing = false, hasSig = false;
-    let signBytes = null, signDoc = null;
-    let sigPosNorm = { x: 0.72, y: 0.85 };
-
-    function getPadCoords(e) {
-      const r = sigPad.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (clientX - r.left) * (sigPad.width / r.width), y: (clientY - r.top) * (sigPad.height / r.height) };
-    }
-
-    sigPad.addEventListener("pointerdown", e => {
-      drawing = true; hasSig = true;
-      const p = getPadCoords(e);
-      sigCtx.beginPath();
-      sigCtx.moveTo(p.x, p.y);
-      sigCtx.strokeStyle = document.getElementById("sig-color").value;
-      sigCtx.lineWidth = 2.8;
-      sigCtx.lineCap = "round";
-    });
-    sigPad.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      const p = getPadCoords(e);
-      sigCtx.lineTo(p.x, p.y);
-      sigCtx.stroke();
-    });
+    const sigPad = document.getElementById("sig-pad"), sigCtx = sigPad.getContext("2d");
+    let drawing = false, hasSig = false, signBytes = null, signDoc = null, sigPosNorm = { x: 0.72, y: 0.85 };
+    function getPadCoords(e) { const r = sigPad.getBoundingClientRect(); return { x: (e.clientX - r.left) * (sigPad.width / r.width), y: (e.clientY - r.top) * (sigPad.height / r.height) }; }
+    sigPad.addEventListener("pointerdown", e => { drawing = true; hasSig = true; const p = getPadCoords(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); sigCtx.strokeStyle = document.getElementById("sig-color").value; sigCtx.lineWidth = 2.8; sigCtx.lineCap = "round"; });
+    sigPad.addEventListener("pointermove", e => { if (!drawing) return; const p = getPadCoords(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); });
     window.addEventListener("pointerup", () => { if (drawing) { drawing = false; renderSignPreview(); } });
-
-    function clearSigPad() {
-      sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
-      hasSig = false;
-      renderSignPreview();
-    }
-
+    function clearSigPad() { sigCtx.clearRect(0, 0, sigPad.width, sigPad.height); hasSig = false; renderSignPreview(); }
     async function loadSignPdf() {
-      const f = document.getElementById("sign-input").files[0];
-      if (!f) return;
-      signBytes = await f.arrayBuffer();
-      signDoc = await pdfjsLib.getDocument({ data: signBytes.slice(0) }).promise;
-      const sel = document.getElementById("sign-page-sel");
-      sel.innerHTML = Array.from({ length: signDoc.numPages }, (_, i) => `<option value="${i + 1}">Page ${i + 1}</option>`).join("");
-      document.getElementById("sign-stage").classList.add("visible");
-      document.getElementById("sign-btn").disabled = false;
-      renderSignPreview();
+      const f = document.getElementById("sign-input").files[0]; if (!f) return;
+      signBytes = await f.arrayBuffer(); signDoc = await pdfjsLib.getDocument({ data: signBytes.slice(0) }).promise;
+      document.getElementById("sign-page-sel").innerHTML = Array.from({ length: signDoc.numPages }, (_, i) => `<option value="${i + 1}">Page ${i + 1}</option>`).join("");
+      document.getElementById("sign-stage").classList.add("visible"); document.getElementById("sign-btn").disabled = false; renderSignPreview();
     }
-
-    document.getElementById("sign-canvas").addEventListener("click", e => {
-      const c = e.target;
-      const r = c.getBoundingClientRect();
-      sigPosNorm.x = (e.clientX - r.left) / r.width;
-      sigPosNorm.y = (e.clientY - r.top) / r.height;
-      renderSignPreview();
-    });
-
+    document.getElementById("sign-canvas").addEventListener("click", e => { const r = e.target.getBoundingClientRect(); sigPosNorm.x = (e.clientX - r.left) / r.width; sigPosNorm.y = (e.clientY - r.top) / r.height; renderSignPreview(); });
     async function renderSignPreview() {
       if (!signDoc) return;
-      const pageNum = parseInt(document.getElementById("sign-page-sel").value, 10) || 1;
-      const page = await signDoc.getPage(pageNum);
-      const vp = page.getViewport({ scale: 0.85 });
-      const c = document.getElementById("sign-canvas");
-      c.width = vp.width; c.height = vp.height;
-      const ctx = c.getContext("2d");
+      const page = await signDoc.getPage(parseInt(document.getElementById("sign-page-sel").value, 10) || 1), vp = page.getViewport({ scale: 0.85 }), c = document.getElementById("sign-canvas");
+      c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
-
       if (hasSig) {
-        const pct = parseFloat(document.getElementById("sign-scale").value) / 100;
-        const sw = c.width * pct;
-        const sh = sw * (sigPad.height / sigPad.width);
-        const sx = sigPosNorm.x * c.width - sw / 2;
-        const sy = sigPosNorm.y * c.height - sh / 2;
-        ctx.drawImage(sigPad, sx, sy, sw, sh);
-        ctx.strokeStyle = "#142942";
-        ctx.setLineDash([4, 4]);
-        ctx.strokeRect(sx, sy, sw, sh);
+        const sw = c.width * (parseFloat(document.getElementById("sign-scale").value) / 100), sh = sw * (sigPad.height / sigPad.width);
+        ctx.drawImage(sigPad, sigPosNorm.x * c.width - sw / 2, sigPosNorm.y * c.height - sh / 2, sw, sh);
+        ctx.strokeStyle = "#142942"; ctx.setLineDash([4, 4]); ctx.strokeRect(sigPosNorm.x * c.width - sw / 2, sigPosNorm.y * c.height - sh / 2, sw, sh);
       }
     }
-
     async function runSignPdf() {
-      const st = document.getElementById("sign-status");
-      st.className = "status-msg";
-      if (!hasSig) { st.className = "status-msg err"; st.textContent = "Please draw your signature first."; return; }
+      const st = document.getElementById("sign-status"); st.className = "status-msg";
+      if (!hasSig) { st.className = "status-msg err"; st.textContent = "Draw your signature first."; return; }
       try {
-        const pdf = await PDFLib.PDFDocument.load(signBytes.slice(0));
-        const pngBytes = await (await fetch(sigPad.toDataURL("image/png"))).arrayBuffer();
-        const sigImg = await pdf.embedPng(pngBytes);
-        const pageIdx = (parseInt(document.getElementById("sign-page-sel").value, 10) || 1) - 1;
-        const page = pdf.getPages()[pageIdx];
-        const { width, height } = page.getSize();
-        const pct = parseFloat(document.getElementById("sign-scale").value) / 100;
-        const sw = width * pct;
-        const sh = sw * (sigPad.height / sigPad.width);
-        const x = sigPosNorm.x * width - sw / 2;
-        const y = height - (sigPosNorm.y * height) - sh / 2;
-        page.drawImage(sigImg, { x, y, width: sw, height: sh });
-        downloadBytes(await pdf.save(), "signed-document.pdf");
-        st.textContent = "Success! Signed PDF downloaded.";
-      } catch (e) {
-        st.className = "status-msg err";
-        st.textContent = "Error signing PDF.";
-      }
+        const pdf = await PDFLib.PDFDocument.load(signBytes.slice(0)), sigImg = await pdf.embedPng(await (await fetch(sigPad.toDataURL("image/png"))).arrayBuffer());
+        const page = pdf.getPages()[(parseInt(document.getElementById("sign-page-sel").value, 10) || 1) - 1], { width, height } = page.getSize();
+        const sw = width * (parseFloat(document.getElementById("sign-scale").value) / 100), sh = sw * (sigPad.height / sigPad.width);
+        page.drawImage(sigImg, { x: sigPosNorm.x * width - sw / 2, y: height - (sigPosNorm.y * height) - sh / 2, width: sw, height: sh });
+        downloadBytes(await pdf.save(), "signed-document.pdf"); st.textContent = "Success! Signed PDF downloaded.";
+      } catch (e) { st.className = "status-msg err"; st.textContent = "Error signing PDF."; }
     }
 
     /* ==================== ALL-IN-ONE IMAGE EDITOR ==================== */
-    let ieImg = null;
-    let ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: 0, outH: 0 };
+    let ieImg = null, ieCustomBgImg = null;
+    let ieState = {
+      rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0,
+      outW: 0, outH: 0, frame: "none",
+      rmBg: false, sampledRgb: null, idBgColor: "#FFFFFF", idPresetName: null
+    };
 
     function openIeTab(name, btn) {
       document.querySelectorAll(".ie-subtab").forEach(b => b.classList.remove("active"));
@@ -1846,187 +1650,330 @@
 
     function ieResetAll() {
       if (!ieImg) return;
-      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height };
+      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height, frame: "none", rmBg: false, sampledRgb: null, idBgColor: "#FFFFFF", idPresetName: null };
       ["cl", "cr", "ct", "cb"].forEach(k => { document.getElementById("ie-" + k).value = 0; document.getElementById("val-" + k).textContent = "0%"; });
       document.getElementById("ie-w").value = ieImg.width;
       document.getElementById("ie-h").value = ieImg.height;
       document.getElementById("ie-wm-text").value = "";
-      ieResetFilters(false);
+      document.getElementById("ie-fg-scale").value = 100;
+      document.getElementById("ie-fg-rad").value = 0;
+      document.getElementById("ie-fg-shadow").checked = false;
+      document.getElementById("ie-rmbg-on").checked = false;
+      document.getElementById("ie-rmbg-controls").style.display = "none";
+      document.getElementById("ie-pick-hint").style.display = "none";
+      document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("fr-none").classList.add("active");
+      ieFilterPreset("normal", false);
       ieRender();
     }
 
-    function ieResetFilters(doRender = true) {
-      document.getElementById("ie-br").value = 100;
-      document.getElementById("ie-co").value = 100;
-      document.getElementById("ie-sa").value = 100;
-      document.getElementById("ie-gr").value = 0;
-      document.getElementById("ie-se").value = 0;
-      document.getElementById("ie-bl").value = 0;
-      if (doRender) ieRender();
+    function ieShowOriginal(show) {
+      if (!ieImg) return;
+      if (!show) { ieRender(); return; }
+      const c = document.getElementById("ie-canvas");
+      c.width = ieImg.width; c.height = ieImg.height;
+      c.getContext("2d").drawImage(ieImg, 0, 0);
     }
 
+    /* Frame & Background Controls */
+    function ieSetFrame(ratio, btn) {
+      ieState.frame = ratio;
+      ieState.idPresetName = null;
+      document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ieSyncDimsForFrame();
+      ieRender();
+    }
+
+    function ieSyncDimsForFrame() {
+      const base = ieGetCroppedBaseSize();
+      if (ieState.frame === "none") {
+        ieState.outW = base.w; ieState.outH = base.h;
+      } else {
+        const [rw, rh] = ieState.frame.split(":").map(Number);
+        const side = Math.max(base.w, base.h, 1080);
+        if (rw >= rh) { ieState.outW = Math.min(side, 1600); ieState.outH = Math.round(ieState.outW * (rh / rw)); }
+        else { ieState.outH = Math.min(side, 1600); ieState.outW = Math.round(ieState.outH * (rw / rh)); }
+      }
+      document.getElementById("ie-w").value = ieState.outW;
+      document.getElementById("ie-h").value = ieState.outH;
+    }
+
+    function ieUpdateBgControls() {
+      const m = document.getElementById("ie-bg-mode").value;
+      document.getElementById("ie-bg-blur-ctrl").style.display = m === "blur" ? "flex" : "none";
+      document.getElementById("ie-bg-color-ctrl").style.display = m === "color" ? "block" : "none";
+      document.getElementById("ie-bg-grad-ctrl").style.display = m === "gradient" ? "flex" : "none";
+      document.getElementById("ie-bg-img-ctrl").style.display = m === "image" ? "block" : "none";
+      ieRender();
+    }
+
+    function ieSetBgColor(hex) { document.getElementById("ie-bg-col").value = hex; ieRender(); }
+
+    function ieLoadCustomBg() {
+      const f = document.getElementById("ie-bg-file").files[0];
+      if (!f) return;
+      const img = new Image();
+      img.onload = () => { ieCustomBgImg = img; ieRender(); };
+      img.src = URL.createObjectURL(f);
+    }
+
+    /* Passport, Stamp & Background Remover */
+    function ieApplyIdPreset(w, h, label) {
+      if (!ieImg) return;
+      ieState.frame = "none";
+      ieState.idPresetName = label;
+      // Auto center-crop to match target aspect ratio cleanly
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
+      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      const target = w / h, curr = rw / rh;
+      let cl = 0, cr = 0, ct = 0, cb = 0;
+      if (curr > target) { cl = cr = Math.min(45, Math.round(((1 - target / curr) / 2) * 100)); }
+      else { ct = cb = Math.min(45, Math.round(((1 - curr / target) / 2) * 100)); }
+      ["cl", "cr", "ct", "cb"].forEach((k, i) => {
+        const v = [cl, cr, ct, cb][i];
+        ieState[k] = v; document.getElementById("ie-" + k).value = v; document.getElementById("val-" + k).textContent = v + "%";
+      });
+      ieState.outW = w; ieState.outH = h;
+      document.getElementById("ie-w").value = w;
+      document.getElementById("ie-h").value = h;
+      document.getElementById("ie-status").textContent = `Applied preset: ${label} (${w}×${h} px @ 300 DPI).`;
+      ieRender();
+    }
+
+    function ieToggleRmBg() {
+      ieState.rmBg = document.getElementById("ie-rmbg-on").checked;
+      document.getElementById("ie-rmbg-controls").style.display = ieState.rmBg ? "flex" : "none";
+      document.getElementById("ie-pick-hint").style.display = ieState.rmBg ? "inline-block" : "none";
+      document.getElementById("ie-canvas").style.cursor = ieState.rmBg ? "crosshair" : "default";
+      ieRender();
+    }
+
+    function ieSetIdBg(col) {
+      ieState.idBgColor = col;
+      if (col === "transparent") document.getElementById("ie-fmt").value = "image/png";
+      ieRender();
+    }
+
+    document.getElementById("ie-canvas").addEventListener("click", e => {
+      if (!ieState.rmBg || !ieImg) return;
+      // Sample pixel from original transformed foreground
+      const c = e.target, r = c.getBoundingClientRect();
+      const x = Math.floor((e.clientX - r.left) * (c.width / r.width));
+      const y = Math.floor((e.clientY - r.top) * (c.height / r.height));
+      const raw = buildCroppedForeground(false);
+      const sx = Math.min(raw.width - 1, Math.max(0, Math.floor((x / c.width) * raw.width)));
+      const sy = Math.min(raw.height - 1, Math.max(0, Math.floor((y / c.height) * raw.height)));
+      const px = raw.getContext("2d").getImageData(sx, sy, 1, 1).data;
+      ieState.sampledRgb = [px[0], px[1], px[2]];
+      ieRender();
+    });
+
+    function ieDownloadPrintSheet() {
+      if (!ieImg) return;
+      const src = document.getElementById("ie-canvas");
+      const sheet = document.createElement("canvas");
+      sheet.width = 1800; sheet.height = 1200; // 6x4 inch @ 300 DPI
+      const ctx = sheet.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, sheet.width, sheet.height);
+
+      const cols = 4, rows = 2, gap = 28;
+      const maxW = (sheet.width - gap * (cols + 1)) / cols;
+      const maxH = (sheet.height - gap * (rows + 1)) / rows;
+      const ratio = Math.min(maxW / src.width, maxH / src.height);
+      const pw = Math.round(src.width * ratio), ph = Math.round(src.height * ratio);
+      const startX = Math.round((sheet.width - (cols * pw + (cols - 1) * gap)) / 2);
+      const startY = Math.round((sheet.height - (rows * ph + (rows - 1) * gap)) / 2);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = startX + c * (pw + gap), y = startY + r * (ph + gap);
+          ctx.drawImage(src, x, y, pw, ph);
+          ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2; ctx.strokeRect(x, y, pw, ph);
+        }
+      }
+      sheet.toBlob(b => {
+        downloadBlob(b, "passport-4x6-print-sheet.jpg");
+        document.getElementById("ie-status").textContent = "Downloaded 4×6 inch print sheet (8 copies @ 300 DPI).";
+      }, "image/jpeg", 0.95);
+    }
+
+    /* Transform, Filters & Export */
     function ieRotate(deg) {
       ieState.rot = (ieState.rot + deg + 360) % 360;
       const tmp = ieState.outW; ieState.outW = ieState.outH; ieState.outH = tmp;
-      document.getElementById("ie-w").value = ieState.outW;
-      document.getElementById("ie-h").value = ieState.outH;
+      document.getElementById("ie-w").value = ieState.outW; document.getElementById("ie-h").value = ieState.outH;
       ieRender();
     }
-
-    function ieFlip(axis) {
-      if (axis === "h") ieState.flipH *= -1;
-      else ieState.flipV *= -1;
-      ieRender();
-    }
-
+    function ieFlip(axis) { if (axis === "h") ieState.flipH *= -1; else ieState.flipV *= -1; ieRender(); }
     function ieUpdateCrop() {
-      ["cl", "cr", "ct", "cb"].forEach(k => {
-        ieState[k] = parseInt(document.getElementById("ie-" + k).value, 10);
-        document.getElementById("val-" + k).textContent = ieState[k] + "%";
-      });
-      ieSyncNaturalDims();
+      ["cl", "cr", "ct", "cb"].forEach(k => { ieState[k] = parseInt(document.getElementById("ie-" + k).value, 10); document.getElementById("val-" + k).textContent = ieState[k] + "%"; });
+      if (ieState.frame === "none") { const b = ieGetCroppedBaseSize(); ieState.outW = b.w; ieState.outH = b.h; document.getElementById("ie-w").value = b.w; document.getElementById("ie-h").value = b.h; }
       ieRender();
     }
-
-    function ieSetCropPreset(ratio) {
-      if (!ieImg) return;
-      const w = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
-      const h = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
-      let cl = 0, cr = 0, ct = 0, cb = 0;
-      if (ratio !== "full") {
-        const [rw, rh] = ratio.split(":").map(Number);
-        const target = rw / rh;
-        const curr = w / h;
-        if (curr > target) {
-          const trim = Math.round(((1 - target / curr) / 2) * 100);
-          cl = cr = Math.min(45, trim);
-        } else {
-          const trim = Math.round(((1 - curr / target) / 2) * 100);
-          ct = cb = Math.min(45, trim);
-        }
-      }
-      ["cl", "cr", "ct", "cb"].forEach((k, i) => {
-        const v = [cl, cr, ct, cb][i];
-        document.getElementById("ie-" + k).value = v;
-        document.getElementById("val-" + k).textContent = v + "%";
-        ieState[k] = v;
-      });
-      ieSyncNaturalDims();
-      ieRender();
-    }
-
     function ieGetCroppedBaseSize() {
-      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
-      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
-      return {
-        w: Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100))),
-        h: Math.max(16, Math.round(rh * (1 - (ieState.ct + ieState.cb) / 100)))
-      };
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height, rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      return { w: Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100))), h: Math.max(16, Math.round(rh * (1 - (ieState.ct + ieState.cb) / 100))) };
     }
-
-    function ieSyncNaturalDims() {
-      const base = ieGetCroppedBaseSize();
-      ieState.outW = base.w;
-      ieState.outH = base.h;
-      document.getElementById("ie-w").value = base.w;
-      document.getElementById("ie-h").value = base.h;
-    }
-
     function ieOnDimChange(changed) {
-      const base = ieGetCroppedBaseSize();
-      const lock = document.getElementById("ie-lock").checked;
-      let w = parseInt(document.getElementById("ie-w").value, 10) || base.w;
-      let h = parseInt(document.getElementById("ie-h").value, 10) || base.h;
+      const base = ieGetCroppedBaseSize(), lock = document.getElementById("ie-lock").checked;
+      let w = parseInt(document.getElementById("ie-w").value, 10) || base.w, h = parseInt(document.getElementById("ie-h").value, 10) || base.h;
       if (lock) {
         if (changed === "w") { h = Math.max(16, Math.round(w * (base.h / base.w))); document.getElementById("ie-h").value = h; }
         else { w = Math.max(16, Math.round(h * (base.w / base.h))); document.getElementById("ie-w").value = w; }
       }
-      ieState.outW = w; ieState.outH = h;
-      ieRender();
+      ieState.outW = w; ieState.outH = h; ieRender();
+    }
+    function ieFilterPreset(name, doRender = true) {
+      const p = {
+        normal: [100, 100, 100, 0, 0, 0],
+        vivid: [105, 118, 145, 0, 0, 0],
+        bw: [105, 130, 0, 100, 0, 0],
+        warm: [106, 105, 115, 0, 28, 0],
+        doc: [118, 165, 0, 100, 0, 0]
+      }[name];
+      ["br", "co", "sa", "gr", "se", "bl"].forEach((k, i) => document.getElementById("ie-" + k).value = p[i]);
+      if (doRender) ieRender();
     }
 
-    function ieScalePct(pct) {
-      const base = ieGetCroppedBaseSize();
-      ieState.outW = Math.max(16, Math.round(base.w * pct));
-      ieState.outH = Math.max(16, Math.round(base.h * pct));
-      document.getElementById("ie-w").value = ieState.outW;
-      document.getElementById("ie-h").value = ieState.outH;
-      ieRender();
+    function buildCroppedForeground(applyBgRemoval = true) {
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
+      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      const mid = document.createElement("canvas"); mid.width = rw; mid.height = rh;
+      const mctx = mid.getContext("2d");
+      mctx.translate(rw / 2, rh / 2); mctx.rotate(ieState.rot * Math.PI / 180); mctx.scale(ieState.flipH, ieState.flipV);
+      mctx.drawImage(ieImg, -ieImg.width / 2, -ieImg.height / 2);
+
+      const sx = rw * (ieState.cl / 100), sy = rh * (ieState.ct / 100);
+      const sw = Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100)));
+      const sh = Math.max(16, Math.round(rh * (1 - (ieState.ct + ieState.cb) / 100)));
+
+      const fg = document.createElement("canvas"); fg.width = sw; fg.height = sh;
+      const fctx = fg.getContext("2d");
+      const br = document.getElementById("ie-br").value, co = document.getElementById("ie-co").value, sa = document.getElementById("ie-sa").value;
+      const gr = document.getElementById("ie-gr").value, se = document.getElementById("ie-se").value, bl = document.getElementById("ie-bl").value;
+      fctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) grayscale(${gr}%) sepia(${se}%) blur(${bl}px)`;
+      fctx.drawImage(mid, sx, sy, sw, sh, 0, 0, sw, sh);
+      fctx.filter = "none";
+
+      if (applyBgRemoval && ieState.rmBg) {
+        const imgData = fctx.getImageData(0, 0, sw, sh);
+        const d = imgData.data;
+        const tol = parseInt(document.getElementById("ie-rmbg-tol").value, 10);
+        const soft = parseInt(document.getElementById("ie-rmbg-soft").value, 10);
+        document.getElementById("val-tol").textContent = tol;
+        document.getElementById("val-soft").textContent = soft;
+
+        let ref = ieState.sampledRgb;
+        if (!ref) {
+          // Average top-left and top-right corners
+          const i1 = 0, i2 = (sw - 1) * 4;
+          ref = [Math.round((d[i1] + d[i2]) / 2), Math.round((d[i1+1] + d[i2+1]) / 2), Math.round((d[i1+2] + d[i2+2]) / 2)];
+        }
+        const maxDist = tol * 2.2, softBand = Math.max(1, soft * 2.2);
+        for (let i = 0; i < d.length; i += 4) {
+          const dist = Math.hypot(d[i] - ref[0], d[i+1] - ref[1], d[i+2] - ref[2]);
+          if (dist < maxDist) d[i+3] = 0;
+          else if (dist < maxDist + softBand) d[i+3] = Math.round(255 * ((dist - maxDist) / softBand));
+        }
+        fctx.putImageData(imgData, 0, 0);
+      }
+      return fg;
     }
 
-    function ieSetFixedWidth(targetW) {
-      document.getElementById("ie-w").value = targetW;
-      ieOnDimChange("w");
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
     }
 
     function ieRender() {
       if (!ieImg) return;
-      // 1. Rotate & Flip onto intermediate canvas
-      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height;
-      const rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
-      const mid = document.createElement("canvas");
-      mid.width = rw; mid.height = rh;
-      const mctx = mid.getContext("2d");
-      mctx.translate(rw / 2, rh / 2);
-      mctx.rotate(ieState.rot * Math.PI / 180);
-      mctx.scale(ieState.flipH, ieState.flipV);
-      mctx.drawImage(ieImg, -ieImg.width / 2, -ieImg.height / 2);
+      ["br", "co", "sa", "gr", "se"].forEach(k => document.getElementById("val-" + k).textContent = document.getElementById("ie-" + k).value + "%");
+      document.getElementById("val-bl").textContent = document.getElementById("ie-bl").value + "px";
+      document.getElementById("val-bgblur").textContent = document.getElementById("ie-bg-blur").value + "px";
+      document.getElementById("val-pad").textContent = document.getElementById("ie-fg-scale").value + "%";
+      document.getElementById("val-rad").textContent = document.getElementById("ie-fg-rad").value + "px";
 
-      // 2. Crop & Resize onto final canvas with filters
-      const sx = rw * (ieState.cl / 100);
-      const sy = rh * (ieState.ct / 100);
-      const sw = rw * (1 - (ieState.cl + ieState.cr) / 100);
-      const sh = rh * (1 - (ieState.ct + ieState.cb) / 100);
-
+      const fg = buildCroppedForeground(true);
       const canvas = document.getElementById("ie-canvas");
       canvas.width = ieState.outW;
       canvas.height = ieState.outH;
       const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const br = document.getElementById("ie-br").value;
-      const co = document.getElementById("ie-co").value;
-      const sa = document.getElementById("ie-sa").value;
-      const gr = document.getElementById("ie-gr").value;
-      const se = document.getElementById("ie-se").value;
-      const bl = document.getElementById("ie-bl").value;
-      document.getElementById("val-br").textContent = br + "%";
-      document.getElementById("val-co").textContent = co + "%";
-      document.getElementById("val-sa").textContent = sa + "%";
-      document.getElementById("val-gr").textContent = gr + "%";
-      document.getElementById("val-se").textContent = se + "%";
-      document.getElementById("val-bl").textContent = bl + "px";
+      // 1. Background Layer (when Frame mode is active OR Background Remover is active)
+      if (ieState.frame !== "none") {
+        const bgMode = document.getElementById("ie-bg-mode").value;
+        if (bgMode === "blur") {
+          const blurPx = document.getElementById("ie-bg-blur").value;
+          const coverScale = Math.max(canvas.width / fg.width, canvas.height / fg.height) * 1.1;
+          const bw = fg.width * coverScale, bh = fg.height * coverScale;
+          ctx.save();
+          ctx.filter = `blur(${blurPx}px) brightness(92%)`;
+          ctx.drawImage(fg, (canvas.width - bw) / 2, (canvas.height - bh) / 2, bw, bh);
+          ctx.restore();
+        } else if (bgMode === "color") {
+          ctx.fillStyle = document.getElementById("ie-bg-col").value;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        } else if (bgMode === "gradient") {
+          const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          g.addColorStop(0, document.getElementById("ie-grad-1").value);
+          g.addColorStop(1, document.getElementById("ie-grad-2").value);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        } else if (bgMode === "image" && ieCustomBgImg) {
+          const s = Math.max(canvas.width / ieCustomBgImg.width, canvas.height / ieCustomBgImg.height);
+          const bw = ieCustomBgImg.width * s, bh = ieCustomBgImg.height * s;
+          ctx.drawImage(ieCustomBgImg, (canvas.width - bw) / 2, (canvas.height - bh) / 2, bw, bh);
+        } else {
+          ctx.fillStyle = "#F1F5F9";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+      } else if (ieState.rmBg && ieState.idBgColor !== "transparent") {
+        ctx.fillStyle = ieState.idBgColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
 
-      ctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) grayscale(${gr}%) sepia(${se}%) blur(${bl}px)`;
-      ctx.drawImage(mid, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-      ctx.filter = "none";
+      // 2. Foreground Placement
+      const scalePct = parseInt(document.getElementById("ie-fg-scale").value, 10) / 100;
+      const rad = parseInt(document.getElementById("ie-fg-rad").value, 10);
+      const shadow = document.getElementById("ie-fg-shadow").checked;
 
-      // 3. Watermark text
+      let dw = canvas.width, dh = canvas.height, dx = 0, dy = 0;
+      if (ieState.frame !== "none" || scalePct < 1) {
+        const fit = Math.min((canvas.width * scalePct) / fg.width, (canvas.height * scalePct) / fg.height);
+        dw = fg.width * fit; dh = fg.height * fit;
+        dx = (canvas.width - dw) / 2; dy = (canvas.height - dh) / 2;
+      }
+
+      ctx.save();
+      if (shadow) { ctx.shadowColor = "rgba(15, 23, 42, 0.35)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10; }
+      if (rad > 0) {
+        drawRoundedRectPath(ctx, dx, dy, dw, dh, rad);
+        ctx.clip();
+      }
+      ctx.drawImage(fg, dx, dy, dw, dh);
+      ctx.restore();
+
+      // 3. Watermark Text
       const wm = document.getElementById("ie-wm-text").value;
       if (wm.trim()) {
-        const pos = document.getElementById("ie-wm-pos").value;
-        const size = parseFloat(document.getElementById("ie-wm-size").value) || 36;
-        const op = parseFloat(document.getElementById("ie-wm-op").value);
-        const col = document.getElementById("ie-wm-col").value;
+        const pos = document.getElementById("ie-wm-pos").value, size = parseFloat(document.getElementById("ie-wm-size").value) || 36;
         ctx.save();
-        ctx.globalAlpha = op;
-        ctx.fillStyle = col;
-        ctx.font = `700 ${size}px Inter, Arial, sans-serif`;
-        ctx.textBaseline = "middle";
-        if (pos === "diagonal") {
-          ctx.textAlign = "center";
-          ctx.translate(canvas.width / 2, canvas.height / 2);
-          ctx.rotate(-Math.PI / 4);
-          ctx.fillText(wm, 0, 0);
-        } else if (pos === "center") {
-          ctx.textAlign = "center";
-          ctx.fillText(wm, canvas.width / 2, canvas.height / 2);
-        } else if (pos === "bc") {
-          ctx.textAlign = "center";
-          ctx.fillText(wm, canvas.width / 2, canvas.height - size);
-        } else {
-          ctx.textAlign = "right";
-          ctx.fillText(wm, canvas.width - 24, canvas.height - size);
-        }
+        ctx.globalAlpha = parseFloat(document.getElementById("ie-wm-op").value);
+        ctx.fillStyle = document.getElementById("ie-wm-col").value;
+        ctx.font = `700 ${size}px Inter, Arial, sans-serif`; ctx.textBaseline = "middle";
+        if (pos === "diagonal") { ctx.textAlign = "center"; ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-Math.PI / 4); ctx.fillText(wm, 0, 0); }
+        else if (pos === "center") { ctx.textAlign = "center"; ctx.fillText(wm, canvas.width / 2, canvas.height / 2); }
+        else if (pos === "bc") { ctx.textAlign = "center"; ctx.fillText(wm, canvas.width / 2, canvas.height - size); }
+        else { ctx.textAlign = "right"; ctx.fillText(wm, canvas.width - 24, canvas.height - size); }
         ctx.restore();
       }
 
@@ -2038,11 +1985,31 @@
       const qual = parseInt(document.getElementById("ie-qual").value, 10);
       document.getElementById("val-qual").textContent = qual + "%";
       if (!ieImg) return;
-      const canvas = document.getElementById("ie-canvas");
-      const fmt = document.getElementById("ie-fmt").value;
-      canvas.toBlob(blob => {
+      document.getElementById("ie-canvas").toBlob(blob => {
         if (blob) document.getElementById("ie-size-stat").textContent = `Est. Output: ${(blob.size / 1024).toFixed(1)} KB`;
-      }, fmt, qual / 100);
+      }, document.getElementById("ie-fmt").value, qual / 100);
+    }
+
+    async function ieCompressToKB(targetKB) {
+      if (!ieImg) return;
+      const canvas = document.getElementById("ie-canvas");
+      const fmt = document.getElementById("ie-fmt").value === "image/png" ? "image/jpeg" : document.getElementById("ie-fmt").value;
+      document.getElementById("ie-fmt").value = fmt;
+      const getBlob = q => new Promise(res => canvas.toBlob(res, fmt, q));
+
+      let lo = 0.08, hi = 0.96, bestQ = 0.5, bestBlob = null;
+      for (let i = 0; i < 8; i++) {
+        const mid = (lo + hi) / 2;
+        const b = await getBlob(mid);
+        if (b.size / 1024 <= targetKB) { bestQ = mid; bestBlob = b; lo = mid; }
+        else { hi = mid; }
+      }
+      if (!bestBlob) bestBlob = await getBlob(0.1);
+      const pct = Math.round(bestQ * 100);
+      document.getElementById("ie-qual").value = pct;
+      document.getElementById("val-qual").textContent = pct + "%";
+      document.getElementById("ie-size-stat").textContent = `Est. Output: ${(bestBlob.size / 1024).toFixed(1)} KB`;
+      document.getElementById("ie-status").textContent = `Auto-tuned quality to ${pct}% (~${(bestBlob.size / 1024).toFixed(1)} KB). Click Download Image to save.`;
     }
 
     function ieDownload() {
