@@ -7,7 +7,7 @@ from pathlib import Path
 
 api_key = os.environ["GEMINI_API_KEY"]
 primary = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-models = [primary, "gemini-3.5-flash-lite"]
+models = ["gemini-3.5-flash-lite", primary]
 instruction = os.environ["INSTRUCTION"].strip()
 brief = Path("SITE_BRIEF.md").read_text(encoding="utf-8")
 
@@ -23,7 +23,7 @@ def ask_gemini(prompt: str) -> str:
                 url, data=payload, headers={"Content-Type": "application/json"}
             )
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=180) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 return data["candidates"][0]["content"]["parts"][0]["text"].strip()
             except urllib.error.HTTPError as err:
@@ -34,6 +34,11 @@ def ask_gemini(prompt: str) -> str:
                     continue
                 body = err.read().decode("utf-8", errors="ignore")
                 raise RuntimeError(f"{model_name} HTTP {err.code}: {body}") from err
+            except (TimeoutError, urllib.error.URLError) as err:
+                last_err = err
+                print(f"{model_name} network/timeout error ({err}); retrying in {wait}s...")
+                time.sleep(wait)
+                continue
 
     raise RuntimeError(f"All free models failed. Last error: {last_err}")
 
