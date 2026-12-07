@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CMA Ankit Shah | Finance Calculators, Private PDF Studio & Market Pulse</title>
-<meta name="description" content="Ad-free Indian financial calculators, 100% private browser PDF tools, Market Pulse research notes, Community Watchlist, and shared Credit Card Perks by CMA Ankit Shah." />
+<meta name="description" content="Ad-free Indian financial calculators, 100% private browser PDF & image tools, Market Pulse research notes, Community Watchlist, and shared Credit Card Perks by CMA Ankit Shah." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -151,10 +151,10 @@
     padding: 0 20px 48px;
   }
 
-  /* TIER 1: Quick Launchpad (PDF + Calculators + Watchlist) */
+  /* TIER 1: Quick Launchpad (PDF + Image Editor + Calculators) */
   .quick-banners {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
     margin-bottom: 14px;
   }
@@ -163,10 +163,11 @@
     background: #FFFFFF;
     border: 1.5px solid #CBD5E1;
     border-radius: 15px;
-    padding: 19px 20px;
+    padding: 18px;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch;
     gap: 14px;
     text-decoration: none;
     color: #1E293B;
@@ -180,25 +181,33 @@
     box-shadow: 0 16px 32px rgba(20, 41, 66, 0.12);
   }
 
+  .q-banner.q-image {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+    border-color: #DDD6FE;
+  }
+
+  .q-banner.q-image:hover { border-color: #6D28D9; }
+
   .q-left {
     display: flex;
-    align-items: center;
-    gap: 13px;
+    align-items: flex-start;
+    gap: 12px;
     min-width: 0;
   }
 
   .q-icon {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
+    font-size: 20px;
     flex-shrink: 0;
   }
 
   .q-icon.pdf { background: #FEF2F2; border: 1px solid #FECACA; }
+  .q-icon.img { background: #EDE9FE; border: 1px solid #C4B5FD; }
   .q-icon.calc { background: #EFF6FF; border: 1px solid #BFDBFE; }
 
   .q-tag {
@@ -211,9 +220,11 @@
     margin-bottom: 2px;
   }
 
+  .q-tag.new { color: #6D28D9; }
+
   .q-text h2 {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 800;
     color: #142942;
     line-height: 1.25;
@@ -222,7 +233,24 @@
   .q-text p {
     font-size: 12.5px;
     color: #64748B;
-    margin-top: 2px;
+    margin-top: 3px;
+  }
+
+  .q-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .q-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #5B21B6;
+    background: #FFFFFF;
+    border: 1px solid #DDD6FE;
+    padding: 2px 7px;
+    border-radius: 999px;
   }
 
   .q-pill {
@@ -232,11 +260,13 @@
     font-weight: 700;
     padding: 9px 14px;
     border-radius: 8px;
+    text-align: center;
     white-space: nowrap;
-    flex-shrink: 0;
   }
 
-  /* Watchlist Spotlight Banner (Directly below PDF & Calculators) */
+  .q-banner.q-image .q-pill { background: #5B21B6; }
+
+  /* Watchlist Spotlight Banner */
   .watchlist-banner {
     background: radial-gradient(circle at 90% 20%, #1F3E63 0%, #142942 65%);
     border: 1px solid rgba(142, 173, 213, 0.28);
@@ -484,8 +514,8 @@
     .hero h1 { font-size: 25px; }
     .hero p { font-size: 13.5px; }
     .container { padding: 0 12px 32px; }
-    .q-banner { flex-direction: column; align-items: flex-start; padding: 15px; }
-    .q-pill, .wl-btn { width: 100%; text-align: center; }
+    .q-banner { padding: 15px; }
+    .wl-btn { width: 100%; text-align: center; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .card { padding: 15px 13px; border-radius: 12px; }
     .icon-box { width: 32px; height: 32px; font-size: 15px; }
@@ -517,7 +547,7 @@
     <div class="hero-inner">
       <span class="badge">Corporate Finance • Ad-Free Utilities • Community Hub</span>
       <h1>Practical Finance Tools, Market Pulse &amp; Shared Card Perks.</h1>
-      <p>Built by CMA Ankit Shah—fast, private browser utilities for everyday finance, PDF workflows, and personal credit card benefits without ads or paywalls.</p>
+      <p>Built by CMA Ankit Shah—fast, private browser utilities for everyday finance, PDF &amp; image workflows, and personal credit card benefits without ads or paywalls.</p>
       <div class="trust-pills">
         <span class="t-pill">🔒 100% Private Browser Processing</span>
         <span class="t-pill">⚡ Zero Ads &amp; Zero Logins</span>
@@ -527,18 +557,35 @@
   </header>
 
   <main class="container">
-    <!-- TIER 1: Quick Launchpad (PDF Studio + Calculators) -->
+    <!-- TIER 1: Quick Launchpad (PDF Studio + Image Editor + Calculators) -->
     <section class="quick-banners">
       <a class="q-banner" href="pdf-studio.html">
         <div class="q-left">
           <div class="q-icon pdf">📄</div>
           <div class="q-text">
             <span class="q-tag">100% Local • Zero Uploads</span>
-            <h2>Want to Edit, Merge or Split PDFs?</h2>
+            <h2>Edit, Merge or Split PDFs</h2>
             <p>Merge, split, rotate &amp; convert images to PDF privately.</p>
           </div>
         </div>
         <span class="q-pill">Open PDF Studio →</span>
+      </a>
+
+      <a class="q-banner q-image" href="pdf-studio.html#image-editor">
+        <div class="q-left">
+          <div class="q-icon img">🖼️</div>
+          <div class="q-text">
+            <span class="q-tag new">New in PDF Studio • Private</span>
+            <h2>Resize, Crop or Compress Images</h2>
+            <p>Prep IDs, forms &amp; photos in-browser without uploading.</p>
+            <div class="q-chips">
+              <span class="q-chip">Crop</span>
+              <span class="q-chip">Resize</span>
+              <span class="q-chip">KB Target</span>
+            </div>
+          </div>
+        </div>
+        <span class="q-pill">Open Image Editor →</span>
       </a>
 
       <a class="q-banner" href="calculators.html">
@@ -546,7 +593,7 @@
           <div class="q-icon calc">📊</div>
           <div class="q-text">
             <span class="q-tag">Instant Indian Finance Suite</span>
-            <h2>Plan SIP, Loan EMI or Tax Slabs?</h2>
+            <h2>Plan SIP, Loan EMI or Tax Slabs</h2>
             <p>Interactive calculators with full slab-wise tax breakup.</p>
           </div>
         </div>
@@ -554,7 +601,7 @@
       </a>
     </section>
 
-    <!-- Community Watchlist Spotlight (Directly below the 2 utility banners) -->
+    <!-- Community Watchlist Spotlight -->
     <a class="watchlist-banner" href="watchlist.html">
       <div>
         <div class="wl-title">🎬 Community Watchlist <span class="live-pill">Live</span></div>
@@ -607,7 +654,7 @@
     </section>
   </main>
 
- <!-- Optimized Social & Share Footer -->
+  <!-- Optimized Social & Share Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="f-col">
@@ -630,7 +677,7 @@
             Gmail
           </a>
           <a class="f-btn" href="https://www.instagram.com/ankitkrshah" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25-1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
             Instagram
           </a>
           <a class="f-btn" href="https://www.facebook.com/ankitkrshah" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;">
@@ -648,8 +695,8 @@
         <h4>Share This Portal</h4>
         <p>Help friends &amp; colleagues discover free PDF tools, tax calculators, and card perks.</p>
         <div class="share-actions">
-          <a class="f-btn" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%20Shah%27s%20free%20Finance%20Calculators%2C%20Private%20PDF%20Studio%20%26%20Card%20Perks%3A%20https%3A%2F%2Fsites.google.com%2Fview%2Fcmaankitshah%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a class="f-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsites.google.com%2Fview%2Fcmaankitshah%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="f-btn" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%20Shah%27s%20free%20Finance%20Calculators%2C%20Private%20PDF%20Studio%20%26%20Card%20Perks%3A%20https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="f-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <button class="f-btn primary" id="copyBtn" onclick="copyUrl()">Copy Link</button>
         </div>
       </div>
