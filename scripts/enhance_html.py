@@ -1,21 +1,41 @@
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 api_key = os.environ["GEMINI_API_KEY"]
-model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+primary = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+models = [primary, "gemini-3.5-flash-lite"]
 instruction = os.environ["INSTRUCTION"].strip()
 brief = Path("SITE_BRIEF.md").read_text(encoding="utf-8")
 
 
 def ask_gemini(prompt: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    last_err = None
+
+    for model_name in dict.fromkeys(models):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+        for wait in (5, 15, 30):
+            req = urllib.request.Request(
+                url, data=payload, headers={"Content-Type": "application/json"}
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            except urllib.error.HTTPError as err:
+                last_err = err
+                if err.code in (429, 500, 503, 504):
+                    print(f"{model_name} returned {err.code}; retrying in {wait}s...")
+                    time.sleep(wait)
+                    continue
+                body = err.read().decode("utf-8", errors="ignore")
+                raise RuntimeError(f"{model_name} HTTP {err.code}: {body}") from err
+
+    raise RuntimeError(f"All free models failed. Last error: {last_err}")
 
 
 def strip_fences(text: str) -> str:
