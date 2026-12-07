@@ -1,0 +1,40 @@
+name: Auto-Update India Watchlist Radar
+
+on:
+  schedule:
+    # Runs daily at 7:00 AM IST (01:30 UTC)
+    - cron: '30 1 * * *'
+  workflow_dispatch: # Allows manual one-click run anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-releases:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install google-genai requests
+
+      - name: Fetch latest Indian OTT & Theatre releases
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python update_watchlist.py
+
+      - name: Commit and push releases.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add releases.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update India OTT & Theatre releases" && git push)
