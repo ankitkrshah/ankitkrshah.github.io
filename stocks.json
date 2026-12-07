@@ -1,5 +1,5 @@
 {
-  "updated_at": "04 Dec 2026, 06:05 PM IST",
+  "updated_at": "07 Dec 2026, 09:30 AM IST",
   "count": 20,
   "stocks": [
     {
@@ -8,11 +8,11 @@
       "symbol": "NSE:RELIANCE",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-RELIANCE/",
       "sector": "Energy & Conglomerate",
-      "cmp": "₹1,310",
+      "cmp": "₹1,340",
       "stance": "Core Compounder",
-      "thesis": "Diversified cash-cow business spanning retail, telecom, and traditional O2C, providing robust earnings visibility. Strong balance sheet supports massive ongoing capex in green energy and 5G expansion.",
-      "risks": "Higher-than-expected gestation losses in new energy ventures and prolonged downturn in refining margins.",
-      "metric": "Focus: Free Cash Flow & ARPU"
+      "thesis": "Dominant market leader across organized retail, digital services via Jio, and traditional O2C business with strong cash generation.",
+      "risks": "High capital expenditure intensity and global refining margin volatility.",
+      "metric": "Focus: Free Cash Flow & ARPU Growth"
     },
     {
       "id": "TCS",
@@ -21,10 +21,10 @@
       "tvUrl": "https://in.tradingview.com/symbols/NSE-TCS/",
       "sector": "IT Services",
       "cmp": "₹4,120",
-      "stance": "Defensive Quality",
-      "thesis": "Global leader in IT services with unmatched execution track record, high ROIC, and disciplined capital allocation. Strong multi-year digital transformation deal wins buffer macro headwinds.",
-      "risks": "Discretionary IT spending cuts by US and European BFSI clients.",
-      "metric": "Focus: Operating Margin & Deal TCV"
+      "stance": "Defensive Growth",
+      "thesis": "Industry leader in IT services with unmatched execution track record, superior operating margins, and strong deal pipeline.",
+      "risks": "Discretionary IT spending slowdown in key US and European markets.",
+      "metric": "Focus: EBIT Margin & Deal TCV"
     },
     {
       "id": "HDFCBANK",
@@ -33,10 +33,10 @@
       "tvUrl": "https://in.tradingview.com/symbols/NSE-HDFCBANK/",
       "sector": "Private Banking",
       "cmp": "₹1,750",
-      "stance": "Value Play",
-      "thesis": "Post-merger integration phase stabilizing with steady focus on granular deposit mobilization and credit-deposit ratio optimization. Superior asset quality and expansive retail branch network provide structural compounding.",
-      "risks": "Slowdown in systemic deposit growth impacting net interest margins.",
-      "metric": "Focus: CD Ratio & CASA Growth"
+      "stance": "Core Compounder",
+      "thesis": "Premier private lender leveraging post-merger balance sheet consolidation and strong liability franchise.",
+      "risks": "Credit-to-deposit ratio pressures and unsecured loan portfolio stress.",
+      "metric": "Focus: NIM & Deposit Growth"
     },
     {
       "id": "LT",
@@ -44,23 +44,11 @@
       "symbol": "NSE:LT",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-LT/",
       "sector": "Infra & EPC",
-      "cmp": "₹3,580",
+      "cmp": "₹3,650",
       "stance": "Growth Catalyst",
-      "thesis": "Proxy for India's massive infrastructure capex push with a record-high order book and improving EBITDA margins. Diversified exposure across hydrocarbons, heavy engineering, and green energy.",
-      "risks": "Execution delays and commodity price volatility squeezing fixed-price contracts.",
-      "metric": "Focus: Order Book to Bill & Working Capital"
-    },
-    {
-      "id": "ITC",
-      "name": "ITC Limited",
-      "symbol": "NSE:ITC",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-ITC/",
-      "sector": "FMCG",
-      "cmp": "₹435",
-      "stance": "Core Compounder",
-      "thesis": "Consistent cash generator from the cigarette business funding rapid scaling of FMCG brands and hotels. High dividend yield and robust return ratios make it a classic defensive asset.",
-      "risks": "Unfavorable regulatory shifts or sudden increases in taxation on tobacco products.",
-      "metric": "Focus: ROCE & FMCG EBITDA Margin"
+      "thesis": "Uncontested engineering titan benefiting from robust domestic capital expenditure and green energy transition projects.",
+      "risks": "Execution delays and commodity price inflation squeezing margins.",
+      "metric": "Focus: Order Book & Working Capital"
     },
     {
       "id": "SUNPHARMA",
@@ -68,35 +56,47 @@
       "symbol": "NSE:SUNPHARMA",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-SUNPHARMA/",
       "sector": "Pharma",
-      "cmp": "₹1,840",
-      "stance": "Growth Catalyst",
-      "thesis": "Strong global specialty portfolio and robust domestic formulation market leadership driving superior margin expansion. Effective remediation of regulatory compliance issues across manufacturing facilities.",
-      "risks": "US FDA compliance observations and pricing pressure in the US generic segment.",
-      "metric": "Focus: R&D Spend % & Specialty Sales"
+      "cmp": "₹1,820",
+      "stance": "Defensive Growth",
+      "thesis": "Leading specialty pharma player with strong global footprint and robust domestic formulations portfolio.",
+      "risks": "US FDA regulatory compliance issues at manufacturing facilities.",
+      "metric": "Focus: R&D Spend & Specialty Revenue"
     },
     {
-      "id": "M_M",
-      "name": "Mahindra & Mahindra",
-      "symbol": "NSE:M_M",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-M_M/",
+      "id": "TATAMOTORS",
+      "name": "Tata Motors",
+      "symbol": "NSE:TATAMOTORS",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-TATAMOTORS/",
       "sector": "Auto",
-      "cmp": "₹2,910",
-      "stance": "Momentum Watch",
-      "thesis": "Dominates the domestic SUV segment with a robust order backlog and strong EV roadmap. Stellar market share gains in tractors alongside disciplined capital allocation across group companies.",
-      "risks": "Supply chain bottlenecks and rising input costs impacting operating margins.",
-      "metric": "Focus: SUV Market Share & EBITDA/Vehicle"
+      "cmp": "₹740",
+      "stance": "Turnaround Play",
+      "thesis": "Beneficiary of JLR's luxury mix improvement and domestic EV market leadership with improving net debt metrics.",
+      "risks": "Slowing global luxury demand and domestic commercial vehicle cyclicality.",
+      "metric": "Focus: Net Automotive Debt & EV Market Share"
     },
     {
-      "id": "TITAN",
-      "name": "Titan Company",
-      "symbol": "NSE:TITAN",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-TITAN/",
-      "sector": "Consumer Discretionary",
-      "cmp": "₹3,420",
-      "stance": "Core Compounder",
-      "thesis": "Unmatched brand equity and organized market share gains in jewelry (Tanishq) and watches. Expanding aggressively into emerging lifestyle categories like ethnic wear and eyewear.",
-      "risks": "Volatile gold price movements impacting consumer demand and inventory valuation.",
-      "metric": "Focus: Store Additions & Jewellery EBIT Margin"
+      "id": "ITC",
+      "name": "ITC",
+      "symbol": "NSE:ITC",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-ITC/",
+      "sector": "FMCG",
+      "cmp": "₹485",
+      "stance": "Value & Yield",
+      "thesis": "Stellar cash generative conglomerate with resilient cigarette cash cow and scaling FMCG and hotels businesses.",
+      "risks": "Regulatory headwinds and higher taxation on tobacco products.",
+      "metric": "Focus: ROCE & Dividend Payout Ratio"
+    },
+    {
+      "id": "NTPC",
+      "name": "NTPC",
+      "symbol": "NSE:NTPC",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-NTPC/",
+      "sector": "Energy & Power",
+      "cmp": "₹395",
+      "stance": "Value Play",
+      "thesis": "Dominant power generator aggressively expanding renewable energy capacity while maintaining regulated returns.",
+      "risks": "Delayed execution in green energy portfolio and state discom dues.",
+      "metric": "Focus: Regulated Equity & Green CapEx"
     },
     {
       "id": "BAJFINANCE",
@@ -104,35 +104,11 @@
       "symbol": "NSE:BAJFINANCE",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-BAJFINANCE/",
       "sector": "Financial Services",
-      "cmp": "₹7,250",
+      "cmp": "₹7,200",
       "stance": "Growth Catalyst",
-      "thesis": "India's premier tech-driven NBFC with diversified product matrix and robust cross-sell franchise. Continued healthy AUM growth backed by strong risk management frameworks.",
-      "risks": "Regulatory tightening on unsecured retail lending and rising cost of funds.",
-      "metric": "Focus: AUM Growth & Credit Cost"
-    },
-    {
-      "id": "NTPC",
-      "name": "NTPC Limited",
-      "symbol": "NSE:NTPC",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-NTPC/",
-      "sector": "Power & Energy",
-      "cmp": "₹370",
-      "stance": "Value Play",
-      "thesis": "Aggressive transition toward renewable energy backed by secure cash flows from regulated thermal generation. Attractive dividend yield and steady capacity additions under long-term PPAs.",
-      "risks": "Delays in green energy capacity commissioning and counterparty payment risks.",
-      "metric": "Focus: Regulated Equity & Green CapEx"
-    },
-    {
-      "id": "SIEMENS",
-      "name": "Siemens",
-      "symbol": "NSE:SIEMENS",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-SIEMENS/",
-      "sector": "Capital Goods",
-      "cmp": "₹7,450",
-      "stance": "Core Compounder",
-      "thesis": "Global technology powerhouse benefiting from industrial automation, smart infrastructure, and railway electrification. High return on capital employed supported by high-margin localized manufacturing.",
-      "risks": "Rich valuation multiples leave little room for earnings disappointments.",
-      "metric": "Focus: Order Inflow & Segment Margins"
+      "thesis": "High-return consumer NBFC with unmatched cross-sell ecosystem, robust digital platform, and healthy capital adequacy.",
+      "risks": "Tightening unsecured lending norms by the regulator impacting growth.",
+      "metric": "Focus: AUM Growth & Credit Costs"
     },
     {
       "id": "PIDILITIND",
@@ -142,8 +118,8 @@
       "sector": "Chemicals",
       "cmp": "₹3,150",
       "stance": "Core Compounder",
-      "thesis": "Monopolistic grip on consumer adhesives (Fevicol) with deep distribution moat and strong pricing power. Sustained volume growth supported by urban housing demand and rural penetration.",
-      "risks": "Volatility in key raw material prices like VAM impacting gross margins.",
+      "thesis": "Unchallenged market leader in consumer adhesives with exceptional brand equity and pricing power.",
+      "risks": "Volatility in VAM and key petrochemical raw material prices.",
       "metric": "Focus: Volume Growth & Gross Margins"
     },
     {
@@ -152,11 +128,59 @@
       "symbol": "NSE:ZOMATO",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-ZOMATO/",
       "sector": "Consumer Tech",
-      "cmp": "₹260",
+      "cmp": "₹280",
+      "stance": "High Growth",
+      "thesis": "Duopoly leader in food delivery capitalizing on rapid expansion and profitability inflection in quick commerce via Blinkit.",
+      "risks": "Intense competitive intensity in the quick commerce space.",
+      "metric": "Focus: GOV Growth & EBITDA Margin"
+    },
+    {
+      "id": "SIEMENS",
+      "name": "Siemens",
+      "symbol": "NSE:SIEMENS",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-SIEMENS/",
+      "sector": "Capital Goods",
+      "cmp": "₹6,400",
       "stance": "Growth Catalyst",
-      "thesis": "Duopoly leader in food delivery capitalizing on hyper-growth in quick-commerce via Blinkit. Demonstrating sustainable path to profitability with rapid scaling of order frequency and AOVs.",
-      "risks": "Aggressive competitive intensity in quick-commerce from deep-pocketed rivals.",
-      "metric": "Focus: GOV Growth & Blinkit Unit Economics"
+      "thesis": "Global technology powerhouse well-positioned in industrial automation, smart infrastructure, and railway electrification.",
+      "risks": "Valuation premium leaving little margin for earnings disappointment.",
+      "metric": "Focus: Order Inflow & Execution Speed"
+    },
+    {
+      "id": "TITAN",
+      "name": "Titan Company",
+      "symbol": "NSE:TITAN",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-TITAN/",
+      "sector": "Consumer Discretionary",
+      "cmp": "₹3,450",
+      "stance": "Core Compounder",
+      "thesis": "Trusted lifestyle retailer dominating organized jewelry, watches, and eye-care markets with strong structural tailwinds.",
+      "risks": "Volatility in gold prices and domestic consumer spending slowdown.",
+      "metric": "Focus: Jewellery EBIT Margin & Store Additions"
+    },
+    {
+      "id": "BHARTIARTL",
+      "name": "Bharti Airtel",
+      "symbol": "NSE:BHARTIARTL",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-BHARTIARTL/",
+      "sector": "Telecom",
+      "cmp": "₹1,650",
+      "stance": "Core Compounder",
+      "thesis": "Premier telecom operator benefiting from industry tariff hikes, subscriber mix improvement, and digital monetization.",
+      "risks": "Regulatory uncertainties and high capital expenditure on 5G/6G rollout.",
+      "metric": "Focus: ARPU & FCF Generation"
+    },
+    {
+      "id": "CHOLAFIN",
+      "name": "Cholamandalam Investment and Finance",
+      "symbol": "NSE:CHOLAFIN",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-CHOLAFIN/",
+      "sector": "Financial Services",
+      "cmp": "₹1,450",
+      "stance": "Growth Catalyst",
+      "thesis": "Diversified NBFC with strong vehicle finance roots and scaling housing and consumer loan segments.",
+      "risks": "Asset quality cyclicality in the commercial vehicle financing segment.",
+      "metric": "Focus: Asset Quality & Disbursement Growth"
     },
     {
       "id": "AXISBANK",
@@ -166,81 +190,57 @@
       "sector": "Private Banking",
       "cmp": "₹1,180",
       "stance": "Value Play",
-      "thesis": "Successful turnaround strategy focusing on granular retail asset creation and improved subsidiary integration. Clean balance sheet and strong provision coverage ratio offer attractive risk-reward.",
-      "risks": "Macroeconomic slowdown impacting corporate loan growth and credit costs.",
-      "metric": "Focus: NIM & Credit Deposit Ratio"
-    },
-    {
-      "id": "ULTRACEMCO",
-      "name": "UltraTech Cement",
-      "symbol": "NSE:ULTRACEMCO",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-ULTRACEMCO/",
-      "sector": "Building Materials",
-      "cmp": "₹11,400",
-      "stance": "Core Compounder",
-      "thesis": "Undisputed leader in Indian cement industry with strategic inorganic expansion driving market share. Well-positioned to capture demand from government housing and infrastructure projects.",
-      "risks": "Surge in fuel (petcoke/coal) costs and inability to push cement price hikes.",
-      "metric": "Focus: Capacity Utilization & Realization/Ton"
-    },
-    {
-      "id": "BHARTIARTL",
-      "name": "Bharti Airtel",
-      "symbol": "NSE:BHARTIARTL",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-BHARTIARTL/",
-      "sector": "Telecom",
-      "cmp": "₹1,650",
-      "stance": "Growth Catalyst",
-      "thesis": "Superior customer mix with industry-leading ARPU growth driven by 4G/5G subscriber upgrades and postpaid momentum. Robust digital and enterprise business segments adding diversified revenue streams.",
-      "risks": "Regulatory uncertainties and heavy capital requirements for future spectrum auctions.",
-      "metric": "Focus: ARPU & FCF Generation"
-    },
-    {
-      "id": "DRREDDY",
-      "name": "Dr. Reddy's Laboratories",
-      "symbol": "NSE:DRREDDY",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-DRREDDY/",
-      "sector": "Pharma",
-      "cmp": "₹1,280",
-      "stance": "Defensive Quality",
-      "thesis": "Strong foothold in North American generics complemented by aggressive portfolio push into biosimilars and OTC products. Robust balance sheet with net cash position supporting inorganic growth.",
-      "risks": "Price erosion in US generic portfolio due to intense channel consolidation.",
-      "metric": "Focus: US Generics Revenue & Biosimilar Pipeline"
+      "thesis": "Strong private lender exhibiting consistent structural improvement in asset quality, profitability, and return ratios.",
+      "risks": "Integration friction and compression in net interest margins.",
+      "metric": "Focus: ROA & Credit Growth"
     },
     {
       "id": "ASIANPAINT",
       "name": "Asian Paints",
       "symbol": "NSE:ASIANPAINT",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-ASIANPAINT/",
-      "sector": "Consumer Discretionary",
-      "cmp": "₹2,450",
-      "stance": "Value Play",
-      "thesis": "Market leader in domestic decorative paints with unmatched supply chain efficiency and dealer network. Defensive business model trading at attractive historical valuation troughs.",
-      "risks": "Aggressive entry of new deep-pocketed competitors putting pressure on market share and margins.",
-      "metric": "Focus: Volume Growth & EBITDA Margins"
+      "sector": "Consumer Goods",
+      "cmp": "₹2,520",
+      "stance": "Contrarian Watch",
+      "thesis": "Market leader in decorative paints with unmatched supply chain distribution facing near-term competitive headwinds.",
+      "risks": "Aggressive new entrants increasing margin pressure in the paints industry.",
+      "metric": "Focus: Volume Growth & EBITDA Margin"
     },
     {
       "id": "HAL",
       "name": "Hindustan Aeronautics",
       "symbol": "NSE:HAL",
       "tvUrl": "https://in.tradingview.com/symbols/NSE-HAL/",
-      "sector": "Defence & Aerospace",
-      "cmp": "₹4,250",
+      "sector": "Defense & Aerospace",
+      "cmp": "₹4,300",
       "stance": "Growth Catalyst",
-      "thesis": "Prime beneficiary of India's indigenous defence manufacturing push with a massive multi-year order book for aircraft and helicopters. High operating margins backed by state-backed monopoly status.",
-      "risks": "Execution bottlenecks and supply chain delays for critical aircraft components.",
-      "metric": "Focus: Order Book Execution & ROCE"
+      "thesis": "Monopoly defense manufacturer benefiting from India's indigenous aerospace push and massive defense modernization orders.",
+      "risks": "Supply chain bottlenecks and execution delays on aircraft delivery.",
+      "metric": "Focus: Order Book to Bill Ratio"
     },
     {
-      "id": "POWERGRID",
-      "name": "Power Grid Corporation of India",
-      "symbol": "NSE:POWERGRID",
-      "tvUrl": "https://in.tradingview.com/symbols/NSE-POWERGRID/",
-      "sector": "Power & Energy",
-      "cmp": "₹335",
-      "stance": "Defensive Quality",
-      "thesis": "Monopoly transmission utility offering high visibility of regulated returns on equity and exceptional dividend yield. Vital role in evacuating green energy from generation hubs to consumption centers.",
-      "risks": "Tariff revisions by regulator and lower-than-expected transmission capex rollout.",
-      "metric": "Focus: Transmission Asset Capitalization & Dividend Payout"
+      "id": "CIPLA",
+      "name": "Cipla",
+      "symbol": "NSE:CIPLA",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-CIPLA/",
+      "sector": "Pharma",
+      "cmp": "₹1,580",
+      "stance": "Defensive Growth",
+      "thesis": "Resilient respiratory portfolio leader with strong domestic franchise and growing US complex generics pipeline.",
+      "risks": "Regulatory observations at key manufacturing plants.",
+      "metric": "Focus: US Revenue & Domestic Market Share"
+    },
+    {
+      "id": "INDIGO",
+      "name": "InterGlobe Aviation",
+      "symbol": "NSE:INDIGO",
+      "tvUrl": "https://in.tradingview.com/symbols/NSE-INDIGO/",
+      "sector": "Aviation",
+      "cmp": "₹4,250",
+      "stance": "Momentum Watch",
+      "thesis": "Dominant domestic airline capturing expanding Indian aviation traffic with scale efficiencies and strong balance sheet.",
+      "risks": "Jet fuel price volatility and foreign exchange currency fluctuations.",
+      "metric": "Focus: CASK & Passenger Yields"
     }
   ]
 }
