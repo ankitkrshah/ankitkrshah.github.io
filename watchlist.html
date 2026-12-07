@@ -88,7 +88,7 @@
   }
 
   /* =========================================================
-     NEW TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
+     TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
      ========================================================= */
   .radar-shell {
     background: #FFFFFF;
@@ -329,13 +329,14 @@
     background: rgba(15, 23, 42, 0.88);
     color: #FDE68A;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     padding: 4px 8px;
     border-radius: 6px;
     text-decoration: none;
     backdrop-filter: blur(4px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
   }
 
   .badge-imdb:hover { background: #142942; }
@@ -946,7 +947,7 @@
 
   <main class="page-wrap">
     <!-- =========================================================
-         NEW TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
+         TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
          ========================================================= -->
     <section class="radar-shell" id="radar">
       <div class="radar-hero">
@@ -1142,11 +1143,26 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    async function shareText(title, text) {
+    async function shareText(title, text, posterUrl = "") {
       const pageUrl = window.location.href.split("#")[0] + "#radar";
       const fullText = `${text}\n\nExplore more: ${pageUrl}`;
 
+      // Try Native Mobile Share WITH Poster Image
       if (navigator.share) {
+        if (posterUrl && navigator.canShare) {
+          try {
+            const res = await fetch(posterUrl);
+            const blob = await res.blob();
+            const ext = blob.type.includes("png") ? "png" : "jpg";
+            const file = new File([blob], `${title.replace(/[^a-z0-9]/gi, "_")}.${ext}`, { type: blob.type || "image/jpeg" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ title, text: fullText, files: [file] });
+              return;
+            }
+          } catch (imgErr) {
+            // Fall through to text-only native share if poster fetch is blocked
+          }
+        }
         try {
           await navigator.share({ title, text, url: pageUrl });
           return;
@@ -1155,7 +1171,7 @@
         }
       }
 
-      // Desktop fallback: copy to clipboard & offer WhatsApp
+      // Desktop fallback: copy to clipboard & open WhatsApp
       try {
         await navigator.clipboard.writeText(fullText);
         showToast("Copied! Opening WhatsApp...");
@@ -1205,9 +1221,10 @@
       const list = getFilteredRadarList();
       const item = list[index];
       if (!item) return;
-      const ratingPart = item.imdb_rating ? ` | IMDb ★ ${item.imdb_rating}` : "";
+      const votesPart = item.imdb_votes ? ` (${item.imdb_votes} votes)` : "";
+      const ratingPart = item.imdb_rating ? ` | IMDb ★ ${item.imdb_rating}${votesPart}` : "";
       const msg = `🎬 *${item.title}* (${item.format} • ${item.language})\n📅 ${formatReleaseDate(item.release_date)} • 📺 ${item.platform}${ratingPart}\n${item.synopsis || ""}`;
-      shareText(item.title, msg);
+      shareText(item.title, msg, item.poster_url || "");
     }
 
     function shareCurrentWindow() {
@@ -1225,11 +1242,21 @@
     function getFilteredRadarList() {
       if (!radarData || !radarData.windows) return [];
       const raw = radarData.windows[activeRadarWin] || [];
-      return raw.filter(item => {
+      const filtered = raw.filter(item => {
         const mType = activeRadarType === "all" || (item.release_type || "").toLowerCase() === activeRadarType.toLowerCase();
         const mFmt = activeRadarFmt === "all" || (item.format || "").toLowerCase().includes(activeRadarFmt.toLowerCase());
         return mType && mFmt;
       });
+
+      // Ensure Previous Week & Current Week stay sorted by IMDb rating (highest first)
+      if (activeRadarWin === "previous_week" || activeRadarWin === "current_week") {
+        filtered.sort((a, b) => {
+          const rA = parseFloat(a.imdb_rating) || -1;
+          const rB = parseFloat(b.imdb_rating) || -1;
+          return rB - rA;
+        });
+      }
+      return filtered;
     }
 
     function renderRadar() {
@@ -1237,7 +1264,7 @@
       const list = getFilteredRadarList();
 
       document.getElementById("radar-count").textContent =
-        `Showing ${list.length} release${list.length === 1 ? "" : "s"}`;
+        `Showing ${list.length} release${list.length === 1 ? "" : "s"}${activeRadarWin !== "next_two_weeks" ? " • Sorted by IMDb" : ""}`;
 
       if (list.length === 0) {
         grid.innerHTML = `<div class="status">No releases match this filter right now. Try switching to "All".</div>`;
@@ -1249,10 +1276,11 @@
         const typeCls = isTheatre ? "theatre" : "ott";
         const typeLabel = isTheatre ? "Theatre" : "OTT";
 
+        const votesLabel = item.imdb_votes ? ` <span style="opacity:0.85;font-weight:500;">(${escapeHTML(item.imdb_votes)})</span>` : "";
         const imdbBadge = item.imdb_rating
           ? (item.imdb_url
-              ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener noreferrer" title="View on IMDb">★ ${escapeHTML(item.imdb_rating)}</a>`
-              : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`)
+              ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener noreferrer" title="View on IMDb">★ ${escapeHTML(item.imdb_rating)}${votesLabel}</a>`
+              : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}${votesLabel}</span>`)
           : `<span class="badge-imdb">${activeRadarWin === "next_two_weeks" ? "Upcoming" : "New"}</span>`;
 
         const posterHTML = item.poster_url
