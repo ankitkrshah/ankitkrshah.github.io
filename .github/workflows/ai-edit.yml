@@ -1,0 +1,36 @@
+name: AI Edit HTML
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  edit-html:
+    if: github.event.label.name == 'ai-edit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enhance HTML with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INSTRUCTION: |
+            ${{ github.event.issue.title }}
+            ${{ github.event.issue.body }}
+        run: python scripts/enhance_html.py
+
+      - name: Create Pull Request
+        uses: peter-ends/create-pull-request@v7
+        with:
+          branch: ai/edit-issue-${{ github.event.issue.number }}
+          commit-message: "AI enhancement for #${{ github.event.issue.number }}"
+          title: "AI Edit: ${{ github.event.issue.title }}"
+          body: "Automated PR for issue #${{ github.event.issue.number }}. Review the diff before merging."
