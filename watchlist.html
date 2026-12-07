@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Community Watchlist | CMA Ankit Shah</title>
+<title>Community Watchlist & India Release Radar | CMA Ankit Shah</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +26,7 @@
   }
 
   .nav-inner {
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -58,6 +58,12 @@
     color: #CBD5E1;
   }
 
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .jump-btn {
     color: #142942;
     background: #FDE68A;
@@ -73,15 +79,404 @@
 
   /* Page Wrapper */
   .page-wrap {
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 24px auto 48px;
     padding: 0 16px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 30px;
   }
 
-  /* SECTION 1: Split-Panel Intro + Embedded Form */
+  /* =========================================================
+     NEW TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
+     ========================================================= */
+  .radar-shell {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(20, 41, 66, 0.08);
+    overflow: hidden;
+  }
+
+  .radar-hero {
+    background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 72%);
+    color: #FFFFFF;
+    padding: 26px 26px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .radar-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FDE68A;
+    background: rgba(253, 230, 138, 0.12);
+    border: 1px solid rgba(253, 230, 138, 0.3);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .radar-hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .radar-sub {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    margin-top: 5px;
+    max-width: 620px;
+  }
+
+  .radar-hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .radar-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: #CBD5E1;
+  }
+
+  .share-list-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FDE68A;
+    color: #142942;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .share-list-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  /* Window Tabs */
+  .radar-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #0F2035;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .r-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #CBD5E1;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.15s ease;
+  }
+
+  .r-tab strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .r-tab small {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 2px;
+  }
+
+  .r-tab:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+  .r-tab.active {
+    background: #FFFFFF;
+    color: #142942;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .r-tab.active small { color: #475569; font-weight: 600; }
+
+  /* Radar Filter Bar */
+  .radar-filters {
+    padding: 12px 22px;
+    background: #F5F7FA;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .radar-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .radar-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  /* Poster Cards Grid */
+  .radar-grid {
+    padding: 20px 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .r-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .r-card:hover {
+    transform: translateY(-3px);
+    border-color: #8EADD5;
+    box-shadow: 0 12px 24px rgba(20, 41, 66, 0.1);
+  }
+
+  .poster-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(145deg, #1E3A5F 0%, #0F1E33 100%);
+    overflow: hidden;
+  }
+
+  .poster-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .poster-fallback {
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #CBD5E1;
+    gap: 8px;
+  }
+
+  .poster-fallback span {
+    font-size: 28px;
+  }
+
+  .poster-fallback strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .badge-type {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .badge-type.ott { background: #059669; color: #FFFFFF; }
+  .badge-type.theatre { background: #F59E0B; color: #142942; }
+
+  .badge-imdb {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #FDE68A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .badge-imdb:hover { background: #142942; }
+
+  .r-body {
+    padding: 13px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 7px;
+  }
+
+  .r-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #142942;
+    line-height: 1.25;
+  }
+
+  .r-date-plat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .r-date {
+    color: #475569;
+  }
+
+  .r-plat {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+  }
+
+  .r-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .r-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    color: #334155;
+  }
+
+  .r-synopsis {
+    font-size: 12px;
+    color: #64748B;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .r-card-footer {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #FAFCFF;
+  }
+
+  .r-share-btn {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    color: #142942;
+    border: 1px solid #CBD5E1;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .r-share-btn:hover {
+    background: #142942;
+    color: #FFFFFF;
+    border-color: #142942;
+  }
+
+  .radar-footer {
+    padding: 11px 22px;
+    background: #F5F7FA;
+    border-top: 1px solid #E2E8F0;
+    font-size: 11px;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Toast Notification for Share/Copy */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #142942;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* =========================================================
+     SECTION 1: Split-Panel Intro + Embedded Form
+     ========================================================= */
   .split-shell {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
@@ -119,9 +514,9 @@
     margin-bottom: 16px;
   }
 
-  .left-panel h1 {
+  .left-panel h2 {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.01em;
@@ -254,7 +649,9 @@
     display: block;
   }
 
-  /* SECTION 2: Live Explorer with Native Sticky Header */
+  /* =========================================================
+     SECTION 2: Live Explorer with Native Sticky Header
+     ========================================================= */
   .hub-shell {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
@@ -374,7 +771,7 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
 
-  /* Cards Grid */
+  /* Community Cards Grid */
   .grid {
     padding: 20px 22px 24px;
     display: grid;
@@ -483,17 +880,32 @@
   }
 
   /* Responsive */
+  @media (max-width: 960px) {
+    .radar-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
   @media (max-width: 860px) {
     .split-shell { grid-template-columns: 1fr; min-height: auto; }
     .grid { grid-template-columns: repeat(2, 1fr); }
     .nav-brand { display: none; }
   }
 
+  @media (max-width: 680px) {
+    .radar-grid { grid-template-columns: repeat(2, 1fr); padding: 14px; gap: 12px; }
+    .radar-hero { padding: 20px 16px; }
+    .radar-hero h1 { font-size: 21px; }
+    .radar-hero-right { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; }
+    .radar-tabs { padding: 5px; gap: 4px; }
+    .r-tab { padding: 8px 6px; }
+    .r-tab strong { font-size: 12px; }
+    .r-tab small { font-size: 10px; }
+  }
+
   @media (max-width: 640px) {
     .top-nav { padding: 10px 12px; }
     .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 18px; }
     .left-panel { padding: 20px 16px; gap: 14px; }
-    .left-panel h1 { font-size: 21px; }
+    .left-panel h2 { font-size: 21px; }
     .lead { font-size: 13px; margin-bottom: 14px; }
     .feature-item span { display: none; }
     .iframe-wrap iframe { height: 480px; }
@@ -503,7 +915,7 @@
     .controls-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
     .search-input, .sort-select, .refresh-btn { width: 100%; font-size: 13px; padding: 7px 8px; }
 
-    .filter-bar { padding: 9px 12px; gap: 7px; }
+    .filter-bar, .radar-filters { padding: 9px 12px; gap: 7px; }
     .genre-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
     .genre-pills::-webkit-scrollbar { display: none; }
     .f-btn { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
@@ -512,7 +924,11 @@
 
     .grid { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
     .m-card { padding: 13px; }
-    .hub-footer { padding: 9px 12px; font-size: 10.5px; }
+    .hub-footer, .radar-footer { padding: 9px 12px; font-size: 10.5px; }
+  }
+
+  @media (max-width: 420px) {
+    .radar-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -521,18 +937,89 @@
   <nav class="top-nav">
     <div class="nav-inner">
       <a class="back-link" href="index.html">← Back to Home</a>
-      <span class="nav-brand">CMA Ankit Shah • Community Watchlist</span>
-      <a class="jump-btn" href="#explorer">Browse Titles ↓</a>
+      <span class="nav-brand">CMA Ankit Shah • Watchlist &amp; Release Radar</span>
+      <div class="nav-actions">
+        <a class="jump-btn" href="#explorer">Community Picks ↓</a>
+      </div>
     </div>
   </nav>
 
   <main class="page-wrap">
-    <!-- Section 1: Split-Panel Intro + Embedded Form -->
-    <section class="split-shell">
+    <!-- =========================================================
+         NEW TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
+         ========================================================= -->
+    <section class="radar-shell" id="radar">
+      <div class="radar-hero">
+        <div>
+          <span class="radar-eyebrow">🇮🇳 India OTT &amp; Theatre Radar</span>
+          <h1>New &amp; Upcoming Releases</h1>
+          <p class="radar-sub">
+            Auto-updated daily with notable Indian Movies &amp; Web Series across Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV &amp; Theatres.
+          </p>
+        </div>
+        <div class="radar-hero-right">
+          <span class="radar-updated">
+            <span class="dot-live"></span>
+            <span id="radar-updated-text">Loading latest schedule...</span>
+          </span>
+          <button class="share-list-btn" onclick="shareCurrentWindow()">
+            ↗ Share This List
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Window Tabs -->
+      <div class="radar-tabs">
+        <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)">
+          <strong>Previous Week</strong>
+          <small id="range-previous_week">Last 7 days</small>
+        </button>
+        <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)">
+          <strong>This Week</strong>
+          <small id="range-current_week">Current week</small>
+        </button>
+        <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)">
+          <strong>Next 2 Weeks</strong>
+          <small id="range-next_two_weeks">Coming soon</small>
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="radar-filters">
+        <div class="radar-filter-group">
+          <div class="format-toggle" id="radar-type-toggle">
+            <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
+            <button class="fmt-btn" onclick="setRadarType('OTT', this)">OTT</button>
+            <button class="fmt-btn" onclick="setRadarType('Theatre', this)">Theatre</button>
+          </div>
+          <div class="format-toggle" id="radar-fmt-toggle">
+            <button class="fmt-btn active" onclick="setRadarFormat('all', this)">All</button>
+            <button class="fmt-btn" onclick="setRadarFormat('Movie', this)">Movies</button>
+            <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Web Series</button>
+          </div>
+        </div>
+        <span class="radar-count" id="radar-count">Syncing titles...</span>
+      </div>
+
+      <!-- Poster Cards -->
+      <div class="radar-grid" id="radar-grid">
+        <div class="status">Loading India OTT &amp; Theatre releases...</div>
+      </div>
+
+      <div class="radar-footer">
+        <span>Auto-refreshed via GitHub Actions &amp; AI curation</span>
+        <span>This product uses the TMDB API but is not endorsed or certified by TMDB • IMDb ratings via OMDb</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: Split-Panel Intro + Embedded Form
+         ========================================================= -->
+    <section class="split-shell" id="submit-form">
       <div class="left-panel">
         <div>
           <span class="eyebrow">🎬 Community Binge Hub</span>
-          <h1>Even Finance Geeks Need a Break from Spreadsheets.</h1>
+          <h2>Even Finance Geeks Need a Break from Spreadsheets.</h2>
           <p class="lead">
             Tired of scrolling OTT apps for 40 minutes only to rewatch the same sitcom? Drop your all-time favorite movie or web series here—every submission auto-syncs to the live Watchlist Explorer below.
           </p>
@@ -589,7 +1076,9 @@
       </div>
     </section>
 
-    <!-- Section 2: Live Explorer with Sticky Filter Header -->
+    <!-- =========================================================
+         SECTION 2: Live Explorer with Sticky Filter Header
+         ========================================================= -->
     <section class="hub-shell" id="explorer">
       <div class="sticky-pane">
         <div class="hub-header">
@@ -632,13 +1121,12 @@
     </section>
   </main>
 
+  <div class="toast" id="toast">Link copied to clipboard!</div>
+
   <script>
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
-
-    let allItems = [];
-    let activeGenre = "all";
-    let activeFormat = "all";
-
+    /* =========================================================
+       SHARED HELPERS
+       ========================================================= */
     function escapeHTML(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -646,6 +1134,191 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    async function shareText(title, text) {
+      const pageUrl = window.location.href.split("#")[0] + "#radar";
+      const fullText = `${text}\n\nExplore more: ${pageUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url: pageUrl });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      // Desktop fallback: copy to clipboard & offer WhatsApp
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("Copied! Opening WhatsApp...");
+      } catch (e) {
+        showToast("Opening WhatsApp to share...");
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, "_blank", "noopener");
+    }
+
+    /* =========================================================
+       PART 1: INDIA OTT & THEATRE RELEASE RADAR
+       ========================================================= */
+    let radarData = null;
+    let activeRadarWin = "current_week";
+    let activeRadarType = "all";
+    let activeRadarFmt = "all";
+
+    function formatReleaseDate(dateStr) {
+      if (!dateStr) return "TBA";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function setRadarWindow(win, btn) {
+      activeRadarWin = win;
+      document.querySelectorAll(".r-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRadar();
+    }
+
+    function setRadarType(type, btn) {
+      activeRadarType = type;
+      document.querySelectorAll("#radar-type-toggle .fmt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRadar();
+    }
+
+    function setRadarFormat(fmt, btn) {
+      activeRadarFmt = fmt;
+      document.querySelectorAll("#radar-fmt-toggle .fmt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRadar();
+    }
+
+    function shareReleaseCard(index) {
+      const list = getFilteredRadarList();
+      const item = list[index];
+      if (!item) return;
+      const ratingPart = item.imdb_rating ? ` | IMDb ★ ${item.imdb_rating}` : "";
+      const msg = `🎬 *${item.title}* (${item.format} • ${item.language})\n📅 ${formatReleaseDate(item.release_date)} • 📺 ${item.platform}${ratingPart}\n${item.synopsis || ""}`;
+      shareText(item.title, msg);
+    }
+
+    function shareCurrentWindow() {
+      const labels = {
+        previous_week: "Previous Week's Releases",
+        current_week: "This Week's Releases",
+        next_two_weeks: "Upcoming Releases (Next 2 Weeks)"
+      };
+      const list = getFilteredRadarList().slice(0, 6);
+      const lines = list.map(i => `• ${i.title} (${i.platform}, ${formatReleaseDate(i.release_date)})`).join("\n");
+      const msg = `🇮🇳 *India OTT & Theatre Radar — ${labels[activeRadarWin]}*\n\n${lines || "Check out the latest Indian OTT & Theatre releases!"}`;
+      shareText("India OTT & Theatre Watchlist", msg);
+    }
+
+    function getFilteredRadarList() {
+      if (!radarData || !radarData.windows) return [];
+      const raw = radarData.windows[activeRadarWin] || [];
+      return raw.filter(item => {
+        const mType = activeRadarType === "all" || (item.release_type || "").toLowerCase() === activeRadarType.toLowerCase();
+        const mFmt = activeRadarFmt === "all" || (item.format || "").toLowerCase().includes(activeRadarFmt.toLowerCase());
+        return mType && mFmt;
+      });
+    }
+
+    function renderRadar() {
+      const grid = document.getElementById("radar-grid");
+      const list = getFilteredRadarList();
+
+      document.getElementById("radar-count").textContent =
+        `Showing ${list.length} release${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="status">No releases match this filter right now. Try switching to "All".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => {
+        const isTheatre = (item.release_type || "").toLowerCase() === "theatre";
+        const typeCls = isTheatre ? "theatre" : "ott";
+        const typeLabel = isTheatre ? "Theatre" : "OTT";
+
+        const imdbBadge = item.imdb_rating
+          ? (item.imdb_url
+              ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener noreferrer" title="View on IMDb">★ ${escapeHTML(item.imdb_rating)}</a>`
+              : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`)
+          : `<span class="badge-imdb">${activeRadarWin === "next_two_weeks" ? "Upcoming" : "New"}</span>`;
+
+        const posterHTML = item.poster_url
+          ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)} poster" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+             <div class="poster-fallback" style="display:none;"><span>🎬</span><strong>${escapeHTML(item.title)}</strong></div>`
+          : `<div class="poster-fallback"><span>🎬</span><strong>${escapeHTML(item.title)}</strong></div>`;
+
+        return `
+          <article class="r-card">
+            <div class="poster-box">
+              ${posterHTML}
+              <span class="badge-type ${typeCls}">${typeLabel}</span>
+              ${imdbBadge}
+            </div>
+            <div class="r-body">
+              <h3 class="r-title">${escapeHTML(item.title)}</h3>
+              <div class="r-date-plat">
+                <span class="r-date">📅 ${formatReleaseDate(item.release_date)}</span>
+                <span class="r-plat">${escapeHTML(item.platform || "TBA")}</span>
+              </div>
+              <div class="r-tags">
+                ${item.format ? `<span class="r-tag">${escapeHTML(item.format)}</span>` : ""}
+                ${item.language ? `<span class="r-tag">${escapeHTML(item.language)}</span>` : ""}
+                ${item.genre ? `<span class="r-tag">${escapeHTML(item.genre)}</span>` : ""}
+              </div>
+              ${item.synopsis ? `<p class="r-synopsis">${escapeHTML(item.synopsis)}</p>` : ""}
+            </div>
+            <div class="r-card-footer">
+              <button class="r-share-btn" onclick="shareReleaseCard(${idx})">↗ Share with Friends</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadRadar() {
+      try {
+        const res = await fetch("releases.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        radarData = await res.json();
+
+        if (radarData.updated_at_ist) {
+          document.getElementById("radar-updated-text").textContent = `Updated ${radarData.updated_at_ist}`;
+        }
+        if (radarData.date_ranges) {
+          ["previous_week", "current_week", "next_two_weeks"].forEach(k => {
+            const el = document.getElementById("range-" + k);
+            if (el && radarData.date_ranges[k]) el.textContent = radarData.date_ranges[k];
+          });
+        }
+        renderRadar();
+      } catch (e) {
+        document.getElementById("radar-grid").innerHTML =
+          `<div class="status">Could not load releases.json right now. Run the GitHub Action once to generate it.</div>`;
+        document.getElementById("radar-updated-text").textContent = "Sync unavailable";
+      }
+    }
+
+    /* =========================================================
+       PART 2: COMMUNITY WATCHLIST (GOOGLE SHEETS SYNC)
+       ========================================================= */
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
+
+    let allItems = [];
+    let activeGenre = "all";
+    let activeFormat = "all";
 
     function normalizeKey(title) {
       return String(title || "")
@@ -764,7 +1437,7 @@
 
     function setFormat(f, btn) {
       activeFormat = f;
-      document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#explorer .fmt-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderCards();
     }
@@ -859,6 +1532,8 @@
       }
     }
 
+    // Boot both sections
+    loadRadar();
     loadData();
   </script>
 </body>
