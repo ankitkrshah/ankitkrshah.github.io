@@ -1,5 +1,8 @@
-- Static GitHub Pages site using plain HTML, CSS, and vanilla JavaScript.
-- Keep all existing navigation links, page titles, and data scripts working.
-- Make sure layouts fit mobile screens (360px+) without horizontal scrolling.
-- Never put API keys in HTML or client-side JavaScript.
-- Return only the complete updated HTML file, with no markdown code fences.
+- Static GitHub Pages site using plain HTML, CSS, and vanilla JS (no build step).
+- Preserve existing navigation links, filenames/URLs, and data-fetch scripts.
+- Mobile-first layout (360px+); avoid horizontal overflow.
+- Never put API keys in HTML or client-side JS.
+- Every page needs a unique <title>, meta description, og:title, og:description, and absolute canonical URL under https://ankitkrshah.github.io/.
+- On calculator pages, sync inputs with URLSearchParams, add a Copy Result Link button, and store the last 5 runs in localStorage.
+- Keep JS lightweight; do not rebuild large tables on every keystroke.
+- Return only the complete updated HTML file, with no markdown fences.
