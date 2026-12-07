@@ -1,0 +1,5 @@
+- Static GitHub Pages site using plain HTML, CSS, and vanilla JavaScript.
+- Keep all existing navigation links, page titles, and data scripts working.
+- Make sure layouts fit mobile screens (360px+) without horizontal scrolling.
+- Never put API keys in HTML or client-side JavaScript.
+- Return only the complete updated HTML file, with no markdown code fences.
