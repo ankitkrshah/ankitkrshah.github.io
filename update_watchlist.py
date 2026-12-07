@@ -48,8 +48,42 @@ GENRE_MAP = {
     10752: "War", 10759: "Action", 10765: "Sci-Fi", 10768: "Drama",
 }
 
-NOISY_TV_GENRES = {10763, 10764, 10767}  # News, Reality, Talk
+# Kids, News, Reality, Soap, Talk
+NOISY_TV_GENRES = {10762, 10763, 10764, 10766, 10767}
+WITHOUT_TV_GENRES_PARAM = "|".join(str(g) for g in sorted(NOISY_TV_GENRES))
 
+STREAMING_NETWORK_MAP = [
+    ("netflix", "Netflix"),
+    ("prime video", "Prime Video"),
+    ("amazon", "Prime Video"),
+    ("hotstar", "JioHotstar"),
+    ("jiocinema", "JioHotstar"),
+    ("jiohotstar", "JioHotstar"),
+    ("zee5", "ZEE5"),
+    ("sonyliv", "SonyLIV"),
+    ("apple tv", "Apple TV+"),
+    ("mx player", "MX Player"),
+    ("hoichoi", "hoichoi"),
+    ("aha", "Aha"),
+    ("sun nxt", "Sun NXT"),
+    ("lionsgate", "Lionsgate Play"),
+    ("hulu", "JioHotstar"),
+    ("paramount+", "Prime Video"),
+    ("peacock", "JioHotstar"),
+]
+
+BROADCAST_NETWORK_KEYWORDS = (
+    "star plus", "starplus", "zee tv", "zeetv", "colors",
+    "sony entertainment", "sony sab", "sab tv", "dangal",
+    "sun tv", "star vijay", "star maa", "zee telugu",
+    "star jalsha", "zee bangla", "zee marathi", "zee kannada",
+    "zee tamil", "asianet", "mazhavil", "flowers tv", "&tv",
+    "shemaroo umang", "ishara", "dd national", "star bharat",
+    "star pravah", "star suvarna", "gemini tv", "etv ",
+    "cbs", "nbc", "abc", "fox", "the cw", "itv",
+)
+
+tv_details_cache = {}
 omdb_cache = {}
 omdb_exhausted = False
 
@@ -87,6 +121,81 @@ def tmdb_discover_pages(endpoint: str, params: dict, max_pages: int = 2) -> list
     return rows
 
 
+def get_tv_details(tv_id: int) -> dict:
+    if not tv_id:
+        return {}
+    if tv_id not in tv_details_cache:
+        tv_details_cache[tv_id] = tmdb_get(f"tv/{tv_id}", {})
+    return tv_details_cache[tv_id]
+
+
+def detect_streaming_network(net_names: list[str]) -> str:
+    for raw in net_names:
+        low = raw.lower()
+        for needle, label in STREAMING_NETWORK_MAP:
+            if needle in low:
+                return label
+    return ""
+
+
+def inspect_tv_candidate(tv_id: int, s_str: str, e_str: str) -> dict | None:
+    """Keep OTT web series premieres/new seasons; reject daily/weekly TV serials."""
+    details = get_tv_details(tv_id)
+    if not details:
+        return None
+
+    show_type = (details.get("type") or "").strip().lower()
+    if show_type in {"news", "reality", "talk show"}:
+        return None
+
+    detail_gids = {g.get("id") for g in (details.get("genres") or []) if g.get("id")}
+    if detail_gids & NOISY_TV_GENRES:
+        return None
+
+    net_names = [n.get("name", "").strip() for n in (details.get("networks") or []) if n.get("name")]
+    streaming_platform = detect_streaming_network(net_names)
+    has_broadcast = any(any(b in n.lower() for b in BROADCAST_NETWORK_KEYWORDS) for n in net_names)
+    if has_broadcast and not streaming_platform:
+        return None
+
+    matched_season = None
+    for season in details.get("seasons") or []:
+        snum = int(season.get("season_number") or 0)
+        if snum < 1:
+            continue
+        s_air = valid_iso_date(season.get("air_date"), "")
+        if s_air and s_str <= s_air <= e_str:
+            if matched_season is None or snum > int(matched_season.get("season_number") or 0):
+                matched_season = season
+
+    if matched_season is not None:
+        matched_num = int(matched_season.get("season_number") or 1)
+        matched_air = valid_iso_date(matched_season.get("air_date"), s_str)
+        matched_ep_count = int(matched_season.get("episode_count") or 0)
+    else:
+        first_air = valid_iso_date(details.get("first_air_date"), "")
+        if first_air and s_str <= first_air <= e_str:
+            matched_num = 1
+            matched_air = first_air
+            matched_ep_count = int(details.get("number_of_episodes") or 0)
+        else:
+            return None
+
+    # Daily/weekly serials pack 30–2,000 episodes into a single season
+    if matched_ep_count > 24:
+        return None
+
+    total_eps = int(details.get("number_of_episodes") or 0)
+    if not streaming_platform and total_eps > 40:
+        return None
+
+    return {
+        "release_date": matched_air,
+        "season_number": matched_num,
+        "platform": streaming_platform or "OTT Release",
+    }
+
+
 def get_india_ott_provider(media_type: str, tmdb_id: int) -> str:
     if not tmdb_id:
         return ""
@@ -120,6 +229,14 @@ def interleave_buckets(buckets: list[list]) -> list:
             seen.add(key)
             merged.append(item)
     return merged
+
+
+def format_season_title(title: str, season_num: int) -> str:
+    if season_num < 2:
+        return title
+    if re.search(r"\b(season|series)\s*\d+\b|\bS\d+\b", title, flags=re.IGNORECASE):
+        return title
+    return f"{title} Season {season_num}"
 
 
 def fetch_tmdb_window(start_date, end_date) -> list:
@@ -194,49 +311,76 @@ def fetch_tmdb_window(start_date, end_date) -> list:
         if len(digital_bucket) >= 12:
             break
 
-    def collect_tv(extra_params: dict, limit: int, seen_tv: set) -> list:
+    def collect_tv(date_queries: list[dict], limit: int, seen_tv_ids: set) -> list:
         out = []
-        for t in tmdb_discover_pages(
-            "discover/tv",
-            {
-                "air_date.gte": s_str,
-                "air_date.lte": e_str,
-                "watch_region": "IN",
-                "sort_by": "popularity.desc",
-                "include_adult": "false",
-                **extra_params,
-            },
-            max_pages=2,
-        ):
-            gids = set(t.get("genre_ids") or [])
-            if gids & NOISY_TV_GENRES:
-                continue
-            title = (t.get("name") or "").strip()
-            nk = norm_key(title)
-            if not title or nk in seen_tv:
-                continue
-            seen_tv.add(nk)
-            clean_genres = [g for g in (t.get("genre_ids") or []) if g in GENRE_MAP]
-            out.append({
-                "tmdb_id": t.get("id"),
-                "media_type": "tv",
-                "title": title,
-                "format": "Web Series",
-                "release_type": "OTT",
-                "platform": "OTT Release",
-                "release_date": s_str,
-                "language": LANG_MAP.get(t.get("original_language", ""), "Hindi"),
-                "genre": GENRE_MAP.get(clean_genres[0], "Drama") if clean_genres else "Drama",
-                "synopsis": (t.get("overview") or "")[:140].strip(),
-                "poster_url": f"https://image.tmdb.org/t/p/w500{t['poster_path']}" if t.get("poster_path") else "",
-            })
-            if len(out) >= limit:
+        inspected = 0
+        for dq in date_queries:
+            if len(out) >= limit or inspected >= 28:
                 break
+            rows = tmdb_discover_pages(
+                "discover/tv",
+                {
+                    "watch_region": "IN",
+                    "sort_by": "popularity.desc",
+                    "include_adult": "false",
+                    "without_genres": WITHOUT_TV_GENRES_PARAM,
+                    **dq,
+                },
+                max_pages=2,
+            )
+            for t in rows:
+                if len(out) >= limit or inspected >= 28:
+                    break
+                tv_id = t.get("id")
+                if not tv_id or tv_id in seen_tv_ids:
+                    continue
+                gids = set(t.get("genre_ids") or [])
+                if gids & NOISY_TV_GENRES:
+                    continue
+                raw_title = (t.get("name") or "").strip()
+                if not raw_title:
+                    continue
+
+                seen_tv_ids.add(tv_id)
+                inspected += 1
+                verdict = inspect_tv_candidate(tv_id, s_str, e_str)
+                if not verdict:
+                    continue
+
+                title = format_season_title(raw_title, verdict["season_number"])
+                clean_genres = [g for g in (t.get("genre_ids") or []) if g in GENRE_MAP]
+                out.append({
+                    "tmdb_id": tv_id,
+                    "media_type": "tv",
+                    "title": title,
+                    "format": "Web Series",
+                    "release_type": "OTT",
+                    "platform": verdict["platform"],
+                    "release_date": verdict["release_date"],
+                    "language": LANG_MAP.get(t.get("original_language", ""), "Hindi"),
+                    "genre": GENRE_MAP.get(clean_genres[0], "Drama") if clean_genres else "Drama",
+                    "synopsis": (t.get("overview") or "")[:140].strip(),
+                    "poster_url": f"https://image.tmdb.org/t/p/w500{t['poster_path']}" if t.get("poster_path") else "",
+                })
         return out
 
-    seen_tv = set()
-    indian_tv = collect_tv({"with_original_language": "hi|ta|te|ml|kn|bn|mr|pa"}, 10, seen_tv)
-    global_tv = collect_tv({}, 8, seen_tv)
+    seen_tv_ids = set()
+    indian_tv = collect_tv(
+        [
+            {"first_air_date.gte": s_str, "first_air_date.lte": e_str, "with_original_language": "hi|ta|te|ml|kn|bn|mr|pa"},
+            {"air_date.gte": s_str, "air_date.lte": e_str, "with_original_language": "hi|ta|te|ml|kn|bn|mr|pa"},
+        ],
+        10,
+        seen_tv_ids,
+    )
+    global_tv = collect_tv(
+        [
+            {"first_air_date.gte": s_str, "first_air_date.lte": e_str},
+            {"air_date.gte": s_str, "air_date.lte": e_str},
+        ],
+        8,
+        seen_tv_ids,
+    )
 
     return interleave_buckets([theatrical_bucket, digital_bucket, indian_tv, global_tv])[:30]
 
@@ -291,7 +435,7 @@ def curate_window_with_gemini(
     candidates: list,
     headlines: list[str],
 ) -> list:
-    """Annotate TMDB candidates and add headline misses without shrinking the list."""
+    """Annotate candidates, drop broadcast serials, and add headline misses."""
     if not client:
         return candidates[:TARGET_MAX]
 
@@ -310,6 +454,7 @@ def curate_window_with_gemini(
 
     prompt = f"""
 Window: "{window_name}" ({start_date.isoformat()} to {end_date.isoformat()}), India (today {today.isoformat()} IST).
+Only Movies and OTT Web Series belong here. NO daily/weekly TV serials, soap operas, reality shows, or talk shows.
 
 CANDIDATES:
 {json.dumps(indexed, ensure_ascii=False)}
@@ -320,8 +465,8 @@ INDIA ENTERTAINMENT HEADLINES:
 Return JSON with two keys:
 1. "updates": array of objects for candidates you want to refine:
    {{"id": "c0", "platform": "Netflix / Prime Video / JioHotstar / ZEE5 / SonyLIV / Apple TV+ / In Theatres", "synopsis": "1-sentence hook <= 110 chars", "drop": false}}
-   Set "drop": true ONLY for obscure, non-India, or junk entries.
-2. "additions": up to 8 major Indian movies/web series (including returning seasons like "Panchayat Season 5") from the headlines that belong in "{window_name}" and are missing from CANDIDATES:
+   Set "drop": true for ANY daily/weekly TV serial, soap opera, reality/talk show, or obscure non-India entry.
+2. "additions": up to 8 major Indian movies or OTT web series (including returning seasons like "Panchayat Season 5") from the headlines that belong in "{window_name}" and are missing from CANDIDATES (never TV serials):
    {{"title": "...", "format": "Movie" or "Web Series", "release_type": "OTT" or "Theatre", "platform": "...", "release_date": "YYYY-MM-DD", "language": "...", "genre": "...", "synopsis": "<= 110 chars"}}
 
 Do NOT repeat candidates inside "additions". Return valid JSON only.
@@ -393,7 +538,6 @@ Do NOT repeat candidates inside "additions". Return valid JSON only.
             "poster_url": "",
         })
 
-    # Prioritize headline additions, then kept TMDB items, then backfill to TARGET_MIN
     combined = []
     seen = set()
 
@@ -563,7 +707,7 @@ def enrich_window(items: list, poster_cache: dict, sort_by_imdb: bool = False) -
 
 
 def main():
-    print(f"Starting widened India Watchlist Radar sync for {today.isoformat()} IST...")
+    print(f"Starting India Watchlist Radar sync (Movies + Web Series) for {today.isoformat()} IST...")
 
     windows_meta = [
         ("previous_week", start_of_prev_week, end_of_prev_week, True),
@@ -580,6 +724,7 @@ def main():
         for x in items:
             if x.get("poster_url"):
                 poster_cache[norm_key(x["title"])] = x["poster_url"]
+                poster_cache[norm_key(clean_title_for_lookup(x["title"]))] = x["poster_url"]
 
     headlines = fetch_rss_news()
     client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
@@ -605,7 +750,7 @@ def main():
     with open("releases.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
-    print("Successfully generated widened releases.json!")
+    print("Successfully generated releases.json!")
 
 
 if __name__ == "__main__":
