@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Financial Calculators Suite | CMA Ankit Shah</title>
+<meta name="description" content="Free Indian SIP, Loan EMI, CAGR, and New Regime Income Tax calculators with instant shareable links." />
+<meta property="og:title" content="Indian Financial Calculators Suite | CMA Ankit Shah" />
+<meta property="og:description" content="Run SIP, Loan EMI, CAGR, and FY 25-26/26-27 New Regime tax breakups and share exact scenarios in one click." />
+<meta property="og:type" content="website" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,7 +91,6 @@
 
   .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 720px; }
 
-  /* One-Click Selection Panel */
   .selector-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -130,7 +133,6 @@
   .sel-card.active strong { color: #FFFFFF; }
   .sel-card.active span { color: #CBD5E1; }
 
-  /* Calculator Workspace */
   .workspace {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
@@ -143,7 +145,7 @@
   .panel.active { display: block; }
 
   .panel-head {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     padding-bottom: 14px;
     border-bottom: 1px solid #E2E8F0;
   }
@@ -156,6 +158,30 @@
   }
 
   .panel-head p { font-size: 13px; color: #64748B; margin-top: 3px; }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .preset-chip {
+    background: #F1F5F9;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .preset-chip:hover {
+    background: #E2E8F0;
+    border-color: #94A3B8;
+  }
 
   .calc-grid {
     display: grid;
@@ -184,6 +210,7 @@
     font-weight: 700;
     color: #142942;
     outline: none;
+    font-variant-numeric: tabular-nums;
   }
 
   .num-input { width: 135px; text-align: right; }
@@ -196,7 +223,6 @@
     cursor: pointer;
   }
 
-  /* Result Card */
   .result-box {
     background: radial-gradient(circle at 90% 15%, #1F3E63 0%, #142942 70%);
     color: #FFFFFF;
@@ -205,6 +231,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    font-variant-numeric: tabular-nums;
   }
 
   .res-main small {
@@ -223,7 +250,6 @@
     color: #FDE68A;
   }
 
-  /* Visual Breakdown Bar */
   .bar-track {
     height: 10px;
     border-radius: 999px;
@@ -260,6 +286,70 @@
 
   .res-row strong { color: #FFFFFF; font-weight: 700; }
 
+  /* Share Bar */
+  .share-bar {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .share-hint {
+    font-size: 12.5px;
+    color: #475569;
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .share-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #142942;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .share-btn:hover { background: #F1F5F9; }
+
+  .share-btn.primary {
+    background: #142942;
+    border-color: #142942;
+    color: #FFFFFF;
+  }
+
+  .share-btn.primary:hover { background: #1F3E63; }
+
+  .share-btn.wa {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+  }
+
+  .share-btn.wa:hover { background: #D1FAE5; }
+
+  .share-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #047857;
+    min-height: 18px;
+  }
+
   /* Slab-Wise Tax Table */
   .slab-wrap {
     margin-top: 24px;
@@ -284,6 +374,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
 
   th, td {
@@ -305,6 +396,12 @@
   tr.summary-row td { background: #F5F7FA; font-weight: 700; color: #142942; }
   tr.final-row td { background: #142942; color: #FFFFFF; font-weight: 700; }
   tr.rebate-row td { background: #ECFDF5; color: #047857; font-weight: 600; }
+
+  .tax-footnote {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #64748B;
+  }
 
   @media (max-width: 860px) {
     .selector-grid { grid-template-columns: repeat(2, 1fr); }
@@ -330,34 +427,33 @@
     <div class="nav-inner">
       <a class="nav-btn" href="index.html">← Back to Home</a>
       <span class="nav-brand">CMA Ankit Shah • Financial Calculators</span>
-      <a class="nav-btn accent" href="pdf-studio.html">📄 PDF Studio →</a>
+      <a class="nav-btn accent" href="pdf-studio.html">PDF Studio →</a>
     </div>
   </nav>
 
   <main class="page-wrap">
     <section class="hero-card">
       <h1>Indian Financial Calculators Suite</h1>
-      <p>Select a calculator below with one click. Adjust sliders or type exact figures to get instant wealth projections, loan schedules, and slab-wise New Regime tax breakups.</p>
+      <p>Select a calculator below with one click. Adjust sliders or type exact figures—every link remembers your exact numbers so anyone you share it with sees the same result.</p>
     </section>
 
-    <!-- One-Click Selection Panel -->
-    <section class="selector-grid">
-      <button class="sel-card active" onclick="openCalc('sip', this)">
+    <section class="selector-grid" role="tablist" aria-label="Financial Calculators">
+      <button type="button" role="tab" aria-selected="true" class="sel-card active" data-calc="sip" onclick="openCalc('sip')">
         <div class="sel-icon">📈</div>
         <strong>SIP Wealth Builder</strong>
         <span>Monthly mutual fund compounding &amp; gain ratio</span>
       </button>
-      <button class="sel-card" onclick="openCalc('emi', this)">
+      <button type="button" role="tab" aria-selected="false" class="sel-card" data-calc="emi" onclick="openCalc('emi')">
         <div class="sel-icon">🏠</div>
         <strong>Loan EMI Planner</strong>
         <span>Home, car or personal loan EMI &amp; interest cost</span>
       </button>
-      <button class="sel-card" onclick="openCalc('cagr', this)">
+      <button type="button" role="tab" aria-selected="false" class="sel-card" data-calc="cagr" onclick="openCalc('cagr')">
         <div class="sel-icon">📊</div>
         <strong>CAGR &amp; Returns</strong>
         <span>Annualized growth rate vs. absolute return</span>
       </button>
-      <button class="sel-card" onclick="openCalc('tax', this)">
+      <button type="button" role="tab" aria-selected="false" class="sel-card" data-calc="tax" onclick="openCalc('tax')">
         <div class="sel-icon">🧾</div>
         <strong>Income Tax &amp; Slabs</strong>
         <span>New Regime FY 25-26/26-27 slab-wise breakup</span>
@@ -366,33 +462,38 @@
 
     <section class="workspace">
       <!-- 1. SIP Calculator -->
-      <div class="panel active" id="calc-sip">
+      <div class="panel active" id="calc-sip" role="tabpanel">
         <div class="panel-head">
           <h2>SIP Wealth Builder</h2>
           <p>Estimate the future value of your monthly Systematic Investment Plan (SIP) with visual invested vs. gain breakdown.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('sip', {amt:5000, rate:12, yrs:10})">₹5k / 10Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('sip', {amt:25000, rate:12, yrs:15})">₹25k / 15Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('sip', {amt:50000, rate:13, yrs:20})">₹50k / 20Y</button>
         </div>
         <div class="calc-grid">
           <div class="inputs-col">
             <div>
               <div class="field-top">
-                <label>Monthly Investment (₹)</label>
-                <input type="number" id="sip-amt" class="num-input" value="15000" min="500" oninput="sync('sip-amt','sip-amt-r');calcSIP()" />
+                <label for="sip-amt">Monthly Investment (₹)</label>
+                <input type="number" id="sip-amt" class="num-input" value="15000" min="500" oninput="sync('sip-amt','sip-amt-r');updateAll()" />
               </div>
-              <input type="range" id="sip-amt-r" min="500" max="200000" step="500" value="15000" oninput="sync('sip-amt-r','sip-amt');calcSIP()" />
+              <input type="range" id="sip-amt-r" aria-label="Monthly Investment slider" min="500" max="200000" step="500" value="15000" oninput="sync('sip-amt-r','sip-amt');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Expected Annual Return (%)</label>
-                <input type="number" id="sip-rate" class="num-input" value="12" step="0.5" min="1" max="30" oninput="sync('sip-rate','sip-rate-r');calcSIP()" />
+                <label for="sip-rate">Expected Annual Return (%)</label>
+                <input type="number" id="sip-rate" class="num-input" value="12" step="0.5" min="1" max="30" oninput="sync('sip-rate','sip-rate-r');updateAll()" />
               </div>
-              <input type="range" id="sip-rate-r" min="1" max="30" step="0.5" value="12" oninput="sync('sip-rate-r','sip-rate');calcSIP()" />
+              <input type="range" id="sip-rate-r" aria-label="Expected Annual Return slider" min="1" max="30" step="0.5" value="12" oninput="sync('sip-rate-r','sip-rate');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Investment Horizon (Years)</label>
-                <input type="number" id="sip-yrs" class="num-input" value="10" min="1" max="40" oninput="sync('sip-yrs','sip-yrs-r');calcSIP()" />
+                <label for="sip-yrs">Investment Horizon (Years)</label>
+                <input type="number" id="sip-yrs" class="num-input" value="10" min="1" max="40" oninput="sync('sip-yrs','sip-yrs-r');updateAll()" />
               </div>
-              <input type="range" id="sip-yrs-r" min="1" max="40" step="1" value="10" oninput="sync('sip-yrs-r','sip-yrs');calcSIP()" />
+              <input type="range" id="sip-yrs-r" aria-label="Investment Horizon slider" min="1" max="40" step="1" value="10" oninput="sync('sip-yrs-r','sip-yrs');updateAll()" />
             </div>
           </div>
 
@@ -420,33 +521,38 @@
       </div>
 
       <!-- 2. EMI Calculator -->
-      <div class="panel" id="calc-emi">
+      <div class="panel" id="calc-emi" role="tabpanel">
         <div class="panel-head">
           <h2>Loan EMI Planner</h2>
           <p>Calculate your monthly installment and see how much of your total repayment goes toward principal vs. interest.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('emi', {amt:1000000, rate:9.2, yrs:5})">₹10L Car / 5Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('emi', {amt:5000000, rate:8.5, yrs:20})">₹50L Home / 20Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('emi', {amt:7500000, rate:8.4, yrs:25})">₹75L Home / 25Y</button>
         </div>
         <div class="calc-grid">
           <div class="inputs-col">
             <div>
               <div class="field-top">
-                <label>Loan Amount (₹)</label>
-                <input type="number" id="emi-amt" class="num-input" value="3000000" min="10000" oninput="sync('emi-amt','emi-amt-r');calcEMI()" />
+                <label for="emi-amt">Loan Amount (₹)</label>
+                <input type="number" id="emi-amt" class="num-input" value="3000000" min="10000" oninput="sync('emi-amt','emi-amt-r');updateAll()" />
               </div>
-              <input type="range" id="emi-amt-r" min="100000" max="20000000" step="50000" value="3000000" oninput="sync('emi-amt-r','emi-amt');calcEMI()" />
+              <input type="range" id="emi-amt-r" aria-label="Loan Amount slider" min="100000" max="20000000" step="50000" value="3000000" oninput="sync('emi-amt-r','emi-amt');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Interest Rate (% p.a.)</label>
-                <input type="number" id="emi-rate" class="num-input" value="8.5" step="0.1" min="1" max="24" oninput="sync('emi-rate','emi-rate-r');calcEMI()" />
+                <label for="emi-rate">Interest Rate (% p.a.)</label>
+                <input type="number" id="emi-rate" class="num-input" value="8.5" step="0.1" min="1" max="24" oninput="sync('emi-rate','emi-rate-r');updateAll()" />
               </div>
-              <input type="range" id="emi-rate-r" min="5" max="20" step="0.1" value="8.5" oninput="sync('emi-rate-r','emi-rate');calcEMI()" />
+              <input type="range" id="emi-rate-r" aria-label="Interest Rate slider" min="5" max="20" step="0.1" value="8.5" oninput="sync('emi-rate-r','emi-rate');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Loan Tenure (Years)</label>
-                <input type="number" id="emi-yrs" class="num-input" value="15" min="1" max="30" oninput="sync('emi-yrs','emi-yrs-r');calcEMI()" />
+                <label for="emi-yrs">Loan Tenure (Years)</label>
+                <input type="number" id="emi-yrs" class="num-input" value="15" min="1" max="30" oninput="sync('emi-yrs','emi-yrs-r');updateAll()" />
               </div>
-              <input type="range" id="emi-yrs-r" min="1" max="30" step="1" value="15" oninput="sync('emi-yrs-r','emi-yrs');calcEMI()" />
+              <input type="range" id="emi-yrs-r" aria-label="Loan Tenure slider" min="1" max="30" step="1" value="15" oninput="sync('emi-yrs-r','emi-yrs');updateAll()" />
             </div>
           </div>
 
@@ -475,30 +581,38 @@
       </div>
 
       <!-- 3. CAGR Calculator -->
-      <div class="panel" id="calc-cagr">
+      <div class="panel" id="calc-cagr" role="tabpanel">
         <div class="panel-head">
           <h2>CAGR &amp; Investment Returns</h2>
           <p>Measure the true annualized compound growth rate (CAGR) of stocks, mutual funds, gold, or property.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('cagr', {start:100000, end:200000, yrs:5})">2x in 5Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('cagr', {start:100000, end:300000, yrs:7})">3x in 7Y</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('cagr', {start:500000, end:1500000, yrs:10})">₹5L → ₹15L / 10Y</button>
         </div>
         <div class="calc-grid">
           <div class="inputs-col">
             <div>
               <div class="field-top">
-                <label>Initial Value (₹)</label>
-                <input type="number" id="cagr-start" class="num-input" value="100000" min="1" oninput="calcCAGR()" />
+                <label for="cagr-start">Initial Value (₹)</label>
+                <input type="number" id="cagr-start" class="num-input" value="100000" min="1" oninput="sync('cagr-start','cagr-start-r');updateAll()" />
               </div>
+              <input type="range" id="cagr-start-r" aria-label="Initial Value slider" min="10000" max="5000000" step="10000" value="100000" oninput="sync('cagr-start-r','cagr-start');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Final Value (₹)</label>
-                <input type="number" id="cagr-end" class="num-input" value="250000" min="1" oninput="calcCAGR()" />
+                <label for="cagr-end">Final Value (₹)</label>
+                <input type="number" id="cagr-end" class="num-input" value="250000" min="1" oninput="sync('cagr-end','cagr-end-r');updateAll()" />
               </div>
+              <input type="range" id="cagr-end-r" aria-label="Final Value slider" min="10000" max="10000000" step="10000" value="250000" oninput="sync('cagr-end-r','cagr-end');updateAll()" />
             </div>
             <div>
               <div class="field-top">
-                <label>Duration (Years)</label>
-                <input type="number" id="cagr-yrs" class="num-input" value="5" step="0.5" min="0.1" oninput="calcCAGR()" />
+                <label for="cagr-yrs">Duration (Years)</label>
+                <input type="number" id="cagr-yrs" class="num-input" value="5" step="0.5" min="0.1" oninput="sync('cagr-yrs','cagr-yrs-r');updateAll()" />
               </div>
+              <input type="range" id="cagr-yrs-r" aria-label="Duration slider" min="0.5" max="30" step="0.5" value="5" oninput="sync('cagr-yrs-r','cagr-yrs');updateAll()" />
             </div>
           </div>
 
@@ -517,23 +631,28 @@
       </div>
 
       <!-- 4. New Regime Income Tax + Slab-Wise Breakup -->
-      <div class="panel" id="calc-tax">
+      <div class="panel" id="calc-tax" role="tabpanel">
         <div class="panel-head">
           <h2>New Regime Income Tax Calculator (FY 2025-26 / 2026-27)</h2>
           <p>Includes ₹75,000 Standard Deduction (for Salaried), Section 87A Rebate up to ₹12 Lakh taxable income, marginal relief, and a full slab-wise breakup.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset('tax', {inc:1275000, type:'salaried'})">₹12.75L Salaried</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('tax', {inc:1800000, type:'salaried'})">₹18L Salaried</button>
+          <button type="button" class="preset-chip" onclick="applyPreset('tax', {inc:3000000, type:'salaried'})">₹30L Salaried</button>
         </div>
         <div class="calc-grid">
           <div class="inputs-col">
             <div>
               <div class="field-top">
-                <label>Annual Gross Income (₹)</label>
-                <input type="number" id="tax-inc" class="num-input" value="1800000" min="0" step="10000" oninput="sync('tax-inc','tax-inc-r');calcTax()" />
+                <label for="tax-inc">Annual Gross Income (₹)</label>
+                <input type="number" id="tax-inc" class="num-input" value="1800000" min="0" step="10000" oninput="sync('tax-inc','tax-inc-r');updateAll()" />
               </div>
-              <input type="range" id="tax-inc-r" min="300000" max="5000000" step="25000" value="1800000" oninput="sync('tax-inc-r','tax-inc');calcTax()" />
+              <input type="range" id="tax-inc-r" aria-label="Annual Gross Income slider" min="300000" max="5000000" step="25000" value="1800000" oninput="sync('tax-inc-r','tax-inc');updateAll()" />
             </div>
             <div>
-              <div class="field-top"><label>Employment Category</label></div>
-              <select id="tax-type" class="sel-input" onchange="calcTax()">
+              <div class="field-top"><label for="tax-type">Employment Category</label></div>
+              <select id="tax-type" class="sel-input" onchange="updateAll()">
                 <option value="salaried">Salaried / Pensioner (₹75,000 Standard Deduction)</option>
                 <option value="other">Business / Freelancer (No Standard Deduction)</option>
               </select>
@@ -553,7 +672,6 @@
           </div>
         </div>
 
-        <!-- Slab-Wise Breakup Table -->
         <div class="slab-wrap">
           <div class="slab-title">Slab-Wise Tax Breakup (New Tax Regime)</div>
           <div class="table-scroll">
@@ -570,28 +688,86 @@
             </table>
           </div>
         </div>
+        <p class="tax-footnote">Assumes normal slab income only. Special-rate capital gains and surcharge above ₹50 Lakh are not included.</p>
+      </div>
+
+      <!-- Share Calculation Bar -->
+      <div class="share-bar">
+        <div>
+          <div class="share-hint">Share this exact scenario—links open with your numbers pre-loaded.</div>
+          <div class="share-status" id="share-status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="share-btn primary" onclick="copyShareLink()">Copy Link</button>
+          <button type="button" class="share-btn" onclick="copySummary()">Copy Summary</button>
+          <a class="share-btn wa" id="share-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="share-btn" id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <button type="button" class="share-btn" id="share-native" onclick="nativeShare()">Share…</button>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
     const fmtINR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+    let activeCalc = "sip";
 
     function sync(fromId, toId) {
-      document.getElementById(toId).value = document.getElementById(fromId).value;
+      const from = document.getElementById(fromId);
+      const to = document.getElementById(toId);
+      if (!from || !to) return;
+      to.value = from.value;
     }
 
-    function openCalc(name, btn) {
-      document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("calc-" + name).classList.add("active");
+    function openCalc(name, skipUrl) {
+      if (!document.getElementById("calc-" + name)) name = "sip";
+      activeCalc = name;
+      document.querySelectorAll(".sel-card").forEach(b => {
+        const isOn = b.dataset.calc === name;
+        b.classList.toggle("active", isOn);
+        b.setAttribute("aria-selected", String(isOn));
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "calc-" + name);
+      });
+      if (!skipUrl) syncShareState();
+    }
+
+    function applyPreset(calc, vals) {
+      openCalc(calc, true);
+      if (calc === "sip") {
+        document.getElementById("sip-amt").value = vals.amt;
+        document.getElementById("sip-rate").value = vals.rate;
+        document.getElementById("sip-yrs").value = vals.yrs;
+        sync("sip-amt", "sip-amt-r");
+        sync("sip-rate", "sip-rate-r");
+        sync("sip-yrs", "sip-yrs-r");
+      } else if (calc === "emi") {
+        document.getElementById("emi-amt").value = vals.amt;
+        document.getElementById("emi-rate").value = vals.rate;
+        document.getElementById("emi-yrs").value = vals.yrs;
+        sync("emi-amt", "emi-amt-r");
+        sync("emi-rate", "emi-rate-r");
+        sync("emi-yrs", "emi-yrs-r");
+      } else if (calc === "cagr") {
+        document.getElementById("cagr-start").value = vals.start;
+        document.getElementById("cagr-end").value = vals.end;
+        document.getElementById("cagr-yrs").value = vals.yrs;
+        sync("cagr-start", "cagr-start-r");
+        sync("cagr-end", "cagr-end-r");
+        sync("cagr-yrs", "cagr-yrs-r");
+      } else if (calc === "tax") {
+        document.getElementById("tax-inc").value = vals.inc;
+        document.getElementById("tax-type").value = vals.type;
+        sync("tax-inc", "tax-inc-r");
+      }
+      updateAll();
     }
 
     function calcSIP() {
-      const p = parseFloat(document.getElementById("sip-amt").value) || 0;
-      const r = (parseFloat(document.getElementById("sip-rate").value) || 0) / 1200;
-      const n = (parseFloat(document.getElementById("sip-yrs").value) || 0) * 12;
+      const p = Math.max(0, parseFloat(document.getElementById("sip-amt").value) || 0);
+      const r = Math.max(0, parseFloat(document.getElementById("sip-rate").value) || 0) / 1200;
+      const n = Math.max(0, parseFloat(document.getElementById("sip-yrs").value) || 0) * 12;
       const inv = p * n;
       const fv = r > 0 ? p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : inv;
       const gain = Math.max(0, fv - inv);
@@ -608,9 +784,9 @@
     }
 
     function calcEMI() {
-      const p = parseFloat(document.getElementById("emi-amt").value) || 0;
-      const r = (parseFloat(document.getElementById("emi-rate").value) || 0) / 1200;
-      const n = (parseFloat(document.getElementById("emi-yrs").value) || 0) * 12;
+      const p = Math.max(0, parseFloat(document.getElementById("emi-amt").value) || 0);
+      const r = Math.max(0, parseFloat(document.getElementById("emi-rate").value) || 0) / 1200;
+      const n = Math.max(0, parseFloat(document.getElementById("emi-yrs").value) || 0) * 12;
       const emi = (r > 0 && n > 0) ? (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : (n > 0 ? p / n : 0);
       const tot = emi * n;
       const intr = Math.max(0, tot - p);
@@ -633,6 +809,9 @@
       const y = parseFloat(document.getElementById("cagr-yrs").value) || 0;
       if (s <= 0 || e <= 0 || y <= 0) {
         document.getElementById("cagr-val").textContent = "0.00%";
+        document.getElementById("cagr-abs").textContent = "0.00%";
+        document.getElementById("cagr-net").textContent = "₹0";
+        document.getElementById("cagr-mult").textContent = "0.00x";
         return;
       }
       const cagr = (Math.pow(e / s, 1 / y) - 1) * 100;
@@ -644,7 +823,7 @@
     }
 
     function calcTax() {
-      const gross = parseFloat(document.getElementById("tax-inc").value) || 0;
+      const gross = Math.max(0, parseFloat(document.getElementById("tax-inc").value) || 0);
       const isSal = document.getElementById("tax-type").value === "salaried";
       const stdDed = isSal ? Math.min(gross, 75000) : 0;
       const taxable = Math.max(0, gross - stdDed);
@@ -704,7 +883,138 @@
       document.getElementById("tax-eff").textContent = effRate.toFixed(2) + "%";
     }
 
-    calcSIP(); calcEMI(); calcCAGR(); calcTax();
+    function buildSharePayload() {
+      const p = new URLSearchParams();
+      p.set("calc", activeCalc);
+      let text = "";
+
+      if (activeCalc === "sip") {
+        const amt = document.getElementById("sip-amt").value;
+        const rate = document.getElementById("sip-rate").value;
+        const yrs = document.getElementById("sip-yrs").value;
+        p.set("amt", amt); p.set("rate", rate); p.set("yrs", yrs);
+        text = `SIP check: ${fmtINR(amt)}/mo @ ${rate}% for ${yrs} yrs → ${document.getElementById("sip-total").textContent} (Invested ${document.getElementById("sip-inv").textContent})`;
+      } else if (activeCalc === "emi") {
+        const amt = document.getElementById("emi-amt").value;
+        const rate = document.getElementById("emi-rate").value;
+        const yrs = document.getElementById("emi-yrs").value;
+        p.set("amt", amt); p.set("rate", rate); p.set("yrs", yrs);
+        text = `Loan EMI: ${fmtINR(amt)} @ ${rate}% for ${yrs} yrs → ${document.getElementById("emi-val").textContent}/mo (Interest ${document.getElementById("emi-int").textContent})`;
+      } else if (activeCalc === "cagr") {
+        const start = document.getElementById("cagr-start").value;
+        const end = document.getElementById("cagr-end").value;
+        const yrs = document.getElementById("cagr-yrs").value;
+        p.set("start", start); p.set("end", end); p.set("yrs", yrs);
+        text = `CAGR check: ${fmtINR(start)} → ${fmtINR(end)} in ${yrs} yrs = ${document.getElementById("cagr-val").textContent} (${document.getElementById("cagr-mult").textContent})`;
+      } else {
+        const inc = document.getElementById("tax-inc").value;
+        const type = document.getElementById("tax-type").value;
+        p.set("inc", inc); p.set("type", type);
+        text = `New Regime Tax on ${fmtINR(inc)} (${type === "salaried" ? "Salaried" : "Business"}): ${document.getElementById("tax-total").textContent} (${document.getElementById("tax-eff").textContent} eff.)`;
+      }
+
+      const url = `${window.location.origin}${window.location.pathname}?${p.toString()}`;
+      return { url, text };
+    }
+
+    function syncShareState() {
+      const { url, text } = buildSharePayload();
+      history.replaceState(null, "", url);
+      document.getElementById("share-wa").href = `https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`;
+      document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    }
+
+    function flashStatus(msg) {
+      const el = document.getElementById("share-status");
+      el.textContent = msg;
+      clearTimeout(flashStatus._t);
+      flashStatus._t = setTimeout(() => { el.textContent = ""; }, 2600);
+    }
+
+    async function writeClipboard(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+        flashStatus(okMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        flashStatus(okMsg);
+      }
+    }
+
+    function copyShareLink() {
+      const { url } = buildSharePayload();
+      writeClipboard(url, "Shareable link copied.");
+    }
+
+    function copySummary() {
+      const { url, text } = buildSharePayload();
+      writeClipboard(`${text}\n${url}`, "Summary + link copied.");
+    }
+
+    async function nativeShare() {
+      const { url, text } = buildSharePayload();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Financial Calculators | CMA Ankit Shah", text, url });
+        } catch {}
+      } else {
+        copyShareLink();
+      }
+    }
+
+    function loadFromURL() {
+      const p = new URLSearchParams(window.location.search);
+      const calc = p.get("calc") || "sip";
+      const setNum = (id, rangeId, key) => {
+        const v = p.get(key);
+        if (v !== null && v !== "" && !isNaN(Number(v))) {
+          document.getElementById(id).value = v;
+          if (rangeId) sync(id, rangeId);
+        }
+      };
+
+      if (calc === "sip") {
+        setNum("sip-amt", "sip-amt-r", "amt");
+        setNum("sip-rate", "sip-rate-r", "rate");
+        setNum("sip-yrs", "sip-yrs-r", "yrs");
+      } else if (calc === "emi") {
+        setNum("emi-amt", "emi-amt-r", "amt");
+        setNum("emi-rate", "emi-rate-r", "rate");
+        setNum("emi-yrs", "emi-yrs-r", "yrs");
+      } else if (calc === "cagr") {
+        setNum("cagr-start", "cagr-start-r", "start");
+        setNum("cagr-end", "cagr-end-r", "end");
+        setNum("cagr-yrs", "cagr-yrs-r", "yrs");
+      } else if (calc === "tax") {
+        setNum("tax-inc", "tax-inc-r", "inc");
+        const type = p.get("type");
+        if (type === "salaried" || type === "other") {
+          document.getElementById("tax-type").value = type;
+        }
+      }
+
+      openCalc(calc, true);
+    }
+
+    function updateAll() {
+      calcSIP();
+      calcEMI();
+      calcCAGR();
+      calcTax();
+      syncShareState();
+    }
+
+    if (!navigator.share) {
+      document.getElementById("share-native").style.display = "none";
+    }
+
+    loadFromURL();
+    updateAll();
   </script>
 </body>
 </html>
