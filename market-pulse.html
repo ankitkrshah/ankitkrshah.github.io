@@ -1,641 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Market Pulse | AI-Screened NSE 500 Watchlist — CMA Ankit Shah</title>
-<meta name="description" content="Daily auto-refreshing AI-screened NSE 500 watchlist, live 360-degree stock analyzer, and fundamental checklists by CMA Ankit Shah." />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #F5F7FA;
-    color: #1E293B;
-    line-height: 1.58;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  /* Top Sticky Nav */
-  .top-nav {
-    position: sticky;
-    top: 0;
-    z-index: 60;
-    background: rgba(20, 41, 66, 0.97);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
-    padding: 11px 20px;
-  }
-
-  .nav-inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(142, 173, 213, 0.25);
-    transition: background 0.15s ease;
-  }
-
-  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
-
-  .nav-btn.accent {
-    background: #FFFFFF;
-    color: #142942;
-    border-color: #FFFFFF;
-    font-weight: 700;
-  }
-
-  .nav-brand {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #E2E8F0;
-  }
-
-  /* Live Ticker Tape */
-  .ticker-wrap {
-    background: #FFFFFF;
-    border-bottom: 1px solid #E2E8F0;
-    min-height: 46px;
-  }
-
-  .page-wrap {
-    max-width: 1140px;
-    margin: 22px auto 52px;
-    padding: 0 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  /* Hero Banner */
-  .hero-card {
-    background: radial-gradient(circle at 88% 18%, #1F3E63 0%, #142942 68%);
-    color: #FFFFFF;
-    border-radius: 18px;
-    padding: 30px 32px;
-    box-shadow: 0 14px 32px rgba(20, 41, 66, 0.1);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 18px;
-  }
-
-  .hero-left { max-width: 720px; }
-
-  .live-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #A7F3D0;
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(167, 243, 208, 0.32);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-    animation: pulse 1.8s infinite;
-  }
-
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-  }
-
-  .hero-card h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 30px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 8px;
-  }
-
-  .hero-card p { font-size: 14.5px; color: #CBD5E1; }
-
-  .hero-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
-    font-size: 12px;
-    color: #94A3B8;
-  }
-
-  .date-pill {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(142, 173, 213, 0.25);
-    color: #FFFFFF;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 8px;
-  }
-
-  /* Quick SEBI Strip */
-  .sebi-strip {
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    border-left: 4px solid #D97706;
-    border-radius: 11px;
-    padding: 11px 16px;
-    font-size: 12.5px;
-    color: #78350F;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .sebi-strip a { color: #92400E; font-weight: 700; text-decoration: underline; }
-
-  /* 4-View Dashboard Switcher */
-  .view-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-  }
-
-  .view-btn {
-    background: #FFFFFF;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 15px 16px;
-    text-align: left;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.18s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .view-btn:hover { border-color: #8EADD5; transform: translateY(-2px); }
-
-  .view-btn.active {
-    background: #142942;
-    border-color: #142942;
-    color: #FFFFFF;
-    box-shadow: 0 10px 24px rgba(20, 41, 66, 0.16);
-  }
-
-  .v-icon { font-size: 20px; margin-bottom: 3px; }
-  .view-btn strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; color: #142942; }
-  .view-btn span { font-size: 11.5px; color: #64748B; line-height: 1.35; }
-  .view-btn.active strong { color: #FFFFFF; }
-  .view-btn.active span { color: #CBD5E1; }
-
-  /* View Panels */
-  .view-panel {
-    display: none;
-    animation: fadeUp 0.28s ease;
-  }
-
-  .view-panel.active { display: block; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .shell {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05);
-  }
-
-  .sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #E2E8F0;
-  }
-
-  .sec-head h2 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    color: #142942;
-  }
-
-  .sec-head p { font-size: 13px; color: #64748B; margin-top: 2px; }
-
-  /* Filter Bar */
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
-
-  .f-pill {
-    border: 1px solid #CBD5E1;
-    background: #F5F7FA;
-    color: #475569;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .f-pill:hover { border-color: #142942; color: #142942; }
-  .f-pill.active { background: #142942; color: #FFFFFF; border-color: #142942; }
-
-  .search-box {
-    padding: 8px 13px;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    width: 230px;
-    outline: none;
-  }
-
-  .search-box:focus { border-color: #142942; }
-
-  /* Detailed Research Cards Grid */
-  .research-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .r-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-  }
-
-  .r-card:hover {
-    transform: translateY(-2px);
-    border-color: #8EADD5;
-    background: #FFFFFF;
-    box-shadow: 0 10px 24px rgba(20, 41, 66, 0.06);
-  }
-
-  .r-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .r-ticker {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-    color: #142942;
-    line-height: 1.2;
-  }
-
-  .r-sub { font-size: 12px; color: #64748B; margin-top: 3px; }
-
-  .right-badges {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-
-  .cmp-pill {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    color: #142942;
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    padding: 3px 9px;
-    border-radius: 7px;
-  }
-
-  .stance {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #ECFDF5;
-    color: #047857;
-    border: 1px solid #A7F3D0;
-    white-space: nowrap;
-  }
-
-  .r-points {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 12.8px;
-    color: #334155;
-  }
-
-  .r-points div strong { color: #142942; }
-
-  .r-foot {
-    border-top: 1px dashed #CBD5E1;
-    padding-top: 11px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .metric-chip {
-    font-size: 11px;
-    font-weight: 600;
-    color: #142942;
-    background: #E2E8F0;
-    padding: 3px 9px;
-    border-radius: 6px;
-  }
-
-  .analyze-btn {
-    background: #142942;
-    color: #FFFFFF;
-    border: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 7px 13px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: opacity 0.15s ease;
-  }
-
-  .analyze-btn:hover { opacity: 0.9; }
-
-  /* Watchlist Layout */
-  .wl-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 18px;
-  }
-
-  .widget-card {
-    border: 1px solid #E2E8F0;
-    border-radius: 13px;
-    overflow: hidden;
-    background: #FFFFFF;
-  }
-
-  .widget-bar {
-    background: #F5F7FA;
-    border-bottom: 1px solid #E2E8F0;
-    padding: 10px 15px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #142942;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* 360 Analyzer Layout */
-  .stock-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 18px;
-  }
-
-  .s-pill {
-    border: 1px solid #CBD5E1;
-    background: #F8FAFC;
-    color: #142942;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
-
-  .s-pill:hover { border-color: #142942; }
-  .s-pill.active { background: #142942; color: #FDE68A; border-color: #142942; }
-
-  .analyzer-banner {
-    background: #F5F7FA;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .analyzer-banner strong {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 17px;
-    color: #142942;
-  }
-
-  .analyzer-banner p { font-size: 12.5px; color: #475569; margin-top: 2px; }
-
-  .tv-ext {
-    background: #142942;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 8px;
-    white-space: nowrap;
-  }
-
-  .analyzer-split {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  /* Playbook & Scorer */
-  .style-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-
-  .style-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 13px;
-    padding: 18px;
-  }
-
-  .style-card h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 15.5px;
-    color: #142942;
-    margin-bottom: 6px;
-  }
-
-  .style-card p { font-size: 13px; color: #475569; margin-bottom: 10px; }
-  .style-card ul { list-style: none; font-size: 12.5px; color: #334155; display: flex; flex-direction: column; gap: 5px; }
-
-  .meter-bar {
-    height: 10px;
-    background: #E2E8F0;
-    border-radius: 999px;
-    overflow: hidden;
-    margin: 12px 0 16px;
-  }
-
-  .meter-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #F59E0B, #10B981);
-    transition: width 0.25s ease;
-  }
-
-  .check-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .chk-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 12px;
-    cursor: pointer;
-    font-size: 12.5px;
-    color: #334155;
-  }
-
-  .chk-item:hover { border-color: #142942; }
-  .chk-item input { margin-top: 3px; accent-color: #142942; width: 15px; height: 15px; }
-  .chk-item strong { display: block; color: #142942; font-size: 13px; }
-
-  /* Full Risk & SEBI Disclaimer Box */
-  .disclaimer-box {
-    background: #FFFFFF;
-    border: 1.5px solid #CBD5E1;
-    border-left: 5px solid #DC2626;
-    border-radius: 14px;
-    padding: 20px 24px;
-    box-shadow: 0 6px 18px rgba(20, 41, 66, 0.04);
-  }
-
-  .disclaimer-box h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    color: #991B1B;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .disclaimer-box p {
-    font-size: 12.5px;
-    color: #475569;
-    margin-bottom: 7px;
-    line-height: 1.55;
-  }
-
-  .disclaimer-box p:last-child { margin-bottom: 0; }
-
-  @media (max-width: 920px) {
-    .view-grid { grid-template-columns: repeat(2, 1fr); }
-    .wl-grid, .analyzer-split, .research-grid, .style-grid { grid-template-columns: 1fr; }
-    .check-grid { grid-template-columns: repeat(2, 1fr); }
-    .nav-brand { display: none; }
-    .hero-meta { align-items: flex-start; }
-  }
-
-  @media (max-width: 580px) {
-    .page-wrap { margin: 14px auto 34px; padding: 0 10px; gap: 14px; }
-    .hero-card { padding: 20px 16px; }
-    .hero-card h1 { font-size: 22px; }
-    .view-btn { padding: 12px; }
-    .view-btn span { display: none; }
-    .shell { padding: 15px; }
-    .search-box { width: 100%; }
-    .check-grid { grid-template-columns: 1fr; }
-  }
-</style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Pulse | NSE 500 Research Desk — CMA Ankit</title>
+  <meta name="description" content="NSE 500 watchlist with exchange-sourced closing prices, 52-week range context, live TradingView embeds, and per-stock CMA checklists." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F5F7FA;
+      color: #1E293B;
+      line-height: 1.55;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(20, 41, 66, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(142, 173, 213, 0.2);
+      padding: 11px 20px;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(142, 173, 213, 0.25);
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .nav-btn.accent { background: #FFFFFF; color: #142942; border-color: #FFFFFF; font-weight: 700; }
+    .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 700; color: #E2E8F0; }
+
+    .ticker-wrap { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; min-height: 46px; }
+
+    .page-wrap {
+      max-width: 1140px;
+      margin: 20px auto 52px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 88% 18%, #1F3E63 0%, #142942 68%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .hero-left { max-width: 680px; }
+    .hero-card h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .hero-card p { font-size: 14px; color: #CBD5E1; }
+
+    .hero-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12px; color: #CBD5E1; }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(142, 173, 213, 0.28);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .sebi-strip {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #78350F;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sebi-strip a { color: #92400E; font-weight: 700; }
+
+    .view-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .view-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .view-btn.active { background: #142942; border-color: #142942; color: #FFFFFF; }
+    .view-btn strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; color: #142942; }
+    .view-btn span { font-size: 12px; color: #64748B; }
+    .view-btn.active strong { color: #FFFFFF; }
+    .view-btn.active span { color: #CBD5E1; }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .shell {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .right-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .f-pill {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .f-pill.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+
+    .search-box, .sort-select {
+      padding: 8px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #FFFFFF;
+      color: #1E293B;
+    }
+    .search-box { width: 230px; }
+
+    .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .r-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .r-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .r-ticker { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 800; color: #142942; }
+    .r-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+
+    .price-block { text-align: right; flex-shrink: 0; }
+    .cmp-main { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: #142942; }
+    .chg { font-size: 11.5px; font-weight: 700; }
+    .chg.up { color: #047857; }
+    .chg.down { color: #B91C1C; }
+
+    .range-wrap { font-size: 11.5px; color: #475569; }
+    .range-labels { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .range-track { position: relative; height: 6px; background: #E2E8F0; border-radius: 999px; }
+    .range-dot {
+      position: absolute;
+      top: -3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #142942;
+      border: 2px solid #FFFFFF;
+      transform: translateX(-50%);
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #142942;
+      background: #E2E8F0;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .chip.stance { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+
+    .r-points { display: flex; flex-direction: column; gap: 6px; font-size: 12.8px; color: #334155; }
+    .r-foot {
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .foot-actions { display: flex; gap: 7px; align-items: center; }
+    .link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: #142942;
+      text-decoration: none;
+      padding: 6px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+    }
+    .analyze-btn {
+      background: #142942;
+      color: #FFFFFF;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .stock-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .s-pill {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #142942;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .s-pill.active { background: #142942; color: #FDE68A; border-color: #142942; }
+
+    .analyzer-banner {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .analyzer-split { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 14px; margin-bottom: 14px; }
+    .widget-card { border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+    .widget-bar {
+      background: #F5F7FA;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 9px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #142942;
+    }
+
+    .meter-bar { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 12px 0 16px; }
+    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #F59E0B, #10B981); transition: width 0.2s ease; }
+    .check-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .chk-item {
+      display: flex;
+      gap: 9px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .chk-item strong { display: block; color: #142942; }
+
+    .disclaimer-box {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid #DC2626;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .disclaimer-box h3 { color: #991B1B; font-size: 14.5px; margin-bottom: 6px; }
+
+    @media (max-width: 900px) {
+      .research-grid, .analyzer-split { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-brand { display: none; }
+      .hero-meta { align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .view-grid, .check-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky Top Navbar -->
   <nav class="top-nav">
     <div class="nav-inner">
-      <a class="nav-btn" href="index.html">← Back to Home</a>
-      <span class="nav-brand">CMA Ankit Shah • Market Pulse</span>
+      <a class="nav-btn" href="index.html">← Home</a>
+      <span class="nav-brand">CMA Ankit • Market Pulse</span>
       <div style="display:flex;gap:8px;">
-        <a class="nav-btn" href="calculators.html">📊 SIP/CAGR</a>
+        <a class="nav-btn" href="calculators.html">SIP / CAGR</a>
         <a class="nav-btn accent" href="contact.html">Contact</a>
       </div>
     </div>
   </nav>
 
-  <!-- Auto-Refreshing Live Ticker Tape -->
   <div class="ticker-wrap">
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
@@ -643,13 +340,10 @@
       {
         "symbols": [
           { "proName": "BSE:SENSEX", "title": "SENSEX" },
-          { "proName": "BSE:NIFTYBEES", "title": "NIFTY (ETF)" },
-          { "proName": "BSE:BANKBEES", "title": "BANK NIFTY (ETF)" },
+          { "proName": "BSE:NIFTYBEES", "title": "NIFTYBEES" },
+          { "proName": "BSE:BANKBEES", "title": "BANKBEES" },
           { "proName": "BSE:GOLDBEES", "title": "GOLDBEES" },
-          { "proName": "BSE:SILVERBEES", "title": "SILVERBEES" },
-          { "proName": "BSE:RELIANCE", "title": "RELIANCE" },
-          { "proName": "BSE:HDFCBANK", "title": "HDFC BANK" },
-          { "proName": "BSE:TCS", "title": "TCS" }
+          { "proName": "BSE:SILVERBEES", "title": "SILVERBEES" }
         ],
         "showSymbolLogo": true,
         "isTransparent": true,
@@ -662,298 +356,159 @@
   </div>
 
   <main class="page-wrap">
-    <!-- Hero Card -->
     <section class="hero-card">
       <div class="hero-left">
-        <span class="live-badge"><span class="pulse-dot"></span> Daily AI-Screened NSE 500 Feed</span>
         <h1>Market Pulse by CMA Ankit</h1>
-        <p>Automated daily screening of 20 diversified NSE 500 stocks across sectors—paired with live TradingView charts, technical gauges, and CMA Ankit’s fundamental checklist.</p>
+        <p>Fixed NSE 500 research universe. Exchange-sourced closing prices; AI writes business thesis, risks, and CMA tracking ratios only.</p>
       </div>
       <div class="hero-meta">
-        <span class="date-pill" id="ai-updated">Syncing latest AI screen...</span>
-        <span id="ai-count">Loading NSE 500 Watchlist • Zero Ads</span>
+        <span class="meta-pill" id="price-as-of">Price as of: loading...</span>
+        <span id="screen-updated">Notes refreshed: loading...</span>
       </div>
     </section>
 
-    <!-- Quick Risk & SEBI Notice Strip -->
     <div class="sebi-strip">
-      <span><strong>⚠️ Educational Study Only (Not SEBI Registered):</strong> Stock market investments carry risk of capital loss. Read full disclosures before acting.</span>
-      <a href="#sebi-disclaimer">Read Full SEBI Disclaimer ↓</a>
+      <span><strong>Educational study only.</strong> Not SEBI-registered advice. Closing prices lag intraday moves.</span>
+      <a href="#sebi-disclaimer">Full disclosure ↓</a>
     </div>
 
-    <!-- 4-View Multi-Dashboard Switcher -->
     <section class="view-grid">
       <button class="view-btn active" id="btn-research" onclick="switchView('research', this)">
-        <div class="v-icon">🤖</div>
-        <strong>AI-Screened NSE 500 (20)</strong>
-        <span>Daily diversified picks, thesis, risks &amp; CMP</span>
-      </button>
-      <button class="view-btn" id="btn-watchlist" onclick="switchView('watchlist', this)">
-        <div class="v-icon">📡</div>
-        <strong>Indices &amp; ETFs Board</strong>
-        <span>Live Nifty, Bank Nifty, Gold &amp; Silver ETFs</span>
+        <strong>Watchlist</strong>
+        <span>Sort by 1D move, 52W pullback, or score</span>
       </button>
       <button class="view-btn" id="btn-analyzer" onclick="switchView('analyzer', this)">
-        <div class="v-icon">🔬</div>
-        <strong>360° Stock Analyzer</strong>
-        <span>Live chart, Buy/Sell gauge &amp; balance sheet ratios</span>
+        <strong>360° Analyzer</strong>
+        <span>Chart, technicals, and financials</span>
       </button>
       <button class="view-btn" id="btn-playbook" onclick="switchView('playbook', this)">
-        <div class="v-icon">🧭</div>
-        <strong>CMA Ankit’s Playbook</strong>
-        <span>Selection rules &amp; 6-point conviction meter</span>
+        <strong>CMA Checklist</strong>
+        <span>Saved per stock in this browser</span>
       </button>
     </section>
 
-    <!-- VIEW 1: AI-SCREENED NSE 500 WATCHLIST (FROM stocks.json) -->
     <section class="view-panel active" id="view-research">
       <div class="shell">
-        <div class="sec-head">
+        <div class="controls">
           <div>
-            <h2>AI-Screened NSE 500 Watchlist (Educational Study)</h2>
-            <p>Automatically refreshed every weekday at 8:30 AM IST. Filter by sector or click <strong>Analyze Live</strong> on any stock to inspect its real-time chart and financials.</p>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:#142942;">NSE 500 Universe</h2>
+          </div>
+          <div class="right-controls">
+            <select id="sort-by" class="sort-select" onchange="renderResearch()">
+              <option value="off_high">Sort: Nearest 52W Low / Pullback</option>
+              <option value="chg_desc">Sort: 1D Change (High → Low)</option>
+              <option value="chg_asc">Sort: 1D Change (Low → High)</option>
+              <option value="score_desc">Sort: My Checklist Score</option>
+              <option value="name_asc">Sort: Name (A → Z)</option>
+            </select>
+            <input type="text" id="card-search" class="search-box" placeholder="Search ticker, sector, thesis..." oninput="renderResearch()" />
           </div>
         </div>
 
-        <div class="filter-bar">
-          <div class="pills" id="sector-pills">
-            <button class="f-pill active" onclick="filterSector('all', this)">All Sectors</button>
-          </div>
-          <input type="text" id="card-search" class="search-box" placeholder="Search stock, sector or stance..." oninput="renderResearch()" />
-        </div>
-
-        <div class="research-grid" id="research-grid">
-          <p style="grid-column:1/-1;text-align:center;color:#64748B;padding:32px;">Loading today’s AI-screened NSE 500 watchlist...</p>
-        </div>
+        <div class="pills" id="sector-pills"></div>
+        <div class="research-grid" id="research-grid"></div>
       </div>
     </section>
 
-    <!-- VIEW 2: INDICES & METALS LIVE BOARD -->
-    <section class="view-panel" id="view-watchlist">
-      <div class="shell">
-        <div class="sec-head">
-          <div>
-            <h2>Live Market Benchmarks &amp; Precious Metals</h2>
-            <p>Track India’s core index ETFs, Gold, Silver, and key large-cap bellwethers in real time.</p>
-          </div>
-        </div>
-
-        <div class="wl-grid">
-          <div class="widget-card">
-            <div class="widget-bar">
-              <span>Interactive Benchmarks &amp; Sparklines</span>
-              <span style="font-size:11px;color:#059669;">● Live Feed</span>
-            </div>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-              {
-                "colorTheme": "light",
-                "dateRange": "3M",
-                "showChart": true,
-                "locale": "en",
-                "width": "100%",
-                "height": "520",
-                "isTransparent": true,
-                "showSymbolLogo": true,
-                "plotLineColorGrowing": "rgba(5, 150, 105, 1)",
-                "plotLineColorFalling": "rgba(220, 38, 38, 1)",
-                "tabs": [
-                  {
-                    "title": "Indices & ETFs",
-                    "symbols": [
-                      { "s": "BSE:SENSEX", "d": "BSE SENSEX" },
-                      { "s": "BSE:NIFTYBEES", "d": "NIFTY 50 (NIFTYBEES)" },
-                      { "s": "BSE:BANKBEES", "d": "BANK NIFTY (BANKBEES)" },
-                      { "s": "BSE:GOLDBEES", "d": "GOLDBEES (Gold ETF)" },
-                      { "s": "BSE:SILVERBEES", "d": "SILVERBEES (Silver ETF)" }
-                    ]
-                  },
-                  {
-                    "title": "Bellwethers",
-                    "symbols": [
-                      { "s": "BSE:RELIANCE", "d": "Reliance Industries" },
-                      { "s": "BSE:HDFCBANK", "d": "HDFC Bank" },
-                      { "s": "BSE:TCS", "d": "TCS" },
-                      { "s": "BSE:ITC", "d": "ITC" },
-                      { "s": "BSE:ONGC", "d": "ONGC" }
-                    ]
-                  }
-                ]
-              }
-              </script>
-            </div>
-          </div>
-
-          <div class="widget-card">
-            <div class="widget-bar">
-              <span>Daily Snapshot Board</span>
-              <span style="font-size:11px;color:#64748B;">Auto-Sync</span>
-            </div>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-              {
-                "width": "100%",
-                "height": "520",
-                "symbolsGroups": [
-                  {
-                    "name": "Indices & Precious Metals",
-                    "symbols": [
-                      { "name": "BSE:NIFTYBEES", "displayName": "NIFTY (NIFTYBEES)" },
-                      { "name": "BSE:BANKBEES", "displayName": "BANK NIFTY (BANKBEES)" },
-                      { "name": "BSE:GOLDBEES", "displayName": "GOLDBEES" },
-                      { "name": "BSE:SILVERBEES", "displayName": "SILVERBEES" }
-                    ]
-                  },
-                  {
-                    "name": "Market Leaders",
-                    "symbols": [
-                      { "name": "BSE:RELIANCE", "displayName": "RELIANCE" },
-                      { "name": "BSE:HDFCBANK", "displayName": "HDFC BANK" },
-                      { "name": "BSE:TCS", "displayName": "TCS" },
-                      { "name": "BSE:ITC", "displayName": "ITC" },
-                      { "name": "BSE:INFY", "displayName": "INFOSYS" }
-                    ]
-                  }
-                ],
-                "showSymbolLogo": true,
-                "isTransparent": true,
-                "colorTheme": "light",
-                "locale": "en"
-              }
-              </script>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: 360° LIVE STOCK ANALYZER -->
     <section class="view-panel" id="view-analyzer">
       <div class="shell">
-        <div class="sec-head">
-          <div>
-            <h2>360° Live Stock Analyzer</h2>
-            <p>Click any of today’s 20 AI-screened stocks below to load its interactive chart, technical Buy/Sell gauge, and live fundamental ratios.</p>
-          </div>
-        </div>
-
         <div class="stock-pills" id="analyzer-pills"></div>
 
         <div class="analyzer-banner">
           <div>
-            <strong id="az-title">Select a stock above</strong>
-            <p id="az-note">Live TradingView chart, technical sentiment, and financials will load below.</p>
+            <strong id="az-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;color:#142942;">Select a stock</strong>
+            <p id="az-note" style="font-size:12.5px;color:#475569;margin-top:2px;"></p>
           </div>
-          <a id="az-ext" class="tv-ext" href="https://in.tradingview.com/" target="_blank" rel="noopener noreferrer">Open Full Chart on TradingView ↗</a>
+          <div class="foot-actions">
+            <a id="az-screener" class="link-btn" href="https://www.screener.in/" target="_blank" rel="noopener noreferrer">Screener ↗</a>
+            <a id="az-ext" class="link-btn" href="https://in.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView ↗</a>
+          </div>
         </div>
 
         <div class="analyzer-split">
           <div class="widget-card">
-            <div class="widget-bar"><span>Interactive Price &amp; Performance Chart</span></div>
+            <div class="widget-bar">Price Chart</div>
             <div id="tv-chart-box" style="min-height:380px;"></div>
           </div>
           <div class="widget-card">
-            <div class="widget-bar"><span>Technical Sentiment Gauge</span></div>
+            <div class="widget-bar">Technical Gauge</div>
             <div id="tv-tech-box" style="min-height:380px;"></div>
           </div>
         </div>
 
         <div class="widget-card">
-          <div class="widget-bar"><span>Live Fundamental Financials &amp; Valuation Ratios</span></div>
+          <div class="widget-bar">Financials</div>
           <div id="tv-fund-box" style="min-height:460px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 4: CMA ANKIT'S PLAYBOOK -->
     <section class="view-panel" id="view-playbook">
       <div class="shell">
-        <div class="sec-head">
+        <div class="controls">
           <div>
-            <h2>CMA Ankit’s Stock-Picking Playbook &amp; Conviction Meter</h2>
-            <p>Core corporate finance principles used to evaluate businesses before committing long-term capital.</p>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;color:#142942;">6-Point CMA Checklist</h2>
+            <p style="font-size:12.5px;color:#64748B;">Stored per ticker in localStorage.</p>
+          </div>
+          <div class="right-controls">
+            <select id="chk-stock" class="sort-select" onchange="loadChecklistForSelected()"></select>
+            <strong id="score-text" style="background:#142942;color:#FDE68A;padding:7px 12px;border-radius:8px;font-size:13px;">0 / 6</strong>
           </div>
         </div>
 
-        <div class="style-grid">
-          <div class="style-card">
-            <h3>🏛️ Core Compounders (60–70% Weight)</h3>
-            <p>Anchor your portfolio in sector leaders with durable balance sheets, pricing power, and consistent cash conversion.</p>
-            <ul>
-              <li>• <strong>Check:</strong> Consistent ROCE &gt; 15% and steady operating cash flows.</li>
-              <li>• <strong>Entry Rule:</strong> Accumulate staggered via SIPs or during broad market pullbacks.</li>
-            </ul>
-          </div>
-          <div class="style-card">
-            <h3>🚀 High-Growth &amp; Sectoral Themes (15–25% Weight)</h3>
-            <p>Capture structural growth stories (Infra, Capital Goods, Market Infra, Consumer Tech) with disciplined position sizing.</p>
-            <ul>
-              <li>• <strong>Check:</strong> Order-book visibility, working capital days, and margin trajectory.</li>
-              <li>• <strong>Risk Rule:</strong> Cap single high-beta positions at 5–7% of total equity allocation.</li>
-            </ul>
-          </div>
-          <div class="style-card">
-            <h3>💰 Deep Value &amp; Dividend Cushion</h3>
-            <p>Out-of-favor cash generators offering margin of safety and steady dividend yields during volatile cycles.</p>
-            <ul>
-              <li>• <strong>Check:</strong> Free Cash Flow (FCF) yield and P/B vs. 5-year historical median.</li>
-              <li>• <strong>Trap Alert:</strong> Avoid cheap P/E stocks with shrinking core revenue or rising debt.</li>
-            </ul>
-          </div>
-          <div class="style-card">
-            <h3>🪙 Index &amp; Metal ETFs (10–15% Hedge)</h3>
-            <p>Use low-cost ETFs (NIFTYBEES, GOLDBEES, SILVERBEES) to capture broad growth and cushion equity drawdowns.</p>
-            <ul>
-              <li>• <strong>Role:</strong> Gold &amp; Silver hedge inflation, currency depreciation, and macro shocks.</li>
-              <li>• <strong>Check:</strong> Expense ratio, bid-ask liquidity, and tracking error.</li>
-            </ul>
-          </div>
-        </div>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
 
-        <!-- Interactive 6-Point Conviction Meter -->
-        <div style="border-top:1px solid #E2E8F0;padding-top:20px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-            <div>
-              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;color:#142942;">CMA Ankit’s 6-Point Conviction Meter</h3>
-              <p style="font-size:12.5px;color:#64748B;">Evaluating a stock? Tick each fundamental criterion it passes:</p>
-            </div>
-            <strong id="score-text" style="background:#142942;color:#FDE68A;padding:7px 14px;border-radius:8px;font-size:13.5px;">0 / 6 — Start Evaluating</strong>
-          </div>
-          <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
-          <div class="check-grid">
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>Revenue Growth &gt; 12%</strong>Healthy 3–5 yr demand expansion.</div></label>
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>ROCE &gt; 15%</strong>Strong capital efficiency across cycles.</div></label>
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>Low Debt (D/E &lt; 0.5)</strong>Safe balance sheet (ex-banks).</div></label>
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>Cash Flow Backing</strong>CFO/PAT ≥ 80% over multi-year cycle.</div></label>
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>Reasonable Valuation</strong>P/E or EV/EBITDA justified vs. growth.</div></label>
-            <label class="chk-item"><input type="checkbox" class="f-chk" onchange="updateScore()" /><div><strong>Clean Governance</strong>Low pledging &amp; transparent disclosures.</div></label>
-          </div>
+        <div class="check-grid">
+          <label class="chk-item"><input type="checkbox" data-k="rev" onchange="saveChecklist()" /><div><strong>Revenue growth</strong>Multi-year volume or pricing traction.</div></label>
+          <label class="chk-item"><input type="checkbox" data-k="roce" onchange="saveChecklist()" /><div><strong>Capital efficiency</strong>ROCE above cost of capital (or ROE for lenders).</div></label>
+          <label class="chk-item"><input type="checkbox" data-k="debt" onchange="saveChecklist()" /><div><strong>Balance sheet</strong>Manageable leverage and interest cover.</div></label>
+          <label class="chk-item"><input type="checkbox" data-k="cfo" onchange="saveChecklist()" /><div><strong>Cash conversion</strong>Operating cash tracks profit across cycles.</div></label>
+          <label class="chk-item"><input type="checkbox" data-k="val" onchange="saveChecklist()" /><div><strong>Valuation</strong>Multiple matches realistic growth.</div></label>
+          <label class="chk-item"><input type="checkbox" data-k="gov" onchange="saveChecklist()" /><div><strong>Governance</strong>Clean disclosures and capital allocation.</div></label>
         </div>
       </div>
     </section>
 
-    <!-- Comprehensive Risk & SEBI Disclaimer -->
     <section class="disclaimer-box" id="sebi-disclaimer">
-      <h3>⚠️ Mandatory Stock Market Risk &amp; SEBI Disclaimer</h3>
-      <p><strong>Not a SEBI-Registered Advisor:</strong> CMA Ankit Shah is <strong>not</strong> a SEBI-registered Investment Adviser (RIA) or Research Analyst (RA). All AI-screened watchlists, research notes, technical gauges, and checklists on this page are published strictly for <strong>personal study and educational awareness</strong>.</p>
-      <p><strong>Market Risks &amp; Capital Loss:</strong> Investments in the securities market—including equities, ETFs, and commodities—are subject to market risks, volatility, and potential loss of principal. Past performance does not guarantee future results. Automated AI summaries and third-party widgets (TradingView) may contain delayed or approximate reference prices.</p>
-      <p><strong>Do Your Own Due Diligence:</strong> Nothing on this website constitutes a solicitation, tip, or recommendation to buy, sell, or hold any security. Please consult a SEBI-registered financial advisor and evaluate your own risk tolerance before making any financial decision.</p>
+      <h3>Risk &amp; SEBI Disclosure</h3>
+      <p>CMA Ankit is not a SEBI-registered Investment Adviser or Research Analyst. Nothing here is a buy, sell, or hold call. Closing quotes come from public feeds and can contain splits, corporate-action lags, or symbol mismatches; verify against NSE/BSE before acting.</p>
     </section>
   </main>
 
   <script>
+    const STORE_KEY = "mp_cma_checks_v1";
     let STOCKS = [];
     let activeSector = "all";
     let currentAnalyzerStock = null;
 
-    function escapeHTML(str) {
-      return String(str || "")
+    function esc(v) {
+      return String(v ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function fmtINR(n) {
+      if (typeof n !== "number" || Number.isNaN(n)) return "—";
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function readChecks() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function scoreFor(id) {
+      const saved = readChecks()[id] || {};
+      return Object.values(saved).filter(Boolean).length;
+    }
+
+    function rangePct(s) {
+      if (typeof s.cmp_num !== "number" || typeof s.low_52w !== "number" || typeof s.high_52w !== "number") return 50;
+      const span = s.high_52w - s.low_52w;
+      if (span <= 0) return 50;
+      return Math.max(0, Math.min(100, ((s.cmp_num - s.low_52w) / span) * 100));
     }
 
     async function loadStocks() {
@@ -963,76 +518,119 @@
         const data = await res.json();
         STOCKS = Array.isArray(data.stocks) ? data.stocks : [];
 
-        document.getElementById("ai-updated").textContent = "Last AI Screen: " + (data.updated_at || "Today");
-        document.getElementById("ai-count").textContent = `${STOCKS.length} Diversified NSE 500 Stocks • Zero Ads`;
+        document.getElementById("price-as-of").textContent = "Close as of: " + (data.price_as_of || "Unavailable");
+        document.getElementById("screen-updated").textContent = "Notes updated: " + (data.screen_updated_at || "—");
 
         buildSectorPills();
-        renderResearch();
         buildAnalyzerPills();
-        if (STOCKS.length > 0) currentAnalyzerStock = STOCKS[0];
-      } catch (err) {
-        document.getElementById("ai-updated").textContent = "Sync Unavailable";
+        buildChecklistPicker();
+        renderResearch();
+
+        if (STOCKS.length) currentAnalyzerStock = STOCKS[0];
+      } catch {
+        document.getElementById("price-as-of").textContent = "Data load failed";
         document.getElementById("research-grid").innerHTML =
-          `<p style="grid-column:1/-1;text-align:center;color:#DC2626;padding:28px;">Could not load stocks.json. Ensure the daily GitHub Action has generated stocks.json in your repository.</p>`;
+          `<p style="color:#B91C1C;grid-column:1/-1;">Could not load stocks.json.</p>`;
       }
     }
 
     function buildSectorPills() {
       const sectors = [...new Set(STOCKS.map(s => s.sector).filter(Boolean))].sort();
       const wrap = document.getElementById("sector-pills");
-      wrap.innerHTML = `<button class="f-pill active" onclick="filterSector('all', this)">All Sectors (${STOCKS.length})</button>` +
-        sectors.map(sec => {
-          const safe = escapeHTML(sec);
-          const jsSafe = sec.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-          return `<button class="f-pill" onclick="filterSector('${jsSafe}', this)">${safe}</button>`;
-        }).join("");
-    }
+      wrap.innerHTML = `<button class="f-pill active" data-sec="all">All (${STOCKS.length})</button>` +
+        sectors.map(sec => `<button class="f-pill" data-sec="${esc(sec)}">${esc(sec)}</button>`).join("");
 
-    function filterSector(sec, btn) {
-      activeSector = sec;
-      document.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderResearch();
+      wrap.querySelectorAll(".f-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSector = btn.dataset.sec;
+          wrap.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderResearch();
+        });
+      });
     }
 
     function renderResearch() {
       const q = (document.getElementById("card-search").value || "").trim().toLowerCase();
-      const grid = document.getElementById("research-grid");
+      const sortBy = document.getElementById("sort-by").value;
+
       const list = STOCKS.filter(s => {
-        const mSec = activeSector === "all" || (s.sector || "").toLowerCase() === activeSector.toLowerCase();
-        const mQ = !q || `${s.name} ${s.id} ${s.sector} ${s.thesis} ${s.stance}`.toLowerCase().includes(q);
-        return mSec && mQ;
+        const mSec = activeSector === "all" || s.sector === activeSector;
+        const hay = `${s.name} ${s.id} ${s.sector} ${s.thesis} ${s.stance}`.toLowerCase();
+        return mSec && (!q || hay.includes(q));
       });
 
+      list.sort((a, b) => {
+        if (sortBy === "chg_desc") return (b.change_pct ?? -999) - (a.change_pct ?? -999);
+        if (sortBy === "chg_asc") return (a.change_pct ?? 999) - (b.change_pct ?? 999);
+        if (sortBy === "score_desc") return scoreFor(b.id) - scoreFor(a.id);
+        if (sortBy === "name_asc") return a.name.localeCompare(b.name);
+        return (a.off_52w_high_pct ?? 0) - (b.off_52w_high_pct ?? 0);
+      });
+
+      const grid = document.getElementById("research-grid");
       if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748B;padding:24px;">No matching stocks found.</p>`;
+        grid.innerHTML = `<p style="color:#64748B;grid-column:1/-1;">No matching stocks.</p>`;
         return;
       }
 
-      grid.innerHTML = list.map(s => `
-        <div class="r-card">
-          <div>
-            <div class="r-top">
-              <div>
-                <div class="r-ticker">${escapeHTML(s.name)}</div>
-                <div class="r-sub">${escapeHTML(s.sector)} • ${escapeHTML(s.id)}</div>
+      grid.innerHTML = list.map(s => {
+        const chg = typeof s.change_pct === "number" ? s.change_pct : null;
+        const chgText = chg === null ? "—" : `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+        const chgCls = chg !== null && chg < 0 ? "down" : "up";
+        const score = scoreFor(s.id);
+
+        return `
+          <article class="r-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="r-top">
+                <div>
+                  <div class="r-ticker">${esc(s.name)}</div>
+                  <div class="r-sub">${esc(s.sector)} • ${esc(s.id)}</div>
+                </div>
+                <div class="price-block">
+                  <div class="cmp-main">${fmtINR(s.cmp_num)}</div>
+                  <div class="chg ${chgCls}">${chgText}</div>
+                </div>
               </div>
-              <div class="right-badges">
-                ${s.cmp ? `<span class="cmp-pill">${escapeHTML(s.cmp)}</span>` : ""}
-                <span class="stance">${escapeHTML(s.stance || "Watchlist")}</span>
+
+              <div class="range-wrap">
+                <div class="range-labels">
+                  <span>52W L: ${fmtINR(s.low_52w)}</span>
+                  <span>52W H: ${fmtINR(s.high_52w)}</span>
+                </div>
+                <div class="range-track">
+                  <div class="range-dot" style="left:${rangePct(s)}%;"></div>
+                </div>
+              </div>
+
+              <div class="tag-row">
+                <span class="chip stance">${esc(s.stance)}</span>
+                ${s.pe ? `<span class="chip">P/E ${esc(s.pe)}</span>` : ""}
+                ${s.roe_pct ? `<span class="chip">ROE ${esc(s.roe_pct)}%</span>` : ""}
+                <span class="chip">My score: ${score}/6</span>
+              </div>
+
+              <div class="r-points">
+                <div><strong>Thesis:</strong> ${esc(s.thesis)}</div>
+                <div><strong>Risk:</strong> ${esc(s.risks)}</div>
               </div>
             </div>
-            <div class="r-points" style="margin-top:12px;">
-              <div><strong>Bull Thesis:</strong> ${escapeHTML(s.thesis)}</div>
-              <div><strong>Key Risks:</strong> ${escapeHTML(s.risks)}</div>
+
+            <div class="r-foot">
+              <span class="chip">${esc(s.metric)}</span>
+              <div class="foot-actions">
+                <a class="link-btn" href="${esc(s.screenerUrl)}" target="_blank" rel="noopener noreferrer">Screener</a>
+                <button class="analyze-btn" data-id="${esc(s.id)}">Analyze</button>
+              </div>
             </div>
-          </div>
-          <div class="r-foot">
-            <span class="metric-chip">${escapeHTML(s.metric || "Fundamental Watch")}</span>
-            <button class="analyze-btn" onclick="jumpToAnalyzer('${escapeHTML(s.id)}')">Analyze Live →</button>
-          </div>
-        </div>
-      `).join("");
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".analyze-btn").forEach(btn => {
+        btn.addEventListener("click", () => jumpToAnalyzer(btn.dataset.id));
+      });
     }
 
     function switchView(viewId, btn) {
@@ -1047,25 +645,24 @@
 
     function buildAnalyzerPills() {
       const wrap = document.getElementById("analyzer-pills");
-      wrap.innerHTML = STOCKS.map((s, idx) => `
-        <button class="s-pill ${idx === 0 ? 'active' : ''}" id="pill-${escapeHTML(s.id)}" onclick="selectAnalyzer('${escapeHTML(s.id)}')">${escapeHTML(s.id)}</button>
-      `).join("");
+      wrap.innerHTML = STOCKS.map((s, i) =>
+        `<button class="s-pill ${i === 0 ? "active" : ""}" data-id="${esc(s.id)}">${esc(s.id)}</button>`
+      ).join("");
+      wrap.querySelectorAll(".s-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const st = STOCKS.find(x => x.id === btn.dataset.id);
+          if (st) { currentAnalyzerStock = st; loadAnalyzer(st); }
+        });
+      });
     }
 
     function jumpToAnalyzer(id) {
-      const stock = STOCKS.find(s => s.id === id);
-      if (!stock) return;
-      currentAnalyzerStock = stock;
+      const st = STOCKS.find(x => x.id === id);
+      if (!st) return;
+      currentAnalyzerStock = st;
       switchView("analyzer", document.getElementById("btn-analyzer"));
-      loadAnalyzer(stock);
+      loadAnalyzer(st);
       document.getElementById("view-analyzer").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function selectAnalyzer(id) {
-      const stock = STOCKS.find(s => s.id === id);
-      if (!stock) return;
-      currentAnalyzerStock = stock;
-      loadAnalyzer(stock);
     }
 
     function injectTVWidget(containerId, scriptUrl, config) {
@@ -1086,28 +683,20 @@
     }
 
     function loadAnalyzer(stock) {
-      document.querySelectorAll(".s-pill").forEach(p => p.classList.remove("active"));
-      const activePill = document.getElementById("pill-" + stock.id);
-      if (activePill) activePill.classList.add("active");
-
-      const tvSym = stock.symbol || ("BSE:" + stock.id);
-      document.getElementById("az-title").textContent = `${stock.name} (${tvSym})`;
+      document.querySelectorAll(".s-pill").forEach(p => p.classList.toggle("active", p.dataset.id === stock.id));
+      document.getElementById("az-title").textContent = `${stock.name} (${stock.symbol}) — ${fmtINR(stock.cmp_num)}`;
       document.getElementById("az-note").textContent = `${stock.stance} — ${stock.thesis}`;
-      document.getElementById("az-ext").href = stock.tvUrl || `https://in.tradingview.com/symbols/NSE-${stock.id}/`;
+      document.getElementById("az-screener").href = stock.screenerUrl;
+      document.getElementById("az-ext").href = stock.tvUrl;
 
       injectTVWidget("tv-chart-box", "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js", {
-        symbols: [[stock.name, tvSym + "|3M"]],
-        chartOnly: false,
+        symbols: [[stock.name, stock.symbol + "|3M"]],
         width: "100%",
         height: 380,
         locale: "en",
         colorTheme: "light",
-        autosize: false,
         showVolume: true,
-        showMA: true,
-        lineWidth: 2,
-        lineType: 0,
-        dateRanges: ["1d|5", "1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"]
+        showMA: true
       });
 
       injectTVWidget("tv-tech-box", "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js", {
@@ -1115,7 +704,7 @@
         width: "100%",
         isTransparent: true,
         height: 380,
-        symbol: tvSym,
+        symbol: stock.symbol,
         showIntervalTabs: true,
         displayMode: "single",
         locale: "en",
@@ -1124,25 +713,47 @@
 
       injectTVWidget("tv-fund-box", "https://s3.tradingview.com/external-embedding/embed-widget-financials.js", {
         isTransparent: true,
-        largeChartUrl: "",
         displayMode: "regular",
         width: "100%",
         height: 460,
         colorTheme: "light",
-        symbol: tvSym,
+        symbol: stock.symbol,
         locale: "en"
       });
     }
 
-    function updateScore() {
-      const count = document.querySelectorAll(".f-chk:checked").length;
-      const pct = (count / 6) * 100;
-      document.getElementById("meter-fill").style.width = pct + "%";
-      let verdict = "Start Evaluating";
-      if (count >= 5) verdict = "High Conviction Candidate";
-      else if (count >= 3) verdict = "Needs Deeper Review";
-      else if (count >= 1) verdict = "High Caution";
-      document.getElementById("score-text").textContent = `${count} / 6 — ${verdict}`;
+    function buildChecklistPicker() {
+      const sel = document.getElementById("chk-stock");
+      sel.innerHTML = STOCKS.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join("");
+      loadChecklistForSelected();
+    }
+
+    function loadChecklistForSelected() {
+      const id = document.getElementById("chk-stock").value;
+      const saved = readChecks()[id] || {};
+      document.querySelectorAll("#view-playbook input[type='checkbox']").forEach(cb => {
+        cb.checked = Boolean(saved[cb.dataset.k]);
+      });
+      refreshMeter();
+    }
+
+    function saveChecklist() {
+      const id = document.getElementById("chk-stock").value;
+      const all = readChecks();
+      const state = {};
+      document.querySelectorAll("#view-playbook input[type='checkbox']").forEach(cb => {
+        state[cb.dataset.k] = cb.checked;
+      });
+      all[id] = state;
+      localStorage.setItem(STORE_KEY, JSON.stringify(all));
+      refreshMeter();
+      renderResearch();
+    }
+
+    function refreshMeter() {
+      const count = document.querySelectorAll("#view-playbook input[type='checkbox']:checked").length;
+      document.getElementById("meter-fill").style.width = ((count / 6) * 100) + "%";
+      document.getElementById("score-text").textContent = `${count} / 6`;
     }
 
     loadStocks();
