@@ -1,0 +1,61 @@
+{
+  "city": "Kolkata",
+  "updated_ist": "2026-12-08 18:45 IST",
+  "source": "Open-Meteo (CC BY 4.0)",
+  "trigger": "hazy",
+  "headline": "PM2.5 at 128 \u2014 keep walks short, close windows",
+  "current": {
+    "temp_c": 21.7,
+    "dew_point_c": 14.6,
+    "gust_kmh": 7,
+    "pressure_drop_6h": -0.4,
+    "pm2_5": 128,
+    "wmo_code": 0,
+    "is_day": 0
+  },
+  "windows": [
+    {
+      "id": "walk",
+      "label": "Evening Walk",
+      "status": "skip",
+      "window": "Short loop only",
+      "why": "Dew point 14.6 \u00b0C \u00b7 PM2.5 128"
+    },
+    {
+      "id": "laundry",
+      "label": "Balcony Laundry",
+      "status": "skip",
+      "window": "10:30 AM\u20133:30 PM",
+      "why": "Rain chance 0% in next 6h"
+    },
+    {
+      "id": "ventilate",
+      "label": "Open Windows",
+      "status": "skip",
+      "window": "12:30\u20134:00 PM",
+      "why": "Afternoon mixing generally clears trapped haze"
+    }
+  ],
+  "spots": [
+    {
+      "name": "Salt Lake",
+      "lat": 22.5867,
+      "lon": 88.4171
+    },
+    {
+      "name": "Ballygunge",
+      "lat": 22.528,
+      "lon": 88.3659
+    },
+    {
+      "name": "Behala",
+      "lat": 22.5016,
+      "lon": 88.3183
+    },
+    {
+      "name": "New Town",
+      "lat": 22.5922,
+      "lon": 88.4847
+    }
+  ]
+}
