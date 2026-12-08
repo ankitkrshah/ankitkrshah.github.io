@@ -1,0 +1,22 @@
+[
+  { "id": "HDFCBANK", "name": "HDFC Bank", "bse": "BSE:HDFCBANK", "sector": "Private Banking" },
+  { "id": "ICICIBANK", "name": "ICICI Bank", "bse": "BSE:ICICIBANK", "sector": "Private Banking" },
+  { "id": "TCS", "name": "Tata Consultancy Services", "bse": "BSE:TCS", "sector": "IT Services" },
+  { "id": "INFY", "name": "Infosys", "bse": "BSE:INFY", "sector": "IT Services" },
+  { "id": "SUNPHARMA", "name": "Sun Pharmaceutical", "bse": "BSE:SUNPHARMA", "sector": "Pharma" },
+  { "id": "CIPLA", "name": "Cipla", "bse": "BSE:CIPLA", "sector": "Pharma" },
+  { "id": "M&M", "name": "Mahindra & Mahindra", "bse": "BSE:M&M", "sector": "Auto" },
+  { "id": "MARUTI", "name": "Maruti Suzuki", "bse": "BSE:MARUTI", "sector": "Auto" },
+  { "id": "ITC", "name": "ITC", "bse": "BSE:ITC", "sector": "FMCG" },
+  { "id": "TITAN", "name": "Titan Company", "bse": "BSE:TITAN", "sector": "Consumer" },
+  { "id": "LT", "name": "Larsen & Toubro", "bse": "BSE:LT", "sector": "Infra & EPC" },
+  { "id": "CUMMINSIND", "name": "Cummins India", "bse": "BSE:CUMMINSIND", "sector": "Capital Goods" },
+  { "id": "SIEMENS", "name": "Siemens", "bse": "BSE:SIEMENS", "sector": "Capital Goods" },
+  { "id": "NTPC", "name": "NTPC", "bse": "BSE:NTPC", "sector": "Energy & Power" },
+  { "id": "ONGC", "name": "ONGC", "bse": "BSE:ONGC", "sector": "Energy & Power" },
+  { "id": "BAJFINANCE", "name": "Bajaj Finance", "bse": "BSE:BAJFINANCE", "sector": "Financial Services" },
+  { "id": "CDSL", "name": "CDSL", "bse": "BSE:CDSL", "sector": "Market Infra" },
+  { "id": "PIIND", "name": "PI Industries", "bse": "BSE:PIIND", "sector": "Chemicals" },
+  { "id": "TRENT", "name": "Trent", "bse": "BSE:TRENT", "sector": "Retail" },
+  { "id": "BEL", "name": "Bharat Electronics", "bse": "BSE:BEL", "sector": "Defence" }
+]
