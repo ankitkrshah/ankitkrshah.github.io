@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kolkata Step-Out Weather Call — Walk, Laundry & Windows</title>
+  <meta name="description" content="Plain-English Kolkata weather calls using dew point, wind gusts, and PM2.5 — walk, balcony laundry, and ventilation windows." />
+  <link rel="canonical" href="https://ankitkrshah.github.io/weather/kolkata/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kolkata Step-Out Weather Call" />
+  <meta property="og:description" content="Walk, balcony laundry, and open-window verdicts from dew point, gusts, and PM2.5." />
+  <meta property="og:url" content="https://ankitkrshah.github.io/weather/kolkata/" />
+  <meta property="og:image" content="https://ankitkrshah.github.io/weather/kolkata/og-card.png" />
+  <style>
+    :root { color-scheme: dark; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    .eyebrow { color: #38bdf8; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 8px 0 12px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .spots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    button { border: 1px solid #334155; background: var(--card); color: var(--text); padding: 8px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; }
+    button.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; font-weight: 700; }
+    .cta { background: #22c55e; color: #052e16; border-color: #22c55e; font-weight: 700; padding: 11px 16px; }
+    .grid { display: grid; gap: 12px; margin: 18px 0; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px 16px; border: 1px solid #334155; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge { font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+    .go { background: #14532d; color: #86efac; }
+    .caution { background: #713f12; color: #fde047; }
+    .skip { background: #7f1d1d; color: #fca5a5; }
+    details { margin-top: 14px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Kolkata · City-grid snapshot</div>
+    <h1 id="headline">Loading Kolkata snapshot…</h1>
+    <div class="meta" id="meta">Checking latest build</div>
+
+    <div class="spots" id="spots"></div>
+    <button class="cta" id="shareBtn" type="button">Save &amp; Share Card</button>
+
+    <section class="grid" id="windows" aria-label="Activity windows"></section>
+
+    <details class="card">
+      <summary>Why this call?</summary>
+      <p id="whyRaw" style="color: var(--muted); margin-bottom: 0;"></p>
+    </details>
+
+    <section style="margin-top: 28px;">
+      <h2>How to read Kolkata air</h2>
+      <p style="color: var(--muted);">
+        Relative humidity misleads when temperatures swing. Dew point tracks how easily sweat evaporates:
+        above ~24 °C usually feels sticky even after sunset. In winter, calm nights trap PM2.5 near ground level,
+        while mid-afternoon warmth typically mixes air enough for a short window-opening reset.
+      </p>
+    </section>
+
+    <footer>
+      Data: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0, non-commercial).
+      Locality labels add chat context; values reflect one Kolkata forecast grid point.
+    </footer>
+  </main>
+
+  <script>
+    let snapshot = null;
+    let activeSpot = "Kolkata";
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = "";
+      for (const word of text.split(" ")) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y);
+          line = word;
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, y);
+      return y;
+    }
+
+    async function shareCard() {
+      if (!snapshot) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 34px system-ui, sans-serif";
+      ctx.fillText(`KOLKATA · ${activeSpot.toUpperCase()}`, 72, 110);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 62px system-ui, sans-serif";
+      const endY = wrapText(ctx, snapshot.headline, 72, 220, 936, 78);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 32px system-ui, sans-serif";
+      const c = snapshot.current;
+      ctx.fillText(`Temp ${c.temp_c}°C · Dew point ${c.dew_point_c}°C · PM2.5 ${c.pm2_5}`, 72, endY + 76);
+
+      let y = 560;
+      for (const w of snapshot.windows) {
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(72, y, 936, 155);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 36px system-ui, sans-serif";
+        ctx.fillText(`${w.label}: ${w.status.toUpperCase()}`, 104, y + 62);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 30px system-ui, sans-serif";
+        ctx.fillText(`${w.window} — ${w.why}`, 104, y + 116);
+        y += 182;
+      }
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "500 28px system-ui, sans-serif";
+      ctx.fillText(`Updated ${snapshot.updated_ist}`, 72, 1215);
+      ctx.fillText("ankitkrshah.github.io/weather/kolkata/", 72, 1265);
+
+      const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+      const file = new File([blob], "kolkata-weather-call.png", { type: "image/png" });
+      const text = `${activeSpot}: ${snapshot.headline}\nhttps://ankitkrshah.github.io/weather/kolkata/`;
+
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kolkata-weather-call.png";
+      a.click();
+    }
+
+    function renderSpots(spots) {
+      const box = document.getElementById("spots");
+      const labels = ["Kolkata", ...spots.map((s) => s.name)];
+      box.innerHTML = "";
+      for (const name of labels) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = name;
+        btn.className = name === activeSpot ? "active" : "";
+        btn.onclick = () => {
+          activeSpot = name;
+          renderSpots(spots);
+        };
+        box.appendChild(btn);
+      }
+    }
+
+    async function init() {
+      const res = await fetch("./weather.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("Snapshot missing");
+      snapshot = await res.json();
+
+      document.getElementById("headline").textContent = snapshot.headline;
+      document.getElementById("meta").textContent = `Updated ${snapshot.updated_ist} · ${snapshot.source}`;
+      renderSpots(snapshot.spots || []);
+
+      const list = document.getElementById("windows");
+      list.innerHTML = snapshot.windows.map((w) => `
+        <article class="card">
+          <div class="row">
+            <strong>${w.label}</strong>
+            <span class="badge ${w.status}">${w.status}</span>
+          </div>
+          <div style="margin-top: 8px;">${w.window}</div>
+          <div style="color: var(--muted); font-size: 14px; margin-top: 4px;">${w.why}</div>
+        </article>
+      `).join("");
+
+      const c = snapshot.current;
+      document.getElementById("whyRaw").textContent =
+        `Temp ${c.temp_c} °C, dew point ${c.dew_point_c} °C, gusts ${c.gust_kmh} km/h, 6h pressure drop ${c.pressure_drop_6h} hPa, PM2.5 ${c.pm2_5}.`;
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", shareCard);
+    init().catch(() => {
+      document.getElementById("headline").textContent = "Showing fallback — snapshot not built yet";
+      document.getElementById("meta").textContent = "Run the Update Kolkata Weather workflow once.";
+    });
+  </script>
+</body>
+</html>
