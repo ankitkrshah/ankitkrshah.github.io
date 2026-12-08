@@ -9,14 +9,16 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMA Ankit Shah | Finance Calculators, Private PDF Studio &amp; Market Pulse</title>
-  <meta name="description" content="Ad-free Indian financial calculators, 100% private browser PDF &amp; image tools, Market Pulse research notes, Community Watchlist, and shared Credit Card Perks by CMA Ankit Shah." />
+  <title>CMA Ankit | Finance Calculators, Private PDF Studio &amp; Market Pulse</title>
+  <meta name="description" content="Ad-free Indian financial calculators, private browser PDF &amp; image tools, Market Pulse checklists, Community Watchlist, and shared Credit Card Perks by CMA Ankit." />
+  <meta name="keywords" content="Indian tax calculator, SIP calculator, EMI calculator, private PDF editor, compress image KB, credit card perks India, CMA Ankit" />
   <link rel="canonical" href="https://ankitkrshah.github.io/" />
-  <meta property="og:title" content="CMA Ankit Shah | Free Finance Calculators, PDF Studio &amp; Card Perks" />
-  <meta property="og:description" content="100% private browser PDF &amp; image tools, SIP/EMI/Tax calculators, Market Pulse, Watchlist, and 25+ Indian credit card perks. Zero ads." />
+  <meta property="og:title" content="CMA Ankit | Free Finance Calculators, PDF Studio &amp; Card Perks" />
+  <meta property="og:description" content="Browser-local PDF &amp; image tools, SIP/EMI/Tax calculators, Market Pulse, Watchlist, and 25+ Indian credit card perks." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ankitkrshah.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142942'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30l-10 13-10-13v14z' fill='%2334D399'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -25,12 +27,15 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "CMA Ankit Shah",
+    "name": "CMA Ankit",
     "url": "https://ankitkrshah.github.io/",
-    "description": "Ad-free Indian financial calculators, private browser PDF and image tools, Market Pulse, Watchlist, and Credit Card Perks.",
+    "description": "Ad-free Indian financial calculators, browser-local PDF and image tools, Market Pulse, Watchlist, and Credit Card Perks.",
     "author": {
       "@type": "Person",
-      "name": "CMA Ankit Shah",
+      "name": "CMA Ankit",
+      "familyName": "Shah",
+      "givenName": "Ankit",
+      "jobTitle": "Cost & Management Accountant",
       "sameAs": [
         "https://www.linkedin.com/in/ankitkrshah1/",
         "https://www.instagram.com/ankitkrshah",
@@ -75,7 +80,7 @@
       background: rgba(20, 41, 66, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(142, 173, 213, 0.18);
-      padding: 12px 20px;
+      padding: 11px 20px;
     }
 
     .nav-inner {
@@ -94,88 +99,61 @@
       color: #FFFFFF;
       text-decoration: none;
       letter-spacing: -0.01em;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       white-space: nowrap;
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #34D399;
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1E3A5F, #0F2238);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .nav-links {
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: #CBD5E1;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 7px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-
-    .nav-links a.nav-cta {
-      background: #FFFFFF;
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .nav-links a.nav-cta:hover { opacity: 0.92; }
-
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      border: 1px solid rgba(142, 173, 213, 0.3);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mobile-drawer {
-      display: none;
-      max-width: 1080px;
-      margin: 10px auto 0;
-      padding-top: 10px;
-      border-top: 1px solid rgba(142, 173, 213, 0.2);
-      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
-    .mobile-drawer.open { display: grid; }
-
-    .mobile-drawer a {
+    .nav-btn {
       color: #E2E8F0;
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 8px 10px;
+      padding: 7px 11px;
       border-radius: 8px;
+      border: 1px solid rgba(142, 173, 213, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    /* Hero Section */
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.primary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Hero + Primary 6 Widgets */
     .hero {
       background: radial-gradient(circle at 88% 18%, var(--navy-mid) 0%, var(--navy) 68%);
       color: #FFFFFF;
-      padding: 36px 20px 58px;
+      padding: 36px 20px 56px;
     }
 
     .hero-inner {
@@ -204,21 +182,21 @@
       line-height: 1.16;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
-      max-width: 760px;
+      max-width: 740px;
     }
 
     .hero p {
       font-size: 15px;
       color: #CBD5E1;
-      max-width: 670px;
-      margin-bottom: 18px;
+      max-width: 650px;
+      margin-bottom: 20px;
     }
 
-    /* Colorful Tiny Quick-Jump Widgets */
+    /* 6 Colorful Toolkit Widgets (Single Source of Truth) */
     .widget-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -226,38 +204,38 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 11px;
+      padding: 11px 11px;
       border-radius: 12px;
       text-decoration: none;
       border: 1px solid transparent;
-      box-shadow: 0 6px 16px rgba(9, 20, 34, 0.22);
+      box-shadow: 0 8px 18px rgba(9, 20, 34, 0.22);
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
       min-width: 0;
     }
 
     .mini-widget:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(9, 20, 34, 0.32);
+      box-shadow: 0 12px 24px rgba(9, 20, 34, 0.32);
       filter: brightness(1.02);
     }
 
     .mw-icon {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
     }
 
     .mw-body {
       min-width: 0;
       display: flex;
       flex-direction: column;
-      line-height: 1.18;
+      line-height: 1.2;
     }
 
     .mw-title {
@@ -286,7 +264,6 @@
     .mw-card { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #065F46; }
     .mw-mkt { background: linear-gradient(135deg, #ECFEFF, #CFFAFE); border-color: #67E8F9; color: #155E75; }
 
-    /* Hero Filter + Trust Row */
     .hero-controls {
       display: flex;
       flex-wrap: wrap;
@@ -295,36 +272,36 @@
       gap: 10px;
     }
 
-    .trust-pills {
+    .topic-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .t-pill {
-      font-size: 11.5px;
+    .topic-tag {
+      font-size: 11px;
       font-weight: 600;
       color: #E2E8F0;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(142, 173, 213, 0.22);
-      padding: 5px 10px;
-      border-radius: 8px;
+      border: 1px solid rgba(142, 173, 213, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .quick-find {
       position: relative;
-      flex: 1 1 240px;
-      max-width: 310px;
+      flex: 1 1 220px;
+      max-width: 290px;
     }
 
     .quick-find input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
+      padding: 7px 12px 7px 32px;
       border-radius: 9px;
       border: 1px solid rgba(142, 173, 213, 0.35);
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
     }
 
@@ -332,209 +309,31 @@
 
     .quick-find-icon {
       position: absolute;
-      left: 11px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 13px;
+      font-size: 12.5px;
       pointer-events: none;
     }
 
-    /* Main Container */
+    /* Main Content */
     .container {
       max-width: 1080px;
-      margin: -30px auto 0;
+      margin: -26px auto 0;
       padding: 0 20px 44px;
     }
 
-    /* TIER 1: Quick Launchpad */
-    .quick-banners {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .q-banner {
-      background: var(--surface);
-      border: 1.5px solid #CBD5E1;
-      border-radius: 15px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      text-decoration: none;
-      color: var(--ink);
-      box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .q-banner:hover {
-      transform: translateY(-2px);
-      border-color: var(--navy);
-      box-shadow: 0 16px 32px rgba(20, 41, 66, 0.12);
-    }
-
-    .q-banner.q-image {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
-      border-color: #DDD6FE;
-    }
-
-    .q-banner.q-image:hover { border-color: #6D28D9; }
-
-    .q-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .q-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .q-icon.pdf { background: #FEF2F2; border: 1px solid #FECACA; }
-    .q-icon.img { background: #EDE9FE; border: 1px solid #C4B5FD; }
-    .q-icon.calc { background: #EFF6FF; border: 1px solid #BFDBFE; }
-
-    .q-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #059669;
-      margin-bottom: 2px;
-    }
-
-    .q-tag.new { color: #6D28D9; }
-
-    .q-text h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.25;
-    }
-
-    .q-text p {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .q-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
-
-    .q-chip {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #475569;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .q-banner.q-image .q-chip {
-      color: #5B21B6;
-      background: #FFFFFF;
-      border-color: #DDD6FE;
-    }
-
-    .q-pill {
-      background: var(--navy);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 8px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .q-banner.q-image .q-pill { background: #5B21B6; }
-
-    /* Watchlist Spotlight Banner */
-    .watchlist-banner {
-      background: radial-gradient(circle at 90% 20%, var(--navy-mid) 0%, var(--navy) 65%);
-      border: 1px solid rgba(142, 173, 213, 0.28);
-      border-radius: 15px;
-      padding: 18px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      color: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(20, 41, 66, 0.1);
-      margin-bottom: 26px;
-      text-decoration: none;
-      transition: transform 0.16s ease;
-    }
-
-    .watchlist-banner:hover { transform: translateY(-2px); }
-
-    .wl-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #FFFFFF;
-    }
-
-    .live-pill {
-      background: #FDE68A;
-      color: var(--navy);
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .watchlist-banner p {
-      font-size: 13px;
-      color: #CBD5E1;
-      margin-top: 2px;
-    }
-
-    .wl-btn {
-      background: #FFFFFF;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    /* Section Divider Label */
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 10px;
     }
 
     .sec-label {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -546,124 +345,163 @@
       color: var(--muted);
     }
 
-    /* TIER 2: Core Portals */
-    .grid {
+    /* Distinct People / Desk Widgets (Not Toolkit Tiles) */
+    .people-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .card {
+    .person-widget {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 22px;
+      border-left: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 15px 17px;
       text-decoration: none;
       color: var(--ink);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 22px rgba(20, 41, 66, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(20, 41, 66, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #8EADD5;
-      box-shadow: 0 14px 28px rgba(20, 41, 66, 0.09);
+    .person-widget.contact-widget {
+      background: #FFFDF8;
+      border-left-color: #D97706;
     }
 
-    .card-top {
+    .person-widget:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(20, 41, 66, 0.1);
+    }
+
+    .pw-left {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .icon-box {
+    .monogram {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--navy);
-      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
     }
 
-    .card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
+    .contact-widget .monogram {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      font-size: 16px;
     }
 
-    .card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .cta {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .card-green {
-      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-      border-color: #34D399;
-    }
-
-    .card-green:hover { border-color: #059669; }
-
-    .card-green .icon-box {
-      background: #059669;
-      color: #FFFFFF;
-      border-color: #059669;
-    }
-
-    .card-green h3, .card-green .cta { color: #065F46; }
-    .card-green p { color: #047857; }
-
-    .tag-green {
+    .pw-kicker {
+      display: block;
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #059669;
-      color: #FFFFFF;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    /* Why Bookmark Strip (SEO + Return Visits) */
-    .value-strip {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .value-item h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .value-item p {
-      font-size: 12.5px;
+      letter-spacing: 0.07em;
       color: var(--muted);
     }
+
+    .pw-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .pw-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pw-go {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .contact-widget .pw-go {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Editorial Quote Strip */
+    .quote-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quote-bar blockquote {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      max-width: 680px;
+    }
+
+    .quote-bar cite {
+      display: block;
+      font-style: normal;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .bookmark-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bookmark-chip:hover { background: #EEF2F6; }
+
+    .bookmark-hint {
+      width: 100%;
+      font-size: 12px;
+      color: #0F766E;
+      font-weight: 600;
+      display: none;
+    }
+
+    .bookmark-hint.show { display: block; }
 
     .is-hidden { display: none !important; }
 
@@ -671,8 +509,7 @@
     .site-footer {
       background: var(--navy);
       color: #CBD5E1;
-      padding: 36px 20px 28px;
-      margin-top: 12px;
+      padding: 34px 20px 26px;
     }
 
     .footer-inner {
@@ -681,7 +518,7 @@
       display: grid;
       grid-template-columns: 1.2fr 1fr 1.1fr;
       gap: 28px;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid rgba(142, 173, 213, 0.2);
     }
 
@@ -690,7 +527,7 @@
       font-size: 14.5px;
       font-weight: 700;
       color: #FFFFFF;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .f-col p {
@@ -703,11 +540,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .f-btn {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -716,6 +553,7 @@
       background: rgba(255, 255, 255, 0.07);
       color: #FFFFFF;
       cursor: pointer;
+      font-family: inherit;
       transition: background 0.15s ease;
     }
 
@@ -730,7 +568,7 @@
 
     .footer-bottom {
       max-width: 1080px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -740,108 +578,88 @@
       color: #8EADD5;
     }
 
-    /* Responsive */
     @media (max-width: 960px) {
       .widget-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 860px) {
-      .quick-banners { grid-template-columns: 1fr; }
-      .value-strip { grid-template-columns: 1fr; gap: 12px; }
+    @media (max-width: 780px) {
+      .people-row { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; gap: 20px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .menu-toggle { display: inline-flex; align-items: center; }
     }
 
     @media (max-width: 600px) {
-      .hero { padding: 26px 16px 42px; }
+      .hero { padding: 26px 16px 44px; }
       .hero h1 { font-size: 25px; }
       .hero p { font-size: 13.5px; }
       .widget-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .mini-widget { padding: 8px 9px; }
+      .mini-widget { padding: 9px; }
       .container { padding: 0 12px 32px; }
-      .q-banner { padding: 15px; }
-      .wl-btn { width: 100%; text-align: center; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .card { padding: 15px 13px; border-radius: 12px; }
-      .icon-box { width: 32px; height: 32px; font-size: 15px; }
-      .card h3 { font-size: 14px; }
-      .card p { font-size: 11.5px; line-height: 1.4; margin-bottom: 10px; }
-      .cta { font-size: 11.5px; }
+      .person-widget { padding: 14px; }
+      .pw-go { display: none; }
     }
   </style>
 </head>
 <body>
   <nav class="top-nav" aria-label="Primary">
     <div class="nav-inner">
-      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span> CMA Ankit</a>
-      <div class="nav-links">
-        <a href="pdf-studio.html">PDF Studio</a>
-        <a href="calculators.html">Calculators</a>
-        <a href="watchlist.html">Watchlist</a>
-        <a href="credit-cards.html">Card Perks</a>
-        <a href="market-pulse.html">Market Pulse</a>
-        <a href="about-me.html">About</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
-        <a class="nav-cta" href="contact.html">Contact</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+            <path d="M12 48V16h8l12 17 12-17h8v32h-8V29L32 45 20 29v19h-8Z" fill="#34D399"/>
+          </svg>
+        </span>
+        <span>CMA Ankit</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" id="topBookmarkBtn">Bookmark</button>
+        <a class="nav-btn primary" href="contact.html">Say Hi</a>
       </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="pdf-studio.html">PDF Editor</a>
-      <a href="pdf-studio.html#image-editor">Image Editor</a>
-      <a href="calculators.html">Calculators</a>
-      <a href="watchlist.html">Watchlist</a>
-      <a href="credit-cards.html">Card Perks</a>
-      <a href="market-pulse.html">Market Pulse</a>
-      <a href="about-me.html">About</a>
-      <a href="contact.html">Contact</a>
     </div>
   </nav>
 
   <header class="hero">
     <div class="hero-inner">
-      <span class="badge">Corporate Finance • Ad-Free Utilities • Community Hub</span>
+      <span class="badge">Corporate Finance • Browser Utilities • Shared Notes</span>
       <h1>Practical Finance Tools, Market Pulse &amp; Shared Card Perks.</h1>
-      <p>Built by CMA Ankit Shah—fast, private browser utilities for everyday finance, PDF &amp; image workflows, and personal credit card benefits without ads or paywalls.</p>
+      <p>Built by CMA Ankit—fast, ad-free browser utilities for everyday money math, document prep, watchlists, and Indian bank card offers.</p>
 
-      <!-- Colorful Tiny Quick-Jump Widgets -->
-      <nav class="widget-strip" aria-label="Quick tool shortcuts">
-        <a class="mini-widget mw-pdf" href="pdf-studio.html">
+      <nav class="widget-strip" aria-label="Toolkit widgets">
+        <a class="mini-widget mw-pdf filterable" data-keywords="pdf merge split rotate document local" href="pdf-studio.html">
           <span class="mw-icon" aria-hidden="true">📄</span>
           <span class="mw-body">
             <span class="mw-title">PDF Editor</span>
             <span class="mw-sub">Merge • Split</span>
           </span>
         </a>
-        <a class="mini-widget mw-img" href="pdf-studio.html#image-editor">
+        <a class="mini-widget mw-img filterable" data-keywords="image photo crop resize compress kb id form" href="pdf-studio.html#image-editor">
           <span class="mw-icon" aria-hidden="true">🖼️</span>
           <span class="mw-body">
             <span class="mw-title">Image Editor</span>
             <span class="mw-sub">Crop • KB size</span>
           </span>
         </a>
-        <a class="mini-widget mw-calc" href="calculators.html">
+        <a class="mini-widget mw-calc filterable" data-keywords="calculator sip loan emi tax slab regime salary" href="calculators.html">
           <span class="mw-icon" aria-hidden="true">📊</span>
           <span class="mw-body">
             <span class="mw-title">Calculators</span>
             <span class="mw-sub">SIP • EMI • Tax</span>
           </span>
         </a>
-        <a class="mini-widget mw-wl" href="watchlist.html">
+        <a class="mini-widget mw-wl filterable" data-keywords="watchlist movies web series ott ratings" href="watchlist.html">
           <span class="mw-icon" aria-hidden="true">🎬</span>
           <span class="mw-body">
             <span class="mw-title">Watchlist</span>
             <span class="mw-sub">OTT • Movies</span>
           </span>
         </a>
-        <a class="mini-widget mw-card" href="credit-cards.html">
+        <a class="mini-widget mw-card filterable" data-keywords="credit card perks lounge dining bogo bank discount" href="credit-cards.html">
           <span class="mw-icon" aria-hidden="true">💳</span>
           <span class="mw-body">
             <span class="mw-title">Card Perks</span>
             <span class="mw-sub">25+ Bank Cards</span>
           </span>
         </a>
-        <a class="mini-widget mw-mkt" href="market-pulse.html">
+        <a class="mini-widget mw-mkt filterable" data-keywords="market pulse stocks nse ipo gold silver scorer" href="market-pulse.html">
           <span class="mw-icon" aria-hidden="true">📈</span>
           <span class="mw-body">
             <span class="mw-title">Market Pulse</span>
@@ -851,143 +669,61 @@
       </nav>
 
       <div class="hero-controls">
-        <div class="trust-pills">
-          <span class="t-pill">🔒 100% Local Browser Processing</span>
-          <span class="t-pill">⚡ Zero Ads &amp; Zero Logins</span>
-          <span class="t-pill">💳 25+ Indian Bank Cards</span>
+        <div class="topic-tags">
+          <span class="topic-tag">#NoPaywall</span>
+          <span class="topic-tag">#BrowserLocalFiles</span>
+          <span class="topic-tag">#IndiaFinance</span>
+          <span class="topic-tag">#ZeroClutter</span>
         </div>
         <div class="quick-find">
           <span class="quick-find-icon" aria-hidden="true">🔎</span>
-          <input type="search" id="toolFilter" placeholder="Filter tools (tax, pdf, kb, lounge…)" aria-label="Filter tools on this page" />
+          <input type="search" id="toolFilter" placeholder="Jump filter (tax, kb, ipo, about…)" aria-label="Filter widgets" />
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- TIER 1: Quick Launchpad -->
-    <section class="quick-banners" aria-label="Primary utilities">
-      <a class="q-banner filterable" data-keywords="pdf merge split rotate compress document local" href="pdf-studio.html">
-        <div class="q-left">
-          <div class="q-icon pdf" aria-hidden="true">📄</div>
-          <div class="q-text">
-            <span class="q-tag">100% Local • Zero Uploads</span>
-            <h2>Edit, Merge or Split PDFs</h2>
-            <p>Merge, split, rotate &amp; convert images to PDF privately.</p>
-            <div class="q-chips">
-              <span class="q-chip">Merge</span>
-              <span class="q-chip">Split</span>
-              <span class="q-chip">Img → PDF</span>
-            </div>
-          </div>
-        </div>
-        <span class="q-pill">Open PDF Studio →</span>
-      </a>
-
-      <a class="q-banner q-image filterable" data-keywords="image photo resize crop compress kb target id form" href="pdf-studio.html#image-editor">
-        <div class="q-left">
-          <div class="q-icon img" aria-hidden="true">🖼️</div>
-          <div class="q-text">
-            <span class="q-tag new">New in PDF Studio • Private</span>
-            <h2>Resize, Crop or Compress Images</h2>
-            <p>Prep IDs, forms &amp; photos in-browser without uploading.</p>
-            <div class="q-chips">
-              <span class="q-chip">Crop</span>
-              <span class="q-chip">Resize</span>
-              <span class="q-chip">KB Target</span>
-            </div>
-          </div>
-        </div>
-        <span class="q-pill">Open Image Editor →</span>
-      </a>
-
-      <a class="q-banner filterable" data-keywords="calculator sip loan emi tax slab regime salary india" href="calculators.html">
-        <div class="q-left">
-          <div class="q-icon calc" aria-hidden="true">📊</div>
-          <div class="q-text">
-            <span class="q-tag">Instant Indian Finance Suite</span>
-            <h2>Plan SIP, Loan EMI or Tax Slabs</h2>
-            <p>Interactive calculators with full slab-wise tax breakup.</p>
-            <div class="q-chips">
-              <span class="q-chip">SIP</span>
-              <span class="q-chip">EMI</span>
-              <span class="q-chip">Tax Slabs</span>
-            </div>
-          </div>
-        </div>
-        <span class="q-pill">Open Calculators →</span>
-      </a>
-    </section>
-
-    <!-- Community Watchlist Spotlight -->
-    <a class="watchlist-banner filterable" data-keywords="watchlist movies web series ott ratings genre" href="watchlist.html">
-      <div>
-        <div class="wl-title">🎬 Community Watchlist <span class="live-pill">Live</span></div>
-        <p>Top-rated movies &amp; web series curated by visitors—auto-merged ratings, genre filters &amp; quick submissions.</p>
-      </div>
-      <span class="wl-btn">Explore Watchlist →</span>
-    </a>
-
-    <!-- TIER 2: Core Portals -->
     <div class="sec-head">
-      <div class="sec-label">Explore Core Portals</div>
+      <div class="sec-label">Behind The Desk</div>
       <div class="filter-status" id="filterStatus" aria-live="polite"></div>
     </div>
 
-    <section class="grid" aria-label="Core portals">
-      <a class="card card-green filterable" data-keywords="credit card perks lounge dining bogo bank discount" href="credit-cards.html">
-        <div>
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">💳</div>
-            <span class="tag-green">25+ Cards</span>
+    <section class="people-row" aria-label="About and contact">
+      <a class="person-widget filterable" data-keywords="about profile cma ankit corporate finance fpa background" href="about-me.html">
+        <div class="pw-left">
+          <span class="monogram" aria-hidden="true">AS</span>
+          <div>
+            <span class="pw-kicker">Profile</span>
+            <div class="pw-title">About CMA Ankit</div>
+            <div class="pw-meta">Corporate finance, FP&amp;A &amp; why these tools exist</div>
           </div>
-          <h3>Credit Card Perks</h3>
-          <p>Airport lounges, dining offers, BOGO movie tickets &amp; 10% bank sale discounts shared for personal use.</p>
         </div>
-        <span class="cta">Explore Perks →</span>
+        <span class="pw-go">Read →</span>
       </a>
 
-      <a class="card filterable" data-keywords="market pulse stocks nse ipo gold silver fundamental scorer" href="market-pulse.html">
-        <div>
-          <div class="card-top"><div class="icon-box" aria-hidden="true">📈</div></div>
-          <h3>Market Pulse</h3>
-          <p>Live market ticker, IPO &amp; equity checklists, gold/silver insights, and a 6-point fundamental scorer.</p>
+      <a class="person-widget contact-widget filterable" data-keywords="contact note feedback card perk request message" href="contact.html">
+        <div class="pw-left">
+          <span class="monogram" aria-hidden="true">✉</span>
+          <div>
+            <span class="pw-kicker">Direct Desk</span>
+            <div class="pw-title">Contact &amp; Suggestions</div>
+            <div class="pw-meta">Flag a broken calc, card update, or say hello</div>
+          </div>
         </div>
-        <span class="cta">Open Market Pulse →</span>
-      </a>
-
-      <a class="card filterable" data-keywords="about profile cma corporate finance fpa experience" href="about-me.html">
-        <div>
-          <div class="card-top"><div class="icon-box" aria-hidden="true">💼</div></div>
-          <h3>About Me &amp; Profile</h3>
-          <p>12+ years in corporate finance, FP&amp;A, business partnering, CMA background, and tech stack.</p>
-        </div>
-        <span class="cta">View Profile →</span>
-      </a>
-
-      <a class="card filterable" data-keywords="contact connect feedback email request" href="contact.html">
-        <div>
-          <div class="card-top"><div class="icon-box" aria-hidden="true">✉️</div></div>
-          <h3>Contact &amp; Connect</h3>
-          <p>Reach out for corporate finance networking, tool feedback, or personal credit card perk requests.</p>
-        </div>
-        <span class="cta">Get in Touch →</span>
+        <span class="pw-go">Write →</span>
       </a>
     </section>
 
-    <section class="value-strip" aria-label="How these tools work">
-      <div class="value-item">
-        <h4>Files stay on your device</h4>
-        <p>PDF and image edits run directly in browser memory—useful for statements, IDs, and application forms.</p>
+    <section class="quote-bar" aria-label="Note and bookmark">
+      <div>
+        <blockquote>
+          “Good spreadsheets answer once; small web tools save ten minutes every month.”
+          <cite>— CMA Ankit • Built for quick checks, not endless scrolling</cite>
+        </blockquote>
       </div>
-      <div class="value-item">
-        <h4>Built for Indian workflows</h4>
-        <p>Tax slabs, SIP/EMI math, KB-limit photo prep, and bank card offers match everyday local checks.</p>
-      </div>
-      <div class="value-item">
-        <h4>Bookmark once, jump fast</h4>
-        <p>Press <strong>Ctrl+D</strong> (or <strong>Cmd+D</strong>) to keep calculators, PDF tools, and watchlist one tap away.</p>
-      </div>
+      <button type="button" class="bookmark-chip" id="bookmarkBtn">★ Bookmark this hub</button>
+      <div class="bookmark-hint" id="bookmarkHint" role="status" aria-live="polite"></div>
     </section>
   </main>
 
@@ -995,9 +731,9 @@
     <div class="footer-inner">
       <div class="f-col">
         <h4>CMA Ankit</h4>
-        <p>Personal finance &amp; utility portal. Fast, private browser tools with zero ads, zero tracking walls, and zero file uploads.</p>
-        <div class="social-links" style="margin-top:12px;">
-          <a class="f-btn" href="https://sites.google.com/view/cmaankitshah/" target="_blank" rel="noopener noreferrer">🌐 Google Sites Portal ↗</a>
+        <p>Personal finance &amp; utility hub. Browser-local document tools, quick calculators, and shared notes with no ads.</p>
+        <div class="social-links">
+          <a class="f-btn" href="https://sites.google.com/view/cmaankitshah/" target="_blank" rel="noopener noreferrer">🌐 Google Sites Archive ↗</a>
         </div>
       </div>
 
@@ -1029,10 +765,11 @@
 
       <div class="f-col">
         <h4>Share This Portal</h4>
-        <p>Help friends &amp; colleagues discover free PDF tools, tax calculators, and card perks.</p>
+        <p>Pass along ad-free PDF tools, tax calculators, and card perks.</p>
         <div class="share-actions">
-          <a class="f-btn" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%20Shah%27s%20free%20Finance%20Calculators%2C%20Private%20PDF%20Studio%20%26%20Card%20Perks%3A%20https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="f-btn" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%27s%20free%20Finance%20Calculators%2C%20Private%20PDF%20Studio%20%26%20Card%20Perks%3A%20https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="f-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button type="button" class="f-btn" id="nativeShareBtn" style="display:none;">Share…</button>
           <button type="button" class="f-btn primary" id="copyBtn" onclick="copyUrl()">Copy Link</button>
         </div>
       </div>
@@ -1045,21 +782,39 @@
   </footer>
 
   <script>
+    const PORTAL_URL = "https://ankitkrshah.github.io";
+
     function copyUrl() {
-      const url = "https://ankitkrshah.github.io";
       const btn = document.getElementById("copyBtn");
-      navigator.clipboard?.writeText(url).then(() => {
+      navigator.clipboard?.writeText(PORTAL_URL).then(() => {
         btn.textContent = "Copied!";
         setTimeout(() => { btn.textContent = "Copy Link"; }, 2000);
       });
     }
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileDrawer = document.getElementById("mobileDrawer");
-    menuToggle?.addEventListener("click", () => {
-      const open = mobileDrawer.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-    });
+    function showBookmarkTip() {
+      const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
+      const shortcut = isMac ? "Cmd + D" : "Ctrl + D";
+      const hint = document.getElementById("bookmarkHint");
+      hint.textContent = `Browsers block auto-bookmarking: press ${shortcut} (or use your browser menu → Add to Home Screen).`;
+      hint.classList.add("show");
+      hint.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("bookmarkBtn")?.addEventListener("click", showBookmarkTip);
+    document.getElementById("topBookmarkBtn")?.addEventListener("click", showBookmarkTip);
+
+    const nativeShareBtn = document.getElementById("nativeShareBtn");
+    if (navigator.share && nativeShareBtn) {
+      nativeShareBtn.style.display = "inline-flex";
+      nativeShareBtn.addEventListener("click", () => {
+        navigator.share({
+          title: "CMA Ankit — Finance Tools & PDF Studio",
+          text: "Ad-free Indian finance calculators, PDF/image tools, watchlist, and card perks.",
+          url: PORTAL_URL
+        }).catch(() => {});
+      });
+    }
 
     const toolFilter = document.getElementById("toolFilter");
     const filterStatus = document.getElementById("filterStatus");
@@ -1074,7 +829,7 @@
         el.classList.toggle("is-hidden", !match);
         if (match) visible += 1;
       });
-      filterStatus.textContent = q ? `${visible} matching section${visible === 1 ? "" : "s"}` : "";
+      filterStatus.textContent = q ? `${visible} match${visible === 1 ? "" : "es"}` : "";
     });
   </script>
 </body>
