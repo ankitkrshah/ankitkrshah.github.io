@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Private Image Studio | CMA Ankit Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F7FA; color: #1E293B; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+  .top-nav { background: #142942; border-bottom: 1px solid rgba(142, 173, 213, 0.2); padding: 12px 20px; }
+  .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-btn { display: inline-flex; align-items: center; gap: 6px; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(142, 173, 213, 0.25); }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+  .nav-btn.accent { background: #FFFFFF; color: #142942; border-color: #FFFFFF; font-weight: 700; }
+  .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #CBD5E1; }
+
+  .page-wrap { max-width: 1080px; margin: 24px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
+  .hero-card { background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%); color: #FFFFFF; border-radius: 16px; padding: 26px 28px; box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08); }
+  .privacy-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #A7F3D0; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(167, 243, 208, 0.3); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .hero-card h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 740px; }
+
+  .selector-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sel-card { background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 13px; padding: 14px 15px; text-align: left; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.16s ease; display: flex; flex-direction: column; gap: 4px; }
+  .sel-card:hover { border-color: #8EADD5; transform: translateY(-2px); }
+  .sel-card.active { background: #142942; border-color: #142942; color: #FFFFFF; box-shadow: 0 10px 22px rgba(20, 41, 66, 0.15); }
+  .sel-icon { font-size: 20px; margin-bottom: 2px; }
+  .sel-card strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #142942; }
+  .sel-card span { font-size: 11.5px; color: #64748B; line-height: 1.35; }
+  .sel-card.active strong { color: #FFFFFF; }
+  .sel-card.active span { color: #CBD5E1; }
+
+  .workspace { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 26px; box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel-head { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
+  .panel-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #142942; }
+  .panel-head p { font-size: 13px; color: #64748B; margin-top: 3px; }
+
+  .drop-zone { border: 2px dashed #CBD5E1; background: #F8FAFC; border-radius: 13px; padding: 20px 16px; text-align: center; margin-bottom: 18px; }
+  .drop-zone input[type="file"] { font-size: 13.5px; max-width: 100%; }
+
+  .ie-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+  .ie-canvas-box { background: repeating-conic-gradient(#E2E8F0 0% 25%, #F8FAFC 0% 50%) 50% / 16px 16px; border: 1px solid #CBD5E1; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 320px; justify-content: center; }
+  .preview-canvas { max-width: 100%; max-height: 460px; border-radius: 6px; box-shadow: 0 6px 20px rgba(20, 41, 66, 0.12); touch-action: none; }
+  .ie-stats { width: 100%; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #475569; background: #FFFFFF; padding: 8px 12px; border-radius: 8px; border: 1px solid #E2E8F0; flex-wrap: wrap; gap: 8px; }
+
+  .ie-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; }
+  .ie-subtab { border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+  .ie-subtab.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+  .ie-pane { display: none; flex-direction: column; gap: 13px; }
+  .ie-pane.active { display: flex; }
+
+  .control-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+  .ctrl-field { flex: 1; min-width: 140px; }
+  .ctrl-field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  .txt-input, .sel-input { width: 100%; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13.5px; color: #142942; background: #FFFFFF; outline: none; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mini-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #142942; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
+  .mini-btn:hover { background: #E2E8F0; }
+  .mini-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+
+  .action-btn { background: #142942; color: #FFFFFF; border: none; font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 18px; border-radius: 9px; cursor: pointer; }
+  .action-btn:hover { opacity: 0.92; }
+  .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .action-btn.secondary { background: #FFFFFF; color: #142942; border: 1.5px solid #CBD5E1; }
+
+  .slider-row { display: flex; flex-direction: column; gap: 4px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: #334155; }
+  .slider-row input[type="range"] { width: 100%; accent-color: #142942; }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .swatch { width: 26px; height: 26px; border-radius: 6px; border: 1.5px solid #94A3B8; cursor: pointer; }
+  .status-msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: #047857; }
+  .info-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px; padding: 10px 12px; font-size: 12px; color: #475569; }
+
+  @media (max-width: 860px) { .selector-grid { grid-template-columns: repeat(2, 1fr); } .nav-brand { display: none; } .ie-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .page-wrap { margin: 14px auto 32px; padding: 0 10px; } .hero-card { padding: 18px 16px; } .hero-card h1 { font-size: 20px; } .sel-card span { display: none; } .workspace { padding: 16px; } .action-btn { width: 100%; } }
+</style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-btn" href="index.html">← Home</a>
+      <span class="nav-brand">CMA Ankit Shah • Private Image Studio</span>
+      <div class="nav-links">
+        <a class="nav-btn" href="pdf-studio.html">📄 PDF Studio</a>
+        <a class="nav-btn accent" href="calculators.html">📊 Calculators</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="hero-card">
+      <span class="privacy-badge">🔒 100% Browser-Based • Auto EXIF/GPS Stripping</span>
+      <h1>Private Image Studio</h1>
+      <p>Fast, studio-grade photo editing right in your browser—frame, resize, censor, extract signatures, build collages, create print-ready ID sheets, and compress to exact KB limits with zero uploads.</p>
+    </section>
+
+    <section class="selector-grid">
+      <button class="sel-card active" onclick="openMode('editor', this)"><div class="sel-icon">🎨</div><strong>Photo Editor &amp; ID</strong><span>Frames, censor, passport, filters, KB</span></button>
+      <button class="sel-card" onclick="openMode('sig', this)"><div class="sel-icon">✍️</div><strong>Signature Extractor</strong><span>Paper photo to transparent PNG</span></button>
+      <button class="sel-card" onclick="openMode('collage', this)"><div class="sel-icon">🧩</div><strong>Collage / Side-by-Side</strong><span>Merge 2–4 photos or ID Front+Back</span></button>
+      <button class="sel-card" onclick="openMode('batch', this)"><div class="sel-icon">📦</div><strong>Batch Converter</strong><span>Resize &amp; compress multiple to ZIP</span></button>
+    </section>
+
+    <section class="workspace">
+      <!-- 1. MAIN PHOTO EDITOR -->
+      <div class="panel active" id="mode-editor">
+        <div class="panel-head">
+          <h2>All-in-One Photo Editor</h2>
+          <p>Every export automatically strips hidden EXIF camera and GPS location metadata for your privacy.</p>
+        </div>
+        <div class="drop-zone"><input type="file" id="ie-input" accept="image/*" onchange="loadImageEditor()" /></div>
+
+        <div class="ie-layout" id="ie-workspace" style="display:none;">
+          <div>
+            <div class="ie-canvas-box">
+              <canvas id="ie-canvas" class="preview-canvas"></canvas>
+              <span id="ie-censor-hint" style="display:none;font-size:11.5px;font-weight:700;color:#142942;background:#EFF6FF;padding:4px 10px;border-radius:999px;border:1px solid #93C5FD;">🎯 Drag directly on the image to blur/pixelate sensitive areas</span>
+            </div>
+            <div class="ie-stats" style="margin-top:10px;">
+              <span id="ie-dim-stat">Dimensions: —</span>
+              <span id="ie-size-stat">Est. Output: —</span>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button class="action-btn secondary" onpointerdown="ieShowOriginal(true)" onpointerup="ieShowOriginal(false)" onpointerleave="ieShowOriginal(false)">👁 Hold to Compare</button>
+              <button class="action-btn secondary" onclick="ieResetAll()">↺ Reset</button>
+              <button class="action-btn" onclick="ieDownload()">⬇ Download Clean Image</button>
+            </div>
+            <div class="status-msg" id="ie-status"></div>
+          </div>
+
+          <div>
+            <div class="ie-subtabs">
+              <button class="ie-subtab active" onclick="openIeTab('frame', this)">🖼️ Frame &amp; BG</button>
+              <button class="ie-subtab" onclick="openIeTab('passport', this)">🪪 Passport / Stamp</button>
+              <button class="ie-subtab" onclick="openIeTab('censor', this)">🕶️ Privacy Blur</button>
+              <button class="ie-subtab" onclick="openIeTab('transform', this)">✂️ Crop &amp; Resize</button>
+              <button class="ie-subtab" onclick="openIeTab('filters', this)">🎨 Filters</button>
+              <button class="ie-subtab" onclick="openIeTab('watermark', this)">💧 Text</button>
+              <button class="ie-subtab" onclick="openIeTab('export', this)">🗜️ Target KB</button>
+            </div>
+
+            <!-- FRAME & BG -->
+            <div class="ie-pane active" id="ie-pane-frame">
+              <div class="ctrl-field">
+                <label>Frame Aspect Ratio</label>
+                <div class="btn-row">
+                  <button class="mini-btn active" id="fr-none" onclick="ieSetFrame('none', this)">Original</button>
+                  <button class="mini-btn" onclick="ieSetFrame('1:1', this)">1:1</button>
+                  <button class="mini-btn" onclick="ieSetFrame('4:5', this)">4:5</button>
+                  <button class="mini-btn" onclick="ieSetFrame('16:9', this)">16:9</button>
+                  <button class="mini-btn" onclick="ieSetFrame('9:16', this)">9:16</button>
+                  <button class="mini-btn" onclick="ieSetFrame('4:3', this)">4:3</button>
+                </div>
+              </div>
+              <div class="ctrl-field">
+                <label>Background Fill</label>
+                <select id="ie-bg-mode" class="sel-input" onchange="ieUpdateBgControls()">
+                  <option value="blur">Blurred Same Image</option>
+                  <option value="color">Solid Color</option>
+                  <option value="gradient">Smooth Gradient</option>
+                  <option value="image">Custom Image</option>
+                </select>
+              </div>
+              <div id="ie-bg-blur-ctrl" class="slider-row"><label><span>Blur Intensity</span><span id="val-bgblur">24px</span></label><input type="range" id="ie-bg-blur" min="4" max="60" value="24" oninput="ieRender()" /></div>
+              <div id="ie-bg-color-ctrl" style="display:none;">
+                <div class="swatch-row">
+                  <div class="swatch" style="background:#FFFFFF;" onclick="ieSetBgColor('#FFFFFF')"></div>
+                  <div class="swatch" style="background:#0F172A;" onclick="ieSetBgColor('#0F172A')"></div>
+                  <div class="swatch" style="background:#142942;" onclick="ieSetBgColor('#142942')"></div>
+                  <div class="swatch" style="background:#DBEAFE;" onclick="ieSetBgColor('#DBEAFE')"></div>
+                  <input type="color" id="ie-bg-col" value="#FFFFFF" oninput="ieRender()" style="height:28px;width:44px;border:none;" />
+                </div>
+              </div>
+              <div id="ie-bg-grad-ctrl" style="display:none;" class="control-row">
+                <div class="ctrl-field"><label>Start</label><input type="color" id="ie-grad-1" class="txt-input" value="#142942" style="height:36px;padding:3px;" oninput="ieRender()" /></div>
+                <div class="ctrl-field"><label>End</label><input type="color" id="ie-grad-2" class="txt-input" value="#3B82F6" style="height:36px;padding:3px;" oninput="ieRender()" /></div>
+              </div>
+              <div id="ie-bg-img-ctrl" style="display:none;"><input type="file" id="ie-bg-file" accept="image/*" onchange="ieLoadCustomBg()" style="font-size:12.5px;" /></div>
+              <div class="slider-row"><label><span>Foreground Zoom</span><span id="val-pad">100%</span></label><input type="range" id="ie-fg-scale" min="50" max="100" value="100" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Rounded Corners</span><span id="val-rad">0px</span></label><input type="range" id="ie-fg-rad" min="0" max="120" value="0" oninput="ieRender()" /></div>
+              <label style="font-size:12.5px;display:flex;align-items:center;gap:7px;font-weight:600;"><input type="checkbox" id="ie-fg-shadow" onchange="ieRender()" /> Add Drop Shadow</label>
+            </div>
+
+            <!-- PASSPORT / STAMP -->
+            <div class="ie-pane" id="ie-pane-passport">
+              <div class="ctrl-field">
+                <label>Official ID &amp; Photo Presets (300 DPI)</label>
+                <div class="btn-row">
+                  <button class="mini-btn" onclick="ieApplyIdPreset(413, 531, 'Indian Passport (35×45mm)')">🇮🇳 Passport (35×45mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(236, 295, 'Stamp Size (20×25mm)')">📮 Stamp (20×25mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(295, 413, 'PAN Card (25×35mm)')">💳 PAN (25×35mm)</button>
+                  <button class="mini-btn" onclick="ieApplyIdPreset(600, 600, 'US / OCI (2×2 in)')">🇺🇸 2×2 Inch</button>
+                </div>
+              </div>
+              <div class="info-box">Auto-crops to exact official dimensions. Use the <strong>Crop &amp; Resize</strong> tab to fine-tune head positioning, then download a single photo or a 4×6 print sheet.</div>
+              <button class="action-btn secondary" onclick="ieDownloadPrintSheet()">🖨️ Download 4×6 Print Sheet (8 Copies)</button>
+            </div>
+
+            <!-- PRIVACY BLUR / PIXELATE (NEW) -->
+            <div class="ie-pane" id="ie-pane-censor">
+              <div class="info-box">Hide faces, number plates, phone numbers, or sensitive document text before sharing online.</div>
+              <label style="font-size:13px;display:flex;align-items:center;gap:8px;color:#142942;font-weight:700;">
+                <input type="checkbox" id="ie-censor-on" onchange="ieToggleCensor()" /> Enable Drag-to-Censor Mode
+              </label>
+              <div class="ctrl-field">
+                <label>Censor Style</label>
+                <select id="ie-censor-style" class="sel-input" onchange="ieRender()">
+                  <option value="pixelate">Pixelate (Mosaic)</option>
+                  <option value="blur">Heavy Blur</option>
+                  <option value="black">Solid Black Bar</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieCensorBoxes.pop();ieRender()">↩ Undo Last</button>
+                <button class="mini-btn" onclick="ieCensorBoxes=[];ieRender()">Clear All Censors</button>
+              </div>
+            </div>
+
+            <!-- CROP & RESIZE -->
+            <div class="ie-pane" id="ie-pane-transform">
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieRotate(-90)">↺ -90°</button><button class="mini-btn" onclick="ieRotate(90)">↻ +90°</button>
+                <button class="mini-btn" onclick="ieFlip('h')">⇄ Flip H</button><button class="mini-btn" onclick="ieFlip('v')">⇅ Flip V</button>
+              </div>
+              <div class="slider-row"><label><span>Left Trim</span><span id="val-cl">0%</span></label><input type="range" id="ie-cl" min="0" max="45" value="0" oninput="ieUpdateCrop()" /></div>
+              <div class="slider-row"><label><span>Right Trim</span><span id="val-cr">0%</span></label><input type="range" id="ie-cr" min="0" max="45" value="0" oninput="ieUpdateCrop()" /></div>
+              <div class="slider-row"><label><span>Top Trim</span><span id="val-ct">0%</span></label><input type="range" id="ie-ct" min="0" max="45" value="0" oninput="ieUpdateCrop()" /></div>
+              <div class="slider-row"><label><span>Bottom Trim</span><span id="val-cb">0%</span></label><input type="range" id="ie-cb" min="0" max="45" value="0" oninput="ieUpdateCrop()" /></div>
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field"><label>Width (px)</label><input type="number" id="ie-w" class="txt-input" oninput="ieOnDimChange('w')" /></div>
+                <div class="ctrl-field"><label>Height (px)</label><input type="number" id="ie-h" class="txt-input" oninput="ieOnDimChange('h')" /></div>
+              </div>
+              <label style="font-size:12.5px;display:flex;align-items:center;gap:7px;font-weight:600;"><input type="checkbox" id="ie-lock" checked /> Lock Aspect Ratio</label>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="ie-pane" id="ie-pane-filters">
+              <div class="btn-row">
+                <button class="mini-btn" onclick="ieFilterPreset('normal')">Original</button><button class="mini-btn" onclick="ieFilterPreset('vivid')">Vivid</button>
+                <button class="mini-btn" onclick="ieFilterPreset('bw')">Crisp B&amp;W</button><button class="mini-btn" onclick="ieFilterPreset('warm')">Warm</button>
+                <button class="mini-btn" onclick="ieFilterPreset('doc')">📄 Document Scan</button>
+              </div>
+              <div class="slider-row"><label><span>Brightness</span><span id="val-br">100%</span></label><input type="range" id="ie-br" min="20" max="200" value="100" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Contrast</span><span id="val-co">100%</span></label><input type="range" id="ie-co" min="20" max="200" value="100" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Saturation</span><span id="val-sa">100%</span></label><input type="range" id="ie-sa" min="0" max="200" value="100" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Grayscale</span><span id="val-gr">0%</span></label><input type="range" id="ie-gr" min="0" max="100" value="0" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Sepia</span><span id="val-se">0%</span></label><input type="range" id="ie-se" min="0" max="100" value="0" oninput="ieRender()" /></div>
+              <div class="slider-row"><label><span>Blur</span><span id="val-bl">0px</span></label><input type="range" id="ie-bl" min="0" max="15" value="0" oninput="ieRender()" /></div>
+            </div>
+
+            <!-- WATERMARK -->
+            <div class="ie-pane" id="ie-pane-watermark">
+              <div class="ctrl-field"><label>Overlay Text</label><input type="text" id="ie-wm-text" class="txt-input" placeholder="e.g., © CMA Ankit Shah" oninput="ieRender()" /></div>
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field"><label>Position</label><select id="ie-wm-pos" class="sel-input" onchange="ieRender()"><option value="br">Bottom Right</option><option value="bc">Bottom Center</option><option value="center">Center</option><option value="diagonal">Diagonal</option></select></div>
+                <div class="ctrl-field"><label>Size (px)</label><input type="number" id="ie-wm-size" class="txt-input" value="36" oninput="ieRender()" /></div>
+              </div>
+              <div class="control-row" style="margin-bottom:0;">
+                <div class="ctrl-field"><label>Opacity</label><input type="range" id="ie-wm-op" min="0.1" max="1" step="0.05" value="0.7" oninput="ieRender()" style="width:100%;" /></div>
+                <div class="ctrl-field" style="max-width:90px;"><label>Color</label><input type="color" id="ie-wm-col" class="txt-input" value="#FFFFFF" style="height:36px;padding:3px;" oninput="ieRender()" /></div>
+              </div>
+            </div>
+
+            <!-- TARGET KB & EXPORT -->
+            <div class="ie-pane" id="ie-pane-export">
+              <div class="ctrl-field"><label>Output Format</label><select id="ie-fmt" class="sel-input" onchange="ieUpdateSizeEstimate()"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+              <div class="slider-row"><label><span>Quality</span><span id="val-qual">85%</span></label><input type="range" id="ie-qual" min="10" max="100" value="85" oninput="ieUpdateSizeEstimate()" /></div>
+              <div class="ctrl-field">
+                <label>Auto-Compress for Portals</label>
+                <div class="btn-row">
+                  <button class="mini-btn" onclick="ieCompressToKB(20)">Under 20 KB</button><button class="mini-btn" onclick="ieCompressToKB(50)">Under 50 KB</button>
+                  <button class="mini-btn" onclick="ieCompressToKB(100)">Under 100 KB</button><button class="mini-btn" onclick="ieCompressToKB(200)">Under 200 KB</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SIGNATURE EXTRACTOR (NEW) -->
+      <div class="panel" id="mode-sig">
+        <div class="panel-head"><h2>Signature &amp; Stamp Extractor</h2><p>Upload a photo of a handwritten signature on white paper—automatically removes the paper background and exports a crisp transparent PNG.</p></div>
+        <div class="drop-zone"><input type="file" id="sigx-input" accept="image/*" onchange="loadSigExtractor()" /></div>
+        <div class="ie-layout" id="sigx-work" style="display:none;">
+          <div class="ie-canvas-box"><canvas id="sigx-canvas" class="preview-canvas"></canvas></div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="slider-row"><label><span>Paper Cutoff Threshold</span><span id="val-sigth">165</span></label><input type="range" id="sigx-th" min="60" max="240" value="165" oninput="renderSigExtractor()" /></div>
+            <div class="ctrl-field"><label>Ink Color Override</label><select id="sigx-ink" class="sel-input" onchange="renderSigExtractor()"><option value="orig">Keep Original Ink</option><option value="#000000">Pure Black</option><option value="#142942">Navy Blue</option><option value="#1D4ED8">Royal Blue</option></select></div>
+            <button class="action-btn" onclick="downloadSigPng()">⬇ Download Transparent PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. COLLAGE / SIDE-BY-SIDE (NEW) -->
+      <div class="panel" id="mode-collage">
+        <div class="panel-head"><h2>Side-by-Side &amp; Grid Collage</h2><p>Combine 2 to 4 images into one clean layout—ideal for ID Front + Back, receipts, or Before/After posts.</p></div>
+        <div class="drop-zone"><input type="file" id="col-input" accept="image/*" multiple onchange="loadCollageFiles(this.files)" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Layout</label><select id="col-layout" class="sel-input" onchange="renderCollage()"><option value="row">Horizontal (Side by Side)</option><option value="col">Vertical (Top &amp; Bottom)</option><option value="grid">2×2 Grid</option></select></div>
+          <div class="ctrl-field"><label>Gap (px)</label><input type="number" id="col-gap" class="txt-input" value="16" min="0" max="80" oninput="renderCollage()" /></div>
+          <div class="ctrl-field" style="max-width:100px;"><label>BG Color</label><input type="color" id="col-bg" class="txt-input" value="#FFFFFF" style="height:38px;padding:3px;" oninput="renderCollage()" /></div>
+          <button class="action-btn" id="col-dl-btn" onclick="downloadCollage()" disabled>⬇ Download Collage</button>
+        </div>
+        <div class="ie-canvas-box" id="col-box" style="display:none;"><canvas id="col-canvas" class="preview-canvas"></canvas></div>
+      </div>
+
+      <!-- 4. BATCH CONVERTER & COMPRESSOR (NEW) -->
+      <div class="panel" id="mode-batch">
+        <div class="panel-head"><h2>Batch Image Converter &amp; Compressor</h2><p>Select multiple images, convert to JPG/PNG/WebP, resize, strip EXIF data, and download all as a ZIP.</p></div>
+        <div class="drop-zone"><input type="file" id="bat-input" accept="image/*" multiple onchange="document.getElementById('bat-btn').disabled=!this.files.length;document.getElementById('bat-status').textContent=this.files.length+' image(s) ready.'" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Output Format</label><select id="bat-fmt" class="sel-input"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+          <div class="ctrl-field"><label>Max Width (px, 0 = Original)</label><input type="number" id="bat-maxw" class="txt-input" value="1600" min="0" /></div>
+          <div class="ctrl-field"><label>Quality (%)</label><input type="number" id="bat-qual" class="txt-input" value="80" min="10" max="100" /></div>
+          <button class="action-btn" id="bat-btn" onclick="runBatchConvert()" disabled>Process &amp; Download ZIP</button>
+        </div>
+        <div class="status-msg" id="bat-status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function openMode(name, btn) {
+      document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active"); document.getElementById("mode-" + name).classList.add("active");
+    }
+    function openIeTab(name, btn) {
+      document.querySelectorAll(".ie-subtab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".ie-pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active"); document.getElementById("ie-pane-" + name).classList.add("active");
+    }
+    function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+
+    /* ==================== 1. MAIN PHOTO EDITOR ==================== */
+    let ieImg = null, ieCustomBgImg = null, ieCensorBoxes = [], ieCensorDrag = null;
+    let ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: 0, outH: 0, frame: "none" };
+
+    function loadImageEditor() {
+      const f = document.getElementById("ie-input").files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { ieImg = img; document.getElementById("ie-workspace").style.display = "grid"; ieResetAll(); };
+      img.src = URL.createObjectURL(f);
+    }
+    function ieResetAll() {
+      if (!ieImg) return;
+      ieCensorBoxes = [];
+      ieState = { rot: 0, flipH: 1, flipV: 1, cl: 0, cr: 0, ct: 0, cb: 0, outW: ieImg.width, outH: ieImg.height, frame: "none" };
+      ["cl","cr","ct","cb"].forEach(k => { document.getElementById("ie-"+k).value = 0; document.getElementById("val-"+k).textContent = "0%"; });
+      document.getElementById("ie-w").value = ieImg.width; document.getElementById("ie-h").value = ieImg.height;
+      document.getElementById("ie-wm-text").value = ""; document.getElementById("ie-fg-scale").value = 100; document.getElementById("ie-fg-rad").value = 0;
+      document.getElementById("ie-fg-shadow").checked = false; document.getElementById("ie-censor-on").checked = false; ieToggleCensor();
+      document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active")); document.getElementById("fr-none").classList.add("active");
+      ieFilterPreset("normal", false); ieRender();
+    }
+    function ieShowOriginal(show) {
+      if (!ieImg) return;
+      if (!show) { ieRender(); return; }
+      const c = document.getElementById("ie-canvas"); c.width = ieImg.width; c.height = ieImg.height; c.getContext("2d").drawImage(ieImg, 0, 0);
+    }
+    function ieToggleCensor() {
+      const on = document.getElementById("ie-censor-on").checked;
+      document.getElementById("ie-censor-hint").style.display = on ? "inline-block" : "none";
+      document.getElementById("ie-canvas").style.cursor = on ? "crosshair" : "default";
+    }
+    const ieCanvas = document.getElementById("ie-canvas");
+    ieCanvas.addEventListener("pointerdown", e => {
+      if (!document.getElementById("ie-censor-on").checked || !ieImg) return;
+      const r = ieCanvas.getBoundingClientRect();
+      const x = (e.clientX - r.left) * (ieCanvas.width / r.width), y = (e.clientY - r.top) * (ieCanvas.height / r.height);
+      ieCensorDrag = { x1: x, y1: y, x2: x, y2: y };
+    });
+    ieCanvas.addEventListener("pointermove", e => {
+      if (!ieCensorDrag) return;
+      const r = ieCanvas.getBoundingClientRect();
+      ieCensorDrag.x2 = (e.clientX - r.left) * (ieCanvas.width / r.width); ieCensorDrag.y2 = (e.clientY - r.top) * (ieCanvas.height / r.height);
+      ieRender();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!ieCensorDrag) return;
+      const x = Math.min(ieCensorDrag.x1, ieCensorDrag.x2) / ieCanvas.width, y = Math.min(ieCensorDrag.y1, ieCensorDrag.y2) / ieCanvas.height;
+      const w = Math.abs(ieCensorDrag.x2 - ieCensorDrag.x1) / ieCanvas.width, h = Math.abs(ieCensorDrag.y2 - ieCensorDrag.y1) / ieCanvas.height;
+      if (w > 0.005 && h > 0.005) ieCensorBoxes.push({ x, y, w, h });
+      ieCensorDrag = null; ieRender();
+    });
+
+    function ieSetFrame(ratio, btn) {
+      ieState.frame = ratio;
+      document.querySelectorAll("#ie-pane-frame .mini-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const base = ieGetCroppedBaseSize();
+      if (ratio === "none") { ieState.outW = base.w; ieState.outH = base.h; }
+      else {
+        const [rw, rh] = ratio.split(":").map(Number), side = Math.min(Math.max(base.w, base.h, 1080), 1600);
+        if (rw >= rh) { ieState.outW = side; ieState.outH = Math.round(side * (rh / rw)); }
+        else { ieState.outH = side; ieState.outW = Math.round(side * (rw / rh)); }
+      }
+      document.getElementById("ie-w").value = ieState.outW; document.getElementById("ie-h").value = ieState.outH; ieRender();
+    }
+    function ieUpdateBgControls() {
+      const m = document.getElementById("ie-bg-mode").value;
+      document.getElementById("ie-bg-blur-ctrl").style.display = m === "blur" ? "flex" : "none";
+      document.getElementById("ie-bg-color-ctrl").style.display = m === "color" ? "block" : "none";
+      document.getElementById("ie-bg-grad-ctrl").style.display = m === "gradient" ? "flex" : "none";
+      document.getElementById("ie-bg-img-ctrl").style.display = m === "image" ? "block" : "none";
+      ieRender();
+    }
+    function ieSetBgColor(h) { document.getElementById("ie-bg-col").value = h; ieRender(); }
+    function ieLoadCustomBg() { const f = document.getElementById("ie-bg-file").files[0]; if (!f) return; const img = new Image(); img.onload = () => { ieCustomBgImg = img; ieRender(); }; img.src = URL.createObjectURL(f); }
+
+    function ieApplyIdPreset(w, h, lbl) {
+      if (!ieImg) return;
+      ieState.frame = "none";
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height, rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      const target = w / h, curr = rw / rh; let cl = 0, cr = 0, ct = 0, cb = 0;
+      if (curr > target) cl = cr = Math.min(45, Math.round(((1 - target / curr) / 2) * 100));
+      else ct = cb = Math.min(45, Math.round(((1 - curr / target) / 2) * 100));
+      ["cl","cr","ct","cb"].forEach((k, i) => { const v = [cl,cr,ct,cb][i]; ieState[k] = v; document.getElementById("ie-"+k).value = v; document.getElementById("val-"+k).textContent = v + "%"; });
+      ieState.outW = w; ieState.outH = h; document.getElementById("ie-w").value = w; document.getElementById("ie-h").value = h;
+      document.getElementById("ie-status").textContent = `Applied ${lbl} (${w}×${h} px @ 300 DPI).`; ieRender();
+    }
+    function ieDownloadPrintSheet() {
+      if (!ieImg) return;
+      const src = document.getElementById("ie-canvas"), sheet = document.createElement("canvas");
+      sheet.width = 1800; sheet.height = 1200; const ctx = sheet.getContext("2d");
+      ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, 1800, 1200);
+      const cols = 4, rows = 2, gap = 28, r = Math.min((1800 - gap*5)/cols / src.width, (1200 - gap*3)/rows / src.height);
+      const pw = Math.round(src.width * r), ph = Math.round(src.height * r), sx = Math.round((1800 - (cols*pw + 3*gap))/2), sy = Math.round((1200 - (rows*ph + gap))/2);
+      for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+        const x = sx + col*(pw+gap), y = sy + row*(ph+gap);
+        ctx.drawImage(src, x, y, pw, ph); ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2; ctx.strokeRect(x, y, pw, ph);
+      }
+      sheet.toBlob(b => downloadBlob(b, "passport-4x6-print-sheet.jpg"), "image/jpeg", 0.95);
+    }
+
+    function ieRotate(d) { ieState.rot = (ieState.rot + d + 360) % 360; [ieState.outW, ieState.outH] = [ieState.outH, ieState.outW]; document.getElementById("ie-w").value = ieState.outW; document.getElementById("ie-h").value = ieState.outH; ieRender(); }
+    function ieFlip(a) { if (a === "h") ieState.flipH *= -1; else ieState.flipV *= -1; ieRender(); }
+    function ieUpdateCrop() {
+      ["cl","cr","ct","cb"].forEach(k => { ieState[k] = parseInt(document.getElementById("ie-"+k).value, 10); document.getElementById("val-"+k).textContent = ieState[k] + "%"; });
+      if (ieState.frame === "none") { const b = ieGetCroppedBaseSize(); ieState.outW = b.w; ieState.outH = b.h; document.getElementById("ie-w").value = b.w; document.getElementById("ie-h").value = b.h; }
+      ieRender();
+    }
+    function ieGetCroppedBaseSize() {
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height, rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      return { w: Math.max(16, Math.round(rw * (1 - (ieState.cl + ieState.cr) / 100))), h: Math.max(16, Math.round(rh * (1 - (ieState.ct + ieState.cb) / 100))) };
+    }
+    function ieOnDimChange(ch) {
+      const b = ieGetCroppedBaseSize(), lock = document.getElementById("ie-lock").checked;
+      let w = parseInt(document.getElementById("ie-w").value, 10) || b.w, h = parseInt(document.getElementById("ie-h").value, 10) || b.h;
+      if (lock) { if (ch === "w") { h = Math.max(16, Math.round(w * (b.h / b.w))); document.getElementById("ie-h").value = h; } else { w = Math.max(16, Math.round(h * (b.w / b.h))); document.getElementById("ie-w").value = w; } }
+      ieState.outW = w; ieState.outH = h; ieRender();
+    }
+    function ieFilterPreset(n, doR = true) {
+      const p = { normal:[100,100,100,0,0,0], vivid:[105,118,145,0,0,0], bw:[105,130,0,100,0,0], warm:[106,105,115,0,28,0], doc:[118,165,0,100,0,0] }[n];
+      ["br","co","sa","gr","se","bl"].forEach((k, i) => document.getElementById("ie-"+k).value = p[i]);
+      if (doR) ieRender();
+    }
+
+    function applyCensorBox(ctx, canvas, bx, by, bw, bh, style) {
+      if (bw < 2 || bh < 2) return;
+      if (style === "black") { ctx.fillStyle = "#000000"; ctx.fillRect(bx, by, bw, bh); return; }
+      const tmp = document.createElement("canvas");
+      if (style === "pixelate") {
+        const block = Math.max(6, Math.round(Math.min(canvas.width, canvas.height) / 55));
+        tmp.width = Math.max(1, Math.round(bw / block)); tmp.height = Math.max(1, Math.round(bh / block));
+        tmp.getContext("2d").drawImage(canvas, bx, by, bw, bh, 0, 0, tmp.width, tmp.height);
+        ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(tmp, 0, 0, tmp.width, tmp.height, bx, by, bw, bh); ctx.restore();
+      } else {
+        tmp.width = bw; tmp.height = bh;
+        const tctx = tmp.getContext("2d"); tctx.filter = "blur(14px)"; tctx.drawImage(canvas, bx, by, bw, bh, 0, 0, bw, bh);
+        ctx.drawImage(tmp, bx, by);
+      }
+    }
+
+    function ieRender() {
+      if (!ieImg) return;
+      ["br","co","sa","gr","se"].forEach(k => document.getElementById("val-"+k).textContent = document.getElementById("ie-"+k).value + "%");
+      document.getElementById("val-bl").textContent = document.getElementById("ie-bl").value + "px";
+      document.getElementById("val-bgblur").textContent = document.getElementById("ie-bg-blur").value + "px";
+      document.getElementById("val-pad").textContent = document.getElementById("ie-fg-scale").value + "%";
+      document.getElementById("val-rad").textContent = document.getElementById("ie-fg-rad").value + "px";
+
+      const rw = (ieState.rot % 180 === 0) ? ieImg.width : ieImg.height, rh = (ieState.rot % 180 === 0) ? ieImg.height : ieImg.width;
+      const mid = document.createElement("canvas"); mid.width = rw; mid.height = rh;
+      const mctx = mid.getContext("2d"); mctx.translate(rw/2, rh/2); mctx.rotate(ieState.rot * Math.PI / 180); mctx.scale(ieState.flipH, ieState.flipV);
+      mctx.drawImage(ieImg, -ieImg.width/2, -ieImg.height/2);
+
+      const sx = rw * (ieState.cl/100), sy = rh * (ieState.ct/100), sw = Math.max(16, Math.round(rw*(1-(ieState.cl+ieState.cr)/100))), sh = Math.max(16, Math.round(rh*(1-(ieState.ct+ieState.cb)/100)));
+      const fg = document.createElement("canvas"); fg.width = sw; fg.height = sh;
+      const fctx = fg.getContext("2d");
+      fctx.filter = `brightness(${document.getElementById("ie-br").value}%) contrast(${document.getElementById("ie-co").value}%) saturate(${document.getElementById("ie-sa").value}%) grayscale(${document.getElementById("ie-gr").value}%) sepia(${document.getElementById("ie-se").value}%) blur(${document.getElementById("ie-bl").value}px)`;
+      fctx.drawImage(mid, sx, sy, sw, sh, 0, 0, sw, sh); fctx.filter = "none";
+
+      ieCanvas.width = ieState.outW; ieCanvas.height = ieState.outH;
+      const ctx = ieCanvas.getContext("2d"); ctx.clearRect(0, 0, ieCanvas.width, ieCanvas.height);
+
+      if (ieState.frame !== "none") {
+        const bgMode = document.getElementById("ie-bg-mode").value;
+        if (bgMode === "blur") {
+          const s = Math.max(ieCanvas.width/fg.width, ieCanvas.height/fg.height) * 1.1;
+          ctx.save(); ctx.filter = `blur(${document.getElementById("ie-bg-blur").value}px) brightness(92%)`;
+          ctx.drawImage(fg, (ieCanvas.width - fg.width*s)/2, (ieCanvas.height - fg.height*s)/2, fg.width*s, fg.height*s); ctx.restore();
+        } else if (bgMode === "color") { ctx.fillStyle = document.getElementById("ie-bg-col").value; ctx.fillRect(0, 0, ieCanvas.width, ieCanvas.height); }
+        else if (bgMode === "gradient") { const g = ctx.createLinearGradient(0,0,ieCanvas.width,ieCanvas.height); g.addColorStop(0, document.getElementById("ie-grad-1").value); g.addColorStop(1, document.getElementById("ie-grad-2").value); ctx.fillStyle = g; ctx.fillRect(0,0,ieCanvas.width,ieCanvas.height); }
+        else if (bgMode === "image" && ieCustomBgImg) { const s = Math.max(ieCanvas.width/ieCustomBgImg.width, ieCanvas.height/ieCustomBgImg.height); ctx.drawImage(ieCustomBgImg, (ieCanvas.width-ieCustomBgImg.width*s)/2, (ieCanvas.height-ieCustomBgImg.height*s)/2, ieCustomBgImg.width*s, ieCustomBgImg.height*s); }
+      }
+
+      const scalePct = parseInt(document.getElementById("ie-fg-scale").value, 10) / 100, rad = parseInt(document.getElementById("ie-fg-rad").value, 10);
+      let dw = ieCanvas.width, dh = ieCanvas.height, dx = 0, dy = 0;
+      if (ieState.frame !== "none" || scalePct < 1) { const fit = Math.min((ieCanvas.width*scalePct)/fg.width, (ieCanvas.height*scalePct)/fg.height); dw = fg.width*fit; dh = fg.height*fit; dx = (ieCanvas.width-dw)/2; dy = (ieCanvas.height-dh)/2; }
+      ctx.save();
+      if (document.getElementById("ie-fg-shadow").checked) { ctx.shadowColor = "rgba(15,23,42,0.35)"; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10; }
+      if (rad > 0) { const r = Math.min(rad, dw/2, dh/2); ctx.beginPath(); ctx.moveTo(dx+r, dy); ctx.arcTo(dx+dw, dy, dx+dw, dy+dh, r); ctx.arcTo(dx+dw, dy+dh, dx, dy+dh, r); ctx.arcTo(dx, dy+dh, dx, dy, r); ctx.arcTo(dx, dy, dx+dw, dy, r); ctx.closePath(); ctx.clip(); }
+      ctx.drawImage(fg, dx, dy, dw, dh); ctx.restore();
+
+      // Apply Privacy Censor Boxes
+      const cStyle = document.getElementById("ie-censor-style").value;
+      ieCensorBoxes.forEach(b => applyCensorBox(ctx, ieCanvas, b.x*ieCanvas.width, b.y*ieCanvas.height, b.w*ieCanvas.width, b.h*ieCanvas.height, cStyle));
+      if (ieCensorDrag) { ctx.strokeStyle = "#DC2626"; ctx.lineWidth = 2; ctx.strokeRect(ieCensorDrag.x1, ieCensorDrag.y1, ieCensorDrag.x2 - ieCensorDrag.x1, ieCensorDrag.y2 - ieCensorDrag.y1); }
+
+      const wm = document.getElementById("ie-wm-text").value;
+      if (wm.trim()) {
+        const pos = document.getElementById("ie-wm-pos").value, sz = parseFloat(document.getElementById("ie-wm-size").value) || 36;
+        ctx.save(); ctx.globalAlpha = parseFloat(document.getElementById("ie-wm-op").value); ctx.fillStyle = document.getElementById("ie-wm-col").value;
+        ctx.font = `700 ${sz}px Inter, sans-serif`; ctx.textBaseline = "middle";
+        if (pos === "diagonal") { ctx.textAlign = "center"; ctx.translate(ieCanvas.width/2, ieCanvas.height/2); ctx.rotate(-Math.PI/4); ctx.fillText(wm, 0, 0); }
+        else if (pos === "center") { ctx.textAlign = "center"; ctx.fillText(wm, ieCanvas.width/2, ieCanvas.height/2); }
+        else if (pos === "bc") { ctx.textAlign = "center"; ctx.fillText(wm, ieCanvas.width/2, ieCanvas.height - sz); }
+        else { ctx.textAlign = "right"; ctx.fillText(wm, ieCanvas.width - 24, ieCanvas.height - sz); }
+        ctx.restore();
+      }
+      document.getElementById("ie-dim-stat").textContent = `Dimensions: ${ieCanvas.width} × ${ieCanvas.height} px`;
+      ieUpdateSizeEstimate();
+    }
+    function ieUpdateSizeEstimate() {
+      const q = parseInt(document.getElementById("ie-qual").value, 10); document.getElementById("val-qual").textContent = q + "%";
+      if (!ieImg) return;
+      ieCanvas.toBlob(b => { if (b) document.getElementById("ie-size-stat").textContent = `Est. Output: ${(b.size/1024).toFixed(1)} KB`; }, document.getElementById("ie-fmt").value, q/100);
+    }
+    async function ieCompressToKB(kb) {
+      if (!ieImg) return;
+      const fmt = document.getElementById("ie-fmt").value === "image/png" ? "image/jpeg" : document.getElementById("ie-fmt").value;
+      document.getElementById("ie-fmt").value = fmt;
+      const getB = q => new Promise(r => ieCanvas.toBlob(r, fmt, q));
+      let lo = 0.08, hi = 0.96, bestQ = 0.5, bestB = null;
+      for (let i = 0; i < 8; i++) { const m = (lo+hi)/2, b = await getB(m); if (b.size/1024 <= kb) { bestQ = m; bestB = b; lo = m; } else hi = m; }
+      if (!bestB) bestB = await getB(0.1);
+      const pct = Math.round(bestQ * 100); document.getElementById("ie-qual").value = pct; document.getElementById("val-qual").textContent = pct + "%";
+      document.getElementById("ie-size-stat").textContent = `Est. Output: ${(bestB.size/1024).toFixed(1)} KB`;
+      document.getElementById("ie-status").textContent = `Tuned to ${pct}% (~${(bestB.size/1024).toFixed(1)} KB).`;
+    }
+    function ieDownload() {
+      if (!ieImg) return;
+      const fmt = document.getElementById("ie-fmt").value, ext = fmt === "image/png" ? "png" : (fmt === "image/webp" ? "webp" : "jpg");
+      ieCanvas.toBlob(b => { downloadBlob(b, `edited-image.${ext}`); document.getElementById("ie-status").textContent = `Downloaded clean image (${(b.size/1024).toFixed(1)} KB, EXIF stripped).`; }, fmt, parseInt(document.getElementById("ie-qual").value, 10)/100);
+    }
+
+    /* ==================== 2. SIGNATURE EXTRACTOR ==================== */
+    let sigxImg = null;
+    function loadSigExtractor() {
+      const f = document.getElementById("sigx-input").files[0]; if (!f) return;
+      const img = new Image(); img.onload = () => { sigxImg = img; document.getElementById("sigx-work").style.display = "grid"; renderSigExtractor(); };
+      img.src = URL.createObjectURL(f);
+    }
+    function renderSigExtractor() {
+      if (!sigxImg) return;
+      const th = parseInt(document.getElementById("sigx-th").value, 10), ink = document.getElementById("sigx-ink").value;
+      document.getElementById("val-sigth").textContent = th;
+      const c = document.getElementById("sigx-canvas"); c.width = sigxImg.width; c.height = sigxImg.height;
+      const ctx = c.getContext("2d"); ctx.drawImage(sigxImg, 0, 0);
+      const id = ctx.getImageData(0, 0, c.width, c.height), d = id.data;
+      let rgb = null; if (ink !== "orig") { const n = parseInt(ink.slice(1), 16); rgb = [(n>>16)&255, (n>>8)&255, n&255]; }
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+        if (lum > th) d[i+3] = 0;
+        else { d[i+3] = Math.min(255, Math.round((th - lum) * 3.5)); if (rgb) { d[i] = rgb[0]; d[i+1] = rgb[1]; d[i+2] = rgb[2]; } }
+      }
+      ctx.putImageData(id, 0, 0);
+    }
+    function downloadSigPng() { document.getElementById("sigx-canvas").toBlob(b => downloadBlob(b, "signature-transparent.png"), "image/png"); }
+
+    /* ==================== 3. COLLAGE / SIDE-BY-SIDE ==================== */
+    let colImgs = [];
+    async function loadCollageFiles(fl) {
+      colImgs = [];
+      for (const f of Array.from(fl).slice(0, 4)) {
+        colImgs.push(await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = URL.createObjectURL(f); }));
+      }
+      document.getElementById("col-dl-btn").disabled = colImgs.length < 2;
+      document.getElementById("col-box").style.display = colImgs.length >= 2 ? "flex" : "none";
+      renderCollage();
+    }
+    function renderCollage() {
+      if (colImgs.length < 2) return;
+      const layout = document.getElementById("col-layout").value, gap = parseInt(document.getElementById("col-gap").value, 10) || 0, bg = document.getElementById("col-bg").value;
+      const c = document.getElementById("col-canvas"), ctx = c.getContext("2d");
+      const cell = 700;
+      if (layout === "row") {
+        c.width = colImgs.length * cell + (colImgs.length + 1) * gap; c.height = cell + gap * 2;
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+        colImgs.forEach((im, i) => { const r = Math.min(cell/im.width, cell/im.height); const w = im.width*r, h = im.height*r; ctx.drawImage(im, gap + i*(cell+gap) + (cell-w)/2, gap + (cell-h)/2, w, h); });
+      } else if (layout === "col") {
+        c.width = cell + gap * 2; c.height = colImgs.length * cell + (colImgs.length + 1) * gap;
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+        colImgs.forEach((im, i) => { const r = Math.min(cell/im.width, cell/im.height); const w = im.width*r, h = im.height*r; ctx.drawImage(im, gap + (cell-w)/2, gap + i*(cell+gap) + (cell-h)/2, w, h); });
+      } else {
+        c.width = cell * 2 + gap * 3; c.height = cell * 2 + gap * 3;
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+        colImgs.forEach((im, i) => { const r = Math.min(cell/im.width, cell/im.height), w = im.width*r, h = im.height*r, cx = i % 2, cy = Math.floor(i / 2); ctx.drawImage(im, gap + cx*(cell+gap) + (cell-w)/2, gap + cy*(cell+gap) + (cell-h)/2, w, h); });
+      }
+    }
+    function downloadCollage() { document.getElementById("col-canvas").toBlob(b => downloadBlob(b, "collage.jpg"), "image/jpeg", 0.92); }
+
+    /* ==================== 4. BATCH CONVERTER ==================== */
+    async function runBatchConvert() {
+      const files = Array.from(document.getElementById("bat-input").files), st = document.getElementById("bat-status");
+      const fmt = document.getElementById("bat-fmt").value, ext = fmt === "image/png" ? "png" : (fmt === "image/webp" ? "webp" : "jpg");
+      const maxW = parseInt(document.getElementById("bat-maxw").value, 10) || 0, qual = (parseInt(document.getElementById("bat-qual").value, 10) || 80) / 100;
+      st.textContent = "Processing batch...";
+      const zip = new JSZip();
+      for (const f of files) {
+        const bmp = await createImageBitmap(f);
+        let w = bmp.width, h = bmp.height;
+        if (maxW > 0 && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+        const blob = await new Promise(r => c.toBlob(r, fmt, qual));
+        zip.file(f.name.replace(/\.[^.]+$/, "") + "." + ext, blob);
+      }
+      downloadBlob(await zip.generateAsync({ type: "blob" }), "converted-images.zip");
+      st.textContent = `Success! ${files.length} image(s) converted & downloaded as ZIP.`;
+    }
+  </script>
+</body>
+</html>
