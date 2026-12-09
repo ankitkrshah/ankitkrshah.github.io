@@ -225,10 +225,10 @@
     }
 
     /* 7 Colorful Toolkit Widgets */
-    .widget-strip {
+.widget-strip {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -296,6 +296,7 @@
     .mw-wl { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-color: #FCD34D; color: #92400E; }
     .mw-card { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #065F46; }
     .mw-mkt { background: linear-gradient(135deg, #ECFEFF, #CFFAFE); border-color: #67E8F9; color: #155E75; }
+    .mw-drop { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border-color: #86EFAC; color: #166534; }
 
     .hero-controls {
       display: flex;
@@ -760,6 +761,13 @@
             <span class="mw-sub">IPO • Scorer</span>
           </span>
         </a>
+        <a class="mini-widget mw-drop filterable" data-keywords="drop file transfer share mobile desktop qr send receive" href="drop.html">
+          <span class="mw-icon" aria-hidden="true">📲</span>
+          <span class="mw-body">
+            <span class="mw-title">Quick Drop</span>
+            <span class="mw-sub">Phone ↔ PC</span>
+          </span>
+        </a>
       </nav>
 
       <div class="hero-controls">
@@ -774,7 +782,7 @@
           <input type="search" id="toolFilter" placeholder="Type to filter (tax, kb, mp3, ipo…)" aria-label="Filter widgets" />
         </div>
       </div>
-      <p class="tiny-instruction">Tip: Type a keyword above to narrow down tiles instantly, or click any tile to open.</p>
+      <p class="tiny-instruction">Tip: Type a keyword above to filter tiles, or use <strong>Quick Drop</strong> to send files &amp; links between phone and PC in seconds.</p>
     </div>
   </header>
 
