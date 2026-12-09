@@ -3,32 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Audio Studio & Ringtone Maker | CMA Ankit</title>
-  
+  <title>Free Online Audio Studio & Ringtone Maker | CMA Ankit Shah</title>
+
+  <!-- Silent SEO & Search Engine Discovery Meta Tags -->
+  <meta name="description" content="Free online song editor, MP3 cutter, and ringtone maker by CMA Ankit Shah. Trim audio, extract audio from MP4 video, add fade-in/fade-out, boost bass and volume, and export MP3 or WAV directly in your browser with zero uploads." />
+  <meta name="keywords" content="online ringtone maker, free mp3 cutter, song editor online, audio trimmer, extract audio from mp4, bass booster online, audio fade in fade out, wav converter, ringtone creator for android and iphone, browser audio editor, CMA Ankit Shah" />
+  <meta name="author" content="CMA Ankit Shah" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ankitkrshah.github.io/audio-studio.html" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Audio Studio & Ringtone Maker — Free Online MP3 Cutter | CMA Ankit Shah" />
+  <meta property="og:description" content="Cut songs, create custom ringtones, boost bass/volume, and extract audio from videos right in your browser. Fast, private, and completely free." />
+  <meta property="og:url" content="https://ankitkrshah.github.io/audio-studio.html" />
+  <meta property="og:site_name" content="CMA Ankit Shah Utility Suite" />
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Online Audio Studio & Ringtone Maker | CMA Ankit Shah" />
+  <meta name="twitter:description" content="Browser-based MP3 cutter, song trimmer, bass booster, and video-to-audio extractor. No uploads required." />
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Audio Studio & Ringtone Maker",
+    "url": "https://ankitkrshah.github.io/audio-studio.html",
+    "description": "A free, browser-based song editor, audio trimmer, and custom ringtone maker with fade-in/out, bass boost, speed control, and MP3/WAV export.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires HTML5 and Web Audio API support",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "CMA Ankit Shah",
+      "url": "https://ankitkrshah.github.io"
+    },
+    "featureList": [
+      "Interactive audio waveform trimmer",
+      "Custom ringtone presets (15s, 30s, 40s)",
+      "Extract audio from MP4 videos",
+      "Smooth Fade-In and Fade-Out effects",
+      "Volume Gain Boost and Bass Boost EQ",
+      "Playback Speed and Tempo adjustment",
+      "Client-side MP3 and lossless WAV export"
+    ]
+  }
+  </script>
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  
+
   <!-- WaveSurfer.js v7 & Regions Plugin -->
   <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
   <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
-  
+
   <!-- LameJS for Client-Side MP3 Encoding -->
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 
   <style>
     :root {
       --bg-dark: #090d16;
-      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card: rgba(17, 24, 39, 0.8);
       --border-glass: rgba(255, 255, 255, 0.09);
       --accent-primary: #6366f1;
       --accent-secondary: #06b6d4;
       --accent-glow: rgba(99, 102, 241, 0.35);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --text-hint: #64748b;
       --success: #10b981;
-      --danger: #ef4444;
     }
 
     * {
@@ -50,10 +102,10 @@
       line-height: 1.5;
     }
 
-    /* Header / Navbar */
+    /* Header */
     header {
       border-bottom: 1px solid var(--border-glass);
-      background: rgba(9, 13, 22, 0.85);
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(12px);
       padding: 1rem 2rem;
       display: flex;
@@ -73,14 +125,14 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       box-shadow: 0 0 16px var(--accent-glow);
     }
 
@@ -91,7 +143,7 @@
     }
 
     .brand-text span {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       display: block;
     }
@@ -106,13 +158,43 @@
       font-weight: 500;
     }
 
-    /* Main Container */
+    /* Main Layout */
     main {
       max-width: 1080px;
       width: 100%;
       margin: 2rem auto;
       padding: 0 1.25rem;
       flex: 1;
+    }
+
+    /* Small-Font Instructional Hints */
+    .micro-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .micro-hint strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .step-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      margin-right: 0.4rem;
     }
 
     /* Dropzone */
@@ -136,7 +218,7 @@
 
     .dropzone-icon {
       font-size: 2.75rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       display: inline-block;
     }
 
@@ -148,18 +230,31 @@
     .dropzone p {
       color: var(--text-muted);
       font-size: 0.9rem;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto 1.25rem;
     }
 
+    .quick-guide-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-glass);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border: none;
       cursor: pointer;
@@ -198,17 +293,19 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: white;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      padding: 0.72rem 1.4rem;
     }
 
     .btn-success:hover {
       filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
-    /* Studio Workspace */
+    /* Studio Panel */
     .studio-panel {
       display: none;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.4rem;
       animation: fadeIn 0.35s ease;
     }
 
@@ -221,7 +318,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
       border-radius: 18px;
-      padding: 1.5rem;
+      padding: 1.4rem 1.5rem;
       backdrop-filter: blur(14px);
     }
 
@@ -231,46 +328,54 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.85rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border-glass);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .file-meta {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .file-name {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-main);
       word-break: break-all;
     }
 
     .pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      padding: 0.25rem 0.65rem;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 6px;
       background: rgba(99, 102, 241, 0.15);
       color: #a5b4fc;
       border: 1px solid rgba(99, 102, 241, 0.3);
     }
 
+    .pill-live {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
     /* Waveform Box */
     .waveform-wrapper {
-      background: rgba(9, 13, 22, 0.75);
+      background: rgba(9, 13, 22, 0.8);
       border: 1px solid var(--border-glass);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 0.9rem 1rem;
       position: relative;
     }
 
     #waveform {
       width: 100%;
+      cursor: pointer;
     }
 
     .timeline-bar {
@@ -279,50 +384,70 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
     }
 
     .transport-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .zoom-control {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    /* Time Inputs & Presets */
+    /* Trim Controls with Sliders */
     .trim-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
       margin-top: 1.25rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border-glass);
     }
 
-    .input-group label {
-      display: block;
-      font-size: 0.78rem;
+    .trim-box {
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 0.95rem;
+    }
+
+    .trim-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .trim-box-header label {
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
       font-weight: 600;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--accent-secondary);
+      cursor: pointer;
+      margin: 0.45rem 0 0.65rem;
+      height: 6px;
     }
 
     .time-input-box {
       display: flex;
       align-items: center;
-      background: rgba(9, 13, 22, 0.8);
+      background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--border-glass);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -330,15 +455,16 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 0.55rem 0.75rem;
+      padding: 0.45rem 0.7rem;
       cursor: pointer;
       font-weight: 700;
-      transition: color 0.15s;
+      font-size: 0.8rem;
+      transition: all 0.15s;
     }
 
     .time-input-box button:hover {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .time-input-box input {
@@ -347,38 +473,43 @@
       border: none;
       color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       text-align: center;
       outline: none;
     }
 
     .preset-buttons {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
-      flex-wrap: wrap;
+      margin-top: 0.4rem;
     }
 
     .preset-btn {
-      font-size: 0.8rem;
-      padding: 0.45rem 0.75rem;
+      font-size: 0.78rem;
+      padding: 0.5rem 0.65rem;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-glass);
       color: var(--text-main);
       cursor: pointer;
       transition: all 0.15s;
+      font-weight: 500;
     }
 
     .preset-btn:hover {
       border-color: var(--accent-primary);
-      background: rgba(99, 102, 241, 0.15);
+      background: rgba(99, 102, 241, 0.18);
     }
 
     /* Effects Rack */
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
+    .section-header {
       margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -387,22 +518,22 @@
 
     .effects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
     }
 
     .slider-card {
       background: rgba(9, 13, 22, 0.6);
       border: 1px solid var(--border-glass);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 0.95rem;
     }
 
     .slider-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 0.65rem;
+      font-size: 0.84rem;
+      margin-bottom: 0.55rem;
     }
 
     .slider-val {
@@ -417,19 +548,25 @@
       cursor: pointer;
     }
 
+    .effect-subhint {
+      font-size: 0.71rem;
+      color: var(--text-hint);
+      margin-top: 0.4rem;
+    }
+
     /* Export Bar */
     .export-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
     .export-options {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       align-items: center;
     }
 
@@ -437,10 +574,10 @@
       background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--border-glass);
       color: var(--text-main);
-      padding: 0.6rem 0.9rem;
+      padding: 0.62rem 0.9rem;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -453,7 +590,7 @@
       text-align: center;
       padding: 1.5rem;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       border-top: 1px solid var(--border-glass);
       margin-top: 3rem;
     }
@@ -467,7 +604,7 @@
       text-decoration: underline;
     }
 
-    /* Loader Overlay */
+    /* Loader Toast */
     .processing-toast {
       position: fixed;
       bottom: 1.5rem;
@@ -481,7 +618,7 @@
       gap: 0.75rem;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       z-index: 100;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .spinner {
@@ -512,33 +649,42 @@
       <div class="brand-icon">♪</div>
       <div class="brand-text">
         <h1>Audio Studio & Ringtone Maker</h1>
-        <span>By CMA Ankit • Free Utility Suite</span>
+        <span>By CMA Ankit Shah • Free Utility Suite</span>
       </div>
     </a>
-    <div class="nav-badge">100% Private • Client-Side Processing</div>
+    <div class="nav-badge">100% Private • Zero Uploads</div>
   </header>
 
   <main>
     <!-- Upload Dropzone -->
-    <div id="dropzone" class="dropzone">
+    <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
       <div class="dropzone-icon">🎵</div>
       <h2>Drop your song or video file here</h2>
-      <p>Supports MP3, WAV, M4A, OGG, and MP4 (automatically extracts audio track). All processing happens locally in your browser.</p>
-      <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
-        Select Audio / Video File
+      <p>Supports MP3, WAV, M4A, OGG, and MP4 videos (automatically extracts the audio track). Everything runs locally on your device.</p>
+      <button type="button" class="btn btn-primary">
+        Choose Audio / Video File
       </button>
       <input type="file" id="fileInput" accept="audio/*,video/mp4,video/webm" hidden />
+
+      <div class="quick-guide-strip">
+        <span><strong>Step 1:</strong> Upload song or video</span>
+        <span>•</span>
+        <span><strong>Step 2:</strong> Slide or drag to trim your favorite part</span>
+        <span>•</span>
+        <span><strong>Step 3:</strong> Add fade/bass & download MP3 or WAV</span>
+      </div>
     </div>
 
     <!-- Main Editor Studio -->
     <div id="studioPanel" class="studio-panel">
-      
-      <!-- Waveform & Trimming Card -->
+
+      <!-- Step 1 & 2: Waveform & Trimming Card -->
       <div class="card">
         <div class="file-bar">
           <div class="file-meta">
             <span class="file-name" id="trackName">song.mp3</span>
-            <span class="pill" id="selectedDurationBadge">Selection: 30.0s</span>
+            <span class="pill" id="selectedDurationBadge">Ringtone Length: 30.0s</span>
+            <span class="pill pill-live" id="liveCursorBadge">Playhead: 0.0s</span>
           </div>
           <button class="btn btn-secondary" onclick="resetEditor()">Change File</button>
         </div>
@@ -546,6 +692,9 @@
         <div class="waveform-wrapper">
           <div id="waveform"></div>
         </div>
+        <p class="micro-hint">
+          <span class="step-pill">Tip</span> Drag the shaded purple edges on the waveform—or use the Start/End sliders below—to select the exact part of the song. Press <strong>Spacebar</strong> to play/pause.
+        </p>
 
         <div class="timeline-bar">
           <div class="transport-controls">
@@ -561,46 +710,63 @@
           </div>
 
           <div class="zoom-control">
-            <span>Zoom:</span>
-            <input type="range" id="zoomSlider" min="10" max="250" value="20" style="width: 120px;">
+            <span>Zoom Waveform:</span>
+            <input type="range" id="zoomSlider" min="10" max="250" value="20" style="width: 130px;">
           </div>
         </div>
 
-        <!-- Precision Start/End & Presets -->
+        <!-- Precision Sliders, Inputs & Presets -->
         <div class="trim-grid">
-          <div class="input-group">
-            <label>Start Time (sec)</label>
+          <div class="trim-box">
+            <div class="trim-box-header">
+              <label for="startSlider">Start Point (sec)</label>
+              <span class="slider-val" id="startLabel">0.0s</span>
+            </div>
+            <input type="range" id="startSlider" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="updateRegionFromSliders('start')">
             <div class="time-input-box">
-              <button onclick="nudgeTime('start', -0.1)">-0.1</button>
+              <button type="button" onclick="nudgeTime('start', -0.1)" title="Move start 0.1s earlier">-0.1s</button>
               <input type="number" id="startTimeInput" step="0.1" min="0" value="0.0" onchange="updateRegionFromInputs()">
-              <button onclick="nudgeTime('start', 0.1)">+0.1</button>
+              <button type="button" onclick="nudgeTime('start', 0.1)" title="Move start 0.1s later">+0.1s</button>
             </div>
+            <p class="effect-subhint">Slide to set where your ringtone begins.</p>
           </div>
 
-          <div class="input-group">
-            <label>End Time (sec)</label>
+          <div class="trim-box">
+            <div class="trim-box-header">
+              <label for="endSlider">End Point (sec)</label>
+              <span class="slider-val" id="endLabel">30.0s</span>
+            </div>
+            <input type="range" id="endSlider" class="range-slider" min="0.5" max="100" step="0.1" value="30" oninput="updateRegionFromSliders('end')">
             <div class="time-input-box">
-              <button onclick="nudgeTime('end', -0.1)">-0.1</button>
+              <button type="button" onclick="nudgeTime('end', -0.1)" title="Move end 0.1s earlier">-0.1s</button>
               <input type="number" id="endTimeInput" step="0.1" min="0.5" value="30.0" onchange="updateRegionFromInputs()">
-              <button onclick="nudgeTime('end', 0.1)">+0.1</button>
+              <button type="button" onclick="nudgeTime('end', 0.1)" title="Move end 0.1s later">+0.1s</button>
             </div>
+            <p class="effect-subhint">Slide to set where your ringtone stops.</p>
           </div>
 
-          <div class="input-group">
-            <label>Quick Ringtone Length</label>
-            <div class="preset-buttons">
-              <button class="preset-btn" onclick="applyDurationPreset(15)">15s Notification</button>
-              <button class="preset-btn" onclick="applyDurationPreset(30)">30s Standard</button>
-              <button class="preset-btn" onclick="applyDurationPreset(40)">40s Max</button>
-              <button class="preset-btn" onclick="selectFullTrack()">Full Track</button>
+          <div class="trim-box">
+            <div class="trim-box-header">
+              <label>One-Click Length Presets</label>
             </div>
+            <div class="preset-buttons">
+              <button type="button" class="preset-btn" onclick="applyDurationPreset(15)">15s Alert Tone</button>
+              <button type="button" class="preset-btn" onclick="applyDurationPreset(30)">30s Ringtone</button>
+              <button type="button" class="preset-btn" onclick="applyDurationPreset(40)">40s Extended</button>
+              <button type="button" class="preset-btn" onclick="selectFullTrack()">Full Song</button>
+            </div>
+            <p class="effect-subhint" style="margin-top: 0.65rem;">Auto-sizes the selection from your current start point.</p>
           </div>
         </div>
       </div>
 
-      <!-- Studio Effects Rack -->
+      <!-- Step 3: Studio Effects Rack -->
       <div class="card">
-        <div class="section-title">🎛️ Studio Effects & Mastering</div>
+        <div class="section-header">
+          <div class="section-title">🎛️ Fine-Tune & Mastering Effects</div>
+          <p class="micro-hint">Adjust sliders to polish your ringtone before exporting. All effects are applied cleanly during download.</p>
+        </div>
+
         <div class="effects-grid">
           <div class="slider-card">
             <div class="slider-header">
@@ -608,6 +774,7 @@
               <span class="slider-val" id="fadeInVal">1.0s</span>
             </div>
             <input type="range" id="fadeInSlider" min="0" max="5" step="0.2" value="1.0" oninput="updateEffectLabels()">
+            <p class="effect-subhint">Gradually raises volume at the start.</p>
           </div>
 
           <div class="slider-card">
@@ -616,6 +783,7 @@
               <span class="slider-val" id="fadeOutVal">1.5s</span>
             </div>
             <input type="range" id="fadeOutSlider" min="0" max="5" step="0.2" value="1.5" oninput="updateEffectLabels()">
+            <p class="effect-subhint">Smoothly lowers volume at the end.</p>
           </div>
 
           <div class="slider-card">
@@ -624,6 +792,7 @@
               <span class="slider-val" id="gainVal">100%</span>
             </div>
             <input type="range" id="gainSlider" min="50" max="200" step="5" value="100" oninput="updateEffectLabels()">
+            <p class="effect-subhint">Amplify quiet audio up to 200%.</p>
           </div>
 
           <div class="slider-card">
@@ -632,6 +801,7 @@
               <span class="slider-val" id="bassVal">0 dB</span>
             </div>
             <input type="range" id="bassSlider" min="0" max="12" step="1" value="0" oninput="updateEffectLabels()">
+            <p class="effect-subhint">Adds deeper low-end punch.</p>
           </div>
 
           <div class="slider-card">
@@ -640,29 +810,35 @@
               <span class="slider-val" id="speedVal">1.00x</span>
             </div>
             <input type="range" id="speedSlider" min="0.75" max="1.5" step="0.05" value="1.0" oninput="updateSpeed()">
+            <p class="effect-subhint">Previews live; slows down or speeds up track.</p>
           </div>
         </div>
       </div>
 
-      <!-- Export Card -->
+      <!-- Step 4: Export Card -->
       <div class="card">
         <div class="export-bar">
-          <div class="export-options">
-            <input type="text" id="outputFilename" class="filename-input" placeholder="ringtone-name" value="my-ringtone">
-            
-            <select id="formatSelect" onchange="toggleBitrateVisibility()">
-              <option value="mp3">MP3 (Android & Universal)</option>
-              <option value="wav">WAV (Lossless HD Audio)</option>
-            </select>
+          <div>
+            <div class="export-options">
+              <input type="text" id="outputFilename" class="filename-input" placeholder="ringtone-name" value="my-ringtone" aria-label="Output filename">
 
-            <select id="bitrateSelect">
-              <option value="128">128 kbps (Compact)</option>
-              <option value="192" selected>192 kbps (High Quality)</option>
-              <option value="320">320 kbps (Studio Max)</option>
-            </select>
+              <select id="formatSelect" onchange="toggleBitrateVisibility()" aria-label="Output format">
+                <option value="mp3">MP3 (Android & Universal)</option>
+                <option value="wav">WAV (Lossless HD Audio)</option>
+              </select>
+
+              <select id="bitrateSelect" aria-label="MP3 Bitrate">
+                <option value="128">128 kbps (Compact)</option>
+                <option value="192" selected>192 kbps (High Quality)</option>
+                <option value="320">320 kbps (Studio Max)</option>
+              </select>
+            </div>
+            <p class="micro-hint" style="margin-top: 0.55rem;">
+              <span class="step-pill">Save</span> Choose <strong>MP3 (192 kbps)</strong> for phone ringtones or <strong>WAV</strong> for uncompressed studio quality.
+            </p>
           </div>
 
-          <button class="btn btn-success" onclick="exportRingtone()">
+          <button type="button" class="btn btn-success" onclick="exportRingtone()">
             ⬇ Download Ringtone
           </button>
         </div>
@@ -672,7 +848,7 @@
   </main>
 
   <footer>
-    Built by <strong>CMA Ankit</strong> • <a href="https://ankitkrshah.github.io">ankitkrshah.github.io</a> • Zero Server Uploads
+    Built by <strong>CMA Ankit Shah</strong> • <a href="https://ankitkrshah.github.io">ankitkrshah.github.io</a> • 100% Client-Side Browser Audio Studio
   </footer>
 
   <div id="processingToast" class="processing-toast">
@@ -691,6 +867,17 @@
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('fileInput');
     const studioPanel = document.getElementById('studioPanel');
+
+    // Keyboard shortcut: Spacebar to play/pause when not typing in an input
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && studioPanel.style.display === 'flex') {
+        const tag = document.activeElement.tagName.toLowerCase();
+        if (tag !== 'input' && tag !== 'select' && tag !== 'button') {
+          e.preventDefault();
+          togglePlaySelection();
+        }
+      }
+    });
 
     // Drag & Drop Listeners
     dropzone.addEventListener('dragover', (e) => {
@@ -718,7 +905,7 @@
 
     async function handleFile(file) {
       showToast('Decoding audio waveform...');
-      
+
       const baseName = file.name.replace(/\.[^/.]+$/, "");
       document.getElementById('trackName').textContent = file.name;
       document.getElementById('outputFilename').value = `${baseName}-ringtone`;
@@ -767,6 +954,12 @@
         const duration = wavesurfer.getDuration();
         const defaultEnd = Math.min(30, duration);
 
+        // Configure slider boundaries to match exact track length
+        const startSlider = document.getElementById('startSlider');
+        const endSlider = document.getElementById('endSlider');
+        startSlider.max = duration.toFixed(1);
+        endSlider.max = duration.toFixed(1);
+
         activeRegion = wsRegions.addRegion({
           start: 0,
           end: defaultEnd,
@@ -775,13 +968,17 @@
           resize: true
         });
 
-        syncInputsFromRegion();
+        syncControlsFromRegion();
         hideToast();
+      });
+
+      wavesurfer.on('timeupdate', (currentTime) => {
+        document.getElementById('liveCursorBadge').textContent = `Playhead: ${currentTime.toFixed(1)}s`;
       });
 
       wsRegions.on('region-updated', (region) => {
         activeRegion = region;
-        syncInputsFromRegion();
+        syncControlsFromRegion();
       });
 
       wsRegions.on('region-out', (region) => {
@@ -801,15 +998,38 @@
       });
     }
 
-    function syncInputsFromRegion() {
-      if (!activeRegion) return;
+    function syncControlsFromRegion() {
+      if (!activeRegion || !wavesurfer) return;
+      const maxDur = wavesurfer.getDuration();
       const start = Math.max(0, activeRegion.start);
-      const end = Math.min(wavesurfer.getDuration(), activeRegion.end);
+      const end = Math.min(maxDur, activeRegion.end);
       const len = (end - start).toFixed(1);
 
       document.getElementById('startTimeInput').value = start.toFixed(1);
       document.getElementById('endTimeInput').value = end.toFixed(1);
-      document.getElementById('selectedDurationBadge').textContent = `Selection: ${len}s`;
+      document.getElementById('startSlider').value = start.toFixed(1);
+      document.getElementById('endSlider').value = end.toFixed(1);
+      document.getElementById('startLabel').textContent = `${start.toFixed(1)}s`;
+      document.getElementById('endLabel').textContent = `${end.toFixed(1)}s`;
+      document.getElementById('selectedDurationBadge').textContent = `Ringtone Length: ${len}s`;
+    }
+
+    function updateRegionFromSliders(changedHandle) {
+      if (!activeRegion || !wavesurfer) return;
+      const maxDur = wavesurfer.getDuration();
+      let start = parseFloat(document.getElementById('startSlider').value);
+      let end = parseFloat(document.getElementById('endSlider').value);
+
+      if (changedHandle === 'start' && start >= end - 0.5) {
+        end = Math.min(maxDur, start + 0.5);
+        if (end - start < 0.5) start = Math.max(0, end - 0.5);
+      } else if (changedHandle === 'end' && end <= start + 0.5) {
+        start = Math.max(0, end - 0.5);
+        if (end - start < 0.5) end = Math.min(maxDur, start + 0.5);
+      }
+
+      activeRegion.setOptions({ start, end });
+      syncControlsFromRegion();
     }
 
     function updateRegionFromInputs() {
@@ -822,7 +1042,7 @@
       end = Math.max(start + 0.5, Math.min(end, maxDur));
 
       activeRegion.setOptions({ start, end });
-      syncInputsFromRegion();
+      syncControlsFromRegion();
     }
 
     function nudgeTime(target, delta) {
@@ -843,13 +1063,13 @@
       }
 
       activeRegion.setOptions({ start, end });
-      syncInputsFromRegion();
+      syncControlsFromRegion();
     }
 
     function selectFullTrack() {
       if (!activeRegion || !wavesurfer) return;
       activeRegion.setOptions({ start: 0, end: wavesurfer.getDuration() });
-      syncInputsFromRegion();
+      syncControlsFromRegion();
     }
 
     function togglePlaySelection() {
@@ -936,7 +1156,6 @@
 
       showToast(`Rendering ${format.toUpperCase()} ringtone...`);
 
-      // Small delay to allow UI toast to paint
       await new Promise(r => setTimeout(r, 60));
 
       try {
