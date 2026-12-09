@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Studio & Ringtone Maker | CMA Ankit</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- WaveSurfer.js v7 & Regions Plugin -->
+  <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+  <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
+  
+  <!-- LameJS for Client-Side MP3 Encoding -->
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12), transparent 35%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Header / Navbar */
+    header {
+      border-bottom: 1px solid var(--border-glass);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-badge {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(99, 102, 241, 0.4);
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent-secondary);
+      background: rgba(30, 41, 59, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .dropzone-icon {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .dropzone h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dropzone p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+      color: white;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn-secondary.active {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Studio Workspace */
+    .studio-panel {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 1.5rem;
+      backdrop-filter: blur(14px);
+    }
+
+    /* File Top Bar */
+    .file-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-glass);
+      margin-bottom: 1.25rem;
+    }
+
+    .file-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .file-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    /* Waveform Box */
+    .waveform-wrapper {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1rem;
+      position: relative;
+    }
+
+    #waveform {
+      width: 100%;
+    }
+
+    .timeline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .transport-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .zoom-control {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Time Inputs & Presets */
+    .trim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-glass);
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .time-input-box {
+      display: flex;
+      align-items: center;
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .time-input-box button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: color 0.15s;
+    }
+
+    .time-input-box button:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .time-input-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      text-align: center;
+      outline: none;
+    }
+
+    .preset-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      font-size: 0.8rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    /* Effects Rack */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .slider-card {
+      background: rgba(9, 13, 22, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .slider-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* Export Bar */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .export-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    select, .filename-input {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    select:focus, .filename-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-glass);
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Loader Overlay */
+    .processing-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1e293b;
+      border: 1px solid var(--accent-primary);
+      padding: 0.9rem 1.35rem;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      font-size: 0.9rem;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent-secondary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 0.85rem 1rem; }
+      .nav-badge { display: none; }
+      .export-bar { flex-direction: column; align-items: stretch; }
+      .export-options { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="brand">
+      <div class="brand-icon">♪</div>
+      <div class="brand-text">
+        <h1>Audio Studio & Ringtone Maker</h1>
+        <span>By CMA Ankit • Free Utility Suite</span>
+      </div>
+    </a>
+    <div class="nav-badge">100% Private • Client-Side Processing</div>
+  </header>
+
+  <main>
+    <!-- Upload Dropzone -->
+    <div id="dropzone" class="dropzone">
+      <div class="dropzone-icon">🎵</div>
+      <h2>Drop your song or video file here</h2>
+      <p>Supports MP3, WAV, M4A, OGG, and MP4 (automatically extracts audio track). All processing happens locally in your browser.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+        Select Audio / Video File
+      </button>
+      <input type="file" id="fileInput" accept="audio/*,video/mp4,video/webm" hidden />
+    </div>
+
+    <!-- Main Editor Studio -->
+    <div id="studioPanel" class="studio-panel">
+      
+      <!-- Waveform & Trimming Card -->
+      <div class="card">
+        <div class="file-bar">
+          <div class="file-meta">
+            <span class="file-name" id="trackName">song.mp3</span>
+            <span class="pill" id="selectedDurationBadge">Selection: 30.0s</span>
+          </div>
+          <button class="btn btn-secondary" onclick="resetEditor()">Change File</button>
+        </div>
+
+        <div class="waveform-wrapper">
+          <div id="waveform"></div>
+        </div>
+
+        <div class="timeline-bar">
+          <div class="transport-controls">
+            <button class="btn btn-primary" id="playPauseBtn" onclick="togglePlaySelection()">
+              ▶ Play Selection
+            </button>
+            <button class="btn btn-secondary active" id="loopBtn" onclick="toggleLoop()">
+              🔁 Loop: ON
+            </button>
+            <button class="btn btn-secondary" onclick="stopPlayback()">
+              ⏹ Stop
+            </button>
+          </div>
+
+          <div class="zoom-control">
+            <span>Zoom:</span>
+            <input type="range" id="zoomSlider" min="10" max="250" value="20" style="width: 120px;">
+          </div>
+        </div>
+
+        <!-- Precision Start/End & Presets -->
+        <div class="trim-grid">
+          <div class="input-group">
+            <label>Start Time (sec)</label>
+            <div class="time-input-box">
+              <button onclick="nudgeTime('start', -0.1)">-0.1</button>
+              <input type="number" id="startTimeInput" step="0.1" min="0" value="0.0" onchange="updateRegionFromInputs()">
+              <button onclick="nudgeTime('start', 0.1)">+0.1</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>End Time (sec)</label>
+            <div class="time-input-box">
+              <button onclick="nudgeTime('end', -0.1)">-0.1</button>
+              <input type="number" id="endTimeInput" step="0.1" min="0.5" value="30.0" onchange="updateRegionFromInputs()">
+              <button onclick="nudgeTime('end', 0.1)">+0.1</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Quick Ringtone Length</label>
+            <div class="preset-buttons">
+              <button class="preset-btn" onclick="applyDurationPreset(15)">15s Notification</button>
+              <button class="preset-btn" onclick="applyDurationPreset(30)">30s Standard</button>
+              <button class="preset-btn" onclick="applyDurationPreset(40)">40s Max</button>
+              <button class="preset-btn" onclick="selectFullTrack()">Full Track</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Effects Rack -->
+      <div class="card">
+        <div class="section-title">🎛️ Studio Effects & Mastering</div>
+        <div class="effects-grid">
+          <div class="slider-card">
+            <div class="slider-header">
+              <span>Fade In</span>
+              <span class="slider-val" id="fadeInVal">1.0s</span>
+            </div>
+            <input type="range" id="fadeInSlider" min="0" max="5" step="0.2" value="1.0" oninput="updateEffectLabels()">
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-header">
+              <span>Fade Out</span>
+              <span class="slider-val" id="fadeOutVal">1.5s</span>
+            </div>
+            <input type="range" id="fadeOutSlider" min="0" max="5" step="0.2" value="1.5" oninput="updateEffectLabels()">
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-header">
+              <span>Volume Boost</span>
+              <span class="slider-val" id="gainVal">100%</span>
+            </div>
+            <input type="range" id="gainSlider" min="50" max="200" step="5" value="100" oninput="updateEffectLabels()">
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-header">
+              <span>Bass Boost</span>
+              <span class="slider-val" id="bassVal">0 dB</span>
+            </div>
+            <input type="range" id="bassSlider" min="0" max="12" step="1" value="0" oninput="updateEffectLabels()">
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-header">
+              <span>Speed / Tempo</span>
+              <span class="slider-val" id="speedVal">1.00x</span>
+            </div>
+            <input type="range" id="speedSlider" min="0.75" max="1.5" step="0.05" value="1.0" oninput="updateSpeed()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Card -->
+      <div class="card">
+        <div class="export-bar">
+          <div class="export-options">
+            <input type="text" id="outputFilename" class="filename-input" placeholder="ringtone-name" value="my-ringtone">
+            
+            <select id="formatSelect" onchange="toggleBitrateVisibility()">
+              <option value="mp3">MP3 (Android & Universal)</option>
+              <option value="wav">WAV (Lossless HD Audio)</option>
+            </select>
+
+            <select id="bitrateSelect">
+              <option value="128">128 kbps (Compact)</option>
+              <option value="192" selected>192 kbps (High Quality)</option>
+              <option value="320">320 kbps (Studio Max)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-success" onclick="exportRingtone()">
+            ⬇ Download Ringtone
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    Built by <strong>CMA Ankit</strong> • <a href="https://ankitkrshah.github.io">ankitkrshah.github.io</a> • Zero Server Uploads
+  </footer>
+
+  <div id="processingToast" class="processing-toast">
+    <div class="spinner"></div>
+    <span id="toastText">Rendering audio...</span>
+  </div>
+
+  <script>
+    let wavesurfer = null;
+    let wsRegions = null;
+    let activeRegion = null;
+    let isLooping = true;
+    let rawAudioBuffer = null;
+    let audioCtx = null;
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const studioPanel = document.getElementById('studioPanel');
+
+    // Drag & Drop Listeners
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    async function handleFile(file) {
+      showToast('Decoding audio waveform...');
+      
+      const baseName = file.name.replace(/\.[^/.]+$/, "");
+      document.getElementById('trackName').textContent = file.name;
+      document.getElementById('outputFilename').value = `${baseName}-ringtone`;
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        rawAudioBuffer = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
+
+        dropzone.style.display = 'none';
+        studioPanel.style.display = 'flex';
+
+        initWaveSurfer(file);
+      } catch (err) {
+        alert('Could not decode this file. Please try a valid MP3, WAV, M4A, or MP4 file.');
+        console.error(err);
+        hideToast();
+      }
+    }
+
+    function initWaveSurfer(file) {
+      if (wavesurfer) {
+        wavesurfer.destroy();
+      }
+
+      wavesurfer = WaveSurfer.create({
+        container: '#waveform',
+        waveColor: '#475569',
+        progressColor: '#6366f1',
+        cursorColor: '#06b6d4',
+        barWidth: 2,
+        barGap: 2,
+        barRadius: 3,
+        height: 130,
+        normalize: true
+      });
+
+      wsRegions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
+
+      const fileUrl = URL.createObjectURL(file);
+      wavesurfer.load(fileUrl);
+
+      wavesurfer.on('ready', () => {
+        const duration = wavesurfer.getDuration();
+        const defaultEnd = Math.min(30, duration);
+
+        activeRegion = wsRegions.addRegion({
+          start: 0,
+          end: defaultEnd,
+          color: 'rgba(99, 102, 241, 0.25)',
+          drag: true,
+          resize: true
+        });
+
+        syncInputsFromRegion();
+        hideToast();
+      });
+
+      wsRegions.on('region-updated', (region) => {
+        activeRegion = region;
+        syncInputsFromRegion();
+      });
+
+      wsRegions.on('region-out', (region) => {
+        if (isLooping && wavesurfer.isPlaying()) {
+          region.play();
+        } else {
+          wavesurfer.pause();
+          updatePlayBtnState(false);
+        }
+      });
+
+      wavesurfer.on('play', () => updatePlayBtnState(true));
+      wavesurfer.on('pause', () => updatePlayBtnState(false));
+
+      document.getElementById('zoomSlider').addEventListener('input', (e) => {
+        wavesurfer.zoom(Number(e.target.value));
+      });
+    }
+
+    function syncInputsFromRegion() {
+      if (!activeRegion) return;
+      const start = Math.max(0, activeRegion.start);
+      const end = Math.min(wavesurfer.getDuration(), activeRegion.end);
+      const len = (end - start).toFixed(1);
+
+      document.getElementById('startTimeInput').value = start.toFixed(1);
+      document.getElementById('endTimeInput').value = end.toFixed(1);
+      document.getElementById('selectedDurationBadge').textContent = `Selection: ${len}s`;
+    }
+
+    function updateRegionFromInputs() {
+      if (!activeRegion || !wavesurfer) return;
+      const maxDur = wavesurfer.getDuration();
+      let start = parseFloat(document.getElementById('startTimeInput').value) || 0;
+      let end = parseFloat(document.getElementById('endTimeInput').value) || 1;
+
+      start = Math.max(0, Math.min(start, maxDur - 0.5));
+      end = Math.max(start + 0.5, Math.min(end, maxDur));
+
+      activeRegion.setOptions({ start, end });
+      syncInputsFromRegion();
+    }
+
+    function nudgeTime(target, delta) {
+      const input = document.getElementById(target === 'start' ? 'startTimeInput' : 'endTimeInput');
+      input.value = (parseFloat(input.value) + delta).toFixed(1);
+      updateRegionFromInputs();
+    }
+
+    function applyDurationPreset(seconds) {
+      if (!activeRegion || !wavesurfer) return;
+      const maxDur = wavesurfer.getDuration();
+      let start = activeRegion.start;
+      let end = start + seconds;
+
+      if (end > maxDur) {
+        end = maxDur;
+        start = Math.max(0, end - seconds);
+      }
+
+      activeRegion.setOptions({ start, end });
+      syncInputsFromRegion();
+    }
+
+    function selectFullTrack() {
+      if (!activeRegion || !wavesurfer) return;
+      activeRegion.setOptions({ start: 0, end: wavesurfer.getDuration() });
+      syncInputsFromRegion();
+    }
+
+    function togglePlaySelection() {
+      if (!wavesurfer || !activeRegion) return;
+      if (wavesurfer.isPlaying()) {
+        wavesurfer.pause();
+      } else {
+        activeRegion.play();
+      }
+    }
+
+    function stopPlayback() {
+      if (!wavesurfer || !activeRegion) return;
+      wavesurfer.pause();
+      wavesurfer.setTime(activeRegion.start);
+      updatePlayBtnState(false);
+    }
+
+    function toggleLoop() {
+      isLooping = !isLooping;
+      const btn = document.getElementById('loopBtn');
+      btn.textContent = isLooping ? '🔁 Loop: ON' : '🔁 Loop: OFF';
+      btn.classList.toggle('active', isLooping);
+    }
+
+    function updatePlayBtnState(playing) {
+      const btn = document.getElementById('playPauseBtn');
+      btn.textContent = playing ? '⏸ Pause' : '▶ Play Selection';
+    }
+
+    function updateEffectLabels() {
+      document.getElementById('fadeInVal').textContent = `${parseFloat(document.getElementById('fadeInSlider').value).toFixed(1)}s`;
+      document.getElementById('fadeOutVal').textContent = `${parseFloat(document.getElementById('fadeOutSlider').value).toFixed(1)}s`;
+      document.getElementById('gainVal').textContent = `${document.getElementById('gainSlider').value}%`;
+      document.getElementById('bassVal').textContent = `${document.getElementById('bassSlider').value} dB`;
+    }
+
+    function updateSpeed() {
+      const rate = parseFloat(document.getElementById('speedSlider').value);
+      document.getElementById('speedVal').textContent = `${rate.toFixed(2)}x`;
+      if (wavesurfer) {
+        wavesurfer.setPlaybackRate(rate);
+      }
+    }
+
+    function toggleBitrateVisibility() {
+      const format = document.getElementById('formatSelect').value;
+      document.getElementById('bitrateSelect').style.display = format === 'mp3' ? 'inline-block' : 'none';
+    }
+
+    function resetEditor() {
+      if (wavesurfer) wavesurfer.destroy();
+      studioPanel.style.display = 'none';
+      dropzone.style.display = 'block';
+      fileInput.value = '';
+    }
+
+    function showToast(msg) {
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('processingToast').style.display = 'flex';
+    }
+
+    function hideToast() {
+      document.getElementById('processingToast').style.display = 'none';
+    }
+
+    // Offline Audio Rendering & Export Engine
+    async function exportRingtone() {
+      if (!rawAudioBuffer || !activeRegion) return;
+
+      const format = document.getElementById('formatSelect').value;
+      const bitrate = parseInt(document.getElementById('bitrateSelect').value, 10);
+      const filename = (document.getElementById('outputFilename').value.trim() || 'ringtone');
+
+      const startSec = activeRegion.start;
+      const endSec = activeRegion.end;
+      const rawDuration = endSec - startSec;
+
+      const fadeInSec = parseFloat(document.getElementById('fadeInSlider').value);
+      const fadeOutSec = parseFloat(document.getElementById('fadeOutSlider').value);
+      const gainMultiplier = parseInt(document.getElementById('gainSlider').value, 10) / 100;
+      const bassDb = parseInt(document.getElementById('bassSlider').value, 10);
+      const playbackRate = parseFloat(document.getElementById('speedSlider').value);
+
+      showToast(`Rendering ${format.toUpperCase()} ringtone...`);
+
+      // Small delay to allow UI toast to paint
+      await new Promise(r => setTimeout(r, 60));
+
+      try {
+        const sampleRate = rawAudioBuffer.sampleRate;
+        const numChannels = rawAudioBuffer.numberOfChannels;
+        const renderedDuration = rawDuration / playbackRate;
+        const frameCount = Math.ceil(renderedDuration * sampleRate);
+
+        const offlineCtx = new OfflineAudioContext(numChannels, frameCount, sampleRate);
+
+        // Source Node
+        const source = offlineCtx.createBufferSource();
+        source.buffer = rawAudioBuffer;
+        source.playbackRate.value = playbackRate;
+
+        // Bass Boost EQ Filter
+        const bassFilter = offlineCtx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 150;
+        bassFilter.gain.value = bassDb;
+
+        // Gain & Fade Automation Node
+        const gainNode = offlineCtx.createGain();
+        const effectiveFadeIn = Math.min(fadeInSec, renderedDuration / 2);
+        const effectiveFadeOut = Math.min(fadeOutSec, renderedDuration / 2);
+
+        if (effectiveFadeIn > 0) {
+          gainNode.gain.setValueAtTime(0.001, 0);
+          gainNode.gain.exponentialRampToValueAtTime(gainMultiplier, effectiveFadeIn);
+        } else {
+          gainNode.gain.setValueAtTime(gainMultiplier, 0);
+        }
+
+        if (effectiveFadeOut > 0) {
+          const fadeOutStart = Math.max(effectiveFadeIn, renderedDuration - effectiveFadeOut);
+          gainNode.gain.setValueAtTime(gainMultiplier, fadeOutStart);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, renderedDuration);
+        }
+
+        // Connect Audio Graph
+        source.connect(bassFilter);
+        bassFilter.connect(gainNode);
+        gainNode.connect(offlineCtx.destination);
+
+        source.start(0, startSec, rawDuration);
+        const renderedBuffer = await offlineCtx.startRendering();
+
+        let blob;
+        if (format === 'wav') {
+          blob = audioBufferToWavBlob(renderedBuffer);
+        } else {
+          blob = audioBufferToMp3Blob(renderedBuffer, bitrate);
+        }
+
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${filename}.${format}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(downloadUrl);
+
+        hideToast();
+      } catch (err) {
+        console.error(err);
+        alert('Error exporting audio. Try a shorter clip or WAV format.');
+        hideToast();
+      }
+    }
+
+    // Pure JS WAV Encoder
+    function audioBufferToWavBlob(buffer) {
+      const numChannels = buffer.numberOfChannels;
+      const sampleRate = buffer.sampleRate;
+      const format = 1; // PCM
+      const bitDepth = 16;
+
+      const bytesPerSample = bitDepth / 8;
+      const blockAlign = numChannels * bytesPerSample;
+      const dataLength = buffer.length * blockAlign;
+      const bufferLength = 44 + dataLength;
+
+      const arrayBuffer = new ArrayBuffer(bufferLength);
+      const view = new DataView(arrayBuffer);
+
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + dataLength, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, format, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitDepth, true);
+      writeString(36, 'data');
+      view.setUint32(40, dataLength, true);
+
+      const channels = [];
+      for (let c = 0; c < numChannels; c++) {
+        channels.push(buffer.getChannelData(c));
+      }
+
+      let offset = 44;
+      for (let i = 0; i < buffer.length; i++) {
+        for (let c = 0; c < numChannels; c++) {
+          let sample = Math.max(-1, Math.min(1, channels[c][i]));
+          sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+          view.setInt16(offset, sample, true);
+          offset += 2;
+        }
+      }
+
+      return new Blob([arrayBuffer], { type: 'audio/wav' });
+    }
+
+    // LameJS MP3 Encoder
+    function audioBufferToMp3Blob(buffer, kbps) {
+      const numChannels = Math.min(2, buffer.numberOfChannels);
+      const sampleRate = buffer.sampleRate;
+      const mp3encoder = new lamejs.Mp3Encoder(numChannels, sampleRate, kbps);
+      const mp3Data = [];
+
+      const left = floatTo16BitPCM(buffer.getChannelData(0));
+      const right = numChannels > 1 ? floatTo16BitPCM(buffer.getChannelData(1)) : left;
+
+      const sampleBlockSize = 1152;
+      for (let i = 0; i < left.length; i += sampleBlockSize) {
+        const leftChunk = left.subarray(i, i + sampleBlockSize);
+        const rightChunk = right.subarray(i, i + sampleBlockSize);
+        const mp3buf = numChannels === 1
+          ? mp3encoder.encodeBuffer(leftChunk)
+          : mp3encoder.encodeBuffer(leftChunk, rightChunk);
+        if (mp3buf.length > 0) {
+          mp3Data.push(mp3buf);
+        }
+      }
+
+      const endBuf = mp3encoder.flush();
+      if (endBuf.length > 0) {
+        mp3Data.push(endBuf);
+      }
+
+      return new Blob(mp3Data, { type: 'audio/mp3' });
+    }
+
+    function floatTo16BitPCM(float32Array) {
+      const int16 = new Int16Array(float32Array.length);
+      for (let i = 0; i < float32Array.length; i++) {
+        const s = Math.max(-1, Math.min(1, float32Array[i]));
+        int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+      }
+      return int16;
+    }
+  </script>
+</body>
+</html>
