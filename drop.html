@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickDrop — P2P File & Text Transfer</title>
+  <!-- Free CDN Libraries: PeerJS for WebRTC & QRCode.js for instant pairing -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    .container { width: 100%; max-width: 680px; }
+
+    /* Header & Status */
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand p { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
+    .dot.connected { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.error { background: var(--danger); }
+
+    /* Cards & Typography */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .section-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .hint { font-size: 0.72rem; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+
+    /* Pairing Section */
+    .pair-grid { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+    #qrcode { background: #fff; padding: 8px; border-radius: 8px; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+    #qrcode img { max-width: 100%; }
+    .code-box { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    .room-code { font-family: monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 3px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); color: var(--accent); }
+    .manual-join { display: flex; gap: 6px; margin-top: 8px; }
+    input[type="text"], textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+
+    /* Buttons */
+    button {
+      background: var(--accent); color: #0f172a; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    button.secondary:hover { background: var(--card-hover); }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 22px 14px;
+      text-align: center; cursor: pointer; transition: all 0.15s; background: rgba(15, 23, 42, 0.4);
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .dropzone-main { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    .dropzone-sub { font-size: 0.7rem; color: var(--muted); }
+
+    /* Text Sender */
+    .text-actions { display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; }
+
+    /* Toggle Switch */
+    .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--muted); }
+    input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Progress & Feed */
+    .progress-wrap { display: none; margin-top: 10px; }
+    .progress-bar { width: 100%; height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.1s; }
+    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+    .feed-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .feed-meta { overflow: hidden; }
+    .feed-title { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feed-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .feed-text-preview { font-size: 0.78rem; color: var(--text); word-break: break-all; white-space: pre-wrap; max-height: 90px; overflow-y: auto; }
+    .tag { font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; margin-right: 6px; }
+    .tag.in { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+    .tag.out { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+    /* Instructions Accordion / Grid */
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 6px; }
+    .guide-step { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .guide-step strong { display: block; font-size: 0.74rem; color: var(--accent); margin-bottom: 3px; }
+    .guide-step span { font-size: 0.69rem; color: var(--muted); line-height: 1.35; display: block; }
+
+    @media (max-width: 520px) {
+      .pair-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .code-box, .manual-join { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <h1>⚡ QuickDrop P2P</h1>
+        <p>Direct browser-to-browser file & text bridge • Zero server storage</p>
+      </div>
+      <div class="status-badge">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Initializing...</span>
+      </div>
+    </header>
+
+    <!-- Step 1: Connect Devices -->
+    <div class="card" id="pairCard">
+      <div class="section-title">
+        <span>1. Pair Desktop & Mobile</span>
+        <button class="secondary" id="disconnectBtn" style="display:none; padding: 4px 8px; font-size: 0.68rem;">Disconnect</button>
+      </div>
+      <p class="hint" id="pairHint">
+        Scan the QR code with your phone camera to connect automatically, or enter your desktop's 4-letter code below.
+      </p>
+
+      <div class="pair-grid" id="pairControls">
+        <div id="qrcode"></div>
+        <div>
+          <div class="hint" style="margin-bottom: 2px;">Your Device Code:</div>
+          <div class="code-box">
+            <span class="room-code" id="myCode">----</span>
+            <button class="secondary" onclick="copyShareLink()" title="Copy direct link">Copy Link</button>
+          </div>
+          <div class="hint" style="margin-top: 8px; margin-bottom: 4px;">Or connect to another open screen:</div>
+          <div class="manual-join">
+            <input type="text" id="remoteCodeInput" placeholder="Enter 4-letter code" maxlength="6" style="text-transform: uppercase; max-width: 165px;" />
+            <button id="connectBtn" onclick="connectManual()">Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Two-Way Transfer Panel -->
+    <div class="card">
+      <div class="section-title">
+        <span>2. Send Files or Photos (Two-Way)</span>
+        <label class="toggle-row" title="Automatically save incoming files on this device">
+          <input type="checkbox" id="autoDownloadToggle" />
+          Auto-save incoming files
+        </label>
+      </div>
+      <p class="hint">
+        Works both ways once paired. Select multiple photos, PDFs, or ZIPs (best for files under 100 MB).
+      </p>
+
+      <input type="file" id="fileInput" multiple hidden />
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dropzone-main">📁 Tap to Select Files / Photos, or Drag & Drop Here</div>
+        <div class="dropzone-sub" id="transferHint">Connect a second device above to start beaming files</div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted);">
+          <span id="progressLabel">Transferring...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Instant Text & Link Sync -->
+    <div class="card">
+      <div class="section-title">
+        <span>3. Quick Text, Links & OTP Sync</span>
+      </div>
+      <p class="hint">
+        Send URLs, notes, or copied text instantaneously between devices without emailing yourself.
+      </p>
+      <textarea id="textInput" rows="2" placeholder="Type or paste a link, note, or code here..."></textarea>
+      <div class="text-actions">
+        <button class="secondary" onclick="pasteAndSend()">📋 Paste & Send Clipboard</button>
+        <button id="sendTextBtn" onclick="sendText()">Send Text ➤</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Live Transfer Feed -->
+    <div class="card">
+      <div class="section-title">
+        <span>4. Transfer History (Current Session)</span>
+        <button class="secondary" onclick="clearFeed()" style="padding: 3px 8px; font-size: 0.68rem;">Clear</button>
+      </div>
+      <p class="hint">Received files and text appear below. Everything stays strictly in your browser's memory.</p>
+      <div class="feed-list" id="feedList">
+        <div class="hint" id="emptyFeedMsg" style="text-align:center; padding: 12px 0;">No items transferred yet.</div>
+      </div>
+    </div>
+
+    <!-- Quick Instructions Footer -->
+    <div class="card" style="background: rgba(30, 41, 59, 0.55);">
+      <div class="section-title"><span>ℹ️ How It Works & Tips</span></div>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <strong>Mobile → Desktop</strong>
+          <span>Keep this page open on your PC. Scan the QR code with your phone camera, pick photos/files, and they appear on your PC immediately.</span>
+        </div>
+        <div class="guide-step">
+          <strong>Desktop → Mobile</strong>
+          <span>Once paired, drag any file onto your PC browser or paste a link—your phone receives it simultaneously in the same session.</span>
+        </div>
+        <div class="guide-step">
+          <strong>100% Private & Free</strong>
+          <span>Uses WebRTC peer-to-peer encryption. Files stream directly between your devices and never touch any cloud server.</span>
+        </div>
+        <div class="guide-step">
+          <strong>Network Tip</strong>
+          <span>Works over the same Wi-Fi or even across mobile 5G and office Wi-Fi. Keep both browser screens awake during large transfers.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PEER_PREFIX = "qd-p2p-";
+    const CHUNK_SIZE = 64 * 1024; // 64KB chunks for reliable WebRTC streaming
+
+    let peer = null;
+    let conn = null;
+    let myShortCode = generateCode(4);
+    let incomingBuffers = {};
+
+    // Enable auto-download by default on desktop screens
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    document.getElementById("autoDownloadToggle").checked = !isMobile;
+
+    function generateCode(len) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let res = "";
+      for (let i = 0; i < len; i++) res += chars[Math.floor(Math.random() * chars.length)];
+      return res;
+    }
+
+    function setStatus(state, text) {
+      const dot = document.getElementById("statusDot");
+      dot.className = "dot " + (state === "connected" ? "connected" : state === "error" ? "error" : "");
+      document.getElementById("statusText").textContent = text;
+    }
+
+    // Initialize PeerJS
+    function initPeer() {
+      peer = new Peer(PEER_PREFIX + myShortCode, {
+        debug: 0,
+        config: {
+          iceServers: [
+            { urls: "stun:stun.l.google.com:19302" },
+            { urls: "stun:stun1.l.google.com:19302" }
+          ]
+        }
+      });
+
+      peer.on("open", () => {
+        document.getElementById("myCode").textContent = myShortCode;
+        renderQR();
+        setStatus("ready", "Ready to Pair");
+
+        // Auto-connect if URL has #CODE (e.g., scanned from QR code)
+        const hashCode = window.location.hash.replace("#", "").trim().toUpperCase();
+        if (hashCode && hashCode !== myShortCode && hashCode.length >= 4) {
+          document.getElementById("remoteCodeInput").value = hashCode;
+          connectToPeer(hashCode);
+        }
+      });
+
+      peer.on("connection", (incomingConn) => {
+        setupConnection(incomingConn);
+      });
+
+      peer.on("error", (err) => {
+        if (err.type === "unavailable-id") {
+          myShortCode = generateCode(4);
+          peer.destroy();
+          initPeer();
+        } else {
+          setStatus("error", "Connection issue (" + err.type + ")");
+        }
+      });
+    }
+
+    function renderQR() {
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+      const baseUrl = window.location.href.split("#")[0];
+      const pairUrl = `${baseUrl}#${myShortCode}`;
+      new QRCode(qrContainer, {
+        text: pairUrl,
+        width: 116,
+        height: 116,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function connectManual() {
+      const code = document.getElementById("remoteCodeInput").value.trim().toUpperCase();
+      if (!code) return alert("Enter the 4-letter code shown on your other device.");
+      connectToPeer(code);
+    }
+
+    function connectToPeer(targetCode) {
+      if (!peer) return;
+      setStatus("connecting", "Connecting to " + targetCode + "...");
+      const outgoingConn = peer.connect(PEER_PREFIX + targetCode, { reliable: true });
+      setupConnection(outgoingConn);
+    }
+
+    function setupConnection(connection) {
+      if (conn && conn.open) conn.close();
+      conn = connection;
+
+      conn.on("open", () => {
+        const remoteId = conn.peer.replace(PEER_PREFIX, "");
+        setStatus("connected", "Connected (" + remoteId + ")");
+        document.getElementById("pairControls").style.display = "none";
+        document.getElementById("disconnectBtn").style.display = "inline-block";
+        document.getElementById("pairHint").textContent = "Devices are linked directly. You can now send files and text in both directions.";
+        document.getElementById("transferHint").textContent = "Ready! Drop files here or tap to browse";
+      });
+
+      conn.on("data", (data) => handleIncomingData(data));
+
+      conn.on("close", () => {
+        resetUIOnDisconnect();
+      });
+    }
+
+    function resetUIOnDisconnect() {
+      conn = null;
+      setStatus("ready", "Disconnected • Ready");
+      document.getElementById("pairControls").style.display = "grid";
+      document.getElementById("disconnectBtn").style.display = "none";
+      document.getElementById("pairHint").textContent = "Scan the QR code with your phone camera to connect automatically, or enter your desktop's 4-letter code below.";
+      document.getElementById("transferHint").textContent = "Connect a second device above to start beaming files";
+    }
+
+    document.getElementById("disconnectBtn").onclick = () => {
+      if (conn) conn.close();
+      resetUIOnDisconnect();
+    };
+
+    // Sending Files in Chunks
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      sendFiles(e.target.files);
+      e.target.value = "";
+    });
+
+    const dropzone = document.getElementById("dropzone");
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) sendFiles(e.dataTransfer.files);
+    });
+
+    async function sendFiles(fileList) {
+      if (!conn || !conn.open) {
+        alert("Please pair your phone and desktop first!");
+        return;
+      }
+
+      for (const file of fileList) {
+        const fileId = Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        const totalChunks = Math.ceil(file.size / CHUNK_SIZE) || 1;
+
+        conn.send({
+          type: "file-meta",
+          fileId,
+          name: file.name,
+          size: file.size,
+          mime: file.type || "application/octet-stream",
+          totalChunks
+        });
+
+        showProgress(`Sending ${file.name}...`, 0);
+
+        for (let i = 0; i < totalChunks; i++) {
+          const start = i * CHUNK_SIZE;
+          const end = Math.min(start + CHUNK_SIZE, file.size);
+          const buffer = await file.slice(start, end).arrayBuffer();
+
+          conn.send({
+            type: "file-chunk",
+            fileId,
+            index: i,
+            buffer
+          });
+
+          const pct = Math.round(((i + 1) / totalChunks) * 100);
+          showProgress(`Sending ${file.name}...`, pct);
+          if (i % 8 === 0) await new Promise(r => setTimeout(r, 5)); // Prevent buffer overflow
+        }
+
+        hideProgress();
+        addFeedItem({
+          direction: "out",
+          kind: "file",
+          title: file.name,
+          sub: formatBytes(file.size) + " • Sent"
+        });
+      }
+    }
+
+    // Handling Incoming Data
+    function handleIncomingData(data) {
+      if (data.type === "text") {
+        addFeedItem({
+          direction: "in",
+          kind: "text",
+          text: data.text
+        });
+      } else if (data.type === "file-meta") {
+        incomingBuffers[data.fileId] = {
+          meta: data,
+          chunks: new Array(data.totalChunks),
+          received: 0
+        };
+        showProgress(`Receiving ${data.name}...`, 0);
+      } else if (data.type === "file-chunk") {
+        const entry = incomingBuffers[data.fileId];
+        if (!entry) return;
+        entry.chunks[data.index] = data.buffer;
+        entry.received++;
+
+        const pct = Math.round((entry.received / entry.meta.totalChunks) * 100);
+        showProgress(`Receiving ${entry.meta.name}...`, pct);
+
+        if (entry.received === entry.meta.totalChunks) {
+          const blob = new Blob(entry.chunks, { type: entry.meta.mime });
+          const url = URL.createObjectURL(blob);
+          delete incomingBuffers[data.fileId];
+          hideProgress();
+
+          addFeedItem({
+            direction: "in",
+            kind: "file",
+            title: entry.meta.name,
+            sub: formatBytes(entry.meta.size) + " • Received",
+            url
+          });
+
+          if (document.getElementById("autoDownloadToggle").checked) {
+            triggerDownload(url, entry.meta.name);
+          }
+        }
+      }
+    }
+
+    // Text & Clipboard Functions
+    function sendText() {
+      const input = document.getElementById("textInput");
+      const text = input.value.trim();
+      if (!text) return;
+      if (!conn || !conn.open) {
+        alert("Please pair your phone and desktop first!");
+        return;
+      }
+      conn.send({ type: "text", text });
+      addFeedItem({ direction: "out", kind: "text", text });
+      input.value = "";
+    }
+
+    async function pasteAndSend() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) return alert("Clipboard is empty.");
+        document.getElementById("textInput").value = text;
+        sendText();
+      } catch (e) {
+        alert("Clipboard permission blocked by browser—please paste manually into the box.");
+      }
+    }
+
+    function copyShareLink() {
+      const url = `${window.location.href.split("#")[0]}#${myShortCode}`;
+      navigator.clipboard.writeText(url);
+      alert("Pairing link copied! Open it on your other device.");
+    }
+
+    // Feed UI Helpers
+    function addFeedItem(item) {
+      const emptyMsg = document.getElementById("emptyFeedMsg");
+      if (emptyMsg) emptyMsg.remove();
+
+      const feed = document.getElementById("feedList");
+      const el = document.createElement("div");
+      el.className = "feed-item";
+
+      const badge = `<span class="tag ${item.direction}">${item.direction === "in" ? "Received" : "Sent"}</span>`;
+
+      if (item.kind === "file") {
+        el.innerHTML = `
+          <div class="feed-meta">
+            <div class="feed-title">${badge}${escapeHtml(item.title)}</div>
+            <div class="feed-sub">${item.sub}</div>
+          </div>
+          ${item.url ? `<button onclick="triggerDownload('${item.url}', '${escapeAttr(item.title)}')">Download</button>` : ""}
+        `;
+      } else {
+        const isUrl = /^https?:\/\/\S+$/i.test(item.text);
+        el.innerHTML = `
+          <div class="feed-meta" style="width:100%;">
+            <div class="feed-sub" style="margin-bottom:4px;">${badge}Text Snippet</div>
+            <div class="feed-text-preview">${isUrl ? `<a href="${escapeAttr(item.text)}" target="_blank" style="color:var(--accent);">${escapeHtml(item.text)}</a>` : escapeHtml(item.text)}</div>
+          </div>
+          <button class="secondary" onclick="copyText(this, '${escapeAttr(item.text)}')">Copy</button>
+        `;
+      }
+
+      feed.prepend(el);
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    function clearFeed() {
+      document.getElementById("feedList").innerHTML = `<div class="hint" id="emptyFeedMsg" style="text-align:center; padding: 12px 0;">No items transferred yet.</div>`;
+    }
+
+    function showProgress(label, pct) {
+      document.getElementById("progressWrap").style.display = "block";
+      document.getElementById("progressLabel").textContent = label;
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressFill").style.width = pct + "%";
+    }
+
+    function hideProgress() {
+      setTimeout(() => { document.getElementById("progressWrap").style.display = "none"; }, 600);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n");
+    }
+
+    // Boot
+    initPeer();
+  </script>
+</body>
+</html>
