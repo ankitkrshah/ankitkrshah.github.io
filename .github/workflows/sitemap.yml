@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["**/*.html"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,10 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Generate sitemap.xml and robots.txt
         run: |
           python3 - <<'PY'
+          import subprocess
           from pathlib import Path
 
           base = "https://ankitkrshah.github.io"
@@ -24,9 +28,17 @@ jobs:
           for p in sorted(Path(".").rglob("*.html")):
               if any(part.startswith(".") for part in p.parts):
                   continue
+              if p.name.startswith("google") and p.name.endswith(".html"):
+                  continue
               rel = p.as_posix()
               loc = f"{base}/" if rel == "index.html" else f"{base}/{rel}"
-              urls.append(f"  <url><loc>{loc}</loc></url>")
+              priority = "1.0" if rel == "index.html" else "0.8"
+              lastmod = subprocess.check_output(
+                  ["git", "log", "-1", "--format=%cs", "--", rel],
+                  text=True
+              ).strip()
+              lastmod_tag = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+              urls.append(f"  <url><loc>{loc}</loc>{lastmod_tag}<priority>{priority}</priority></url>")
 
           sitemap = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
