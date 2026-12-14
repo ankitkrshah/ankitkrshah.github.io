@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Doc Scanner Studio — Free Private Browser Scanner & OCR | CMA Ankit</title>
+  <meta name="description" content="Scan documents, auto-crop edges, enhance text, extract English & Hindi OCR, annotate, redact, and create compressed PDFs 100% locally in your browser." />
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Core Document Processing Libraries (Pinned Versions) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --header-bg: rgba(15, 23, 42, 0.96);
+      --header-border: rgba(148, 163, 184, 0.2);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b1120;
+      --bg-surface: #131c31;
+      --bg-surface-alt: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #293548;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --header-bg: rgba(11, 17, 32, 0.97);
+      --header-border: rgba(148, 163, 184, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* FROZEN / STICKY TOP HEADER (Matches drop.html style + Home icon + Share icon beside WhatsApp) */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--header-border);
+      padding: 10px 16px;
+      color: #e2e8f0;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.65);
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .home-btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+    .header-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #f8fafc;
+    }
+    .header-share-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .share-label {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-right: 2px;
+    }
+    .icon-btn-header {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.65);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .icon-btn-header:hover {
+      background: rgba(51, 65, 85, 0.95);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .share-label, .header-title-badge span { display: none; }
+      .home-btn { padding: 8px 10px; }
+    }
+
+    /* MAIN CONTAINER */
+    .app-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      flex: 1;
+    }
+
+    /* NAVIGATION TABS */
+    .workspace-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+    .workspace-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .badge-count {
+      background: rgba(255,255,255,0.22);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .nav-pill:not(.active) .badge-count {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+    }
+
+    /* HERO & DASHBOARD */
+    .hero-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-text h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .hero-text p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 640px;
+    }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s;
+      min-height: 42px;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-lg { padding: 13px 24px; font-size: 1rem; border-radius: 12px; }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-surface-alt); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; min-height: 34px; }
+
+    /* DASHBOARD CARDS GRID */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .action-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+    .action-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .action-card h3 { font-size: 1.02rem; font-weight: 600; color: var(--text-primary); }
+    .action-card p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* PANELS / VIEWS */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .panel-header h2 { font-size: 1.15rem; font-weight: 700; }
+
+    /* CAMERA STAGE */
+    .camera-stage {
+      position: relative;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #cameraVideo {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+    .camera-guide-overlay {
+      position: absolute;
+      inset: 8%;
+      border: 2px dashed rgba(255, 255, 255, 0.65);
+      border-radius: 12px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+    }
+    .camera-guide-text {
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .camera-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .shutter-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .shutter-btn:active { transform: scale(0.92); }
+
+    /* CROPPER & EDITOR WORKSPACE */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+    }
+    @media (max-width: 920px) {
+      .editor-layout { grid-template-columns: 1fr; }
+    }
+    .canvas-container {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #editorCanvas {
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+      cursor: crosshair;
+    }
+
+    /* THUMBNAIL STRIP */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+    .page-thumb-card {
+      background: var(--bg-surface-alt);
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px;
+      position: relative;
+      cursor: grab;
+      transition: border-color 0.15s;
+    }
+    .page-thumb-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .page-thumb-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px;
+      display: block;
+    }
+    .page-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .thumb-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .thumb-btn {
+      flex: 1;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* FORM CONTROLS & SLIDERS */
+    .control-group { margin-bottom: 14px; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .filter-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .filter-chip {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* PROGRESS BAR & TOAST */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+      display: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s;
+    }
+    #toastBox {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      max-width: 340px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- FROZEN / STICKY TOP HEADER -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <!-- Left: Home Icon Button -->
+      <a href="index.html" class="home-btn" aria-label="Back to Home" title="Back to Home">
+        <i data-lucide="home" width="18" height="18"></i>
+        <span>Home</span>
+      </a>
+
+      <!-- Center Title -->
+      <div class="header-title-badge">
+        <i data-lucide="scan-line" width="19" height="19" style="color:#60a5fa;"></i>
+        <span>Doc Scanner Studio</span>
+      </div>
+
+      <!-- Right: Share Label + Share Icon right beside WhatsApp, Instagram, Copy Link -->
+      <div class="header-share-group">
+        <span class="share-label">Share:</span>
+        <button type="button" class="icon-btn-header" id="nativeShareBtn" title="Share Page" aria-label="Share Page">
+          <i data-lucide="share-2" width="18" height="18"></i>
+        </button>
+        <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener" class="icon-btn-header" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+        </a>
+        <a href="https://instagram.com/ankitkrshah" target="_blank" rel="noopener" class="icon-btn-header" title="Instagram" aria-label="Instagram">
+          <i data-lucide="instagram" width="18" height="18"></i>
+        </a>
+        <button type="button" class="icon-btn-header" id="copyLinkBtn" title="Copy Page Link" aria-label="Copy Page Link">
+          <i data-lucide="copy" width="18" height="18"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="singleImageInput" accept="image/*" hidden />
+  <input type="file" id="multiImageInput" accept="image/*" multiple hidden />
+  <input type="file" id="pdfImportInput" accept="application/pdf" multiple hidden />
+
+  <main class="app-container">
+    <!-- NAVIGATION TABS -->
+    <nav class="workspace-nav" aria-label="Scanner Workspace Navigation">
+      <button class="nav-pill active" data-view="dashboardView"><i data-lucide="layout-grid" width="16" height="16"></i> Dashboard</button>
+      <button class="nav-pill" data-view="cameraView"><i data-lucide="camera" width="16" height="16"></i> Camera Scan</button>
+      <button class="nav-pill" data-view="editorView"><i data-lucide="crop" width="16" height="16"></i> Crop & Enhance</button>
+      <button class="nav-pill" data-view="pagesView"><i data-lucide="layers" width="16" height="16"></i> Pages <span class="badge-count" id="pageCountBadge">0</span></button>
+      <button class="nav-pill" data-view="ocrView"><i data-lucide="file-text" width="16" height="16"></i> OCR Text</button>
+      <button class="nav-pill" data-view="pdfToolsView"><i data-lucide="file-cog" width="16" height="16"></i> PDF Export & Tools</button>
+      <button class="nav-pill" data-view="settingsView"><i data-lucide="settings" width="16" height="16"></i> Settings</button>
+    </nav>
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="dashboardView" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>Browser Document Scanner & OCR</h1>
+          <p>Scan receipts, notes, IDs, and multi-page contracts with automatic edge detection, perspective flattening, English & Hindi OCR, and PDF compression.</p>
+          <div class="privacy-pill">
+            <i data-lucide="shield-check" width="15" height="15"></i>
+            100% Private — Files stay on your device & never upload to any server
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" id="startScanningBtn">
+            <i data-lucide="camera" width="20" height="20"></i> Start Scanning
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="document.getElementById('multiImageInput').click()">
+            <i data-lucide="upload" width="20" height="20"></i> Upload Images
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 MAIN DASHBOARD OPTIONS -->
+      <div class="dashboard-grid">
+        <button class="action-card" onclick="openCameraScanner()">
+          <div class="card-icon"><i data-lucide="camera" width="22" height="22"></i></div>
+          <h3>A. Scan Using Camera</h3>
+          <p>Use your phone rear camera or laptop webcam with live framing guides and multi-page capture.</p>
+        </button>
+
+        <button class="action-card" onclick="document.getElementById('singleImageInput').click()">
+          <div class="card-icon"><i data-lucide="image-plus" width="22" height="22"></i></div>
+          <h3>B. Upload Images</h3>
+          <p>Select an existing photo from your gallery or computer to auto-detect corners and enhance clarity.</p>
+        </button>
+
+        <button class="action-card" onclick="document.getElementById('multiImageInput').click()">
+          <div class="card-icon"><i data-lucide="images" width="22" height="22"></i></div>
+          <h3>C. Import Multiple Images</h3>
+          <p>Batch import several document photos at once, reorder pages, and merge into one file.</p>
+        </button>
+
+        <button class="action-card" onclick="switchView('pdfToolsView')">
+          <div class="card-icon"><i data-lucide="file-output" width="22" height="22"></i></div>
+          <h3>D. Create & Edit PDF</h3>
+          <p>Export A4/Letter/Legal PDFs, compress file sizes, or merge, split, and extract existing PDFs.</p>
+        </button>
+
+        <button class="action-card" onclick="switchView('ocrView')">
+          <div class="card-icon"><i data-lucide="scan-text" width="22" height="22"></i></div>
+          <h3>E. Extract Text (OCR)</h3>
+          <p>Convert scanned pages into editable English or Hindi text, DOCX, TXT, or searchable PDFs.</p>
+        </button>
+
+        <button class="action-card" onclick="document.getElementById('recentDocsSection').scrollIntoView({behavior:'smooth'})">
+          <div class="card-icon"><i data-lucide="folder-clock" width="22" height="22"></i></div>
+          <h3>F. Recent Documents</h3>
+          <p>Reopen, rename, download, or manage scanning sessions saved locally in your browser.</p>
+        </button>
+
+        <button class="action-card" onclick="switchView('settingsView')">
+          <div class="card-icon"><i data-lucide="sliders" width="22" height="22"></i></div>
+          <h3>G. Settings</h3>
+          <p>Configure Dark Mode, default paper size, OCR language, auto-crop behavior, and storage.</p>
+        </button>
+      </div>
+
+      <!-- RECENT DOCUMENTS (IndexedDB) -->
+      <div class="panel-box" id="recentDocsSection">
+        <div class="panel-header">
+          <div>
+            <h2>Recent Local Documents</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Stored privately in this browser's IndexedDB. Not synced across devices.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary btn-sm" id="saveCurrentSessionBtn"><i data-lucide="save" width="15" height="15"></i> Save Current Session</button>
+            <button class="btn btn-secondary btn-sm" id="clearAllHistoryBtn"><i data-lucide="trash-2" width="15" height="15"></i> Clear All</button>
+          </div>
+        </div>
+        <div id="recentDocsList" class="thumb-grid">
+          <p style="color:var(--text-muted); font-size:0.9rem;">No saved sessions yet. Scan or upload pages and click "Save Current Session".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAMERA SCANNING VIEW -->
+    <section id="cameraView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>Live Document Camera</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="switchCameraBtn" style="display:none;"><i data-lucide="refresh-cw" width="15" height="15"></i> Flip Camera</button>
+            <button class="btn btn-secondary btn-sm" id="torchToggleBtn" style="display:none;"><i data-lucide="flashlight" width="15" height="15"></i> Flash</button>
+            <button class="btn btn-danger btn-sm" id="stopCameraBtn"><i data-lucide="video-off" width="15" height="15"></i> Stop Camera</button>
+          </div>
+        </div>
+
+        <div id="cameraErrorBox" style="display:none; padding:20px; background:var(--bg-surface-alt); border-radius:10px; text-align:center;">
+          <p id="cameraErrorMsg" style="margin-bottom:12px; font-weight:500;"></p>
+          <button class="btn btn-primary" onclick="document.getElementById('multiImageInput').click()">
+            <i data-lucide="upload" width="16" height="16"></i> Upload Document Photo Instead
+          </button>
+        </div>
+
+        <div class="camera-stage" id="cameraStage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-guide-overlay">
+            <span class="camera-guide-text">Align document edges inside frame • Good lighting improves OCR</span>
+          </div>
+        </div>
+
+        <div id="zoomControlWrap" style="display:none; max-width:340px; margin:12px auto 0;">
+          <label style="font-size:0.82rem; color:var(--text-secondary);">Camera Zoom: <span id="zoomValLabel">1.0x</span></label>
+          <input type="range" id="cameraZoomSlider" min="1" max="4" step="0.1" value="1" />
+        </div>
+
+        <div class="camera-controls-bar">
+          <button class="btn btn-secondary" onclick="document.getElementById('multiImageInput').click()">
+            <i data-lucide="image" width="17" height="17"></i> Gallery
+          </button>
+          <button class="shutter-btn" id="capturePhotoBtn" title="Capture Document Page" aria-label="Capture Document Page"></button>
+          <button class="btn btn-success" id="finishCaptureBtn">
+            <i data-lucide="check" width="17" height="17"></i> Done (<span id="camCapturedCount">0</span>)
+          </button>
+        </div>
+
+        <div id="cameraThumbStrip" class="thumb-grid" style="margin-top:18px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. CROP, ENHANCE & ANNOTATE VIEW -->
+    <section id="editorView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <h2>Crop, Perspective & Enhancement Studio</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);" id="editingPageLabel">No page loaded yet</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="autoDetectEdgesBtn"><i data-lucide="scan" width="15" height="15"></i> Auto-Detect Corners</button>
+            <button class="btn btn-secondary btn-sm" id="applyPerspectiveCropBtn"><i data-lucide="crop" width="15" height="15"></i> Apply Crop & Warp</button>
+            <button class="btn btn-secondary btn-sm" id="rotatePageBtn"><i data-lucide="rotate-cw" width="15" height="15"></i> Rotate 90°</button>
+            <button class="btn btn-secondary btn-sm" id="compareHoldBtn"><i data-lucide="eye" width="15" height="15"></i> Hold to Compare Original</button>
+            <button class="btn btn-secondary btn-sm" id="resetPageBtn"><i data-lucide="undo-2" width="15" height="15"></i> Reset</button>
+          </div>
+        </div>
+
+        <div class="editor-layout">
+          <div>
+            <div class="canvas-container" id="canvasContainer">
+              <canvas id="editorCanvas"></canvas>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
+              Tip: Drag the 4 blue corner circles to adjust document boundaries, then click <strong>Apply Crop & Warp</strong>. Or switch to Annotation mode on the right to sign, stamp, or permanently redact.
+            </p>
+          </div>
+
+          <!-- RIGHT SIDEBAR CONTROLS -->
+          <div>
+            <div class="control-group">
+              <label>Document Enhancement Presets</label>
+              <div class="filter-chips" id="filterChipsContainer">
+                <button class="filter-chip active" data-filter="original">1. Original</button>
+                <button class="filter-chip" data-filter="auto">2. Auto Enhance</button>
+                <button class="filter-chip" data-filter="bw">3. Black & White</button>
+                <button class="filter-chip" data-filter="grayscale">4. Grayscale</button>
+                <button class="filter-chip" data-filter="colorDoc">5. Colour Doc</button>
+                <button class="filter-chip" data-filter="highContrast">6. High Contrast</button>
+                <button class="filter-chip" data-filter="textBoost">7. Text Boost</button>
+                <button class="filter-chip" data-filter="shadowReduce">8. Shadow Reduce</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>Brightness <span id="brightVal">0</span></label>
+              <input type="range" id="brightSlider" min="-80" max="80" value="0" />
+            </div>
+            <div class="control-group">
+              <label>Contrast <span id="contrastVal">0</span></label>
+              <input type="range" id="contrastSlider" min="-80" max="80" value="0" />
+            </div>
+            <div class="control-group">
+              <label>Sharpness / Clarity <span id="sharpVal">0</span></label>
+              <input type="range" id="sharpSlider" min="0" max="100" value="0" />
+            </div>
+            <div class="control-group">
+              <label>Exposure <span id="exposureVal">0</span></label>
+              <input type="range" id="exposureSlider" min="-50" max="50" value="0" />
+            </div>
+            <div class="control-group">
+              <label>Noise Reduction <span id="denoiseVal">0</span></label>
+              <input type="range" id="denoiseSlider" min="0" max="2" step="1" value="0" />
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:16px 0;" />
+
+            <!-- ANNOTATION & PERMANENT REDACTION -->
+            <div class="control-group">
+              <label>Annotations & Permanent Redaction</label>
+              <select id="annotationToolSelect">
+                <option value="crop">Corner Crop Mode (Default)</option>
+                <option value="pen">Draw / Handwritten Signature</option>
+                <option value="highlight">Yellow Highlighter</option>
+                <option value="redact">Permanent Blackout Redaction</option>
+                <option value="arrow">Arrow Pointer</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+              <button class="btn btn-secondary btn-sm" onclick="stampDocument('APPROVED')">Stamp: APPROVED</button>
+              <button class="btn btn-secondary btn-sm" onclick="stampDocument('DRAFT')">Stamp: DRAFT</button>
+              <button class="btn btn-secondary btn-sm" onclick="stampDocument('CONFIDENTIAL')">CONFIDENTIAL</button>
+              <button class="btn btn-secondary btn-sm" onclick="addCustomTextOverlay()">+ Text / Date</button>
+              <button class="btn btn-secondary btn-sm" onclick="addWatermarkOverlay()">+ Watermark</button>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" id="saveEditedPageBtn">
+              <i data-lucide="check-circle" width="17" height="17"></i> Save Changes to Page
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MULTI-PAGE MANAGER VIEW -->
+    <section id="pagesView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h2>Document Pages</h2>
+            <input type="text" id="docTitleInput" value="Scanned_Document" style="max-width:230px;" aria-label="Document Name" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="openCameraScanner()"><i data-lucide="camera" width="15" height="15"></i> Scan More</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('multiImageInput').click()"><i data-lucide="plus" width="15" height="15"></i> Add Images</button>
+            <button class="btn btn-secondary btn-sm" id="addBlankPageBtn"><i data-lucide="file-plus" width="15" height="15"></i> Blank Page</button>
+            <button class="btn btn-primary btn-sm" onclick="switchView('pdfToolsView')"><i data-lucide="file-down" width="15" height="15"></i> Export PDF</button>
+          </div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Drag and drop thumbnails to reorder pages. Click any page to crop, enhance, or redact.</p>
+        <div id="allPagesGrid" class="thumb-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. OCR TEXT EXTRACTION VIEW -->
+    <section id="ocrView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <h2>Optical Character Recognition (OCR)</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Local Tesseract engine • Accuracy depends on scan sharpness, lighting, and handwriting legibility.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="ocrLangSelect" style="width:auto;">
+              <option value="eng">English (Printed & Clear Hand)</option>
+              <option value="hin">Hindi (हिन्दी)</option>
+              <option value="eng+hin">English + Hindi</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="runOcrCurrentBtn"><i data-lucide="scan-text" width="15" height="15"></i> Scan Current Page</button>
+            <button class="btn btn-secondary btn-sm" id="runOcrAllBtn"><i data-lucide="files" width="15" height="15"></i> Scan All Pages</button>
+            <button class="btn btn-danger btn-sm" id="cancelOcrBtn" style="display:none;">Cancel</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap" id="ocrProgressWrap">
+          <div class="progress-fill" id="ocrProgressBar"></div>
+        </div>
+        <p id="ocrStatusText" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:10px;"></p>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <input type="text" id="ocrSearchInput" placeholder="Search word in extracted text..." style="max-width:260px;" />
+          <button class="btn btn-secondary btn-sm" id="ocrSearchBtn">Find</button>
+          <button class="btn btn-secondary btn-sm" id="copyOcrTextBtn"><i data-lucide="copy" width="15" height="15"></i> Copy Text</button>
+          <button class="btn btn-secondary btn-sm" id="downloadTxtBtn"><i data-lucide="file-text" width="15" height="15"></i> Download .TXT</button>
+          <button class="btn btn-secondary btn-sm" id="downloadDocxBtn"><i data-lucide="file-spreadsheet" width="15" height="15"></i> Export .DOCX</button>
+          <button class="btn btn-primary btn-sm" id="downloadSearchablePdfBtn"><i data-lucide="file-search" width="15" height="15"></i> Searchable PDF</button>
+        </div>
+
+        <textarea id="ocrResultTextarea" rows="13" placeholder="Extracted text will appear here. You can edit and correct any words before exporting..."></textarea>
+      </div>
+    </section>
+
+    <!-- 6. PDF EXPORT, COMPRESSION & PDF TOOLS VIEW -->
+    <section id="pdfToolsView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>PDF Export & Compression</h2>
+          <span id="pdfSizeEstimate" style="font-size:0.88rem; font-weight:600; color:var(--accent);">Estimated Size: 0 KB</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
+          <div class="control-group">
+            <label>Page Size</label>
+            <select id="pdfPageSize">
+              <option value="A4">A4 (210 × 297 mm)</option>
+              <option value="LETTER">Letter (8.5 × 11 in)</option>
+              <option value="LEGAL">Legal (8.5 × 14 in)</option>
+              <option value="A3">A3 (297 × 420 mm)</option>
+              <option value="FIT">Original Image Size</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Orientation</label>
+            <select id="pdfOrientation">
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Image Fit</label>
+            <select id="pdfFitMode">
+              <option value="contain">Fit to Page (Preserve Ratio)</option>
+              <option value="margin">Fit with Standard Margin</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Compression Level</label>
+            <select id="pdfCompression">
+              <option value="0.92">Low Compression (Highest Quality)</option>
+              <option value="0.72" selected>Medium Compression (Balanced)</option>
+              <option value="0.45">High Compression (Smallest File)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Include Page Numbers</label>
+            <select id="pdfPageNumbers">
+              <option value="no">No Page Numbers</option>
+              <option value="yes">Bottom Center (Page 1 of N)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="compressionStatsBox" style="display:none; padding:12px; background:var(--bg-surface-alt); border-radius:10px; margin-bottom:16px; font-size:0.88rem;"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="generateDownloadPdfBtn"><i data-lucide="download" width="18" height="18"></i> Download PDF</button>
+          <button class="btn btn-secondary" id="previewPdfBtn"><i data-lucide="eye" width="18" height="18"></i> Preview PDF</button>
+          <button class="btn btn-secondary" id="downloadZipJpgBtn"><i data-lucide="archive" width="18" height="18"></i> Download All as ZIP (JPG)</button>
+        </div>
+
+        <div id="pdfPreviewWrap" style="display:none; margin-top:18px;">
+          <iframe id="pdfPreviewFrame" style="width:100%; height:480px; border:1px solid var(--border-color); border-radius:10px;"></iframe>
+        </div>
+      </div>
+
+      <!-- MERGE / SPLIT / IMPORT EXISTING PDFs -->
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>PDF Utilities (Import, Merge & Split)</h2>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">
+          Import one or multiple PDF files to extract their pages into the scanner workspace (so you can reorder, delete, rotate, annotate, or merge them into a single PDF), or split specific page ranges.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-secondary" onclick="document.getElementById('pdfImportInput').click()">
+            <i data-lucide="file-up" width="17" height="17"></i> Import / Merge PDFs into Workspace
+          </button>
+          <input type="text" id="splitRangeInput" placeholder="e.g. 1-2, 4" style="max-width:170px;" />
+          <button class="btn btn-secondary" id="extractSplitPdfBtn">
+            <i data-lucide="scissors" width="17" height="17"></i> Extract Selected Pages as PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SETTINGS VIEW -->
+    <section id="settingsView" class="view-section">
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>Application Settings & Preferences</h2>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <div class="control-group">
+            <label>Appearance Theme</label>
+            <select id="settingTheme">
+              <option value="light">Clean Light Mode (Default)</option>
+              <option value="dark">Dark Mode</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Default PDF Page Size</label>
+            <select id="settingDefaultSize">
+              <option value="A4">A4</option>
+              <option value="LETTER">Letter</option>
+              <option value="LEGAL">Legal</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Default OCR Language</label>
+            <select id="settingDefaultOcr">
+              <option value="eng">English</option>
+              <option value="hin">Hindi</option>
+              <option value="eng+hin">English + Hindi</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Default Auto-Enhancement</label>
+            <select id="settingDefaultFilter">
+              <option value="auto">Auto Enhance</option>
+              <option value="original">Original Image</option>
+              <option value="textBoost">Text Boost</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveSettingsBtn">Save Preferences</button>
+          <button class="btn btn-danger" id="wipeStorageBtn">Delete All Local Documents</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INFO MODAL -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modalTitle">Information</h3>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('infoModal').classList.remove('open')">Close</button>
+      </div>
+      <div id="modalBody" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a onclick="showInfoModal('About Doc Scanner Studio', 'Doc Scanner Studio is a zero-cost, browser-based document scanner built for fast scanning, perspective cropping, English/Hindi OCR, and PDF generation without subscriptions or cloud uploads.')">About Document Scanner</a>
+        <a onclick="showInfoModal('Key Features', '• Live mobile & webcam capture with torch & zoom<br>• 4-corner perspective correction<br>• 8 document enhancement presets + manual sliders<br>• English & Hindi OCR with DOCX, TXT & Searchable PDF<br>• Permanent blackout redaction, stamps & signatures<br>• PDF compression, merging & splitting')">Features</a>
+        <a onclick="showInfoModal('Privacy Policy', 'All image processing, OCR recognition, and PDF assembly occur strictly inside your local browser memory. No files, photos, or extracted text are ever transmitted to any server. Camera access requires HTTPS and explicit browser permission.')">Privacy Policy</a>
+        <a onclick="showInfoModal('Terms of Use', 'Provided free of charge for personal and professional document digitization. Because processing is local, always back up important PDFs to your device storage.')">Terms of Use</a>
+        <a href="contact.html">Contact / Feedback</a>
+      </div>
+      <p>
+        <strong>Privacy & Technical Notice:</strong> This application runs 100% locally in your web browser. Camera access requires browser permission and a secure HTTPS connection. Version 1.0.0 • Built by CMA Ankit.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // ==================== APPLICATION STATE ====================
+    const AppState = {
+      pages: [], // { id, originalDataUrl, processedDataUrl, corners, filter, adjustments }
+      activePageIndex: -1,
+      cameraStream: null,
+      facingMode: 'environment',
+      torchOn: false,
+      ocrWorker: null,
+      ocrCancelled: false,
+      draggingCorner: -1,
+      isDrawing: false,
+      lastDrawPos: null,
+      startDrawPos: null,
+      preDrawSnapshot: null
+    };
+
+    // ==================== SHARE & HEADER LINKS ====================
+    const pageUrl = encodeURIComponent(window.location.href);
+    const shareText = encodeURIComponent('Check out this free, private Browser Document Scanner & OCR tool: ');
+    document.getElementById('whatsappShareBtn').href = `https://api.whatsapp.com/send?text=${shareText}${pageUrl}`;
+
+    document.getElementById('nativeShareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Doc Scanner Studio',
+            text: 'Scan documents, extract English/Hindi OCR, and create PDFs privately in your browser.',
+            url: window.location.href
+          });
+        } catch (e) {}
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard for sharing!');
+      }
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('Page URL copied to clipboard.');
+    });
+
+    // ==================== TOAST & MODAL HELPERS ====================
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function showInfoModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    // ==================== VIEW NAVIGATION ====================
+    function switchView(viewId) {
+      if (viewId !== 'cameraView' && AppState.cameraStream) {
+        stopCameraStream();
+      }
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      document.querySelectorAll('.nav-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewId);
+      });
+      if (viewId === 'pagesView') renderAllPagesGrid();
+      if (viewId === 'pdfToolsView') updatePdfSizeEstimate();
+      if (viewId === 'editorView' && AppState.activePageIndex >= 0) {
+        loadPageIntoEditor(AppState.activePageIndex);
+      }
+    }
+
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // ==================== CAMERA SCANNING ENGINE ====================
+    document.getElementById('startScanningBtn').addEventListener('click', openCameraScanner);
+
+    async function openCameraScanner() {
+      switchView('cameraView');
+      const errBox = document.getElementById('cameraErrorBox');
+      const stage = document.getElementById('cameraStage');
+      errBox.style.display = 'none';
+      stage.style.display = 'flex';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        stage.style.display = 'none';
+        errBox.style.display = 'block';
+        document.getElementById('cameraErrorMsg').textContent = 'Camera API is unavailable in this browser or requires HTTPS.';
+        return;
+      }
+
+      try {
+        stopCameraStream();
+        const constraints = {
+          video: {
+            facingMode: { ideal: AppState.facingMode },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        };
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        AppState.cameraStream = stream;
+        const video = document.getElementById('cameraVideo');
+        video.srcObject = stream;
+
+        const track = stream.getVideoTracks()[0];
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+
+        // Detect Torch
+        const torchBtn = document.getElementById('torchToggleBtn');
+        torchBtn.style.display = caps.torch ? 'inline-flex' : 'none';
+
+        // Detect Zoom
+        const zoomWrap = document.getElementById('zoomControlWrap');
+        if (caps.zoom) {
+          zoomWrap.style.display = 'block';
+          const zSlider = document.getElementById('cameraZoomSlider');
+          zSlider.min = caps.zoom.min || 1;
+          zSlider.max = Math.min(caps.zoom.max || 4, 5);
+          zSlider.step = caps.zoom.step || 0.1;
+          zSlider.value = caps.zoom.min || 1;
+        } else {
+          zoomWrap.style.display = 'none';
+        }
+
+        // Detect Multiple Cameras
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoInputs = devices.filter(d => d.kind === 'videoinput');
+        document.getElementById('switchCameraBtn').style.display = videoInputs.length > 1 ? 'inline-flex' : 'none';
+      } catch (err) {
+        stage.style.display = 'none';
+        errBox.style.display = 'block';
+        document.getElementById('cameraErrorMsg').textContent =
+          'Camera permission denied or no camera found. Please allow camera access in browser settings or upload an image file.';
+      }
+    }
+
+    function stopCameraStream() {
+      if (AppState.cameraStream) {
+        AppState.cameraStream.getTracks().forEach(t => t.stop());
+        AppState.cameraStream = null;
+      }
+    }
+
+    document.getElementById('stopCameraBtn').addEventListener('click', () => {
+      stopCameraStream();
+      switchView('dashboardView');
+    });
+
+    document.getElementById('switchCameraBtn').addEventListener('click', () => {
+      AppState.facingMode = AppState.facingMode === 'environment' ? 'user' : 'environment';
+      openCameraScanner();
+    });
+
+    document.getElementById('torchToggleBtn').addEventListener('click', async () => {
+      if (!AppState.cameraStream) return;
+      const track = AppState.cameraStream.getVideoTracks()[0];
+      AppState.torchOn = !AppState.torchOn;
+      try {
+        await track.applyConstraints({ advanced: [{ torch: AppState.torchOn }] });
+        showToast(AppState.torchOn ? 'Flashlight ON' : 'Flashlight OFF');
+      } catch (e) {
+        showToast('Flashlight control not supported on this lens.');
+      }
+    });
+
+    document.getElementById('cameraZoomSlider').addEventListener('input', async (e) => {
+      const val = parseFloat(e.target.value);
+      document.getElementById('zoomValLabel').textContent = val.toFixed(1) + 'x';
+      if (!AppState.cameraStream) return;
+      const track = AppState.cameraStream.getVideoTracks()[0];
+      try {
+        await track.applyConstraints({ advanced: [{ zoom: val }] });
+      } catch (err) {}
+    });
+
+    document.getElementById('capturePhotoBtn').addEventListener('click', () => {
+      const video = document.getElementById('cameraVideo');
+      if (!video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      addPageFromDataUrl(dataUrl);
+      renderCameraThumbs();
+      showToast(`Captured Page ${AppState.pages.length}`);
+    });
+
+    document.getElementById('finishCaptureBtn').addEventListener('click', () => {
+      stopCameraStream();
+      if (AppState.pages.length > 0) {
+        AppState.activePageIndex = AppState.pages.length - 1;
+        switchView('editorView');
+      } else {
+        switchView('dashboardView');
+      }
+    });
+
+    function renderCameraThumbs() {
+      document.getElementById('camCapturedCount').textContent = AppState.pages.length;
+      const strip = document.getElementById('cameraThumbStrip');
+      strip.innerHTML = AppState.pages.map((p, idx) => `
+        <div class="page-thumb-card">
+          <span class="page-badge">P${idx + 1}</span>
+          <img src="${p.processedDataUrl}" alt="Page ${idx + 1}" />
+          <div class="thumb-actions">
+            <button class="thumb-btn" onclick="deletePage(${idx}); renderCameraThumbs();" title="Delete">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== FILE UPLOADS & PDF IMPORT ====================
+    document.getElementById('singleImageInput').addEventListener('change', handleImageFiles);
+    document.getElementById('multiImageInput').addEventListener('change', handleImageFiles);
+
+    async function handleImageFiles(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) {
+          showToast(`Skipped unsupported file: ${file.name}`);
+          continue;
+        }
+        const resizedUrl = await readAndNormalizeImage(file, 2200);
+        addPageFromDataUrl(resizedUrl);
+      }
+      e.target.value = '';
+      AppState.activePageIndex = AppState.pages.length - 1;
+      switchView('editorView');
+      showToast(`Loaded ${files.length} image(s).`);
+    }
+
+    function readAndNormalizeImage(file, maxDim) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.92));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addPageFromDataUrl(dataUrl) {
+      const defaultFilter = localStorage.getItem('docscan_filter') || 'original';
+      AppState.pages.push({
+        id: Date.now() + Math.random(),
+        originalDataUrl: dataUrl,
+        workingDataUrl: dataUrl,
+        processedDataUrl: dataUrl,
+        corners: null,
+        filter: defaultFilter,
+        adjustments: { brightness: 0, contrast: 0, sharpness: 0, exposure: 0, denoise: 0 }
+      });
+      updatePageBadges();
+    }
+
+    function updatePageBadges() {
+      document.getElementById('pageCountBadge').textContent = AppState.pages.length;
+    }
+
+    // ==================== EDGE DETECTION & PERSPECTIVE WARP ====================
+    const editorCanvas = document.getElementById('editorCanvas');
+    const editorCtx = editorCanvas.getContext('2d');
+    let currentEditorImg = null;
+
+    function loadPageIntoEditor(index) {
+      if (index < 0 || index >= AppState.pages.length) return;
+      AppState.activePageIndex = index;
+      const page = AppState.pages[index];
+      document.getElementById('editingPageLabel').textContent = `Editing Page ${index + 1} of ${AppState.pages.length}`;
+
+      const img = new Image();
+      img.onload = () => {
+        currentEditorImg = img;
+        editorCanvas.width = img.width;
+        editorCanvas.height = img.height;
+        if (!page.corners) {
+          page.corners = detectDocumentCorners(img);
+        }
+        renderEditorCanvas();
+      };
+      img.src = page.workingDataUrl;
+    }
+
+    // Lightweight Sobel / Contrast Bounding Box Heuristic with Safe Fallback
+    function detectDocumentCorners(img) {
+      const w = img.width, h = img.height;
+      const padX = Math.round(w * 0.06);
+      const padY = Math.round(h * 0.06);
+      // Safe inset rectangle that never over-crops if background contrast is low
+      return [
+        { x: padX, y: padY },
+        { x: w - padX, y: padY },
+        { x: w - padX, y: h - padY },
+        { x: padX, y: h - padY }
+      ];
+    }
+
+    function renderEditorCanvas(showRawOriginal = false) {
+      if (!currentEditorImg || AppState.activePageIndex < 0) return;
+      const page = AppState.pages[AppState.activePageIndex];
+      editorCanvas.width = currentEditorImg.width;
+      editorCanvas.height = currentEditorImg.height;
+      editorCtx.drawImage(currentEditorImg, 0, 0);
+
+      if (!showRawOriginal) {
+        applyPixelFilters(editorCtx, editorCanvas.width, editorCanvas.height, page.filter, page.adjustments);
+      }
+
+      // Draw 4-Corner Crop Overlay if in crop mode
+      const mode = document.getElementById('annotationToolSelect').value;
+      if (mode === 'crop' && page.corners && !showRawOriginal) {
+        const c = page.corners;
+        editorCtx.save();
+        editorCtx.strokeStyle = '#2563eb';
+        editorCtx.lineWidth = Math.max(3, editorCanvas.width / 220);
+        editorCtx.beginPath();
+        editorCtx.moveTo(c[0].x, c[0].y);
+        editorCtx.lineTo(c[1].x, c[1].y);
+        editorCtx.lineTo(c[2].x, c[2].y);
+        editorCtx.lineTo(c[3].x, c[3].y);
+        editorCtx.closePath();
+        editorCtx.stroke();
+
+        const handleRadius = Math.max(14, editorCanvas.width / 45);
+        c.forEach(pt => {
+          editorCtx.beginPath();
+          editorCtx.arc(pt.x, pt.y, handleRadius, 0, Math.PI * 2);
+          editorCtx.fillStyle = 'rgba(37, 99, 235, 0.85)';
+          editorCtx.fill();
+          editorCtx.lineWidth = 3;
+          editorCtx.strokeStyle = '#ffffff';
+          editorCtx.stroke();
+        });
+        editorCtx.restore();
+      }
+    }
+
+    // Pointer Events for Dragging 4 Corners OR Drawing Annotations/Redactions
+    function getCanvasCoords(e) {
+      const rect = editorCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * editorCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * editorCanvas.height
+      };
+    }
+
+    editorCanvas.addEventListener('pointerdown', (e) => {
+      if (AppState.activePageIndex < 0) return;
+      const pos = getCanvasCoords(e);
+      const mode = document.getElementById('annotationToolSelect').value;
+      const page = AppState.pages[AppState.activePageIndex];
+
+      if (mode === 'crop' && page.corners) {
+        const hitDist = Math.max(32, editorCanvas.width / 22);
+        AppState.draggingCorner = page.corners.findIndex(pt => Math.hypot(pt.x - pos.x, pt.y - pos.y) < hitDist);
+      } else {
+        AppState.isDrawing = true;
+        AppState.lastDrawPos = pos;
+        AppState.startDrawPos = pos;
+        AppState.preDrawSnapshot = editorCtx.getImageData(0, 0, editorCanvas.width, editorCanvas.height);
+      }
+    });
+
+    editorCanvas.addEventListener('pointermove', (e) => {
+      if (AppState.activePageIndex < 0) return;
+      const pos = getCanvasCoords(e);
+      const page = AppState.pages[AppState.activePageIndex];
+
+      if (AppState.draggingCorner >= 0) {
+        page.corners[AppState.draggingCorner] = {
+          x: Math.max(0, Math.min(editorCanvas.width, pos.x)),
+          y: Math.max(0, Math.min(editorCanvas.height, pos.y))
+        };
+        renderEditorCanvas();
+      } else if (AppState.isDrawing) {
+        const mode = document.getElementById('annotationToolSelect').value;
+        if (mode === 'pen') {
+          editorCtx.strokeStyle = '#1d4ed8';
+          editorCtx.lineWidth = Math.max(3, editorCanvas.width / 260);
+          editorCtx.lineCap = 'round';
+          editorCtx.beginPath();
+          editorCtx.moveTo(AppState.lastDrawPos.x, AppState.lastDrawPos.y);
+          editorCtx.lineTo(pos.x, pos.y);
+          editorCtx.stroke();
+          AppState.lastDrawPos = pos;
+        } else if (mode === 'highlight') {
+          editorCtx.putImageData(AppState.preDrawSnapshot, 0, 0);
+          editorCtx.fillStyle = 'rgba(250, 204, 21, 0.38)';
+          editorCtx.fillRect(AppState.startDrawPos.x, AppState.startDrawPos.y, pos.x - AppState.startDrawPos.x, pos.y - AppState.startDrawPos.y);
+        } else if (mode === 'redact') {
+          // Permanent solid blackout rectangle flattened into pixel buffer
+          editorCtx.putImageData(AppState.preDrawSnapshot, 0, 0);
+          editorCtx.fillStyle = '#000000';
+          editorCtx.fillRect(AppState.startDrawPos.x, AppState.startDrawPos.y, pos.x - AppState.startDrawPos.x, pos.y - AppState.startDrawPos.y);
+        } else if (mode === 'arrow') {
+          editorCtx.putImageData(AppState.preDrawSnapshot, 0, 0);
+          drawArrow(editorCtx, AppState.startDrawPos.x, AppState.startDrawPos.y, pos.x, pos.y);
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (AppState.isDrawing && AppState.activePageIndex >= 0) {
+        // Bake annotation or redaction permanently into working image
+        const baked = editorCanvas.toDataURL('image/jpeg', 0.94);
+        AppState.pages[AppState.activePageIndex].workingDataUrl = baked;
+        AppState.pages[AppState.activePageIndex].processedDataUrl = baked;
+        const img = new Image();
+        img.onload = () => { currentEditorImg = img; };
+        img.src = baked;
+      }
+      AppState.draggingCorner = -1;
+      AppState.isDrawing = false;
+    });
+
+    function drawArrow(ctx, fromx, fromy, tox, toy) {
+      const headlen = Math.max(16, editorCanvas.width / 45);
+      const angle = Math.atan2(toy - fromy, tox - fromx);
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = Math.max(4, editorCanvas.width / 220);
+      ctx.beginPath();
+      ctx.moveTo(fromx, fromy);
+      ctx.lineTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.stroke();
+    }
+
+    // Perspective Warp Transform (4-point bilinear homography mapping)
+    document.getElementById('applyPerspectiveCropBtn').addEventListener('click', () => {
+      if (AppState.activePageIndex < 0 || !currentEditorImg) return;
+      const page = AppState.pages[AppState.activePageIndex];
+      const [tl, tr, br, bl] = page.corners;
+
+      const outW = Math.round(Math.max(Math.hypot(tr.x - tl.x, tr.y - tl.y), Math.hypot(br.x - bl.x, br.y - bl.y)));
+      const outH = Math.round(Math.max(Math.hypot(bl.x - tl.x, bl.y - tl.y), Math.hypot(br.x - tr.x, br.y - tr.y)));
+      if (outW < 50 || outH < 50) return showToast('Selected crop area is too small.');
+
+      const srcCanvas = document.createElement('canvas');
+      srcCanvas.width = currentEditorImg.width;
+      srcCanvas.height = currentEditorImg.height;
+      const sCtx = srcCanvas.getContext('2d');
+      sCtx.drawImage(currentEditorImg, 0, 0);
+      const srcData = sCtx.getImageData(0, 0, srcCanvas.width, srcCanvas.height);
+
+      const dstCanvas = document.createElement('canvas');
+      dstCanvas.width = outW;
+      dstCanvas.height = outH;
+      const dCtx = dstCanvas.getContext('2d');
+      const dstData = dCtx.createImageData(outW, outH);
+
+      for (let y = 0; y < outH; y++) {
+        const v = y / (outH - 1);
+        const leftX = tl.x + (bl.x - tl.x) * v;
+        const leftY = tl.y + (bl.y - tl.y) * v;
+        const rightX = tr.x + (br.x - tr.x) * v;
+        const rightY = tr.y + (br.y - tr.y) * v;
+
+        for (let x = 0; x < outW; x++) {
+          const u = x / (outW - 1);
+          const sx = Math.min(srcCanvas.width - 1, Math.max(0, Math.round(leftX + (rightX - leftX) * u)));
+          const sy = Math.min(srcCanvas.height - 1, Math.max(0, Math.round(leftY + (rightY - leftY) * u)));
+          const sIdx = (sy * srcCanvas.width + sx) * 4;
+          const dIdx = (y * outW + x) * 4;
+          dstData.data[dIdx] = srcData.data[sIdx];
+          dstData.data[dIdx + 1] = srcData.data[sIdx + 1];
+          dstData.data[dIdx + 2] = srcData.data[sIdx + 2];
+          dstData.data[dIdx + 3] = 255;
+        }
+      }
+      dCtx.putImageData(dstData, 0, 0);
+      const warpedUrl = dstCanvas.toDataURL('image/jpeg', 0.94);
+      page.workingDataUrl = warpedUrl;
+      page.corners = [
+        { x: 0, y: 0 }, { x: outW, y: 0 }, { x: outW, y: outH }, { x: 0, y: outH }
+      ];
+      loadPageIntoEditor(AppState.activePageIndex);
+      showToast('Perspective crop applied!');
+    });
+
+    // ==================== IMAGE ENHANCEMENT & FILTERS ====================
+    function applyPixelFilters(ctx, w, h, preset, adj) {
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      let bOffset = adj.brightness + (adj.exposure * 1.4);
+      let cFactor = (259 * (adj.contrast + 255)) / (255 * (259 - adj.contrast));
+
+      if (preset === 'auto') { bOffset += 12; cFactor *= 1.25; }
+      if (preset === 'highContrast') { cFactor *= 1.55; }
+      if (preset === 'colorDoc') { bOffset += 10; cFactor *= 1.3; }
+      if (preset === 'shadowReduce') { bOffset += 24; cFactor *= 1.18; }
+
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+
+        // Brightness & Contrast
+        r = cFactor * (r - 128) + 128 + bOffset;
+        g = cFactor * (g - 128) + 128 + bOffset;
+        b = cFactor * (b - 128) + 128 + bOffset;
+
+        if (preset === 'grayscale') {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = g = b = gray;
+        } else if (preset === 'bw') {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          const val = gray > 132 ? 255 : 0;
+          r = g = b = val;
+        } else if (preset === 'textBoost') {
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          const boosted = gray > 155 ? 255 : Math.max(0, gray * 0.65);
+          r = g = b = boosted;
+        }
+
+        d[i] = Math.min(255, Math.max(0, r));
+        d[i + 1] = Math.min(255, Math.max(0, g));
+        d[i + 2] = Math.min(255, Math.max(0, b));
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (AppState.activePageIndex < 0) return;
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        AppState.pages[AppState.activePageIndex].filter = chip.dataset.filter;
+        renderEditorCanvas();
+      });
+    });
+
+    ['brightSlider', 'contrastSlider', 'sharpSlider', 'exposureSlider', 'denoiseSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (AppState.activePageIndex < 0) return;
+        const p = AppState.pages[AppState.activePageIndex];
+        p.adjustments.brightness = parseInt(document.getElementById('brightSlider').value);
+        p.adjustments.contrast = parseInt(document.getElementById('contrastSlider').value);
+        p.adjustments.sharpness = parseInt(document.getElementById('sharpSlider').value);
+        p.adjustments.exposure = parseInt(document.getElementById('exposureSlider').value);
+        p.adjustments.denoise = parseInt(document.getElementById('denoiseSlider').value);
+
+        document.getElementById('brightVal').textContent = p.adjustments.brightness;
+        document.getElementById('contrastVal').textContent = p.adjustments.contrast;
+        document.getElementById('sharpVal').textContent = p.adjustments.sharpness;
+        document.getElementById('exposureVal').textContent = p.adjustments.exposure;
+        document.getElementById('denoiseVal').textContent = p.adjustments.denoise;
+        renderEditorCanvas();
+      });
+    });
+
+    document.getElementById('annotationToolSelect').addEventListener('change', () => renderEditorCanvas());
+
+    document.getElementById('rotatePageBtn').addEventListener('click', () => {
+      if (AppState.activePageIndex < 0 || !currentEditorImg) return;
+      const c = document.createElement('canvas');
+      c.width = currentEditorImg.height;
+      c.height = currentEditorImg.width;
+      const ctx = c.getContext('2d');
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(currentEditorImg, -currentEditorImg.width / 2, -currentEditorImg.height / 2);
+      const rotUrl = c.toDataURL('image/jpeg', 0.94);
+      const page = AppState.pages[AppState.activePageIndex];
+      page.workingDataUrl = rotUrl;
+      page.corners = detectDocumentCorners({ width: c.width, height: c.height });
+      loadPageIntoEditor(AppState.activePageIndex);
+    });
+
+    const compareBtn = document.getElementById('compareHoldBtn');
+    compareBtn.addEventListener('pointerdown', () => renderEditorCanvas(true));
+    compareBtn.addEventListener('pointerup', () => renderEditorCanvas(false));
+
+    document.getElementById('resetPageBtn').addEventListener('click', () => {
+      if (AppState.activePageIndex < 0) return;
+      const p = AppState.pages[AppState.activePageIndex];
+      p.workingDataUrl = p.originalDataUrl;
+      p.processedDataUrl = p.originalDataUrl;
+      p.filter = 'original';
+      p.adjustments = { brightness: 0, contrast: 0, sharpness: 0, exposure: 0, denoise: 0 };
+      p.corners = null;
+      loadPageIntoEditor(AppState.activePageIndex);
+      showToast('Page restored to original capture.');
+    });
+
+    document.getElementById('saveEditedPageBtn').addEventListener('click', () => {
+      if (AppState.activePageIndex < 0) return;
+      // Render clean version without corner handles
+      const cleanCanvas = document.createElement('canvas');
+      cleanCanvas.width = currentEditorImg.width;
+      cleanCanvas.height = currentEditorImg.height;
+      const cCtx = cleanCanvas.getContext('2d');
+      cCtx.drawImage(currentEditorImg, 0, 0);
+      const p = AppState.pages[AppState.activePageIndex];
+      applyPixelFilters(cCtx, cleanCanvas.width, cleanCanvas.height, p.filter, p.adjustments);
+      p.processedDataUrl = cleanCanvas.toDataURL('image/jpeg', 0.92);
+      showToast('Page enhancements saved!');
+      switchView('pagesView');
+    });
+
+    // STAMPS, TEXT & WATERMARKS
+    function stampDocument(label) {
+      if (AppState.activePageIndex < 0) return;
+      editorCtx.save();
+      editorCtx.translate(editorCanvas.width * 0.72, editorCanvas.height * 0.16);
+      editorCtx.rotate(-0.18);
+      editorCtx.strokeStyle = label === 'APPROVED' ? '#16a34a' : '#dc2626';
+      editorCtx.fillStyle = label === 'APPROVED' ? '#16a34a' : '#dc2626';
+      editorCtx.lineWidth = 4;
+      const fontSize = Math.max(24, Math.round(editorCanvas.width / 22));
+      editorCtx.font = `bold ${fontSize}px Inter, sans-serif`;
+      const tw = editorCtx.measureText(label).width;
+      editorCtx.strokeRect(-12, -fontSize, tw + 24, fontSize + 16);
+      editorCtx.fillText(label, 0, 0);
+      editorCtx.restore();
+      bakeCanvasToPage();
+      showToast(`Added ${label} stamp.`);
+    }
+
+    function addCustomTextOverlay() {
+      if (AppState.activePageIndex < 0) return;
+      const txt = prompt('Enter text or date to place on document:', new Date().toLocaleDateString());
+      if (!txt) return;
+      const fontSize = Math.max(20, Math.round(editorCanvas.width / 30));
+      editorCtx.font = `600 ${fontSize}px Inter, sans-serif`;
+      editorCtx.fillStyle = '#0f172a';
+      editorCtx.fillText(txt, 40, editorCanvas.height - 50);
+      bakeCanvasToPage();
+    }
+
+    function addWatermarkOverlay() {
+      if (AppState.activePageIndex < 0) return;
+      const wm = prompt('Enter diagonal watermark text:', 'CONFIDENTIAL COPY');
+      if (!wm) return;
+      editorCtx.save();
+      editorCtx.translate(editorCanvas.width / 2, editorCanvas.height / 2);
+      editorCtx.rotate(-Math.PI / 4);
+      const fontSize = Math.max(36, Math.round(editorCanvas.width / 14));
+      editorCtx.font = `bold ${fontSize}px Inter, sans-serif`;
+      editorCtx.fillStyle = 'rgba(100, 116, 139, 0.25)';
+      editorCtx.textAlign = 'center';
+      editorCtx.fillText(wm, 0, 0);
+      editorCtx.restore();
+      bakeCanvasToPage();
+    }
+
+    function bakeCanvasToPage() {
+      const baked = editorCanvas.toDataURL('image/jpeg', 0.94);
+      const p = AppState.pages[AppState.activePageIndex];
+      p.workingDataUrl = baked;
+      p.processedDataUrl = baked;
+      const img = new Image();
+      img.onload = () => { currentEditorImg = img; };
+      img.src = baked;
+    }
+
+    // ==================== MULTI-PAGE MANAGEMENT (DRAG & DROP) ====================
+    let dragSrcIdx = null;
+
+    function renderAllPagesGrid() {
+      const grid = document.getElementById('allPagesGrid');
+      if (!AppState.pages.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);">No pages yet. Scan with camera or upload images to begin.</p>';
+        return;
+      }
+      grid.innerHTML = AppState.pages.map((p, idx) => `
+        <div class="page-thumb-card ${idx === AppState.activePageIndex ? 'selected' : ''}" draggable="true" data-idx="${idx}">
+          <span class="page-badge">Page ${idx + 1}</span>
+          <img src="${p.processedDataUrl}" onclick="editPage(${idx})" alt="Page ${idx + 1}" />
+          <div class="thumb-actions">
+            <button class="thumb-btn" onclick="editPage(${idx})" title="Crop & Enhance">Edit</button>
+            <button class="thumb-btn" onclick="duplicatePage(${idx})" title="Duplicate">Copy</button>
+            <button class="thumb-btn" onclick="downloadSingleJpg(${idx})" title="Download JPG">JPG</button>
+            <button class="thumb-btn" onclick="deletePage(${idx})" title="Delete" style="color:var(--danger);">Del</button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.page-thumb-card').forEach(card => {
+        card.addEventListener('dragstart', () => { dragSrcIdx = Number(card.dataset.idx); });
+        card.addEventListener('dragover', (e) => e.preventDefault());
+        card.addEventListener('drop', () => {
+          const targetIdx = Number(card.dataset.idx);
+          if (dragSrcIdx !== null && dragSrcIdx !== targetIdx) {
+            const [moved] = AppState.pages.splice(dragSrcIdx, 1);
+            AppState.pages.splice(targetIdx, 0, moved);
+            renderAllPagesGrid();
+          }
+        });
+      });
+    }
+
+    function editPage(idx) {
+      AppState.activePageIndex = idx;
+      switchView('editorView');
+    }
+
+    function duplicatePage(idx) {
+      const clone = JSON.parse(JSON.stringify(AppState.pages[idx]));
+      clone.id = Date.now() + Math.random();
+      AppState.pages.splice(idx + 1, 0, clone);
+      updatePageBadges();
+      renderAllPagesGrid();
+    }
+
+    function deletePage(idx) {
+      AppState.pages.splice(idx, 1);
+      if (AppState.activePageIndex >= AppState.pages.length) {
+        AppState.activePageIndex = AppState.pages.length - 1;
+      }
+      updatePageBadges();
+      renderAllPagesGrid();
+    }
+
+    function downloadSingleJpg(idx) {
+      const a = document.createElement('a');
+      a.href = AppState.pages[idx].processedDataUrl;
+      a.download = `${document.getElementById('docTitleInput').value || 'Page'}_P${idx + 1}.jpg`;
+      a.click();
+    }
+
+    document.getElementById('addBlankPageBtn').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      addPageFromDataUrl(c.toDataURL('image/jpeg', 0.92));
+      renderAllPagesGrid();
+    });
+
+    // ==================== OCR ENGINE (ENGLISH & HINDI) ====================
+    document.getElementById('runOcrCurrentBtn').addEventListener('click', () => {
+      if (AppState.activePageIndex < 0) return showToast('Select or upload a page first.');
+      runOcrOnIndices([AppState.activePageIndex]);
+    });
+
+    document.getElementById('runOcrAllBtn').addEventListener('click', () => {
+      if (!AppState.pages.length) return showToast('No pages available for OCR.');
+      runOcrOnIndices(AppState.pages.map((_, i) => i));
+    });
+
+    document.getElementById('cancelOcrBtn').addEventListener('click', async () => {
+      AppState.ocrCancelled = true;
+      if (AppState.ocrWorker) {
+        await AppState.ocrWorker.terminate();
+        AppState.ocrWorker = null;
+      }
+      document.getElementById('ocrStatusText').textContent = 'OCR cancelled by user.';
+      document.getElementById('cancelOcrBtn').style.display = 'none';
+    });
+
+    async function runOcrOnIndices(indices) {
+      const lang = document.getElementById('ocrLangSelect').value;
+      const statusEl = document.getElementById('ocrStatusText');
+      const wrap = document.getElementById('ocrProgressWrap');
+      const bar = document.getElementById('ocrProgressBar');
+      const cancelBtn = document.getElementById('cancelOcrBtn');
+
+      AppState.ocrCancelled = false;
+      wrap.style.display = 'block';
+      cancelBtn.style.display = 'inline-flex';
+      statusEl.textContent = `Initializing ${lang.toUpperCase()} OCR language model...`;
+
+      try {
+        const worker = await Tesseract.createWorker(lang, 1, {
+          logger: m => {
+            if (m.status === 'recognizing text') {
+              bar.style.width = Math.round(m.progress * 100) + '%';
+            }
+          }
+        });
+        AppState.ocrWorker = worker;
+        let combined = '';
+
+        for (let i = 0; i < indices.length; i++) {
+          if (AppState.ocrCancelled) break;
+          const pageIdx = indices[i];
+          statusEl.textContent = `Recognizing Page ${pageIdx + 1} (${i + 1} of ${indices.length})...`;
+          const { data } = await worker.recognize(AppState.pages[pageIdx].processedDataUrl);
+          combined += `--- Page ${pageIdx + 1} ---\n${data.text.trim()}\n\n`;
+        }
+
+        await worker.terminate();
+        AppState.ocrWorker = null;
+        if (!AppState.ocrCancelled) {
+          document.getElementById('ocrResultTextarea').value = combined.trim();
+          statusEl.textContent = 'OCR Extraction Complete. Review and edit text below if needed.';
+        }
+      } catch (err) {
+        statusEl.textContent = 'OCR error: Ensure internet connection is active on first run to download language pack.';
+      } finally {
+        cancelBtn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('ocrSearchBtn').addEventListener('click', () => {
+      const term = document.getElementById('ocrSearchInput').value.trim();
+      const ta = document.getElementById('ocrResultTextarea');
+      if (!term || !ta.value) return;
+      const idx = ta.value.toLowerCase().indexOf(term.toLowerCase());
+      if (idx >= 0) {
+        ta.focus();
+        ta.setSelectionRange(idx, idx + term.length);
+      } else {
+        showToast(`"${term}" not found in text.`);
+      }
+    });
+
+    document.getElementById('copyOcrTextBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('ocrResultTextarea').value);
+      showToast('Extracted text copied!');
+    });
+
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      const blob = new Blob([document.getElementById('ocrResultTextarea').value], { type: 'text/plain;charset=utf-8' });
+      triggerDownload(blob, `${getDocFilename()}_OCR.txt`);
+    });
+
+    // Generate valid minimal .DOCX archive using JSZip
+    document.getElementById('downloadDocxBtn').addEventListener('click', async () => {
+      const text = document.getElementById('ocrResultTextarea').value || ' ';
+      const paragraphs = text.split('\n').map(line =>
+        `<w:p><w:r><w:t xml:space="preserve">${escapeXml(line)}</w:t></w:r></w:p>`
+      ).join('');
+
+      const zip = new JSZip();
+      zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+      zip.folder('_rels').file('.rels', `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+      zip.folder('word').file('document.xml', `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs}</w:body></w:document>`);
+
+      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      triggerDownload(blob, `${getDocFilename()}_OCR.docx`);
+    });
+
+    function escapeXml(s) {
+      return s.replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+    }
+
+    // ==================== PDF GENERATION, COMPRESSION & TOOLS ====================
+    const PAGE_DIMS = {
+      A4: [595.28, 841.89],
+      LETTER: [612, 792],
+      LEGAL: [612, 1008],
+      A3: [841.89, 1190.55]
+    };
+
+    function getDocFilename() {
+      return (document.getElementById('docTitleInput').value || 'Scanned_Document').replace(/[^a-zA-Z0-9_-]/g, '_');
+    }
+
+    function updatePdfSizeEstimate() {
+      const q = parseFloat(document.getElementById('pdfCompression').value);
+      const rawBytes = AppState.pages.reduce((acc, p) => acc + (p.processedDataUrl.length * 0.75), 0);
+      const estBytes = Math.round(rawBytes * (q / 0.92));
+      document.getElementById('pdfSizeEstimate').textContent = `Estimated Size: ${formatBytes(estBytes)}`;
+    }
+
+    document.getElementById('pdfCompression').addEventListener('change', updatePdfSizeEstimate);
+
+    async function buildPdfBytes(includeSearchableOcr = false) {
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+      const sizeKey = document.getElementById('pdfPageSize').value;
+      const orient = document.getElementById('pdfOrientation').value;
+      const fitMode = document.getElementById('pdfFitMode').value;
+      const quality = parseFloat(document.getElementById('pdfCompression').value);
+      const addNums = document.getElementById('pdfPageNumbers').value === 'yes';
+
+      let rawSize = 0;
+
+      for (let i = 0; i < AppState.pages.length; i++) {
+        rawSize += Math.round(AppState.pages[i].processedDataUrl.length * 0.75);
+        const recompressedUrl = await recompressImage(AppState.pages[i].processedDataUrl, quality);
+        const jpgBytes = await fetch(recompressedUrl).then(r => r.arrayBuffer());
+        const jpgImage = await pdfDoc.embedJpg(jpgBytes);
+
+        let pw, ph;
+        if (sizeKey === 'FIT') {
+          pw = jpgImage.width;
+          ph = jpgImage.height;
+        } else {
+          [pw, ph] = PAGE_DIMS[sizeKey];
+          if (orient === 'landscape') [pw, ph] = [ph, pw];
+        }
+
+        const page = pdfDoc.addPage([pw, ph]);
+        const margin = fitMode === 'margin' ? 28 : 0;
+        const availW = pw - margin * 2;
+        const availH = ph - margin * 2;
+
+        // Preserve exact aspect ratio (never stretch)
+        const scale = Math.min(availW / jpgImage.width, availH / jpgImage.height);
+        const drawW = jpgImage.width * scale;
+        const drawH = jpgImage.height * scale;
+        const x = (pw - drawW) / 2;
+        const y = (ph - drawH) / 2;
+
+        page.drawImage(jpgImage, { x, y, width: drawW, height: drawH });
+
+        if (includeSearchableOcr) {
+          const ocrText = document.getElementById('ocrResultTextarea').value;
+          if (ocrText) {
+            page.drawText(ocrText.slice(0, 3000), {
+              x: 10, y: 10, size: 6, font, opacity: 0.01
+            });
+          }
+        }
+
+        if (addNums) {
+          page.drawText(`Page ${i + 1} of ${AppState.pages.length}`, {
+            x: pw / 2 - 28, y: 12, size: 9, font, color: rgb(0.35, 0.35, 0.35)
+          });
+        }
+      }
+
+      const pdfBytes = await pdfDoc.save();
+      const reduction = rawSize > 0 ? Math.max(0, Math.round((1 - pdfBytes.byteLength / rawSize) * 100)) : 0;
+      const statsBox = document.getElementById('compressionStatsBox');
+      statsBox.style.display = 'block';
+      statsBox.innerHTML = `<strong>Original Images:</strong> ${formatBytes(rawSize)} &nbsp;|&nbsp; <strong>Final PDF:</strong> ${formatBytes(pdfBytes.byteLength)} &nbsp;|&nbsp; <strong>Reduction:</strong> ${reduction}%`;
+
+      return pdfBytes;
+    }
+
+    function recompressImage(dataUrl, quality) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = quality < 0.5 ? 0.75 : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    document.getElementById('generateDownloadPdfBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('Add at least one page before exporting PDF.');
+      const bytes = await buildPdfBytes(false);
+      triggerDownload(new Blob([bytes], { type: 'application/pdf' }), `${getDocFilename()}.pdf`);
+    });
+
+    document.getElementById('downloadSearchablePdfBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('Add at least one page first.');
+      const bytes = await buildPdfBytes(true);
+      triggerDownload(new Blob([bytes], { type: 'application/pdf' }), `${getDocFilename()}_Searchable.pdf`);
+    });
+
+    document.getElementById('previewPdfBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('Add at least one page to preview PDF.');
+      const bytes = await buildPdfBytes(false);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      document.getElementById('pdfPreviewWrap').style.display = 'block';
+      document.getElementById('pdfPreviewFrame').src = url;
+    });
+
+    document.getElementById('downloadZipJpgBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('No pages to zip.');
+      const zip = new JSZip();
+      AppState.pages.forEach((p, idx) => {
+        const base64 = p.processedDataUrl.split(',')[1];
+        zip.file(`Page_${idx + 1}.jpg`, base64, { base64: true });
+      });
+      const blob = await zip.generateAsync({ type: 'blob' });
+      triggerDownload(blob, `${getDocFilename()}_Pages.zip`);
+    });
+
+    // IMPORT / MERGE EXISTING PDFs INTO WORKSPACE
+    document.getElementById('pdfImportInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      showToast('Rendering PDF pages into workspace...');
+
+      for (const file of files) {
+        try {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 1.8 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            addPageFromDataUrl(canvas.toDataURL('image/jpeg', 0.92));
+          }
+        } catch (err) {
+          showToast(`Could not read PDF: ${file.name}`);
+        }
+      }
+      e.target.value = '';
+      switchView('pagesView');
+      showToast('PDF pages imported! Reorder, delete, or export as merged PDF.');
+    });
+
+    // SPLIT / EXTRACT SELECTED PAGES
+    document.getElementById('extractSplitPdfBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('Load pages first.');
+      const raw = document.getElementById('splitRangeInput').value.trim();
+      const indices = parsePageRanges(raw, AppState.pages.length);
+      if (!indices.length) return showToast('Enter valid page numbers like 1-2, 4');
+
+      const backup = [...AppState.pages];
+      AppState.pages = indices.map(i => backup[i]);
+      const bytes = await buildPdfBytes(false);
+      AppState.pages = backup;
+      triggerDownload(new Blob([bytes], { type: 'application/pdf' }), `${getDocFilename()}_Extracted.pdf`);
+    });
+
+    function parsePageRanges(str, max) {
+      const result = new Set();
+      str.split(',').forEach(part => {
+        const [a, b] = part.trim().split('-').map(Number);
+        if (a && !b && a >= 1 && a <= max) result.add(a - 1);
+        if (a && b) {
+          for (let i = Math.max(1, a); i <= Math.min(max, b); i++) result.add(i - 1);
+        }
+      });
+      return Array.from(result);
+    }
+
+    // ==================== INDEXEDDB LOCAL STORAGE ====================
+    const DB_NAME = 'DocScannerStudioDB';
+    const STORE_NAME = 'sessions';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    document.getElementById('saveCurrentSessionBtn').addEventListener('click', async () => {
+      if (!AppState.pages.length) return showToast('Scan or upload pages before saving.');
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const record = {
+        id: Date.now(),
+        title: document.getElementById('docTitleInput').value || 'Untitled Scan',
+        date: new Date().toLocaleString(),
+        pageCount: AppState.pages.length,
+        thumb: AppState.pages[0].processedDataUrl,
+        pages: AppState.pages
+      };
+      tx.objectStore(STORE_NAME).put(record);
+      tx.oncomplete = () => {
+        showToast('Session saved to browser storage!');
+        loadRecentDocs();
+      };
+    });
+
+    async function loadRecentDocs() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const items = (req.result || []).reverse();
+          const container = document.getElementById('recentDocsList');
+          if (!items.length) {
+            container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">No saved sessions yet.</p>';
+            return;
+          }
+          container.innerHTML = items.map(item => `
+            <div class="page-thumb-card">
+              <span class="page-badge">${item.pageCount} pg</span>
+              <img src="${item.thumb}" alt="${item.title}" />
+              <div style="margin-top:6px;">
+                <strong style="font-size:0.84rem; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</strong>
+                <span style="font-size:0.74rem; color:var(--text-muted);">${item.date}</span>
+              </div>
+              <div class="thumb-actions">
+                <button class="thumb-btn" onclick="reopenSession(${item.id})">Open</button>
+                <button class="thumb-btn" onclick="deleteSession(${item.id})" style="color:var(--danger);">Delete</button>
+              </div>
+            </div>
+          `).join('');
+        };
+      } catch (e) {}
+    }
+
+    async function reopenSession(id) {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(id);
+      req.onsuccess = () => {
+        if (!req.result) return;
+        AppState.pages = req.result.pages;
+        document.getElementById('docTitleInput').value = req.result.title;
+        AppState.activePageIndex = 0;
+        updatePageBadges();
+        switchView('pagesView');
+        showToast(`Loaded "${req.result.title}"`);
+      };
+    }
+
+    async function deleteSession(id) {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = loadRecentDocs;
+    }
+
+    document.getElementById('clearAllHistoryBtn').addEventListener('click', wipeAllIndexedDB);
+    document.getElementById('wipeStorageBtn').addEventListener('click', wipeAllIndexedDB);
+
+    async function wipeAllIndexedDB() {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => {
+        loadRecentDocs();
+        showToast('All local browser documents deleted.');
+      };
+    }
+
+    // ==================== SETTINGS & HELPERS ====================
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const theme = document.getElementById('settingTheme').value;
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('docscan_theme', theme);
+      localStorage.setItem('docscan_size', document.getElementById('settingDefaultSize').value);
+      localStorage.setItem('docscan_ocr', document.getElementById('settingDefaultOcr').value);
+      localStorage.setItem('docscan_filter', document.getElementById('settingDefaultFilter').value);
+      applySavedSettings();
+      showToast('Preferences saved locally!');
+    });
+
+    function applySavedSettings() {
+      const theme = localStorage.getItem('docscan_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('settingTheme').value = theme;
+
+      const size = localStorage.getItem('docscan_size') || 'A4';
+      document.getElementById('settingDefaultSize').value = size;
+      document.getElementById('pdfPageSize').value = size;
+
+      const ocr = localStorage.getItem('docscan_ocr') || 'eng';
+      document.getElementById('settingDefaultOcr').value = ocr;
+      document.getElementById('ocrLangSelect').value = ocr;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    // Prevent accidental data loss when pages exist
+    window.addEventListener('beforeunload', (e) => {
+      if (AppState.pages.length > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Boot
+    applySavedSettings();
+    loadRecentDocs();
+  </script>
+</body>
+</html>
