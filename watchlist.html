@@ -1,967 +1,1220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Community Watchlist & India Release Radar | CMA Ankit Shah</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #F5F7FA;
-    color: #1E293B;
-    line-height: 1.5;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  /* Top Navigation Bar */
-  .top-nav {
-    background: #142942;
-    border-bottom: 1px solid rgba(142, 173, 213, 0.2);
-    padding: 12px 20px;
-  }
-
-  .nav-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(142, 173, 213, 0.25);
-    transition: background 0.15s ease;
-  }
-
-  .back-link:hover { background: rgba(255, 255, 255, 0.18); }
-
-  .nav-brand {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: #CBD5E1;
-  }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .jump-btn {
-    color: #142942;
-    background: #FDE68A;
-    text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 13px;
-    border-radius: 8px;
-    transition: opacity 0.15s ease;
-  }
-
-  .jump-btn:hover { opacity: 0.92; }
-
-  /* Page Wrapper */
-  .page-wrap {
-    max-width: 1120px;
-    margin: 24px auto 48px;
-    padding: 0 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  /* =========================================================
-     TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
-     ========================================================= */
-  .radar-shell {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 18px;
-    box-shadow: 0 14px 36px rgba(20, 41, 66, 0.08);
-    overflow: hidden;
-  }
-
-  .radar-hero {
-    background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 72%);
-    color: #FFFFFF;
-    padding: 26px 26px 22px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-  }
-
-  .radar-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #FDE68A;
-    background: rgba(253, 230, 138, 0.12);
-    border: 1px solid rgba(253, 230, 138, 0.3);
-    padding: 4px 11px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .radar-hero h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .radar-sub {
-    font-size: 13.5px;
-    color: #CBD5E1;
-    margin-top: 5px;
-    max-width: 620px;
-  }
-
-  .radar-hero-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-  }
-
-  .radar-updated {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11.5px;
-    color: #CBD5E1;
-  }
-
-  .share-list-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #FDE68A;
-    color: #142942;
-    border: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: transform 0.12s ease, opacity 0.15s ease;
-  }
-
-  .share-list-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-
-  /* Window Tabs */
-  .radar-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: #0F2035;
-    padding: 6px;
-    gap: 6px;
-  }
-
-  .r-tab {
-    border: 1px solid transparent;
-    background: transparent;
-    color: #CBD5E1;
-    padding: 10px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: center;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    transition: all 0.15s ease;
-  }
-
-  .r-tab strong {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-
-  .r-tab small {
-    display: block;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    color: #94A3B8;
-    margin-top: 2px;
-  }
-
-  .r-tab:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
-
-  .r-tab.active {
-    background: #FFFFFF;
-    color: #142942;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  }
-
-  .r-tab.active small { color: #475569; font-weight: 600; }
-
-  /* Radar Filter Bar */
-  .radar-filters {
-    padding: 12px 22px;
-    background: #F5F7FA;
-    border-bottom: 1px solid #E2E8F0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .radar-filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .radar-count {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #475569;
-  }
-
-  /* Poster Cards Grid */
-  .radar-grid {
-    padding: 20px 22px 24px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .r-card {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-  }
-
-  .r-card:hover {
-    transform: translateY(-3px);
-    border-color: #8EADD5;
-    box-shadow: 0 12px 24px rgba(20, 41, 66, 0.1);
-  }
-
-  .poster-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    background: linear-gradient(145deg, #1E3A5F 0%, #0F1E33 100%);
-    overflow: hidden;
-  }
-
-  .poster-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .poster-fallback {
-    width: 100%;
-    height: 100%;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #CBD5E1;
-    gap: 8px;
-  }
-
-  .poster-fallback span {
-    font-size: 28px;
-  }
-
-  .poster-fallback strong {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    color: #FFFFFF;
-    line-height: 1.3;
-  }
-
-  .badge-type {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 6px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  }
-
-  .badge-type.ott { background: #059669; color: #FFFFFF; }
-  .badge-type.theatre { background: #F59E0B; color: #142942; }
-
-  .badge-imdb {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #FDE68A;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 6px;
-    text-decoration: none;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    white-space: nowrap;
-  }
-
-  .badge-imdb:hover { background: #142942; }
-
-  .r-body {
-    padding: 13px 14px 12px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 7px;
-  }
-
-  .r-title {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: #142942;
-    line-height: 1.25;
-  }
-
-  .r-date-plat {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-  }
-
-  .r-date {
-    color: #475569;
-  }
-
-  .r-plat {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
-    padding: 2px 7px;
-    border-radius: 5px;
-    font-size: 10.5px;
-  }
-
-  .r-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .r-tag {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: #F1F5F9;
-    color: #334155;
-  }
-
-  .r-synopsis {
-    font-size: 12px;
-    color: #64748B;
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .r-card-footer {
-    margin-top: auto;
-    padding: 10px 14px;
-    border-top: 1px solid #F1F5F9;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    background: #FAFCFF;
-  }
-
-  .r-share-btn {
-    width: 100%;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    background: #FFFFFF;
-    color: #142942;
-    border: 1px solid #CBD5E1;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .r-share-btn:hover {
-    background: #142942;
-    color: #FFFFFF;
-    border-color: #142942;
-  }
-
-  .radar-footer {
-    padding: 11px 22px;
-    background: #F5F7FA;
-    border-top: 1px solid #E2E8F0;
-    font-size: 11px;
-    color: #64748B;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  /* Toast Notification for Share/Copy */
-  .toast {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: #142942;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-    z-index: 999;
-    opacity: 0;
-    transition: all 0.25s ease;
-    pointer-events: none;
-  }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-  }
-
-  /* =========================================================
-     SECTION 1: Split-Panel Intro + Embedded Form
-     ========================================================= */
-  .split-shell {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 18px;
-    box-shadow: 0 14px 36px rgba(20, 41, 66, 0.07);
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    min-height: 580px;
-  }
-
-  .left-panel {
-    background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 70%);
-    color: #FFFFFF;
-    padding: 34px 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8EADD5;
-    background: rgba(142, 173, 213, 0.12);
-    border: 1px solid rgba(142, 173, 213, 0.28);
-    padding: 5px 11px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-
-  .left-panel h2 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
-  }
-
-  .lead {
-    font-size: 14px;
-    line-height: 1.65;
-    color: #CBD5E1;
-    margin-bottom: 22px;
-  }
-
-  .feature-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(142, 173, 213, 0.16);
-    border-radius: 10px;
-    padding: 11px 13px;
-  }
-
-  .f-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background: rgba(142, 173, 213, 0.18);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    flex-shrink: 0;
-  }
-
-  .feature-item strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #FFFFFF;
-    margin-bottom: 2px;
-  }
-
-  .feature-item span {
-    display: block;
-    font-size: 12px;
-    color: #94A3B8;
-    line-height: 1.4;
-  }
-
-  .left-footer {
-    padding-top: 16px;
-    border-top: 1px solid rgba(142, 173, 213, 0.2);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .sync-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    color: #CBD5E1;
-  }
-
-  .dot-live {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
-  }
-
-  .ext-link {
-    font-size: 12px;
-    font-weight: 600;
-    color: #FFFFFF;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(142, 173, 213, 0.35);
-    padding: 7px 12px;
-    border-radius: 8px;
-    transition: background 0.15s ease;
-  }
-
-  .ext-link:hover { background: rgba(255, 255, 255, 0.2); }
-
-  .right-panel {
-    background: #F5F7FA;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .form-topbar {
-    background: #FFFFFF;
-    border-bottom: 1px solid #E2E8F0;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .form-topbar span {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: #142942;
-  }
-
-  .form-topbar small { font-size: 11.5px; color: #64748B; }
-
-  .iframe-wrap { flex: 1; width: 100%; background: #F5F7FA; }
-
-  .iframe-wrap iframe {
-    width: 100%;
-    height: 540px;
-    border: none;
-    display: block;
-  }
-
-  /* =========================================================
-     SECTION 2: Live Explorer with Native Sticky Header
-     ========================================================= */
-  .hub-shell {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(20, 41, 66, 0.06);
-  }
-
-  .sticky-pane {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    border-radius: 16px 16px 0 0;
-    overflow: hidden;
-    box-shadow: 0 4px 14px rgba(20, 41, 66, 0.07);
-  }
-
-  .hub-header {
-    background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 65%);
-    color: #FFFFFF;
-    padding: 18px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hub-header h2 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-  }
-
-  .hub-header p {
-    font-size: 12.5px;
-    color: #8EADD5;
-    margin-top: 2px;
-  }
-
-  .controls-right {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .search-input, .sort-select, .refresh-btn {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(142, 173, 213, 0.4);
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    outline: none;
-  }
-
-  .search-input { width: 200px; }
-  .search-input::placeholder { color: #CBD5E1; }
-  .sort-select option { color: #142942; background: #FFFFFF; }
-
-  .refresh-btn { cursor: pointer; font-weight: 600; transition: background 0.15s ease; }
-  .refresh-btn:hover { background: rgba(255, 255, 255, 0.22); }
-
-  .filter-bar {
-    padding: 11px 22px;
-    background: #F5F7FA;
-    border-bottom: 1px solid #E2E8F0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .genre-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .f-btn {
-    border: 1px solid #CBD5E1;
-    background: #FFFFFF;
-    color: #475569;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .f-btn:hover { border-color: #142942; color: #142942; }
-  .f-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
-
-  .format-toggle {
-    display: inline-flex;
-    background: #E2E8F0;
-    padding: 3px;
-    border-radius: 8px;
-    gap: 2px;
-  }
-
-  .fmt-btn {
-    border: none;
-    background: transparent;
-    color: #475569;
-    font-family: 'Inter', sans-serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-
-  .fmt-btn.active {
-    background: #FFFFFF;
-    color: #142942;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  }
-
-  /* Community Cards Grid */
-  .grid {
-    padding: 20px 22px 24px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .m-card {
-    background: #F5F7FA;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-    min-width: 0;
-  }
-
-  .m-card:hover {
-    border-color: #8EADD5;
-    transform: translateY(-2px);
-    background: #FFFFFF;
-  }
-
-  .m-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .m-title {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 15.5px;
-    font-weight: 700;
-    color: #142942;
-    line-height: 1.25;
-    word-break: break-word;
-  }
-
-  .rating-badge {
-    background: #142942;
-    color: #FDE68A;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 7px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-
-  .tag {
-    font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    color: #334155;
-  }
-
-  .tag.fmt { background: #E2E8F0; color: #142942; border-color: transparent; }
-  .tag.votes { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
-
-  .review {
-    font-size: 12.5px;
-    color: #475569;
-    line-height: 1.5;
-    font-style: italic;
-    word-break: break-word;
-  }
-
-  .rec-by {
-    font-size: 11px;
-    color: #64748B;
-    border-top: 1px dashed #CBD5E1;
-    padding-top: 8px;
-  }
-
-  .rec-by strong { color: #142942; }
-
-  .status {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 40px 16px;
-    color: #64748B;
-    font-size: 13.5px;
-  }
-
-  .hub-footer {
-    padding: 11px 22px;
-    background: #F5F7FA;
-    border-top: 1px solid #E2E8F0;
-    border-radius: 0 0 16px 16px;
-    font-size: 11.5px;
-    color: #64748B;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    .radar-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  @media (max-width: 860px) {
-    .split-shell { grid-template-columns: 1fr; min-height: auto; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .nav-brand { display: none; }
-  }
-
-  @media (max-width: 680px) {
-    .radar-grid { grid-template-columns: repeat(2, 1fr); padding: 14px; gap: 12px; }
-    .radar-hero { padding: 20px 16px; }
-    .radar-hero h1 { font-size: 21px; }
-    .radar-hero-right { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; }
-    .radar-tabs { padding: 5px; gap: 4px; }
-    .r-tab { padding: 8px 6px; }
-    .r-tab strong { font-size: 12px; }
-    .r-tab small { font-size: 10px; }
-  }
-
-  @media (max-width: 640px) {
-    .top-nav { padding: 10px 12px; }
-    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 18px; }
-    .left-panel { padding: 20px 16px; gap: 14px; }
-    .left-panel h2 { font-size: 21px; }
-    .lead { font-size: 13px; margin-bottom: 14px; }
-    .feature-item span { display: none; }
-    .iframe-wrap iframe { height: 480px; }
-
-    .hub-header { padding: 13px 14px; gap: 8px; }
-    .hub-header h2 { font-size: 16.5px; }
-    .controls-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
-    .search-input, .sort-select, .refresh-btn { width: 100%; font-size: 13px; padding: 7px 8px; }
-
-    .filter-bar, .radar-filters { padding: 9px 12px; gap: 7px; }
-    .genre-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-    .genre-pills::-webkit-scrollbar { display: none; }
-    .f-btn { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
-    .format-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-    .fmt-btn { text-align: center; font-size: 11px; }
-
-    .grid { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
-    .m-card { padding: 13px; }
-    .hub-footer, .radar-footer { padding: 9px 12px; font-size: 10.5px; }
-  }
-
-  @media (max-width: 420px) {
-    .radar-grid { grid-template-columns: 1fr; }
-  }
-</style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India OTT &amp; Theatre Release Radar &amp; Community Watchlist | CMA Ankit Shah</title>
+
+  <!-- Google Search Console SEO & Discovery Metadata -->
+  <meta name="description" content="Discover this week's new Indian OTT movies, web series, and theatre releases on Netflix, Amazon Prime Video, JioHotstar, ZEE5, and SonyLIV with IMDb ratings and community recommendations." />
+  <meta name="keywords" content="new OTT releases this week India, best Indian web series recommendations, Bollywood movies on OTT, Netflix India new releases, Prime Video India movies, JioHotstar web series, weekend binge watchlist, Friday movie releases India, IMDb rated Indian movies, community movie recommendations" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ankitkrshah.github.io/watchlist.html" />
+
+  <!-- Open Graph / Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="India OTT &amp; Theatre Release Radar | CMA Ankit Shah" />
+  <meta property="og:description" content="Friday-to-Thursday Indian OTT &amp; Theatre releases with IMDb ratings, platforms, and community binge picks." />
+  <meta property="og:url" content="https://ankitkrshah.github.io/watchlist.html" />
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "India OTT & Theatre Release Radar & Community Watchlist",
+    "description": "Curated weekly calendar of Indian OTT movies, web series, and theatrical releases across Netflix, Prime Video, JioHotstar, ZEE5, and SonyLIV with IMDb ratings.",
+    "url": "https://ankitkrshah.github.io/watchlist.html",
+    "inLanguage": "en-IN",
+    "author": {
+      "@type": "Person",
+      "name": "CMA Ankit Shah",
+      "url": "https://ankitkrshah.github.io/"
+    }
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F5F7FA;
+      color: #1E293B;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* =========================================================
+       FROZEN TOP NAVIGATION BAR WITH COMPACT ICONS
+       ========================================================= */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(20, 41, 66, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(142, 173, 213, 0.22);
+      padding: 10px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-icon-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(142, 173, 213, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(253, 230, 138, 0.5);
+    }
+
+    .nav-icon-btn.whatsapp:hover {
+      background: #16A34A;
+      border-color: #16A34A;
+    }
+
+    .nav-icon-btn.accent {
+      background: #FDE68A;
+      color: #142942;
+      border-color: #FDE68A;
+      font-weight: 700;
+    }
+
+    .nav-icon-btn.accent:hover {
+      opacity: 0.92;
+      background: #FDE68A;
+    }
+
+    /* =========================================================
+       FLOATING MIDDLE QUICK SCROLL UP / DOWN BUTTONS
+       ========================================================= */
+    .quick-scroll-dock {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(20, 41, 66, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(142, 173, 213, 0.3);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+    }
+
+    .scroll-pill-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .scroll-pill-btn:hover {
+      background: #FDE68A;
+      color: #142942;
+      transform: scale(1.06);
+    }
+
+    .scroll-pill-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Page Wrapper */
+    .page-wrap {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* =========================================================
+       TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
+       ========================================================= */
+    .radar-shell {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(20, 41, 66, 0.08);
+      overflow: hidden;
+    }
+
+    .radar-hero {
+      background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 72%);
+      color: #FFFFFF;
+      padding: 24px 26px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .radar-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDE68A;
+      background: rgba(253, 230, 138, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .radar-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .radar-sub {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin-top: 5px;
+      max-width: 620px;
+    }
+
+    .radar-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .radar-updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #CBD5E1;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .submit-jump-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .submit-jump-toggle:hover {
+      background: #FFFFFF;
+      color: #142942;
+    }
+
+    .share-list-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FDE68A;
+      color: #142942;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .share-list-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Window Tabs */
+    .radar-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #0F2035;
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .r-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #CBD5E1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.15s ease;
+    }
+
+    .r-tab strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .r-tab small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .r-tab:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+    .r-tab.active {
+      background: #FFFFFF;
+      color: #142942;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .r-tab.active small { color: #475569; font-weight: 600; }
+
+    /* Optimized Radar Search & Filter Bar */
+    .radar-filters {
+      padding: 12px 22px;
+      background: #F5F7FA;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radar-search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+
+    .radar-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: #64748B;
+      pointer-events: none;
+    }
+
+    .radar-search-input {
+      width: 100%;
+      padding: 8px 32px 8px 34px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .radar-search-input:focus {
+      border-color: #142942;
+      box-shadow: 0 0 0 3px rgba(20, 41, 66, 0.1);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #E2E8F0;
+      color: #475569;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radar-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Poster Cards Grid */
+    .radar-grid {
+      padding: 20px 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .r-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .r-card:hover {
+      transform: translateY(-3px);
+      border-color: #8EADD5;
+      box-shadow: 0 12px 24px rgba(20, 41, 66, 0.1);
+    }
+
+    .poster-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #1E3A5F 0%, #0F1E33 100%);
+      overflow: hidden;
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #CBD5E1;
+      gap: 8px;
+    }
+
+    .poster-fallback span { font-size: 28px; }
+
+    .poster-fallback strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .badge-type {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge-type.ott { background: #059669; color: #FFFFFF; }
+    .badge-type.theatre { background: #F59E0B; color: #142942; }
+
+    .badge-imdb {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FDE68A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    .badge-imdb:hover { background: #142942; }
+
+    .r-body {
+      padding: 13px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+    }
+
+    .r-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #142942;
+      line-height: 1.25;
+    }
+
+    .r-date-plat {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .r-date { color: #475569; }
+
+    .r-plat {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+    }
+
+    .r-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .r-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .r-synopsis {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .r-card-footer {
+      margin-top: auto;
+      padding: 10px 14px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #FAFCFF;
+    }
+
+    .r-share-btn {
+      width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: #142942;
+      border: 1px solid #CBD5E1;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .r-share-btn:hover {
+      background: #142942;
+      color: #FFFFFF;
+      border-color: #142942;
+    }
+
+    .radar-footer {
+      padding: 11px 22px;
+      background: #F5F7FA;
+      border-top: 1px solid #E2E8F0;
+      font-size: 11px;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Toast Notification for Share/Copy */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #142942;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       SECTION 1: Split-Panel Intro + Embedded Form
+       ========================================================= */
+    .split-shell {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(20, 41, 66, 0.07);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      min-height: 580px;
+      scroll-margin-top: 68px;
+    }
+
+    .left-panel {
+      background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 70%);
+      color: #FFFFFF;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8EADD5;
+      background: rgba(142, 173, 213, 0.12);
+      border: 1px solid rgba(142, 173, 213, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .left-panel h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #CBD5E1;
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(142, 173, 213, 0.16);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .f-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(142, 173, 213, 0.18);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .feature-item span {
+      display: block;
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    .left-footer {
+      padding-top: 16px;
+      border-top: 1px solid rgba(142, 173, 213, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .ext-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(142, 173, 213, 0.35);
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .ext-link:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .right-panel {
+      background: #F5F7FA;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .form-topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-topbar span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #142942;
+    }
+
+    .form-topbar small { font-size: 11.5px; color: #64748B; }
+
+    .iframe-wrap { flex: 1; width: 100%; background: #F5F7FA; }
+
+    .iframe-wrap iframe {
+      width: 100%;
+      height: 540px;
+      border: none;
+      display: block;
+    }
+
+    /* =========================================================
+       SECTION 2: Live Explorer with Sticky Filter Header
+       ========================================================= */
+    .hub-shell {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(20, 41, 66, 0.06);
+      scroll-margin-top: 64px;
+    }
+
+    .sticky-pane {
+      position: sticky;
+      top: 54px;
+      z-index: 20;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(20, 41, 66, 0.07);
+    }
+
+    .hub-header {
+      background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 65%);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hub-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .hub-header p {
+      font-size: 12.5px;
+      color: #8EADD5;
+      margin-top: 2px;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input, .sort-select, .refresh-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(142, 173, 213, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input { width: 200px; }
+    .search-input::placeholder { color: #CBD5E1; }
+    .sort-select option { color: #142942; background: #FFFFFF; }
+
+    .refresh-btn { cursor: pointer; font-weight: 600; transition: background 0.15s ease; }
+    .refresh-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .filter-bar {
+      padding: 11px 22px;
+      background: #F5F7FA;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .genre-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .f-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .f-btn:hover { border-color: #142942; color: #142942; }
+    .f-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+
+    .format-toggle {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .fmt-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .fmt-btn.active {
+      background: #FFFFFF;
+      color: #142942;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Community Cards Grid */
+    .grid {
+      padding: 20px 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .m-card {
+      background: #F5F7FA;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      min-width: 0;
+    }
+
+    .m-card:hover {
+      border-color: #8EADD5;
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .m-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #142942;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .rating-badge {
+      background: #142942;
+      color: #FDE68A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+    }
+
+    .tag.fmt { background: #E2E8F0; color: #142942; border-color: transparent; }
+    .tag.votes { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+
+    .review {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+      font-style: italic;
+      word-break: break-word;
+    }
+
+    .rec-by {
+      font-size: 11px;
+      color: #64748B;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 8px;
+    }
+
+    .rec-by strong { color: #142942; }
+
+    .status {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: #64748B;
+      font-size: 13.5px;
+    }
+
+    .hub-footer {
+      padding: 11px 22px;
+      background: #F5F7FA;
+      border-top: 1px solid #E2E8F0;
+      border-radius: 0 0 16px 16px;
+      font-size: 11.5px;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Hidden Semantic SEO Section (Accessible to Search Engines & Screen Readers) */
+    .sr-seo-context {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .radar-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .split-shell { grid-template-columns: 1fr; min-height: auto; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-brand { display: none; }
+      .nav-inner { justify-content: center; }
+    }
+
+    @media (max-width: 680px) {
+      .radar-grid { grid-template-columns: repeat(2, 1fr); padding: 14px; gap: 12px; }
+      .radar-hero { padding: 20px 16px; }
+      .radar-hero h1 { font-size: 21px; }
+      .radar-hero-right { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; }
+      .radar-tabs { padding: 5px; gap: 4px; }
+      .r-tab { padding: 8px 6px; }
+      .r-tab strong { font-size: 12px; }
+      .r-tab small { font-size: 10px; }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav { padding: 8px 10px; }
+      .nav-icon-btn { padding: 0 8px; font-size: 11px; height: 32px; }
+      .nav-icon-btn .btn-lbl { display: none; }
+      .nav-icon-btn.accent .btn-lbl { display: inline; }
+
+      .quick-scroll-dock { right: 8px; padding: 4px; }
+      .scroll-pill-btn { width: 30px; height: 30px; }
+
+      .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 18px; }
+      .left-panel { padding: 20px 16px; gap: 14px; }
+      .left-panel h2 { font-size: 21px; }
+      .lead { font-size: 13px; margin-bottom: 14px; }
+      .feature-item span { display: none; }
+      .iframe-wrap iframe { height: 480px; }
+
+      .sticky-pane { top: 49px; }
+      .hub-header { padding: 13px 14px; gap: 8px; }
+      .hub-header h2 { font-size: 16.5px; }
+      .controls-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+      .search-input, .sort-select, .refresh-btn { width: 100%; font-size: 13px; padding: 7px 8px; }
+
+      .filter-bar, .radar-filters { padding: 9px 12px; gap: 7px; }
+      .radar-search-wrap { max-width: 100%; flex: 1 1 100%; }
+      .genre-pills { width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+      .genre-pills::-webkit-scrollbar { display: none; }
+      .f-btn { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
+      .format-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .fmt-btn { text-align: center; font-size: 11px; }
+
+      .grid { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+      .m-card { padding: 13px; }
+      .hub-footer, .radar-footer { padding: 9px 12px; font-size: 10.5px; }
+    }
+
+    @media (max-width: 420px) {
+      .radar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body>
-  <!-- Top Nav -->
-  <nav class="top-nav">
+<body id="top">
+  <!-- Frozen Top Navigation with Tiny Icons -->
+  <nav class="top-nav" aria-label="Primary Navigation">
     <div class="nav-inner">
-      <a class="back-link" href="index.html">← Back to Home</a>
       <span class="nav-brand">CMA Ankit Shah • Watchlist &amp; Release Radar</span>
-      <div class="nav-actions">
-        <a class="jump-btn" href="#explorer">Community Picks ↓</a>
+      <div class="nav-icon-bar">
+        <!-- Home Icon -->
+        <a class="nav-icon-btn" href="index.html" title="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="btn-lbl">Home</span>
+        </a>
+
+        <!-- Native Share Icon -->
+        <button class="nav-icon-btn" onclick="sharePageNative()" title="Share Watchlist" aria-label="Share Watchlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="btn-lbl">Share</span>
+        </button>
+
+        <!-- WhatsApp Share Icon -->
+        <button class="nav-icon-btn whatsapp" onclick="sharePageWhatsApp()" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="btn-lbl">WhatsApp</span>
+        </button>
+
+        <!-- Copy Link Icon -->
+        <button class="nav-icon-btn" onclick="copyPageLink()" title="Copy Page Link" aria-label="Copy Page Link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-lbl">Copy Link</span>
+        </button>
+
+        <!-- User's Pick Anchor -->
+        <a class="nav-icon-btn accent" href="#explorer" title="Jump to User's Pick" aria-label="User's Pick">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="btn-lbl">User's Pick</span>
+        </a>
       </div>
     </div>
   </nav>
 
+  <!-- Floating Middle-Right Scroll Up / Down Dock -->
+  <div class="quick-scroll-dock" aria-label="Quick Page Scroll">
+    <button class="scroll-pill-btn" onclick="scrollToTop()" title="Scroll to Top" aria-label="Scroll to Top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <button class="scroll-pill-btn" onclick="scrollToBottom()" title="Scroll to Bottom" aria-label="Scroll to Bottom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
+
   <main class="page-wrap">
+    <!-- Hidden Semantic Keywords for Search Crawlers -->
+    <div class="sr-seo-context">
+      <h2>Best New Indian OTT Movies and Web Series Recommendations This Week</h2>
+      <p>
+        Explore weekly Friday to Thursday Indian movie and web series releases across Netflix India, Amazon Prime Video, JioHotstar, ZEE5, SonyLIV, Apple TV+, and Indian cinema theatres. Find IMDb ratings, release dates, Hindi, Tamil, Telugu, Malayalam, and Bengali thriller, crime, drama, and comedy recommendations curated by the community.
+      </p>
+    </div>
+
     <!-- =========================================================
          TOP SECTION: INDIA OTT & THEATRE RELEASE RADAR
          ========================================================= -->
     <section class="radar-shell" id="radar">
       <div class="radar-hero">
         <div>
-          <span class="radar-eyebrow">🇮🇳 India OTT &amp; Theatre Radar</span>
+          <span class="radar-eyebrow">🇮🇳 India OTT &amp; Theatre Radar • Fri–Thu Cycle</span>
           <h1>New &amp; Upcoming Releases</h1>
           <p class="radar-sub">
-            Auto-updated daily with notable Indian Movies &amp; Web Series across Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV &amp; Theatres.
+            Auto-updated daily with Indian Movies &amp; Web Series across Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV &amp; Theatres.
           </p>
         </div>
         <div class="radar-hero-right">
@@ -969,30 +1222,49 @@
             <span class="dot-live"></span>
             <span id="radar-updated-text">Loading latest schedule...</span>
           </span>
-          <button class="share-list-btn" onclick="shareCurrentWindow()">
-            ↗ Share This List
-          </button>
+          <div class="hero-cta-row">
+            <!-- Toggle/Jump to Middle Google Form Section -->
+            <a class="submit-jump-toggle" href="#submit-form" title="Submit your movie or web series recommendation">
+              ＋ Submit Your Pick
+            </a>
+            <button class="share-list-btn" onclick="shareCurrentWindow()">
+              ↗ Share This List
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- 3 Window Tabs -->
+      <!-- 3 Friday-to-Thursday Window Tabs -->
       <div class="radar-tabs">
         <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)">
           <strong>Previous Week</strong>
-          <small id="range-previous_week">Last 7 days</small>
+          <small id="range-previous_week">Fri – Thu</small>
         </button>
         <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)">
           <strong>This Week</strong>
-          <small id="range-current_week">Current week</small>
+          <small id="range-current_week">Fri – Thu</small>
         </button>
         <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)">
           <strong>Next 2 Weeks</strong>
-          <small id="range-next_two_weeks">Coming soon</small>
+          <small id="range-next_two_weeks">Upcoming Fri – Thu</small>
         </button>
       </div>
 
-      <!-- Filters -->
+      <!-- Optimized Search + Filters -->
       <div class="radar-filters">
+        <div class="radar-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="radar-search-input"
+            class="radar-search-input"
+            placeholder="Search movie, series, OTT platform, language..."
+            aria-label="Search releases"
+            oninput="handleRadarSearch()"
+          />
+          <button type="button" id="radar-clear-btn" class="clear-search-btn" onclick="clearRadarSearch()" aria-label="Clear search">✕</button>
+        </div>
+
         <div class="radar-filter-group">
           <div class="format-toggle" id="radar-type-toggle">
             <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
@@ -1002,7 +1274,7 @@
           <div class="format-toggle" id="radar-fmt-toggle">
             <button class="fmt-btn active" onclick="setRadarFormat('all', this)">All</button>
             <button class="fmt-btn" onclick="setRadarFormat('Movie', this)">Movies</button>
-            <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Web Series</button>
+            <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Series</button>
           </div>
         </div>
         <span class="radar-count" id="radar-count">Syncing titles...</span>
@@ -1014,13 +1286,13 @@
       </div>
 
       <div class="radar-footer">
-        <span>Auto-refreshed via GitHub Actions &amp; AI curation</span>
-        <span>This product uses the TMDB API but is not endorsed or certified by TMDB • IMDb ratings via OMDb</span>
+        <span>Friday–Thursday release weeks • Auto-refreshed via GitHub Actions &amp; AI curation</span>
+        <span>TMDB API &amp; IMDb ratings via OMDb</span>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 1: Split-Panel Intro + Embedded Form
+         SECTION 1 (MIDDLE): Split-Panel Intro + Embedded Form
          ========================================================= -->
     <section class="split-shell" id="submit-form">
       <div class="left-panel">
@@ -1028,7 +1300,7 @@
           <span class="eyebrow">🎬 Community Binge Hub</span>
           <h2>Even Finance Geeks Need a Break from Spreadsheets.</h2>
           <p class="lead">
-            Tired of scrolling OTT apps for 40 minutes only to rewatch the same sitcom? Drop your all-time favorite movie or web series here—every submission auto-syncs to the live Watchlist Explorer below.
+            Tired of scrolling OTT apps for 40 minutes only to rewatch the same sitcom? Drop your all-time favorite movie or web series here—every submission auto-syncs to the live User's Pick Explorer below.
           </p>
 
           <ul class="feature-list">
@@ -1084,17 +1356,17 @@
     </section>
 
     <!-- =========================================================
-         SECTION 2: Live Explorer with Sticky Filter Header
+         SECTION 2: Live Explorer (User's Pick)
          ========================================================= -->
     <section class="hub-shell" id="explorer">
       <div class="sticky-pane">
         <div class="hub-header">
           <div>
-            <h2>Community Watchlist</h2>
+            <h2>User's Pick • Community Watchlist</h2>
             <p id="count-subtitle">Syncing live recommendations...</p>
           </div>
           <div class="controls-right">
-            <input type="text" id="search-input" class="search-input" placeholder="Search title or OTT..." oninput="renderCards()" />
+            <input type="text" id="search-input" class="search-input" placeholder="Search title, genre or OTT..." oninput="renderCards()" />
             <select id="sort-select" class="sort-select" onchange="renderCards()">
               <option value="rating">Highest Rated</option>
               <option value="votes">Most Recommended</option>
@@ -1132,7 +1404,7 @@
 
   <script>
     /* =========================================================
-       SHARED HELPERS
+       SHARED HELPERS, NAVIGATION & QUICK SCROLL
        ========================================================= */
     function escapeHTML(str) {
       return String(str || "")
@@ -1149,11 +1421,62 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToBottom() {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    }
+
+    function getCleanPageUrl() {
+      return window.location.href.split("#")[0];
+    }
+
+    async function copyPageLink() {
+      const url = getCleanPageUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Watchlist link copied!");
+      } catch (e) {
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast("Watchlist link copied!");
+      }
+    }
+
+    function sharePageWhatsApp() {
+      const url = getCleanPageUrl();
+      const text = `🎬 Check out this week's Indian OTT & Theatre releases + Community Watchlist:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    async function sharePageNative() {
+      const url = getCleanPageUrl();
+      const sharePayload = {
+        title: "India OTT & Theatre Release Radar | CMA Ankit Shah",
+        text: "Check out this week's Indian OTT & Theatre releases and community movie recommendations:",
+        url
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(sharePayload);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      copyPageLink();
+    }
+
     async function shareText(title, text, posterUrl = "") {
-      const pageUrl = window.location.href.split("#")[0] + "#radar";
+      const pageUrl = getCleanPageUrl() + "#radar";
       const fullText = `${text}\n\nExplore more: ${pageUrl}`;
 
-      // Try Native Mobile Share WITH Poster Image
       if (navigator.share) {
         if (posterUrl && navigator.canShare) {
           try {
@@ -1165,9 +1488,7 @@
               await navigator.share({ title, text: fullText, files: [file] });
               return;
             }
-          } catch (imgErr) {
-            // Fall through to text-only native share if poster fetch is blocked
-          }
+          } catch (imgErr) {}
         }
         try {
           await navigator.share({ title, text, url: pageUrl });
@@ -1177,7 +1498,6 @@
         }
       }
 
-      // Desktop fallback: copy to clipboard & open WhatsApp
       try {
         await navigator.clipboard.writeText(fullText);
         showToast("Copied! Opening WhatsApp...");
@@ -1185,6 +1505,55 @@
         showToast("Opening WhatsApp to share...");
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, "_blank", "noopener");
+    }
+
+    /* =========================================================
+       FRIDAY-TO-THURSDAY WEEK WINDOW CALCULATOR (IST)
+       ========================================================= */
+    function getFridayWindowsIST() {
+      // Shift current UTC time to IST (+5:30)
+      const now = new Date();
+      const istOffsetMs = 5.5 * 60 * 60 * 1000;
+      const istNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + istOffsetMs);
+      istNow.setHours(0, 0, 0, 0);
+
+      // JS getDay(): 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+      // Days elapsed since most recent Friday:
+      const day = istNow.getDay();
+      const diffToFriday = (day + 2) % 7;
+
+      const curFri = new Date(istNow);
+      curFri.setDate(istNow.getDate() - diffToFriday);
+
+      const curThu = new Date(curFri);
+      curThu.setDate(curFri.getDate() + 6);
+
+      const prevFri = new Date(curFri);
+      prevFri.setDate(curFri.getDate() - 7);
+
+      const prevThu = new Date(curFri);
+      prevThu.setDate(curFri.getDate() - 1);
+
+      const nextFri = new Date(curFri);
+      nextFri.setDate(curFri.getDate() + 7);
+
+      const nextTwoThu = new Date(curFri);
+      nextTwoThu.setDate(curFri.getDate() + 20);
+
+      const fmtShort = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+      return {
+        ranges: {
+          previous_week: `${fmtShort(prevFri)} – ${fmtShort(prevThu)}`,
+          current_week: `${fmtShort(curFri)} – ${fmtShort(curThu)}`,
+          next_two_weeks: `${fmtShort(nextFri)} – ${fmtShort(nextTwoThu)}`
+        },
+        bounds: {
+          previous_week: [prevFri, prevThu],
+          current_week: [curFri, curThu],
+          next_two_weeks: [nextFri, nextTwoThu]
+        }
+      };
     }
 
     /* =========================================================
@@ -1223,6 +1592,21 @@
       renderRadar();
     }
 
+    function handleRadarSearch() {
+      const inp = document.getElementById("radar-search-input");
+      const clearBtn = document.getElementById("radar-clear-btn");
+      clearBtn.style.display = inp.value.trim().length > 0 ? "flex" : "none";
+      renderRadar();
+    }
+
+    function clearRadarSearch() {
+      const inp = document.getElementById("radar-search-input");
+      inp.value = "";
+      document.getElementById("radar-clear-btn").style.display = "none";
+      renderRadar();
+      inp.focus();
+    }
+
     function shareReleaseCard(index) {
       const list = getFilteredRadarList();
       const item = list[index];
@@ -1235,8 +1619,8 @@
 
     function shareCurrentWindow() {
       const labels = {
-        previous_week: "Previous Week's Releases",
-        current_week: "This Week's Releases",
+        previous_week: "Previous Week's Releases (Fri–Thu)",
+        current_week: "This Week's Releases (Fri–Thu)",
         next_two_weeks: "Upcoming Releases (Next 2 Weeks)"
       };
       const list = getFilteredRadarList().slice(0, 6);
@@ -1247,20 +1631,72 @@
 
     function getFilteredRadarList() {
       if (!radarData || !radarData.windows) return [];
-      const raw = radarData.windows[activeRadarWin] || [];
-      const filtered = raw.filter(item => {
+
+      // Collect items from the active window, or across all windows if user types a global search query
+      const searchQuery = (document.getElementById("radar-search-input")?.value || "").trim().toLowerCase();
+      let pool = [];
+
+      if (searchQuery.length >= 2) {
+        // Deduplicate across all windows so searching finds any title regardless of week tab
+        const seen = new Set();
+        ["current_week", "previous_week", "next_two_weeks"].forEach(winKey => {
+          (radarData.windows[winKey] || []).forEach(item => {
+            const key = normalizeKey(item.title);
+            if (!seen.has(key)) {
+              seen.add(key);
+              pool.push(item);
+            }
+          });
+        });
+      } else {
+        // Re-bucket dynamically by Friday-to-Thursday dates if release_date is valid, else trust JSON bucket
+        const { bounds } = getFridayWindowsIST();
+        const [winStart, winEnd] = bounds[activeRadarWin];
+        const allItemsFlat = [
+          ...(radarData.windows.previous_week || []),
+          ...(radarData.windows.current_week || []),
+          ...(radarData.windows.next_two_weeks || [])
+        ];
+
+        const seen = new Set();
+        allItemsFlat.forEach(item => {
+          const key = normalizeKey(item.title) + "_" + (item.release_type || "");
+          if (seen.has(key)) return;
+          if (item.release_date) {
+            const d = new Date(item.release_date + "T00:00:00");
+            if (!isNaN(d.getTime())) {
+              if (d >= winStart && d <= winEnd) {
+                seen.add(key);
+                pool.push(item);
+              }
+              return;
+            }
+          }
+          // Fallback to JSON bucket if date is TBA
+          if ((radarData.windows[activeRadarWin] || []).includes(item)) {
+            seen.add(key);
+            pool.push(item);
+          }
+        });
+      }
+
+      const filtered = pool.filter(item => {
         const mType = activeRadarType === "all" || (item.release_type || "").toLowerCase() === activeRadarType.toLowerCase();
         const mFmt = activeRadarFmt === "all" || (item.format || "").toLowerCase().includes(activeRadarFmt.toLowerCase());
-        return mType && mFmt;
+        const searchable = `${item.title} ${item.platform} ${item.language} ${item.genre} ${item.synopsis} ${item.cast || ""}`.toLowerCase();
+        const mSearch = !searchQuery || searchable.includes(searchQuery);
+        return mType && mFmt && mSearch;
       });
 
-      // Ensure Previous Week & Current Week stay sorted by IMDb rating (highest first)
       if (activeRadarWin === "previous_week" || activeRadarWin === "current_week") {
         filtered.sort((a, b) => {
           const rA = parseFloat(a.imdb_rating) || -1;
           const rB = parseFloat(b.imdb_rating) || -1;
-          return rB - rA;
+          if (rB !== rA) return rB - rA;
+          return (b.release_date || "").localeCompare(a.release_date || "");
         });
+      } else {
+        filtered.sort((a, b) => (a.release_date || "9999").localeCompare(b.release_date || "9999"));
       }
       return filtered;
     }
@@ -1268,12 +1704,14 @@
     function renderRadar() {
       const grid = document.getElementById("radar-grid");
       const list = getFilteredRadarList();
+      const searchQuery = (document.getElementById("radar-search-input")?.value || "").trim();
 
-      document.getElementById("radar-count").textContent =
-        `Showing ${list.length} release${list.length === 1 ? "" : "s"}${activeRadarWin !== "next_two_weeks" ? " • Sorted by IMDb" : ""}`;
+      document.getElementById("radar-count").textContent = searchQuery.length >= 2
+        ? `Found ${list.length} match${list.length === 1 ? "" : "es"} across all weeks`
+        : `Showing ${list.length} release${list.length === 1 ? "" : "s"}${activeRadarWin !== "next_two_weeks" ? " • Sorted by IMDb" : ""}`;
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="status">No releases match this filter right now. Try switching to "All".</div>`;
+        grid.innerHTML = `<div class="status">No releases match "${escapeHTML(searchQuery || "this filter")}". Try clearing search or switching to "All".</div>`;
         return;
       }
 
@@ -1323,6 +1761,13 @@
     }
 
     async function loadRadar() {
+      // Immediately render Friday–Thursday date labels on tabs
+      const { ranges } = getFridayWindowsIST();
+      ["previous_week", "current_week", "next_two_weeks"].forEach(k => {
+        const el = document.getElementById("range-" + k);
+        if (el) el.textContent = ranges[k];
+      });
+
       try {
         const res = await fetch("releases.json?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1330,12 +1775,6 @@
 
         if (radarData.updated_at_ist) {
           document.getElementById("radar-updated-text").textContent = `Updated ${radarData.updated_at_ist}`;
-        }
-        if (radarData.date_ranges) {
-          ["previous_week", "current_week", "next_two_weeks"].forEach(k => {
-            const el = document.getElementById("range-" + k);
-            if (el && radarData.date_ranges[k]) el.textContent = radarData.date_ranges[k];
-          });
         }
         renderRadar();
       } catch (e) {
