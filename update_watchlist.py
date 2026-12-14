@@ -11,18 +11,16 @@ OMDB_API_KEY = os.environ.get("OMDB_API_KEY", "").strip()
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Current models first, with fallback models in case a model ID isn't enabled on a key
 GEMINI_MODELS = [
-    "gemini-4-neon",
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-4-neon",
 ]
 
 
 def get_friday_windows():
     """Calculate Friday-to-Thursday release windows in IST."""
     now_ist = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
-    # Python weekday(): Monday=0 ... Friday=4, Saturday=5, Sunday=6
     days_since_fri = (now_ist.weekday() - 4) % 7
     cur_fri = now_ist - timedelta(days=days_since_fri)
     cur_thu = cur_fri + timedelta(days=6)
@@ -41,7 +39,7 @@ def get_friday_windows():
 
 
 def extract_json_object(raw_text: str) -> dict:
-    """Safely parse JSON even if surrounded by markdown fences or prose."""
+    """Safely parse JSON even if wrapped in markdown fences or prose."""
     text = (raw_text or "").strip()
     text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\s*```$", "", text)
@@ -75,65 +73,60 @@ def call_gemini_with_search(prompt: str) -> dict:
     }
 
     last_error = None
+    quota_hit = False
+
     for model_name in GEMINI_MODELS:
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model_name}:generateContent?key={GEMINI_API_KEY}"
         )
-        for attempt in range(2):
-            try:
-                resp = requests.post(url, json=payload, timeout=90)
-                if resp.status_code in (404, 400, 429, 500, 503):
-                    last_error = RuntimeError(
-                        f"Model {model_name} returned HTTP {resp.status_code}: {resp.text[:300]}"
-                    )
-                    if resp.status_code in (429, 500, 503) and attempt == 0:
-                        time.sleep(3)
-                        continue
-                    break
+        try:
+            resp = requests.post(url, json=payload, timeout=75)
+            if resp.status_code == 429:
+                quota_hit = True
+                last_error = RuntimeError(f"Quota 429 on {model_name}: {resp.text[:250]}")
+                print(f"[WARN] Quota exceeded (429) on {model_name}, trying next model...")
+                time.sleep(2)
+                continue
 
-                resp.raise_for_status()
-                data = resp.json()
-                candidates = data.get("candidates") or []
-                parts = (
-                    candidates[0]
-                    .get("content", {})
-                    .get("parts", [])
-                    if candidates
-                    else []
-                )
-                text_chunks = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")]
-                full_text = "\n".join(text_chunks)
-                print(f"[INFO] Fetched releases using model: {model_name}")
-                return extract_json_object(full_text)
-            except Exception as exc:
-                last_error = exc
-                if attempt == 0:
-                    time.sleep(2)
+            if resp.status_code in (400, 404, 500, 503):
+                last_error = RuntimeError(f"HTTP {resp.status_code} on {model_name}: {resp.text[:250]}")
+                print(f"[WARN] {model_name} returned {resp.status_code}, trying next model...")
+                continue
 
+            resp.raise_for_status()
+            data = resp.json()
+            candidates = data.get("candidates") or []
+            parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+            full_text = "\n".join(
+                p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")
+            )
+            print(f"[INFO] Fetched releases via {model_name}")
+            return extract_json_object(full_text)
+        except Exception as exc:
+            last_error = exc
+            print(f"[WARN] Error on {model_name}: {exc}")
+
+    if quota_hit:
+        raise RuntimeError(f"QUOTA_EXCEEDED: {last_error}")
     raise last_error or RuntimeError("All Gemini models failed.")
 
 
 def fetch_grounded_releases(windows: dict) -> dict:
-    """Query Indian OTT & Theatre releases across the three Friday-Thursday windows."""
+    """Compact prompt to minimize token usage during search-grounded calls."""
     p_s, p_e = windows["previous_week"]
     c_s, c_e = windows["current_week"]
     n_s, n_e = windows["next_two_weeks"]
 
     prompt = f"""
-Search the web thoroughly for notable Indian Movies and Web Series releasing in India (both OTT digital premieres AND theatrical releases across Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali, Marathi, Punjabi, and major Indian originals) for these exact Friday-to-Thursday windows:
-1. previous_week: {p_s:%Y-%m-%d} to {p_e:%Y-%m-%d}
-2. current_week: {c_s:%Y-%m-%d} to {c_e:%Y-%m-%d}
-3. next_two_weeks: {n_s:%Y-%m-%d} to {n_e:%Y-%m-%d}
+Find notable Indian OTT & theatre Movies and Web Series (Hindi, Tamil, Telugu, Malayalam, Bengali, etc., including theatre movies arriving on OTT) for India in these Fri-Thu windows:
+- previous_week: {p_s:%Y-%m-%d} to {p_e:%Y-%m-%d}
+- current_week: {c_s:%Y-%m-%d} to {c_e:%Y-%m-%d}
+- next_two_weeks: {n_s:%Y-%m-%d} to {n_e:%Y-%m-%d}
 
-Important rules:
-- Include films that released in theatres earlier if their OTT streaming premiere falls inside these dates (such as on Netflix, Amazon Prime Video, JioHotstar, ZEE5, SonyLIV, Apple TV+, Lionsgate Play, Hoichoi, Sun NXT, Aha).
-- Use the OTT premiere date as `release_date` when `release_type` is "OTT".
-- Return ONLY a single valid JSON object (no markdown, no explanation) with keys:
-  "previous_week", "current_week", "next_two_weeks"
-Each item in each array must be an object with keys:
-  "title", "release_date" (YYYY-MM-DD), "release_type" ("OTT" or "Theatre"),
-  "platform", "format" ("Movie" or "Web Series"), "language", "genre", "synopsis".
+Use the OTT release date as `release_date` for OTT titles. Return ONLY JSON:
+{{"previous_week":[],"current_week":[],"next_two_weeks":[]}}
+Each item: {{"title":"","release_date":"YYYY-MM-DD","release_type":"OTT|Theatre","platform":"","format":"Movie|Web Series","language":"","genre":"","synopsis":""}}
 """
     raw = call_gemini_with_search(prompt)
     return {
@@ -152,7 +145,7 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
     is_series = "series" in fmt.lower() or "show" in fmt.lower()
     endpoint = "tv" if is_series else "movie"
 
-    poster_url = ""
+    poster_url = str(item.get("poster_url") or "").strip()
     imdb_id = ""
 
     if TMDB_API_KEY and title:
@@ -160,18 +153,15 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
             res = requests.get(
                 f"https://api.themoviedb.org/3/search/{endpoint}",
                 params={"api_key": TMDB_API_KEY, "query": title, "region": "IN"},
-                timeout=15,
+                timeout=12,
             )
-            if res.ok:
-                results = res.json().get("results") or []
-            else:
-                results = []
+            results = (res.json().get("results") or []) if res.ok else []
 
             if not results:
                 multi = requests.get(
                     "https://api.themoviedb.org/3/search/multi",
                     params={"api_key": TMDB_API_KEY, "query": title},
-                    timeout=15,
+                    timeout=12,
                 )
                 if multi.ok:
                     results = [
@@ -190,16 +180,20 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
                 ext = requests.get(
                     f"https://api.themoviedb.org/3/{endpoint}/{best['id']}/external_ids",
                     params={"api_key": TMDB_API_KEY},
-                    timeout=15,
+                    timeout=12,
                 )
                 if ext.ok:
                     imdb_id = (ext.json().get("imdb_id") or "").strip()
-        except Exception as exc:
-            print(f"[WARN] TMDB lookup failed for '{title}': {exc}")
+        except Exception:
+            pass
 
-    imdb_rating = ""
-    imdb_votes = ""
-    imdb_url = f"https://www.imdb.com/title/{imdb_id}/" if imdb_id else ""
+    imdb_rating = str(item.get("imdb_rating") or "").strip()
+    imdb_votes = str(item.get("imdb_votes") or "").strip()
+    imdb_url = (
+        f"https://www.imdb.com/title/{imdb_id}/"
+        if imdb_id
+        else str(item.get("imdb_url") or "").strip()
+    )
 
     if OMDB_API_KEY and (imdb_id or title):
         try:
@@ -208,7 +202,7 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
                 if imdb_id
                 else {"apikey": OMDB_API_KEY, "t": title}
             )
-            omdb_res = requests.get("https://www.omdbapi.com/", params=params, timeout=15)
+            omdb_res = requests.get("https://www.omdbapi.com/", params=params, timeout=12)
             if omdb_res.ok:
                 omdb = omdb_res.json()
                 if omdb.get("Response") == "True":
@@ -224,8 +218,8 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
                     oposter = (omdb.get("Poster") or "").strip()
                     if not poster_url and oposter and oposter != "N/A":
                         poster_url = oposter
-        except Exception as exc:
-            print(f"[WARN] OMDb lookup failed for '{title}': {exc}")
+        except Exception:
+            pass
 
     return {
         "title": title,
@@ -244,7 +238,7 @@ def enrich_with_tmdb_and_omdb(item: dict) -> dict:
 
 
 def load_existing_releases(path: str = "releases.json") -> dict:
-    """Load existing releases.json if present so we have a safe fallback."""
+    """Load existing releases.json if present."""
     if os.path.exists(path):
         try:
             with open(path, "r", encoding="utf-8") as f:
@@ -267,33 +261,26 @@ def load_existing_releases(path: str = "releases.json") -> dict:
 def main():
     windows = get_friday_windows()
     existing = load_existing_releases("releases.json")
+    date_ranges = {k: f"{v[0]:%d %b} – {v[1]:%d %b}" for k, v in windows.items()}
 
     try:
-        grounded = fetch_grounded_releases(windows)
+        raw_windows = fetch_grounded_releases(windows)
+        status_label = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
     except Exception as exc:
-        print(f"[ERROR] Failed to fetch fresh releases: {exc}")
-        # Keep existing releases.json intact and update timestamp/ranges only if possible
-        fallback_windows = existing.get("windows") or {
+        print(f"[WARN] Gemini fetch issue: {exc}")
+        # Reuse existing releases so TMDB/OMDb ratings stay fresh without failing the job
+        raw_windows = existing.get("windows") or {
             "previous_week": [],
             "current_week": [],
             "next_two_weeks": [],
         }
-        output = {
-            "updated_at_ist": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST (cached)"),
-            "date_ranges": {
-                k: f"{v[0]:%d %b} – {v[1]:%d %b}" for k, v in windows.items()
-            },
-            "windows": fallback_windows,
-        }
-        with open("releases.json", "w", encoding="utf-8") as f:
-            json.dump(output, f, ensure_ascii=False, indent=2)
-        raise SystemExit(1)
+        status_label = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST (quota fallback)")
 
     enriched_windows = {}
     for win_name in ["previous_week", "current_week", "next_two_weeks"]:
         seen = set()
         items_out = []
-        for entry in grounded.get(win_name, []):
+        for entry in raw_windows.get(win_name, []):
             if not isinstance(entry, dict):
                 continue
             title = str(entry.get("title") or "").strip()
@@ -305,10 +292,8 @@ def main():
         enriched_windows[win_name] = items_out
 
     output = {
-        "updated_at_ist": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
-        "date_ranges": {
-            k: f"{v[0]:%d %b} – {v[1]:%d %b}" for k, v in windows.items()
-        },
+        "updated_at_ist": status_label,
+        "date_ranges": date_ranges,
         "windows": enriched_windows,
     }
 
@@ -316,7 +301,7 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     total = sum(len(v) for v in enriched_windows.values())
-    print(f"[SUCCESS] Wrote releases.json with {total} total releases across all windows.")
+    print(f"[DONE] Wrote releases.json ({total} titles). Status: {status_label}")
 
 
 if __name__ == "__main__":
