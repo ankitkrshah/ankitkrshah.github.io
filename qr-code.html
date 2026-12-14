@@ -49,7 +49,7 @@
       "url": "https://ankitkrshah.github.io/"
     },
     "featureList": [
-      "Live Mobile Camera QR Code Scanner with Torch and Zoom",
+      "Live Mobile Camera QR Code Scanner with Pinch-to-Zoom, Continuous Focus & Torch",
       "Scan QR Codes from Screenshots and Gallery Photos",
       "UPI Payment ID and Payee Verification",
       "Phishing and Shortened URL Security Warnings",
@@ -255,7 +255,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-height: 370px;
+      max-height: 380px;
       background: radial-gradient(circle at center, #13223f 0%, #050914 100%);
       border-radius: 16px;
       overflow: hidden;
@@ -264,6 +264,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+      touch-action: none;
     }
 
     /* Viewfinder Corner Brackets */
@@ -290,9 +291,36 @@
     .vf-bottom::before { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
     .vf-bottom::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
 
+    /* Zoom Badge during Pinch/Slider */
+    .zoom-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      background: rgba(11, 17, 32, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      display: none;
+      pointer-events: none;
+    }
+
     #reader {
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #reader > div {
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
     }
     #reader video {
       width: 100% !important;
@@ -301,10 +329,13 @@
       border-radius: 14px;
     }
 
-    /* Centered Open Camera CTA */
+    /* Perfectly Centered Open Camera CTA */
     #cam-placeholder {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 10;
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -313,8 +344,8 @@
       padding: 1.5rem;
     }
     .cam-pulse-btn {
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       border: none;
       background: linear-gradient(135deg, #3b82f6, #06b6d4);
@@ -364,6 +395,7 @@
       margin: 0;
       padding: 0;
       accent-color: var(--primary);
+      flex: 1;
     }
 
     /* Compact Mobile Upload Pill */
@@ -530,7 +562,6 @@
     .grad-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
     .grad-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
     .grad-pink { background: linear-gradient(135deg, #db2777, #f43f5e); }
-    .grad-slate { background: linear-gradient(135deg, #334155, #475569); border: 1px solid #64748b; }
 
     /* Alerts & Parsed Table */
     .alert-box {
@@ -898,10 +929,11 @@
     <div class="scanner-stage">
       <div class="card">
         <div id="reader-container">
+          <div class="zoom-badge" id="zoom-badge">1.0x</div>
           <div class="viewfinder-frame"><div class="vf-bottom"></div></div>
           <div id="reader"></div>
 
-          <!-- Centered Open Camera Button -->
+          <!-- Perfectly Centered Open Camera Button -->
           <div id="cam-placeholder">
             <button id="btn-start-cam" class="cam-pulse-btn" aria-label="Open Camera Scan">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -914,14 +946,16 @@
           </div>
         </div>
 
-        <!-- Hardware Controls -->
+        <!-- Hardware Controls (Pinch-to-Zoom + Slider + Continuous Focus + Torch) -->
         <div class="cam-controls" id="cam-controls" style="display:none;">
           <button id="btn-stop-cam" class="btn btn-danger btn-sm">⏹ Stop</button>
           <button id="btn-switch-cam" class="btn btn-sm">🔄 Flip Camera</button>
+          <button id="btn-refocus" class="btn btn-sm">🎯 Focus</button>
           <button id="btn-torch" class="btn btn-sm" style="display:none;">🔦 Flash: Off</button>
           <div class="zoom-wrap" id="zoom-wrap">
-            <span style="font-size:0.75rem; color:var(--muted);">Zoom</span>
+            <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">🔍 Zoom</span>
             <input type="range" id="zoom-slider" min="1" max="5" step="0.1" value="1" />
+            <span id="zoom-val" style="font-size:0.75rem; color:#7dd3fc; font-weight:700; min-width:34px; text-align:right;">1.0x</span>
           </div>
         </div>
 
@@ -1047,7 +1081,7 @@
 <section class="sr-seo-context" aria-hidden="true">
   <h2>Free Online QR Code Scanner, Reader &amp; Custom QR Generator by CMA Ankit</h2>
   <p>
-    QR Studio is a fast, lightweight, ad-free Progressive Web App (PWA) style browser utility built for Android, iOS, and desktop users. Scan QR codes instantly using your phone camera with flashlight torch and optical zoom, or decode QR codes from gallery photos, screenshots, and clipboard images.
+    QR Studio is a fast, lightweight, ad-free Progressive Web App (PWA) style browser utility built for Android, iOS, and desktop users. Scan QR codes instantly using your phone camera with pinch to zoom, continuous autofocus, flashlight torch, and optical zoom, or decode QR codes from gallery photos, screenshots, and clipboard images.
   </p>
   <p>
     Popular supported formats and search tools: Bharat QR and UPI payment QR scanner (GPay, PhonePe, Paytm, BHIM UPI ID &amp; payee verification), Wi-Fi auto-connect password reader, digital vCard business card saver, WhatsApp chat links, Google Maps geo coordinates, calendar ICS events, phishing URL safety inspector, shortened link warning detector, high-resolution PNG and SVG QR code maker with custom center logo.
@@ -1103,6 +1137,8 @@
 
 <script>
   /* ================= STATE & HELPERS ================= */
+  const PAGE_URL = 'https://ankitkrshah.github.io/qr-studio.html';
+  const GENERATED_BY_FOOTER = `\n\nGenerated by QR Studio: ${PAGE_URL}`;
   const STORAGE_KEY = 'ankit_qr_studio_history_v1';
   let scanHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   let favFilterOnly = false;
@@ -1112,6 +1148,14 @@
   let torchOn = false;
   let lastScannedText = '';
   let lastScanTime = 0;
+
+  // Camera hardware track & pinch-to-zoom state
+  let activeVideoTrack = null;
+  let zoomCaps = null;
+  let currentZoom = 1;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let zoomBadgeTimer = null;
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1124,26 +1168,31 @@
     navigator.clipboard.writeText(text).then(() => showToast(label));
   }
 
-  async function shareText(text) {
+  async function shareResult(text) {
+    const payloadWithCredit = `${text}${GENERATED_BY_FOOTER}`;
     if (navigator.share) {
-      try { await navigator.share({ title: 'Scanned QR Content', text }); } catch (e) {}
+      try {
+        await navigator.share({
+          title: 'Scanned QR Result',
+          text: payloadWithCredit
+        });
+      } catch (e) {}
     } else {
-      copyText(text, 'Copied to clipboard!');
+      copyText(payloadWithCredit, 'Copied with QR Studio link!');
     }
   }
 
   async function sharePage() {
-    const url = 'https://ankitkrshah.github.io/qr-studio.html';
     if (navigator.share) {
       try {
         await navigator.share({
           title: 'Smart QR Scanner & Studio — CMA Ankit',
           text: 'Fast, ad-free QR scanner & generator right in your browser:',
-          url
+          url: PAGE_URL
         });
       } catch (e) {}
     } else {
-      copyText(url, 'Page link copied!');
+      copyText(PAGE_URL, 'Page link copied!');
     }
   }
 
@@ -1198,7 +1247,6 @@
       actions: []
     };
 
-    // 1. UPI Payment
     if (/^upi:\/\/pay/i.test(text)) {
       info.type = 'UPI Payment';
       try {
@@ -1234,7 +1282,6 @@
       return info;
     }
 
-    // 2. Wi-Fi
     if (/^WIFI:/i.test(text)) {
       info.type = 'Wi-Fi Network';
       const getVal = (key) => (text.match(new RegExp(`${key}:([^;]*)`, 'i')) || [])[1] || '';
@@ -1259,7 +1306,6 @@
       return info;
     }
 
-    // 3. vCard Contact
     if (/^BEGIN:VCARD/i.test(text)) {
       info.type = 'Contact Card';
       const fn = ((text.match(/FN:(.*)/i) || [])[1] || '').trim();
@@ -1290,7 +1336,6 @@
       return info;
     }
 
-    // 4. Calendar Event
     if (/^BEGIN:VEVENT/i.test(text)) {
       info.type = 'Calendar Event';
       const summary = (text.match(/SUMMARY:(.*)/i) || [])[1] || 'Event';
@@ -1315,7 +1360,6 @@
       return info;
     }
 
-    // 5. Geo Location
     if (/^geo:/i.test(text)) {
       info.type = 'Map Location';
       const coords = text.replace(/^geo:/i, '').split('?')[0];
@@ -1332,7 +1376,6 @@
       return info;
     }
 
-    // 6. Phone Number
     if (/^tel:/i.test(text) || /^\+?[0-9\s\-()]{8,16}$/.test(text)) {
       const num = text.replace(/^tel:/i, '').trim();
       info.type = 'Phone Number';
@@ -1356,7 +1399,6 @@
       return info;
     }
 
-    // 7. Email
     if (/^mailto:/i.test(text) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
       const mail = text.replace(/^mailto:/i, '').split('?')[0];
       info.type = 'Email Address';
@@ -1372,7 +1414,6 @@
       return info;
     }
 
-    // 8. SMS
     if (/^(smsto|sms):/i.test(text)) {
       info.type = 'SMS Message';
       const parts = text.replace(/^(smsto|sms):/i, '').split(':');
@@ -1388,7 +1429,6 @@
       return info;
     }
 
-    // 9. Website / WhatsApp URL
     if (/^https?:\/\//i.test(text) || /^www\./i.test(text)) {
       const fullUrl = /^https?:\/\//i.test(text) ? text : `https://${text}`;
       try {
@@ -1424,7 +1464,6 @@
       return info;
     }
 
-    // 10. Plain Text fallback actions
     info.actions.push({
       label: 'Search on Google',
       sub: 'Look up scanned text',
@@ -1488,7 +1527,6 @@
 
       const grid = block.querySelector('.graphic-actions-grid');
 
-      // Primary type-specific graphic tiles
       parsed.actions.forEach(act => {
         const el = document.createElement(act.href ? 'a' : 'button');
         el.className = `g-action-tile ${act.color || 'grad-blue'} ${act.span2 ? 'span-2' : ''}`;
@@ -1512,7 +1550,6 @@
         grid.appendChild(el);
       });
 
-      // Always include Copy & Share graphic action tiles
       const copyTile = document.createElement('button');
       copyTile.type = 'button';
       copyTile.className = 'g-action-tile grad-amber';
@@ -1529,12 +1566,12 @@
       const shareTile = document.createElement('button');
       shareTile.type = 'button';
       shareTile.className = 'g-action-tile grad-pink';
-      shareTile.onclick = () => shareText(parsed.raw);
+      shareTile.onclick = () => shareResult(parsed.raw);
       shareTile.innerHTML = `
         <span class="g-icon-bubble">${ICONS.share}</span>
         <span class="g-action-meta">
           <span>Share Result</span>
-          <span class="g-action-sub">Send via apps</span>
+          <span class="g-action-sub">Includes QR Studio link</span>
         </span>
       `;
       grid.appendChild(shareTile);
@@ -1558,7 +1595,57 @@
     if (e.target.id === 'scan-modal') closeScanPopup();
   });
 
-  /* ================= CAMERA SCANNER ================= */
+  /* ================= CAMERA SCANNER (PINCH ZOOM + CONTINUOUS FOCUS) ================= */
+  async function applyZoomLevel(val) {
+    currentZoom = parseFloat(val);
+    const badge = document.getElementById('zoom-badge');
+    const label = document.getElementById('zoom-val');
+    const slider = document.getElementById('zoom-slider');
+
+    if (zoomCaps) {
+      const minZ = zoomCaps.min || 1;
+      const maxZ = Math.min(zoomCaps.max || 6, 8);
+      currentZoom = Math.min(maxZ, Math.max(minZ, currentZoom));
+    }
+
+    if (label) label.textContent = `${currentZoom.toFixed(1)}x`;
+    if (slider && Math.abs(parseFloat(slider.value) - currentZoom) > 0.02) {
+      slider.value = currentZoom;
+    }
+    if (badge) {
+      badge.textContent = `${currentZoom.toFixed(1)}x`;
+      badge.style.display = 'block';
+      clearTimeout(zoomBadgeTimer);
+      zoomBadgeTimer = setTimeout(() => { badge.style.display = 'none'; }, 1200);
+    }
+
+    if (activeVideoTrack && activeVideoTrack.applyConstraints && zoomCaps) {
+      try {
+        await activeVideoTrack.applyConstraints({ advanced: [{ zoom: currentZoom }] });
+      } catch (e) {}
+    }
+  }
+
+  async function triggerFocus() {
+    if (!activeVideoTrack || !activeVideoTrack.applyConstraints) {
+      return showToast('Autofocus active');
+    }
+    try {
+      const caps = activeVideoTrack.getCapabilities ? activeVideoTrack.getCapabilities() : {};
+      if (caps.focusMode && caps.focusMode.includes('continuous')) {
+        await activeVideoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        showToast('Continuous autofocus engaged');
+      } else if (caps.focusMode && caps.focusMode.includes('single-shot')) {
+        await activeVideoTrack.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
+        showToast('Refocused');
+      } else {
+        showToast('Camera focusing...');
+      }
+    } catch (e) {
+      showToast('Autofocus active');
+    }
+  }
+
   async function startCamera(deviceId = null) {
     try {
       if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
@@ -1573,7 +1660,17 @@
         if (backIdx !== -1) currentCamIdx = backIdx;
       }
 
-      const config = { fps: 14, qrbox: { width: 220, height: 220 } };
+      const config = {
+        fps: 18,
+        qrbox: { width: 230, height: 230 },
+        videoConstraints: {
+          facingMode: deviceId ? undefined : 'environment',
+          deviceId: deviceId ? { exact: deviceId } : undefined,
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          focusMode: { ideal: 'continuous' }
+        }
+      };
       const target = deviceId || (cameras[currentCamIdx] ? cameras[currentCamIdx].id : { facingMode: 'environment' });
 
       await html5QrCode.start(
@@ -1602,20 +1699,35 @@
     if (html5QrCode && html5QrCode.isScanning) {
       await html5QrCode.stop();
     }
+    activeVideoTrack = null;
+    zoomCaps = null;
+    currentZoom = 1;
     torchOn = false;
     document.getElementById('btn-torch').textContent = '🔦 Flash: Off';
     document.getElementById('cam-controls').style.display = 'none';
+    document.getElementById('zoom-wrap').style.display = 'none';
+    document.getElementById('zoom-badge').style.display = 'none';
     document.getElementById('cam-placeholder').style.display = 'flex';
   }
 
   function setupHardwareControls() {
-    setTimeout(() => {
+    setTimeout(async () => {
       const video = document.querySelector('#reader video');
       if (!video || !video.srcObject) return;
       const track = video.srcObject.getVideoTracks()[0];
-      if (!track || !track.getCapabilities) return;
-      const caps = track.getCapabilities();
+      if (!track) return;
+      activeVideoTrack = track;
 
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+
+      // Enforce Continuous Focus for fast QR lock
+      if (caps.focusMode && caps.focusMode.includes('continuous')) {
+        try {
+          await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        } catch (e) {}
+      }
+
+      // Torch
       const torchBtn = document.getElementById('btn-torch');
       if (caps.torch) {
         torchBtn.style.display = 'inline-flex';
@@ -1628,25 +1740,58 @@
         torchBtn.style.display = 'none';
       }
 
+      // Zoom Slider + Pinch-to-Zoom
       const zoomWrap = document.getElementById('zoom-wrap');
       const zoomSlider = document.getElementById('zoom-slider');
       if (caps.zoom) {
+        zoomCaps = caps.zoom;
+        const minZ = caps.zoom.min || 1;
+        const maxZ = Math.min(caps.zoom.max || 6, 8);
+        currentZoom = minZ;
         zoomWrap.style.display = 'flex';
-        zoomSlider.min = caps.zoom.min || 1;
-        zoomSlider.max = Math.min(caps.zoom.max || 5, 8);
+        zoomSlider.min = minZ;
+        zoomSlider.max = maxZ;
         zoomSlider.step = caps.zoom.step || 0.1;
-        zoomSlider.value = caps.zoom.min || 1;
-        zoomSlider.oninput = async () => {
-          await track.applyConstraints({ advanced: [{ zoom: parseFloat(zoomSlider.value) }] });
-        };
+        zoomSlider.value = minZ;
+        document.getElementById('zoom-val').textContent = `${minZ.toFixed(1)}x`;
+        zoomSlider.oninput = () => applyZoomLevel(zoomSlider.value);
       } else {
+        zoomCaps = null;
         zoomWrap.style.display = 'none';
       }
-    }, 500);
+    }, 450);
   }
+
+  // Pinch-to-Zoom & Tap-to-Focus on Camera Container
+  const readerContainer = document.getElementById('reader-container');
+  readerContainer.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2 && zoomCaps) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartZoom = currentZoom;
+    } else if (e.touches.length === 1 && activeVideoTrack) {
+      triggerFocus();
+    }
+  }, { passive: true });
+
+  readerContainer.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && zoomCaps && pinchStartDist > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const scale = dist / pinchStartDist;
+      applyZoomLevel(pinchStartZoom * scale);
+    }
+  }, { passive: true });
+
+  readerContainer.addEventListener('touchend', () => {
+    pinchStartDist = 0;
+  });
 
   document.getElementById('btn-start-cam').onclick = () => startCamera();
   document.getElementById('btn-stop-cam').onclick = () => stopCamera();
+  document.getElementById('btn-refocus').onclick = () => triggerFocus();
   document.getElementById('btn-switch-cam').onclick = () => {
     if (cameras.length > 1) {
       currentCamIdx = (currentCamIdx + 1) % cameras.length;
@@ -1824,7 +1969,7 @@
     width: 240,
     height: 240,
     type: 'canvas',
-    data: 'https://ankitkrshah.github.io/',
+    data: PAGE_URL,
     dotsOptions: { color: '#0f172a', type: 'rounded' },
     backgroundOptions: { color: '#ffffff' },
     imageOptions: { crossOrigin: 'anonymous', margin: 6, imageSize: 0.35 }
@@ -1834,7 +1979,7 @@
   const genTemplates = {
     url: `
       <label>Website URL</label>
-      <input type="url" id="f-url" value="https://ankitkrshah.github.io/" placeholder="https://example.com" />
+      <input type="url" id="f-url" value="${PAGE_URL}" placeholder="https://example.com" />
     `,
     text: `
       <label>Text Content</label>
@@ -1876,14 +2021,14 @@
       <label>Email</label>
       <input type="email" id="f-vc-email" placeholder="ankitkrshah@gmail.com" />
       <label>Website</label>
-      <input type="url" id="f-vc-url" placeholder="https://ankitkrshah.github.io/" />
+      <input type="url" id="f-vc-url" value="https://ankitkrshah.github.io/" />
     `
   };
 
   function buildPayload() {
     const type = document.getElementById('gen-type').value;
     if (type === 'url') {
-      const val = document.getElementById('f-url')?.value.trim() || 'https://ankitkrshah.github.io/';
+      const val = document.getElementById('f-url')?.value.trim() || PAGE_URL;
       document.getElementById('print-caption').textContent = val;
       return val;
     }
