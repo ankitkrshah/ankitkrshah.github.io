@@ -188,5 +188,84 @@
       });
     }
   </script>
+<script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    let currentPdf = null;
+    let currentScale = 1.35;
+
+    async function renderAllPages() {
+      if (!currentPdf) return;
+      const viewer = document.getElementById("viewer");
+      viewer.innerHTML = "";
+      document.getElementById("pageCount").textContent = `${currentPdf.numPages} pg`;
+
+      for (let num = 1; num <= currentPdf.numPages; num++) {
+        const page = await currentPdf.getPage(num);
+        const viewport = page.getViewport({ scale: currentScale });
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        viewer.appendChild(canvas);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      }
+    }
+
+    async function loadPdfBuffer(buffer, name) {
+      document.getElementById("fileName").textContent = name || "Document.pdf";
+      currentPdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+      await renderAllPages();
+    }
+
+    async function loadPdfFile(file) {
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      await loadPdfBuffer(buffer, file.name);
+    }
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      loadPdfFile(e.target.files[0]);
+    });
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+      currentScale = Math.min(currentScale + 0.25, 3);
+      renderAllPages();
+    });
+
+    document.getElementById("zoomOut").addEventListener("click", () => {
+      currentScale = Math.max(currentScale - 0.25, 0.75);
+      renderAllPages();
+    });
+
+    // 1. Android "Share -> CMA Ankit" handler
+    window.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("shared") === "1" && "caches" in window) {
+        try {
+          const shareCache = await caches.open("cma-ankit-shared-pdf");
+          const cachedRes = await shareCache.match("/shared-incoming.pdf");
+          if (cachedRes) {
+            const rawName = cachedRes.headers.get("X-File-Name");
+            const fileName = rawName ? decodeURIComponent(rawName) : "Shared-Document.pdf";
+            const buffer = await cachedRes.arrayBuffer();
+            await shareCache.delete("/shared-incoming.pdf");
+            window.history.replaceState({}, "", "/pdf-viewer.html");
+            await loadPdfBuffer(buffer, fileName);
+          }
+        } catch (err) {}
+      }
+    });
+
+    // 2. Desktop Chrome/Edge "Open with" handler
+    if ("launchQueue" in window) {
+      window.launchQueue.setConsumer(async (launchParams) => {
+        if (!launchParams.files || !launchParams.files.length) return;
+        const file = await launchParams.files[0].getFile();
+        loadPdfFile(file);
+      });
+    }
+  </script>
 </body>
 </html>
