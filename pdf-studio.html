@@ -1,138 +1,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Private PDF Studio | CMA Ankit Shah</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F7FA; color: #1E293B; line-height: 1.55; -webkit-text-size-adjust: 100%; }
-  .top-nav { background: #142942; border-bottom: 1px solid rgba(142, 173, 213, 0.2); padding: 12px 20px; }
-  .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .nav-links { display: flex; gap: 8px; align-items: center; }
-  .nav-btn { display: inline-flex; align-items: center; gap: 6px; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(142, 173, 213, 0.25); }
-  .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
-  .nav-btn.accent { background: #FFFFFF; color: #142942; border-color: #FFFFFF; font-weight: 700; }
-  .nav-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #CBD5E1; }
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Private PDF Reader & Studio | CMA Ankit Shah</title>
+  <meta name="description" content="Fast, private, offline-ready PDF Reader & 16-in-1 PDF Studio by CMA Ankit Shah. Read, search, sign, annotate, redact, compress, unlock, and edit PDFs with zero uploads." />
+  <link rel="canonical" href="https://ankitkrshah.github.io/pdf-studio.html" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#142942" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --navy: #142942;
+      --navy-light: #1F3E63;
+      --bg: #F5F7FA;
+      --reader-bg: #1E293B;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    body.reader-active {
+      background: var(--reader-bg);
+      color: #F8FAFC;
+    }
 
-  .page-wrap { max-width: 1080px; margin: 24px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
-  .hero-card { background: radial-gradient(circle at 88% 20%, #1F3E63 0%, #142942 68%); color: #FFFFFF; border-radius: 16px; padding: 26px 28px; box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08); }
-  .privacy-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #A7F3D0; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(167, 243, 208, 0.3); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-  .hero-card h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-  .hero-card p { font-size: 14px; color: #CBD5E1; max-width: 740px; }
+    /* TOP NAVIGATION */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(142, 173, 213, 0.22);
+      padding: 10px 16px;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-left, .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(142, 173, 213, 0.25);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .nav-btn.primary {
+      background: #10B981;
+      border-color: #10B981;
+      color: #06281E;
+      font-weight: 800;
+    }
+    .nav-btn.white {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+      font-weight: 700;
+    }
+    .nav-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #E2E8F0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 280px;
+    }
 
-  .selector-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .sel-card { background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 12px 13px; text-align: left; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.16s ease; display: flex; flex-direction: column; gap: 3px; }
-  .sel-card:hover { border-color: #8EADD5; transform: translateY(-2px); }
-  .sel-card.active { background: #142942; border-color: #142942; color: #FFFFFF; box-shadow: 0 8px 18px rgba(20, 41, 66, 0.15); }
-  .sel-icon { font-size: 18px; margin-bottom: 2px; }
-  .sel-card strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #142942; }
-  .sel-card span { font-size: 11px; color: #64748B; line-height: 1.3; }
-  .sel-card.active strong { color: #FFFFFF; }
-  .sel-card.active span { color: #CBD5E1; }
+    /* STUDIO LAYOUT */
+    .page-wrap {
+      max-width: 1140px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    body.reader-active .page-wrap { display: none; }
 
-  .workspace { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 26px; box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05); }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .panel-head { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
-  .panel-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #142942; }
-  .panel-head p { font-size: 13px; color: #64748B; margin-top: 3px; }
+    .hero-card {
+      background: radial-gradient(circle at 88% 20%, var(--navy-light) 0%, var(--navy) 68%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px rgba(20, 41, 66, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-copy { flex: 1; min-width: 260px; }
+    .privacy-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #A7F3D0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(167, 243, 208, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-card h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .hero-card p { font-size: 13.5px; color: #CBD5E1; max-width: 650px; }
 
-  .drop-zone { border: 2px dashed #CBD5E1; background: #F8FAFC; border-radius: 13px; padding: 20px 16px; text-align: center; margin-bottom: 18px; }
-  .drop-zone input[type="file"] { font-size: 13.5px; max-width: 100%; }
+    .quick-open-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px dashed rgba(167, 243, 208, 0.55);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      min-width: 250px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quick-open-box:hover, .quick-open-box.dragover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #6EE7B7;
+    }
+    .quick-open-box strong {
+      display: block;
+      font-size: 14px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .quick-open-box span { font-size: 12px; color: #CBD5E1; }
 
-  .file-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-  .file-item { background: #F5F7FA; border: 1px solid #E2E8F0; border-radius: 10px; padding: 9px 13px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
-  .file-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .file-thumb { width: 42px; height: 54px; object-fit: contain; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 5px; flex-shrink: 0; }
-  .file-item strong { color: #142942; word-break: break-word; }
+    .active-doc-bar {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .active-doc-bar.visible { display: flex; }
 
-  .mini-btns, .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .mini-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #142942; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
-  .mini-btn:hover { background: #E2E8F0; }
-  .mini-btn.danger:hover { background: #FEE2E2; color: #DC2626; border-color: #FCA5A5; }
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .sel-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sel-card:hover { border-color: #8EADD5; transform: translateY(-1px); }
+    .sel-card.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(20, 41, 66, 0.14);
+    }
+    .sel-icon { font-size: 17px; margin-bottom: 2px; }
+    .sel-card strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); }
+    .sel-card span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .sel-card.active strong { color: #FFFFFF; }
+    .sel-card.active span { color: #CBD5E1; }
 
-  .control-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 18px; }
-  .ctrl-field { flex: 1; min-width: 160px; }
-  .ctrl-field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-  .txt-input, .sel-input, textarea.txt-input { width: 100%; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13.5px; color: #142942; background: #FFFFFF; outline: none; }
-  .txt-input:focus, .sel-input:focus { border-color: #142942; }
+    .workspace {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(20, 41, 66, 0.05);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-head { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .panel-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700; color: var(--navy); }
+    .panel-head p { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
-  .action-btn { background: #142942; color: #FFFFFF; border: none; font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 18px; border-radius: 9px; cursor: pointer; }
-  .action-btn:hover { opacity: 0.92; }
-  .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .action-btn.secondary { background: #FFFFFF; color: #142942; border: 1.5px solid #CBD5E1; }
-  .action-btn.secondary:hover { background: #F1F5F9; }
+    .drop-zone {
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .drop-zone input[type="file"] { font-size: 13px; max-width: 100%; }
 
-  .status-msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: #047857; }
-  .status-msg.err { color: #DC2626; }
+    .file-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .file-item {
+      background: #F5F7FA;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .file-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .file-thumb { width: 42px; height: 54px; object-fit: contain; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 5px; flex-shrink: 0; }
+    .file-item strong { color: var(--navy); word-break: break-word; }
 
-  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; margin-bottom: 18px; max-height: 480px; overflow-y: auto; padding: 4px; }
-  .page-card { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 10px; padding: 9px; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; }
-  .page-card.selected { border-color: #142942; background: #EFF6FF; }
-  .page-thumb-wrap { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; }
-  .page-thumb-wrap img { max-width: 100%; max-height: 100%; transition: transform 0.2s ease; }
-  .page-meta { font-size: 12px; font-weight: 700; color: #142942; display: flex; justify-content: space-between; width: 100%; align-items: center; }
+    .mini-btns, .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mini-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #E2E8F0; }
+    .mini-btn.danger:hover { background: #FEE2E2; color: #DC2626; border-color: #FCA5A5; }
 
-  .preview-stage { background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 12px; padding: 16px; margin-bottom: 18px; display: none; flex-direction: column; align-items: center; gap: 10px; }
-  .preview-stage.visible { display: flex; }
-  .preview-label { font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; }
-  .preview-canvas { max-width: 100%; max-height: 480px; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(20, 41, 66, 0.12); touch-action: none; }
+    .control-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+    .ctrl-field { flex: 1; min-width: 145px; }
+    .ctrl-field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .txt-input, .sel-input, textarea.txt-input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--navy);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .txt-input:focus, .sel-input:focus { border-color: var(--navy); }
 
-  .sig-pad-wrap { border: 1.5px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; overflow: hidden; margin-bottom: 10px; }
-  #sig-pad { display: block; width: 100%; height: 150px; cursor: crosshair; touch-action: none; }
-  .split-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+    .action-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .action-btn:hover { opacity: 0.92; }
+    .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .action-btn.secondary { background: #FFFFFF; color: var(--navy); border: 1.5px solid #CBD5E1; }
+    .action-btn.secondary:hover { background: #F1F5F9; }
 
-  @media (max-width: 920px) { .selector-grid { grid-template-columns: repeat(3, 1fr); } .nav-brand { display: none; } .split-layout { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) {
-    .selector-grid { grid-template-columns: repeat(2, 1fr); }
-    .page-wrap { margin: 14px auto 32px; padding: 0 10px; gap: 14px; }
-    .hero-card { padding: 18px 16px; }
-    .hero-card h1 { font-size: 20px; }
-    .sel-card span { display: none; }
-    .workspace { padding: 16px; }
-    .action-btn { width: 100%; }
-  }
-</style>
+    .status-msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: #047857; }
+    .status-msg.err { color: #DC2626; }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .page-card {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .page-card.selected { border-color: var(--navy); background: #EFF6FF; }
+    .page-thumb-wrap {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .page-thumb-wrap img { max-width: 100%; max-height: 100%; transition: transform 0.2s ease; }
+    .page-meta { font-size: 12px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; width: 100%; align-items: center; }
+
+    .preview-stage {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-stage.visible { display: flex; }
+    .preview-label { font-size: 11.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; }
+    .preview-canvas {
+      max-width: 100%;
+      max-height: 520px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(20, 41, 66, 0.12);
+      touch-action: none;
+    }
+
+    .sig-pad-wrap { border: 1.5px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; overflow: hidden; margin-bottom: 10px; }
+    #sig-pad { display: block; width: 100%; height: 150px; cursor: crosshair; touch-action: none; }
+    .split-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+
+    /* =========================================================
+       ACROBAT-STYLE FAST READER VIEW
+       ========================================================= */
+    #readerView {
+      display: none;
+      flex-direction: column;
+      min-height: calc(100vh - 54px);
+    }
+    body.reader-active #readerView { display: flex; }
+
+    .reader-subbar {
+      position: sticky;
+      top: 51px;
+      z-index: 40;
+      background: #0F172A;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reader-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .r-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .r-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .r-btn.edit-cta {
+      background: #10B981;
+      border-color: #10B981;
+      color: #052E21;
+      font-weight: 800;
+    }
+    .page-jump-input {
+      width: 48px;
+      background: #1E293B;
+      border: 1px solid #475569;
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Search Strip */
+    .reader-search-bar {
+      display: none;
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+      padding: 8px 14px;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .reader-search-bar.visible { display: flex; }
+    .reader-search-bar input {
+      background: #0F172A;
+      border: 1px solid #475569;
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      min-width: 210px;
+    }
+
+    /* One-Click Edit Quick Drawer */
+    .quick-edit-drawer {
+      display: none;
+      background: #0F172A;
+      border-bottom: 1px solid #334155;
+      padding: 12px 16px;
+    }
+    .quick-edit-drawer.visible { display: block; }
+    .quick-edit-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .quick-edit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: #A7F3D0;
+      font-weight: 700;
+    }
+    .quick-edit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .qe-chip {
+      background: #1E293B;
+      border: 1px solid #334155;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .qe-chip:hover {
+      background: #10B981;
+      color: #052E21;
+      border-color: #10B981;
+    }
+
+    /* Scrollable Page Canvas Area */
+    .reader-scroll-area {
+      flex: 1;
+      overflow: auto;
+      padding: 18px 12px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .pdf-page-slot {
+      position: relative;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pdf-page-slot canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .pdf-page-slot .textLayer {
+      opacity: 0.25;
+      line-height: 1.0;
+    }
+    .page-badge-corner {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #F8FAFC;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* PASSWORD MODAL */
+    .pass-card {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      margin: 48px auto;
+      text-align: center;
+    }
+    .pass-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; margin-bottom: 6px; }
+    .pass-card p { font-size: 13px; color: #94A3B8; margin-bottom: 14px; }
+    .pass-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1E293B;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      max-width: 1140px;
+      margin: 0 auto 36px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    body.reader-active .site-footer { display: none; }
+
+    @media (max-width: 920px) {
+      .selector-grid { grid-template-columns: repeat(3, 1fr); }
+      .split-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .selector-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-wrap { margin: 12px auto 32px; padding: 0 10px; gap: 12px; }
+      .hero-card { padding: 18px 16px; }
+      .hero-card h1 { font-size: 20px; }
+      .quick-open-box { width: 100%; }
+      .sel-card span { display: none; }
+      .workspace { padding: 15px; }
+      .action-btn { width: 100%; }
+      .nav-brand { max-width: 150px; font-size: 13px; }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- UNIFIED STICKY HEADER -->
   <nav class="top-nav">
     <div class="nav-inner">
-      <a class="nav-btn" href="index.html">← Home</a>
-      <span class="nav-brand">CMA Ankit Shah • Private PDF Studio</span>
+      <div class="nav-left">
+        <a class="nav-btn" href="index.html">← Hub</a>
+        <span class="nav-brand" id="headerTitle">CMA Ankit Shah • PDF Studio</span>
+      </div>
       <div class="nav-links">
-        <a class="nav-btn" href="image-studio.html">🎨 Image Studio</a>
-        <a class="nav-btn accent" href="calculators.html">📊 Calculators</a>
+        <button type="button" class="nav-btn primary" id="navSwitchReaderBtn" style="display:none;" onclick="switchToReader()">📖 View PDF</button>
+        <button type="button" class="nav-btn white" id="navSwitchStudioBtn" style="display:none;" onclick="switchToStudio()">🛠️ All 16 Tools</button>
+        <label class="nav-btn" for="globalPdfPicker" style="cursor:pointer;">📂 Open PDF</label>
+        <input type="file" id="globalPdfPicker" accept="application/pdf,.pdf" hidden />
       </div>
     </div>
   </nav>
 
-  <main class="page-wrap">
+  <!-- =========================================================
+       MODE 1: CLEAN ACROBAT-STYLE PDF READER (DEFAULT ON FILE OPEN)
+       ========================================================= -->
+  <section id="readerView">
+    <div class="reader-subbar">
+      <div class="reader-group">
+        <span style="font-size:12px;color:#CBD5E1;">Page</span>
+        <input type="number" id="rPageInput" class="page-jump-input" min="1" value="1" onchange="jumpToReaderPage(this.value)" />
+        <span style="font-size:12px;color:#94A3B8;" id="rTotalPages">/ 0</span>
+        <button type="button" class="r-btn" onclick="changeReaderZoom(-0.2)" title="Zoom Out">−</button>
+        <span style="font-size:11.5px;font-weight:700;min-width:40px;text-align:center;" id="rZoomPct">100%</span>
+        <button type="button" class="r-btn" onclick="changeReaderZoom(0.2)" title="Zoom In">+</button>
+        <button type="button" class="r-btn" onclick="fitReaderWidth()" title="Fit Width">Fit</button>
+        <button type="button" class="r-btn" onclick="rotateReaderView()" title="Rotate View">↻</button>
+      </div>
+
+      <div class="reader-group">
+        <button type="button" class="r-btn" onclick="toggleReaderSearch()">🔍 Find</button>
+        <button type="button" class="r-btn" id="rSaveUnlockedBtn" style="display:none;border-color:#34D399;color:#6EE7B7;" onclick="downloadActivePdf('unlocked-')">🔓 Save Unlocked</button>
+        <button type="button" class="r-btn" onclick="downloadActivePdf('')">⬇ Download</button>
+        <button type="button" class="r-btn" onclick="shareActivePdf()">📤 Share</button>
+        <button type="button" class="r-btn edit-cta" onclick="toggleQuickEditDrawer()">✏️ Edit PDF</button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="reader-search-bar" id="readerSearchBar">
+      <input type="text" id="rSearchInput" placeholder="Find text in document..." onkeydown="if(event.key==='Enter') runReaderSearch(1)" />
+      <button type="button" class="r-btn" onclick="runReaderSearch(-1)">↑</button>
+      <button type="button" class="r-btn" onclick="runReaderSearch(1)">↓</button>
+      <span id="rSearchCount" style="font-size:12px;color:#94A3B8;"></span>
+      <button type="button" class="r-btn" onclick="toggleReaderSearch()">✕</button>
+    </div>
+
+    <!-- One-Click Edit Drawer -->
+    <div class="quick-edit-drawer" id="quickEditDrawer">
+      <div class="quick-edit-inner">
+        <div class="quick-edit-head">
+          <span>⚡ Instant Edit — Your open PDF loads automatically (no re-upload needed):</span>
+          <button type="button" class="r-btn" onclick="toggleQuickEditDrawer()">Close ✕</button>
+        </div>
+        <div class="quick-edit-chips">
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('sign')">✍️ Sign PDF</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('annotate')">🖍️ Annotate &amp; Draw</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('redact')">⬛ Redact / Blackout</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('organize')">✂️ Split / Rotate / Delete</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('compress')">🗜️ Compress Size</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('crop')">📐 Crop Margins</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('watermark')">💧 Watermark</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('pagenum')">🔢 Page Numbers</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('extract')">📝 Extract Text</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('pdf2img')">📷 Save as Images</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('metadata')">🏷️ Metadata</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('flatten')">🔒 Flatten</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('grayscale')">🖨️ Grayscale</button>
+          <button type="button" class="qe-chip" onclick="editCurrentInTool('merge')">📑 Merge With Others</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="reader-scroll-area" id="readerScrollArea"></div>
+  </section>
+
+  <!-- =========================================================
+       MODE 2: BROWSER STUDIO & 16-TOOL WORKSPACE
+       ========================================================= -->
+  <main class="page-wrap" id="studioView">
     <section class="hero-card">
-      <span class="privacy-badge">🔒 100% Browser-Based • Zero Server Uploads</span>
-      <h1>Private PDF Studio</h1>
-      <p>14 professional PDF tools running completely offline inside your browser—merge, organize, redact sensitive info, extract text, unlock, compress, sign, and convert with live previews.</p>
+      <div class="hero-copy">
+        <span class="privacy-badge">🔒 100% On-Device • Zero Server Uploads • Offline Ready</span>
+        <h1>Private PDF Reader &amp; Studio</h1>
+        <p>Open any PDF for instant Acrobat-style reading, text search, and one-click editing—or use 16 offline PDF tools directly in your browser.</p>
+      </div>
+      <div class="quick-open-box" id="heroDropBox" onclick="document.getElementById('globalPdfPicker').click()">
+        <strong>📄 Open or Drop PDF to Read &amp; Edit</strong>
+        <span>Fast reader + 1-click sign, redact, compress &amp; more</span>
+      </div>
     </section>
 
+    <!-- Active PDF Memory Bar -->
+    <div class="active-doc-bar" id="activeDocBar">
+      <div><strong>Active File in Memory:</strong> <span id="activeDocName">document.pdf</span></div>
+      <div class="mini-btns">
+        <button type="button" class="mini-btn" onclick="switchToReader()">📖 Back to Reader</button>
+        <button type="button" class="mini-btn" onclick="loadActiveIntoCurrentTool()">⚡ Load into Selected Tool</button>
+      </div>
+    </div>
+
+    <!-- 16 Tool Cards -->
     <section class="selector-grid">
-      <button class="sel-card active" onclick="openTool('merge', this)"><div class="sel-icon">📑</div><strong>Merge PDFs</strong><span>Combine &amp; reorder</span></button>
-      <button class="sel-card" onclick="openTool('organize', this)"><div class="sel-icon">✂️</div><strong>Organize / Split</strong><span>Rotate, delete, extract</span></button>
-      <button class="sel-card" onclick="openTool('redact', this)"><div class="sel-icon">⬛</div><strong>Redact / Blackout</strong><span>Hide sensitive info</span></button>
-      <button class="sel-card" onclick="openTool('unlock', this)"><div class="sel-icon">🔓</div><strong>Unlock PDF</strong><span>Remove password</span></button>
-      <button class="sel-card" onclick="openTool('compress', this)"><div class="sel-icon">🗜️</div><strong>Compress PDF</strong><span>Shrink file size</span></button>
-      <button class="sel-card" onclick="openTool('img2pdf', this)"><div class="sel-icon">🖼️</div><strong>Images to PDF</strong><span>JPG/PNG/WebP to PDF</span></button>
-      <button class="sel-card" onclick="openTool('pdf2img', this)"><div class="sel-icon">📷</div><strong>PDF to Images</strong><span>Export PNG/JPG/ZIP</span></button>
-      <button class="sel-card" onclick="openTool('extract', this)"><div class="sel-icon">📝</div><strong>Extract Text</strong><span>PDF to editable TXT</span></button>
-      <button class="sel-card" onclick="openTool('watermark', this)"><div class="sel-icon">💧</div><strong>Watermark</strong><span>Live text stamp</span></button>
-      <button class="sel-card" onclick="openTool('pagenum', this)"><div class="sel-icon">🔢</div><strong>Page Numbers</strong><span>Custom numbering</span></button>
-      <button class="sel-card" onclick="openTool('sign', this)"><div class="sel-icon">✍️</div><strong>Sign PDF</strong><span>Draw &amp; place</span></button>
-      <button class="sel-card" onclick="openTool('metadata', this)"><div class="sel-icon">🏷️</div><strong>Edit Metadata</strong><span>Edit or wipe info</span></button>
-      <button class="sel-card" onclick="openTool('flatten', this)"><div class="sel-icon">🔒</div><strong>Flatten PDF</strong><span>Lock forms &amp; layers</span></button>
-      <button class="sel-card" onclick="openTool('grayscale', this)"><div class="sel-icon">🖨️</div><strong>Grayscale PDF</strong><span>Ink-saver B&amp;W</span></button>
+      <button class="sel-card active" data-tool="merge" onclick="openTool('merge', this)"><div class="sel-icon">📑</div><strong>Merge PDFs</strong><span>Combine &amp; reorder</span></button>
+      <button class="sel-card" data-tool="organize" onclick="openTool('organize', this)"><div class="sel-icon">✂️</div><strong>Organize / Split</strong><span>Rotate, delete, extract</span></button>
+      <button class="sel-card" data-tool="sign" onclick="openTool('sign', this)"><div class="sel-icon">✍️</div><strong>Sign PDF</strong><span>Draw &amp; place signature</span></button>
+      <button class="sel-card" data-tool="annotate" onclick="openTool('annotate', this)"><div class="sel-icon">🖍️</div><strong>Annotate &amp; Draw</strong><span>Highlight, pen &amp; notes</span></button>
+      <button class="sel-card" data-tool="redact" onclick="openTool('redact', this)"><div class="sel-icon">⬛</div><strong>Redact / Blackout</strong><span>Hide sensitive info</span></button>
+      <button class="sel-card" data-tool="compress" onclick="openTool('compress', this)"><div class="sel-icon">🗜️</div><strong>Compress PDF</strong><span>Shrink file size</span></button>
+      <button class="sel-card" data-tool="unlock" onclick="openTool('unlock', this)"><div class="sel-icon">🔓</div><strong>Unlock PDF</strong><span>Remove password</span></button>
+      <button class="sel-card" data-tool="crop" onclick="openTool('crop', this)"><div class="sel-icon">📐</div><strong>Crop Margins</strong><span>Trim white borders</span></button>
+      <button class="sel-card" data-tool="img2pdf" onclick="openTool('img2pdf', this)"><div class="sel-icon">🖼️</div><strong>Images to PDF</strong><span>JPG/PNG/WebP to PDF</span></button>
+      <button class="sel-card" data-tool="pdf2img" onclick="openTool('pdf2img', this)"><div class="sel-icon">📷</div><strong>PDF to Images</strong><span>Export PNG/JPG/ZIP</span></button>
+      <button class="sel-card" data-tool="extract" onclick="openTool('extract', this)"><div class="sel-icon">📝</div><strong>Extract Text</strong><span>PDF to editable TXT</span></button>
+      <button class="sel-card" data-tool="watermark" onclick="openTool('watermark', this)"><div class="sel-icon">💧</div><strong>Watermark</strong><span>Live text stamp</span></button>
+      <button class="sel-card" data-tool="pagenum" onclick="openTool('pagenum', this)"><div class="sel-icon">🔢</div><strong>Page Numbers</strong><span>Custom numbering</span></button>
+      <button class="sel-card" data-tool="metadata" onclick="openTool('metadata', this)"><div class="sel-icon">🏷️</div><strong>Edit Metadata</strong><span>Edit or wipe info</span></button>
+      <button class="sel-card" data-tool="flatten" onclick="openTool('flatten', this)"><div class="sel-icon">🔒</div><strong>Flatten PDF</strong><span>Lock forms &amp; layers</span></button>
+      <button class="sel-card" data-tool="grayscale" onclick="openTool('grayscale', this)"><div class="sel-icon">🖨️</div><strong>Grayscale PDF</strong><span>Ink-saver B&amp;W</span></button>
     </section>
 
     <section class="workspace">
@@ -148,7 +727,7 @@
       <!-- 2. ORGANIZE / SPLIT -->
       <div class="panel" id="tool-organize">
         <div class="panel-head"><h2>Organize, Split &amp; Rotate Pages</h2><p>Click pages to select for extraction, or rotate, reorder, and delete pages visually.</p></div>
-        <div class="drop-zone"><input type="file" id="org-input" accept="application/pdf" onchange="loadOrganizePdf()" /><p id="org-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p></div>
+        <div class="drop-zone"><input type="file" id="org-input" accept="application/pdf" onchange="loadOrganizePdfFromInput()" /><p id="org-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p></div>
         <div class="control-row" id="org-controls" style="display:none;">
           <div class="ctrl-field"><label>Quick Select Range (e.g., 1-3, 5)</label><input type="text" id="org-range" class="txt-input" placeholder="1-3, 5" oninput="applyOrgRange()" /></div>
           <button class="action-btn secondary" onclick="orgRotateAll(90)">Rotate All +90°</button>
@@ -163,117 +742,10 @@
         <div class="status-msg" id="org-status"></div>
       </div>
 
-      <!-- 3. REDACT / BLACKOUT (NEW) -->
-      <div class="panel" id="tool-redact">
-        <div class="panel-head"><h2>Redact / Blackout Sensitive Info</h2><p>Drag rectangles over account numbers, PAN, or private details. Redacted pages are permanently flattened so hidden text cannot be copied.</p></div>
-        <div class="drop-zone"><input type="file" id="red-input" accept="application/pdf" onchange="loadRedactPdf()" /></div>
-        <div class="control-row" id="red-controls" style="display:none;">
-          <div class="ctrl-field"><label>Select Page to Redact</label><select id="red-page-sel" class="sel-input" onchange="renderRedactPage()"></select></div>
-          <button class="action-btn secondary" onclick="undoRedactBox()">↩ Undo Last Box</button>
-          <button class="action-btn secondary" onclick="clearRedactPage()">Clear Page</button>
-          <button class="action-btn" onclick="runRedactExport()">Apply Redactions &amp; Download</button>
-        </div>
-        <div class="preview-stage" id="red-stage">
-          <span class="preview-label">Click &amp; Drag to Draw Blackout Boxes</span>
-          <canvas id="red-canvas" class="preview-canvas" style="cursor:crosshair;"></canvas>
-        </div>
-        <div class="status-msg" id="red-status"></div>
-      </div>
-
-      <!-- 4. UNLOCK PDF -->
-      <div class="panel" id="tool-unlock">
-        <div class="panel-head"><h2>Unlock PDF (Password Remover)</h2><p>Enter the current password of a bank statement or tax PDF to save a password-free copy.</p></div>
-        <div class="drop-zone"><input type="file" id="unlock-input" accept="application/pdf" onchange="resetUnlock()" /></div>
-        <div class="control-row">
-          <div class="ctrl-field"><label>Current PDF Password</label><input type="password" id="unlock-pass" class="txt-input" placeholder="Enter password" /></div>
-          <button class="action-btn secondary" onclick="previewUnlockPdf()">Verify &amp; Preview</button>
-          <button class="action-btn" id="unlock-btn" onclick="runUnlockPdf()" disabled>Download Unlocked PDF</button>
-        </div>
-        <div class="preview-stage" id="unlock-stage"><span class="preview-label" id="unlock-preview-label">Preview</span><canvas id="unlock-canvas" class="preview-canvas"></canvas></div>
-        <div class="status-msg" id="unlock-status"></div>
-      </div>
-
-      <!-- 5. COMPRESS -->
-      <div class="panel" id="tool-compress">
-        <div class="panel-head"><h2>Compress PDF</h2><p>Reduce PDF file size for email attachments or portal uploads.</p></div>
-        <div class="drop-zone"><input type="file" id="comp-input" accept="application/pdf" onchange="previewCompress()" /><p id="comp-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p></div>
-        <div class="control-row">
-          <div class="ctrl-field"><label>Compression Level</label><select id="comp-level" class="sel-input"><option value="0.75|1.5">Balanced</option><option value="0.55|1.2" selected>Strong (Recommended)</option><option value="0.35|1.0">Extreme (Smallest)</option></select></div>
-          <button class="action-btn" id="comp-btn" onclick="runCompress()" disabled>Compress &amp; Download</button>
-        </div>
-        <div class="preview-stage" id="comp-stage"><span class="preview-label">Page 1 Preview</span><canvas id="comp-canvas" class="preview-canvas"></canvas></div>
-        <div class="status-msg" id="comp-status"></div>
-      </div>
-
-      <!-- 6. IMAGES TO PDF -->
-      <div class="panel" id="tool-img2pdf">
-        <div class="panel-head"><h2>Images to PDF</h2><p>Combine JPG, PNG, or WebP photos into a clean PDF document.</p></div>
-        <div class="drop-zone"><input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" multiple onchange="addImgFiles(this.files)" /></div>
-        <div class="control-row"><div class="ctrl-field"><label>Page Size</label><select id="img-size" class="sel-input"><option value="fit">Fit to Image</option><option value="a4">Standard A4</option></select></div></div>
-        <ul class="file-list" id="img-list"></ul>
-        <button class="action-btn" id="img-btn" onclick="runImg2Pdf()" disabled>Create &amp; Download PDF</button>
-        <div class="status-msg" id="img-status"></div>
-      </div>
-
-      <!-- 7. PDF TO IMAGES -->
-      <div class="panel" id="tool-pdf2img">
-        <div class="panel-head"><h2>PDF to Images</h2><p>Export PDF pages as PNG or JPG individually or as a ZIP archive.</p></div>
-        <div class="drop-zone"><input type="file" id="p2i-input" accept="application/pdf" onchange="loadPdf2Img()" /></div>
-        <div class="control-row">
-          <div class="ctrl-field"><label>Format</label><select id="p2i-fmt" class="sel-input"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
-          <div class="ctrl-field"><label>Scale</label><select id="p2i-scale" class="sel-input"><option value="1.5">1.5x</option><option value="2" selected>2x High</option><option value="3">3x Print</option></select></div>
-          <button class="action-btn" id="p2i-zip-btn" onclick="downloadAllImagesZip()" disabled>Download All as ZIP</button>
-        </div>
-        <div class="preview-grid" id="p2i-grid"></div>
-        <div class="status-msg" id="p2i-status"></div>
-      </div>
-
-      <!-- 8. EXTRACT TEXT (NEW) -->
-      <div class="panel" id="tool-extract">
-        <div class="panel-head"><h2>Extract Text (PDF to TXT)</h2><p>Pull all selectable text from a PDF document to copy or save as a plain text file.</p></div>
-        <div class="drop-zone"><input type="file" id="ext-input" accept="application/pdf" onchange="runExtractText()" /></div>
-        <textarea id="ext-output" class="txt-input" rows="12" placeholder="Extracted text will appear here..." style="margin-bottom:14px;resize:vertical;"></textarea>
-        <div class="btn-row">
-          <button class="action-btn" id="ext-copy-btn" onclick="copyExtractedText()" disabled>📋 Copy Text</button>
-          <button class="action-btn secondary" id="ext-dl-btn" onclick="downloadExtractedText()" disabled>⬇ Download .TXT</button>
-        </div>
-        <div class="status-msg" id="ext-status"></div>
-      </div>
-
-      <!-- 9. WATERMARK -->
-      <div class="panel" id="tool-watermark">
-        <div class="panel-head"><h2>Add Watermark</h2><p>Stamp custom text across all pages with a live preview.</p></div>
-        <div class="drop-zone"><input type="file" id="wm-input" accept="application/pdf" onchange="loadWatermarkPdf()" /></div>
-        <div class="control-row">
-          <div class="ctrl-field"><label>Text</label><input type="text" id="wm-text" class="txt-input" value="CONFIDENTIAL" oninput="renderWatermarkPreview()" /></div>
-          <div class="ctrl-field"><label>Position</label><select id="wm-pos" class="sel-input" onchange="renderWatermarkPreview()"><option value="diagonal">Diagonal</option><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
-          <div class="ctrl-field"><label>Size</label><input type="number" id="wm-size" class="txt-input" value="48" oninput="renderWatermarkPreview()" /></div>
-          <div class="ctrl-field"><label>Opacity</label><input type="number" id="wm-opacity" class="txt-input" value="0.3" step="0.05" min="0.05" max="1" oninput="renderWatermarkPreview()" /></div>
-          <div class="ctrl-field" style="max-width:90px;"><label>Color</label><input type="color" id="wm-color" class="txt-input" value="#DC2626" style="height:40px;padding:4px;" oninput="renderWatermarkPreview()" /></div>
-        </div>
-        <div class="preview-stage" id="wm-stage"><span class="preview-label">Live Preview (Page 1)</span><canvas id="wm-canvas" class="preview-canvas"></canvas></div>
-        <button class="action-btn" id="wm-btn" onclick="runWatermark()" disabled>Apply Watermark &amp; Download</button>
-        <div class="status-msg" id="wm-status"></div>
-      </div>
-
-      <!-- 10. PAGE NUMBERS -->
-      <div class="panel" id="tool-pagenum">
-        <div class="panel-head"><h2>Add Page Numbers</h2><p>Insert clean page numbering onto every page with live preview.</p></div>
-        <div class="drop-zone"><input type="file" id="pn-input" accept="application/pdf" onchange="loadPageNumPdf()" /></div>
-        <div class="control-row">
-          <div class="ctrl-field"><label>Position</label><select id="pn-pos" class="sel-input" onchange="renderPageNumPreview()"><option value="bc">Bottom Center</option><option value="br">Bottom Right</option><option value="bl">Bottom Left</option><option value="tr">Top Right</option></select></div>
-          <div class="ctrl-field"><label>Format</label><select id="pn-fmt" class="sel-input" onchange="renderPageNumPreview()"><option value="n">1, 2, 3</option><option value="page">Page 1</option><option value="of" selected>1 / N</option></select></div>
-          <div class="ctrl-field"><label>Font Size</label><input type="number" id="pn-size" class="txt-input" value="12" oninput="renderPageNumPreview()" /></div>
-        </div>
-        <div class="preview-stage" id="pn-stage"><span class="preview-label">Live Preview (Page 1)</span><canvas id="pn-canvas" class="preview-canvas"></canvas></div>
-        <button class="action-btn" id="pn-btn" onclick="runPageNumbers()" disabled>Add Page Numbers &amp; Download</button>
-        <div class="status-msg" id="pn-status"></div>
-      </div>
-
-      <!-- 11. SIGN PDF -->
+      <!-- 3. SIGN PDF -->
       <div class="panel" id="tool-sign">
         <div class="panel-head"><h2>Sign PDF</h2><p>Draw your signature and click anywhere on the PDF preview to position it.</p></div>
-        <div class="drop-zone"><input type="file" id="sign-input" accept="application/pdf" onchange="loadSignPdf()" /></div>
+        <div class="drop-zone"><input type="file" id="sign-input" accept="application/pdf" onchange="loadSignPdfFromInput()" /></div>
         <div class="split-layout">
           <div>
             <label style="display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px;">1. Draw Signature</label>
@@ -290,10 +762,157 @@
         </div>
       </div>
 
-      <!-- 12. METADATA EDITOR (NEW) -->
+      <!-- 4. ANNOTATE & DRAW -->
+      <div class="panel" id="tool-annotate">
+        <div class="panel-head"><h2>Annotate, Highlight &amp; Add Text</h2><p>Highlight clauses, draw freehand markups, or stamp text notes onto any page.</p></div>
+        <div class="drop-zone"><input type="file" id="ann-input" accept="application/pdf" onchange="loadAnnotatePdfFromInput()" /></div>
+        <div class="control-row" id="ann-controls" style="display:none;">
+          <div class="ctrl-field"><label>Page</label><select id="ann-page-sel" class="sel-input" onchange="renderAnnotatePage()"></select></div>
+          <div class="ctrl-field"><label>Mode</label>
+            <select id="ann-mode" class="sel-input">
+              <option value="highlight">🖍️ Highlighter</option>
+              <option value="pen">🖊️ Freehand Pen</option>
+              <option value="text">🔤 Text Note (Click Page)</option>
+            </select>
+          </div>
+          <div class="ctrl-field"><label>Text Note / Label</label><input type="text" id="ann-text-val" class="txt-input" value="Approved" /></div>
+          <div class="ctrl-field" style="max-width:85px;"><label>Color</label><input type="color" id="ann-color" class="txt-input" value="#FACC15" style="height:38px;padding:3px;" /></div>
+          <button class="action-btn secondary" onclick="undoAnnotate()">↩ Undo</button>
+          <button class="action-btn" onclick="runAnnotateExport()">Save Annotated PDF</button>
+        </div>
+        <div class="preview-stage" id="ann-stage">
+          <span class="preview-label">Draw or Click on Page to Annotate</span>
+          <canvas id="ann-canvas" class="preview-canvas" style="cursor:crosshair;"></canvas>
+        </div>
+        <div class="status-msg" id="ann-status"></div>
+      </div>
+
+      <!-- 5. REDACT / BLACKOUT -->
+      <div class="panel" id="tool-redact">
+        <div class="panel-head"><h2>Redact / Blackout Sensitive Info</h2><p>Drag rectangles over account numbers, PAN, or private details. Redacted pages are permanently flattened so hidden text cannot be copied.</p></div>
+        <div class="drop-zone"><input type="file" id="red-input" accept="application/pdf" onchange="loadRedactPdfFromInput()" /></div>
+        <div class="control-row" id="red-controls" style="display:none;">
+          <div class="ctrl-field"><label>Select Page to Redact</label><select id="red-page-sel" class="sel-input" onchange="renderRedactPage()"></select></div>
+          <button class="action-btn secondary" onclick="undoRedactBox()">↩ Undo Last Box</button>
+          <button class="action-btn secondary" onclick="clearRedactPage()">Clear Page</button>
+          <button class="action-btn" onclick="runRedactExport()">Apply Redactions &amp; Download</button>
+        </div>
+        <div class="preview-stage" id="red-stage">
+          <span class="preview-label">Click &amp; Drag to Draw Blackout Boxes</span>
+          <canvas id="red-canvas" class="preview-canvas" style="cursor:crosshair;"></canvas>
+        </div>
+        <div class="status-msg" id="red-status"></div>
+      </div>
+
+      <!-- 6. COMPRESS -->
+      <div class="panel" id="tool-compress">
+        <div class="panel-head"><h2>Compress PDF</h2><p>Reduce PDF file size for email attachments or portal uploads.</p></div>
+        <div class="drop-zone"><input type="file" id="comp-input" accept="application/pdf" onchange="previewCompressFromInput()" /><p id="comp-info" style="margin-top:8px;font-size:12.5px;color:#475569;"></p></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Compression Level</label><select id="comp-level" class="sel-input"><option value="0.75|1.5">Balanced</option><option value="0.55|1.2" selected>Strong (Recommended)</option><option value="0.35|1.0">Extreme (Smallest)</option></select></div>
+          <button class="action-btn" id="comp-btn" onclick="runCompress()" disabled>Compress &amp; Download</button>
+        </div>
+        <div class="preview-stage" id="comp-stage"><span class="preview-label">Page 1 Preview</span><canvas id="comp-canvas" class="preview-canvas"></canvas></div>
+        <div class="status-msg" id="comp-status"></div>
+      </div>
+
+      <!-- 7. UNLOCK PDF -->
+      <div class="panel" id="tool-unlock">
+        <div class="panel-head"><h2>Unlock PDF (Password Remover)</h2><p>Enter the current password of a bank statement or tax PDF to save a password-free copy.</p></div>
+        <div class="drop-zone"><input type="file" id="unlock-input" accept="application/pdf" onchange="resetUnlock()" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Current PDF Password</label><input type="password" id="unlock-pass" class="txt-input" placeholder="Enter password" /></div>
+          <button class="action-btn secondary" onclick="previewUnlockPdf()">Verify &amp; Preview</button>
+          <button class="action-btn" id="unlock-btn" onclick="runUnlockPdf()" disabled>Download Unlocked PDF</button>
+        </div>
+        <div class="preview-stage" id="unlock-stage"><span class="preview-label" id="unlock-preview-label">Preview</span><canvas id="unlock-canvas" class="preview-canvas"></canvas></div>
+        <div class="status-msg" id="unlock-status"></div>
+      </div>
+
+      <!-- 8. CROP MARGINS -->
+      <div class="panel" id="tool-crop">
+        <div class="panel-head"><h2>Crop / Trim PDF Margins</h2><p>Trim excess white margins or headers/footers across all pages uniformly.</p></div>
+        <div class="drop-zone"><input type="file" id="crop-input" accept="application/pdf" onchange="loadCropPdfFromInput()" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Top Trim (%)</label><input type="number" id="crop-top" class="txt-input" value="5" min="0" max="40" oninput="renderCropPreview()" /></div>
+          <div class="ctrl-field"><label>Bottom Trim (%)</label><input type="number" id="crop-bottom" class="txt-input" value="5" min="0" max="40" oninput="renderCropPreview()" /></div>
+          <div class="ctrl-field"><label>Left Trim (%)</label><input type="number" id="crop-left" class="txt-input" value="5" min="0" max="40" oninput="renderCropPreview()" /></div>
+          <div class="ctrl-field"><label>Right Trim (%)</label><input type="number" id="crop-right" class="txt-input" value="5" min="0" max="40" oninput="renderCropPreview()" /></div>
+        </div>
+        <div class="preview-stage" id="crop-stage"><span class="preview-label">Crop Area Preview (Page 1)</span><canvas id="crop-canvas" class="preview-canvas"></canvas></div>
+        <button class="action-btn" id="crop-btn" onclick="runCropPdf()" disabled>Crop All Pages &amp; Download</button>
+        <div class="status-msg" id="crop-status"></div>
+      </div>
+
+      <!-- 9. IMAGES TO PDF -->
+      <div class="panel" id="tool-img2pdf">
+        <div class="panel-head"><h2>Images to PDF</h2><p>Combine JPG, PNG, or WebP photos into a clean PDF document.</p></div>
+        <div class="drop-zone"><input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" multiple onchange="addImgFiles(this.files)" /></div>
+        <div class="control-row"><div class="ctrl-field"><label>Page Size</label><select id="img-size" class="sel-input"><option value="fit">Fit to Image</option><option value="a4">Standard A4</option></select></div></div>
+        <ul class="file-list" id="img-list"></ul>
+        <button class="action-btn" id="img-btn" onclick="runImg2Pdf()" disabled>Create &amp; Download PDF</button>
+        <div class="status-msg" id="img-status"></div>
+      </div>
+
+      <!-- 10. PDF TO IMAGES -->
+      <div class="panel" id="tool-pdf2img">
+        <div class="panel-head"><h2>PDF to Images</h2><p>Export PDF pages as PNG or JPG individually or as a ZIP archive.</p></div>
+        <div class="drop-zone"><input type="file" id="p2i-input" accept="application/pdf" onchange="loadPdf2ImgFromInput()" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Format</label><select id="p2i-fmt" class="sel-input"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+          <div class="ctrl-field"><label>Scale</label><select id="p2i-scale" class="sel-input"><option value="1.5">1.5x</option><option value="2" selected>2x High</option><option value="3">3x Print</option></select></div>
+          <button class="action-btn" id="p2i-zip-btn" onclick="downloadAllImagesZip()" disabled>Download All as ZIP</button>
+        </div>
+        <div class="preview-grid" id="p2i-grid"></div>
+        <div class="status-msg" id="p2i-status"></div>
+      </div>
+
+      <!-- 11. EXTRACT TEXT -->
+      <div class="panel" id="tool-extract">
+        <div class="panel-head"><h2>Extract Text (PDF to TXT)</h2><p>Pull all selectable text from a PDF document to copy or save as a plain text file.</p></div>
+        <div class="drop-zone"><input type="file" id="ext-input" accept="application/pdf" onchange="runExtractTextFromInput()" /></div>
+        <textarea id="ext-output" class="txt-input" rows="12" placeholder="Extracted text will appear here..." style="margin-bottom:14px;resize:vertical;"></textarea>
+        <div class="btn-row">
+          <button class="action-btn" id="ext-copy-btn" onclick="copyExtractedText()" disabled>📋 Copy Text</button>
+          <button class="action-btn secondary" id="ext-dl-btn" onclick="downloadExtractedText()" disabled>⬇ Download .TXT</button>
+        </div>
+        <div class="status-msg" id="ext-status"></div>
+      </div>
+
+      <!-- 12. WATERMARK -->
+      <div class="panel" id="tool-watermark">
+        <div class="panel-head"><h2>Add Watermark</h2><p>Stamp custom text across all pages with a live preview.</p></div>
+        <div class="drop-zone"><input type="file" id="wm-input" accept="application/pdf" onchange="loadWatermarkPdfFromInput()" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Text</label><input type="text" id="wm-text" class="txt-input" value="CONFIDENTIAL" oninput="renderWatermarkPreview()" /></div>
+          <div class="ctrl-field"><label>Position</label><select id="wm-pos" class="sel-input" onchange="renderWatermarkPreview()"><option value="diagonal">Diagonal</option><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
+          <div class="ctrl-field"><label>Size</label><input type="number" id="wm-size" class="txt-input" value="48" oninput="renderWatermarkPreview()" /></div>
+          <div class="ctrl-field"><label>Opacity</label><input type="number" id="wm-opacity" class="txt-input" value="0.3" step="0.05" min="0.05" max="1" oninput="renderWatermarkPreview()" /></div>
+          <div class="ctrl-field" style="max-width:90px;"><label>Color</label><input type="color" id="wm-color" class="txt-input" value="#DC2626" style="height:38px;padding:3px;" oninput="renderWatermarkPreview()" /></div>
+        </div>
+        <div class="preview-stage" id="wm-stage"><span class="preview-label">Live Preview (Page 1)</span><canvas id="wm-canvas" class="preview-canvas"></canvas></div>
+        <button class="action-btn" id="wm-btn" onclick="runWatermark()" disabled>Apply Watermark &amp; Download</button>
+        <div class="status-msg" id="wm-status"></div>
+      </div>
+
+      <!-- 13. PAGE NUMBERS -->
+      <div class="panel" id="tool-pagenum">
+        <div class="panel-head"><h2>Add Page Numbers</h2><p>Insert clean page numbering onto every page with live preview.</p></div>
+        <div class="drop-zone"><input type="file" id="pn-input" accept="application/pdf" onchange="loadPageNumPdfFromInput()" /></div>
+        <div class="control-row">
+          <div class="ctrl-field"><label>Position</label><select id="pn-pos" class="sel-input" onchange="renderPageNumPreview()"><option value="bc">Bottom Center</option><option value="br">Bottom Right</option><option value="bl">Bottom Left</option><option value="tr">Top Right</option></select></div>
+          <div class="ctrl-field"><label>Format</label><select id="pn-fmt" class="sel-input" onchange="renderPageNumPreview()"><option value="n">1, 2, 3</option><option value="page">Page 1</option><option value="of" selected>1 / N</option></select></div>
+          <div class="ctrl-field"><label>Font Size</label><input type="number" id="pn-size" class="txt-input" value="12" oninput="renderPageNumPreview()" /></div>
+        </div>
+        <div class="preview-stage" id="pn-stage"><span class="preview-label">Live Preview (Page 1)</span><canvas id="pn-canvas" class="preview-canvas"></canvas></div>
+        <button class="action-btn" id="pn-btn" onclick="runPageNumbers()" disabled>Add Page Numbers &amp; Download</button>
+        <div class="status-msg" id="pn-status"></div>
+      </div>
+
+      <!-- 14. METADATA EDITOR -->
       <div class="panel" id="tool-metadata">
         <div class="panel-head"><h2>Edit or Wipe PDF Metadata</h2><p>Update document properties (Title, Author, Subject, Keywords) or wipe them clean for privacy before sharing.</p></div>
-        <div class="drop-zone"><input type="file" id="meta-input" accept="application/pdf" onchange="loadMetadataPdf()" /></div>
+        <div class="drop-zone"><input type="file" id="meta-input" accept="application/pdf" onchange="loadMetadataPdfFromInput()" /></div>
         <div class="control-row">
           <div class="ctrl-field"><label>Title</label><input type="text" id="meta-title" class="txt-input" /></div>
           <div class="ctrl-field"><label>Author</label><input type="text" id="meta-author" class="txt-input" /></div>
@@ -309,18 +928,18 @@
         <div class="status-msg" id="meta-status"></div>
       </div>
 
-      <!-- 13. FLATTEN PDF (NEW) -->
+      <!-- 15. FLATTEN PDF -->
       <div class="panel" id="tool-flatten">
         <div class="panel-head"><h2>Flatten PDF</h2><p>Lock interactive form fields, annotations, and layers into a static, non-editable, print-safe PDF.</p></div>
-        <div class="drop-zone"><input type="file" id="flat-input" accept="application/pdf" onchange="document.getElementById('flat-btn').disabled=!this.files.length" /></div>
+        <div class="drop-zone"><input type="file" id="flat-input" accept="application/pdf" onchange="loadFlattenFromInput()" /></div>
         <button class="action-btn" id="flat-btn" onclick="runFlattenPdf()" disabled>Flatten &amp; Download PDF</button>
         <div class="status-msg" id="flat-status"></div>
       </div>
 
-      <!-- 14. GRAYSCALE PDF (NEW) -->
+      <!-- 16. GRAYSCALE PDF -->
       <div class="panel" id="tool-grayscale">
         <div class="panel-head"><h2>Grayscale (Ink-Saver) PDF</h2><p>Convert a color PDF into crisp black-and-white to save printer ink and reduce file size.</p></div>
-        <div class="drop-zone"><input type="file" id="gray-input" accept="application/pdf" onchange="previewGrayscale()" /></div>
+        <div class="drop-zone"><input type="file" id="gray-input" accept="application/pdf" onchange="previewGrayscaleFromInput()" /></div>
         <div class="preview-stage" id="gray-stage"><span class="preview-label">Grayscale Preview (Page 1)</span><canvas id="gray-canvas" class="preview-canvas"></canvas></div>
         <button class="action-btn" id="gray-btn" onclick="runGrayscalePdf()" disabled>Convert to Grayscale &amp; Download</button>
         <div class="status-msg" id="gray-status"></div>
@@ -328,18 +947,418 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <span>Built by <strong>CMA Ankit Shah</strong> • 100% Client-Side Privacy</span>
+    <div class="mini-btns">
+      <a class="mini-btn" style="text-decoration:none;" href="image-studio.html">🎨 Image Studio</a>
+      <a class="mini-btn" style="text-decoration:none;" href="calculators.html">📊 Calculators</a>
+      <button type="button" class="mini-btn" onclick="shareToolLink()">🔗 Share Tool</button>
+    </div>
+  </footer>
+
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
+    /* =========================================================
+       GLOBAL ACTIVE DOCUMENT STATE (SHARED BETWEEN READER & TOOLS)
+       ========================================================= */
+    let activePdfBytes = null;
+    let activePdfName = "document.pdf";
+    let activePdfPassword = "";
+    let currentToolName = "merge";
+
+    // Reader state
+    let readerDoc = null;
+    let readerScale = 1.0;
+    let readerRotation = 0;
+    let readerObserver = null;
+    let readerPageSlots = [];
+    let readerRenderedSet = new Set();
+    let searchMatches = [];
+    let searchCursor = -1;
+
+    function cloneActiveBuffer() {
+      return activePdfBytes ? activePdfBytes.slice(0).buffer : null;
+    }
+
+    function setActiveDocument(arrayBuffer, name, password = "") {
+      activePdfBytes = new Uint8Array(arrayBuffer.slice(0));
+      activePdfName = name || "document.pdf";
+      activePdfPassword = password;
+      document.getElementById("activeDocName").textContent = activePdfName;
+      document.getElementById("activeDocBar").classList.add("visible");
+      document.getElementById("navSwitchReaderBtn").style.display = "inline-flex";
+    }
+
+    function switchToReader() {
+      if (!readerDoc && !activePdfBytes) return;
+      document.body.classList.add("reader-active");
+      document.getElementById("headerTitle").textContent = activePdfName;
+      document.getElementById("navSwitchReaderBtn").style.display = "none";
+      document.getElementById("navSwitchStudioBtn").style.display = "inline-flex";
+    }
+
+    function switchToStudio() {
+      document.body.classList.remove("reader-active");
+      document.getElementById("headerTitle").textContent = "CMA Ankit Shah • PDF Studio";
+      document.getElementById("navSwitchStudioBtn").style.display = "none";
+      if (activePdfBytes) {
+        document.getElementById("navSwitchReaderBtn").style.display = "inline-flex";
+      }
+    }
+
+    function toggleQuickEditDrawer() {
+      document.getElementById("quickEditDrawer").classList.toggle("visible");
+    }
+
+    async function editCurrentInTool(toolName) {
+      document.getElementById("quickEditDrawer").classList.remove("visible");
+      switchToStudio();
+      const card = document.querySelector(`.sel-card[data-tool="${toolName}"]`);
+      openTool(toolName, card);
+      if (activePdfBytes) {
+        await injectActiveIntoTool(toolName);
+      }
+    }
+
+    async function loadActiveIntoCurrentTool() {
+      if (!activePdfBytes) return;
+      await injectActiveIntoTool(currentToolName);
+    }
+
+    async function injectActiveIntoTool(toolName) {
+      const buf = cloneActiveBuffer();
+      const fakeFile = new File([buf], activePdfName, { type: "application/pdf" });
+      if (toolName === "merge") await addMergeFiles([fakeFile]);
+      else if (toolName === "organize") await loadOrganizePdf(buf, activePdfName);
+      else if (toolName === "sign") await loadSignPdf(buf);
+      else if (toolName === "annotate") await loadAnnotatePdf(buf);
+      else if (toolName === "redact") await loadRedactPdf(buf);
+      else if (toolName === "compress") await previewCompress(buf, activePdfName);
+      else if (toolName === "crop") await loadCropPdf(buf);
+      else if (toolName === "pdf2img") await loadPdf2Img(buf);
+      else if (toolName === "extract") await runExtractText(buf);
+      else if (toolName === "watermark") await loadWatermarkPdf(buf);
+      else if (toolName === "pagenum") await loadPageNumPdf(buf);
+      else if (toolName === "metadata") await loadMetadataPdf(buf);
+      else if (toolName === "flatten") {
+        flatBuffer = buf;
+        document.getElementById("flat-btn").disabled = false;
+        document.getElementById("flat-status").textContent = `Loaded "${activePdfName}" ready to flatten.`;
+      }
+      else if (toolName === "grayscale") await previewGrayscale(buf);
+      else if (toolName === "unlock") {
+        document.getElementById("unlock-status").textContent = `Loaded "${activePdfName}". Enter password above to verify.`;
+        unlockBuffer = buf;
+      }
+    }
+
+    /* =========================================================
+       ACROBAT-STYLE LAZY READER ENGINE
+       ========================================================= */
+    async function openInReader(arrayBuffer, fileName, password = "") {
+      setActiveDocument(arrayBuffer, fileName, password);
+      switchToReader();
+
+      const area = document.getElementById("readerScrollArea");
+      area.innerHTML = `<div style="padding:40px;color:#CBD5E1;font-size:14px;">Opening ${fileName}...</div>`;
+
+      try {
+        const loadingTask = pdfjsLib.getDocument({
+          data: cloneActiveBuffer(),
+          password: password || undefined
+        });
+        readerDoc = await loadingTask.promise;
+        document.getElementById("rSaveUnlockedBtn").style.display = password ? "inline-flex" : "none";
+        document.getElementById("rTotalPages").textContent = `/ ${readerDoc.numPages}`;
+        document.getElementById("rPageInput").max = readerDoc.numPages;
+        document.getElementById("rPageInput").value = 1;
+
+        const firstPage = await readerDoc.getPage(1);
+        const unscaledVp = firstPage.getViewport({ scale: 1, rotation: readerRotation });
+        const availW = Math.min(window.innerWidth - 28, 860);
+        readerScale = Math.max(0.6, Math.min(availW / unscaledVp.width, 1.6));
+        document.getElementById("rZoomPct").textContent = `${Math.round(readerScale * 100)}%`;
+
+        await buildReaderSlots();
+      } catch (err) {
+        if (err && err.name === "PasswordException") {
+          renderReaderPasswordPrompt(fileName, err.code === 2);
+        } else {
+          area.innerHTML = `<div class="pass-card"><h3>Unable to Open PDF</h3><p>The file may be corrupted or unsupported.</p></div>`;
+        }
+      }
+    }
+
+    function renderReaderPasswordPrompt(fileName, wrongPass) {
+      const area = document.getElementById("readerScrollArea");
+      area.innerHTML = `
+        <div class="pass-card">
+          <h3>🔒 Password Protected PDF</h3>
+          <p>${wrongPass ? "Incorrect password. Please try again." : `Enter the password to open "${fileName}".`}</p>
+          <input type="password" id="readerPassInput" placeholder="Enter PDF password" onkeydown="if(event.key==='Enter') submitReaderPassword()" />
+          <button type="button" class="action-btn" style="width:100%;" onclick="submitReaderPassword()">Unlock &amp; Read</button>
+        </div>`;
+      setTimeout(() => document.getElementById("readerPassInput")?.focus(), 50);
+    }
+
+    function submitReaderPassword() {
+      const pw = document.getElementById("readerPassInput")?.value || "";
+      openInReader(cloneActiveBuffer(), activePdfName, pw);
+    }
+
+    async function buildReaderSlots() {
+      if (!readerDoc) return;
+      if (readerObserver) readerObserver.disconnect();
+      readerRenderedSet.clear();
+      readerPageSlots = [];
+
+      const area = document.getElementById("readerScrollArea");
+      area.innerHTML = "";
+
+      const p1 = await readerDoc.getPage(1);
+      const vp1 = p1.getViewport({ scale: readerScale, rotation: readerRotation });
+
+      for (let num = 1; num <= readerDoc.numPages; num++) {
+        const slot = document.createElement("div");
+        slot.className = "pdf-page-slot";
+        slot.dataset.pageNum = num;
+        slot.style.width = `${Math.round(vp1.width)}px`;
+        slot.style.height = `${Math.round(vp1.height)}px`;
+        slot.innerHTML = `<span class="page-badge-corner">${num} / ${readerDoc.numPages}</span>`;
+        area.appendChild(slot);
+        readerPageSlots.push(slot);
+      }
+
+      readerObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const pageNum = parseInt(entry.target.dataset.pageNum, 10);
+            document.getElementById("rPageInput").value = pageNum;
+            renderReaderSlot(pageNum);
+          }
+        });
+      }, { root: null, rootMargin: "450px 0px", threshold: 0.05 });
+
+      readerPageSlots.forEach(s => readerObserver.observe(s));
+    }
+
+    async function renderReaderSlot(pageNum) {
+      if (!readerDoc || readerRenderedSet.has(pageNum)) return;
+      readerRenderedSet.add(pageNum);
+
+      const slot = readerPageSlots[pageNum - 1];
+      if (!slot) return;
+
+      const page = await readerDoc.getPage(pageNum);
+      const vp = page.getViewport({ scale: readerScale, rotation: readerRotation });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      slot.style.width = `${Math.round(vp.width)}px`;
+      slot.style.height = `${Math.round(vp.height)}px`;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(vp.width * dpr);
+      canvas.height = Math.floor(vp.height * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      slot.innerHTML = "";
+      slot.appendChild(canvas);
+
+      const textDiv = document.createElement("div");
+      textDiv.className = "textLayer";
+      textDiv.style.width = `${Math.round(vp.width)}px`;
+      textDiv.style.height = `${Math.round(vp.height)}px`;
+      slot.appendChild(textDiv);
+
+      const badge = document.createElement("span");
+      badge.className = "page-badge-corner";
+      badge.textContent = `${pageNum} / ${readerDoc.numPages}`;
+      slot.appendChild(badge);
+
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+      try {
+        const textContent = await page.getTextContent();
+        pdfjsLib.renderTextLayer({
+          textContentSource: textContent,
+          container: textDiv,
+          viewport: vp,
+          textDivs: []
+        });
+      } catch (e) {}
+    }
+
+    function changeReaderZoom(delta) {
+      if (!readerDoc) return;
+      readerScale = Math.max(0.5, Math.min(readerScale + delta, 3.0));
+      document.getElementById("rZoomPct").textContent = `${Math.round(readerScale * 100)}%`;
+      buildReaderSlots();
+    }
+
+    async function fitReaderWidth() {
+      if (!readerDoc) return;
+      const p1 = await readerDoc.getPage(1);
+      const vp = p1.getViewport({ scale: 1, rotation: readerRotation });
+      readerScale = Math.max(0.5, Math.min((window.innerWidth - 28) / vp.width, 2.5));
+      document.getElementById("rZoomPct").textContent = `${Math.round(readerScale * 100)}%`;
+      buildReaderSlots();
+    }
+
+    function rotateReaderView() {
+      if (!readerDoc) return;
+      readerRotation = (readerRotation + 90) % 360;
+      buildReaderSlots();
+    }
+
+    function jumpToReaderPage(val) {
+      const n = Math.max(1, Math.min(parseInt(val, 10) || 1, readerDoc ? readerDoc.numPages : 1));
+      const slot = readerPageSlots[n - 1];
+      if (slot) slot.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleReaderSearch() {
+      const bar = document.getElementById("readerSearchBar");
+      bar.classList.toggle("visible");
+      if (bar.classList.contains("visible")) document.getElementById("rSearchInput").focus();
+    }
+
+    async function runReaderSearch(dir) {
+      if (!readerDoc) return;
+      const q = document.getElementById("rSearchInput").value.trim().toLowerCase();
+      const countEl = document.getElementById("rSearchCount");
+      if (!q) { countEl.textContent = ""; return; }
+
+      if (!searchMatches.length || searchMatches[0].query !== q) {
+        searchMatches = [];
+        searchCursor = -1;
+        for (let i = 1; i <= readerDoc.numPages; i++) {
+          const tc = await (await readerDoc.getPage(i)).getTextContent();
+          const txt = tc.items.map(it => it.str).join(" ").toLowerCase();
+          if (txt.includes(q)) searchMatches.push({ page: i, query: q });
+        }
+      }
+      if (!searchMatches.length) { countEl.textContent = "0 matches"; return; }
+      searchCursor = (searchCursor + dir + searchMatches.length) % searchMatches.length;
+      const targetPage = searchMatches[searchCursor].page;
+      countEl.textContent = `${searchCursor + 1} of ${searchMatches.length} pg`;
+      jumpToReaderPage(targetPage);
+    }
+
+    async function downloadActivePdf(prefix = "") {
+      if (!activePdfBytes) return;
+      if (prefix === "unlocked-" && readerDoc) {
+        const out = await PDFLib.PDFDocument.create(), scale = 2.0;
+        for (let i = 1; i <= readerDoc.numPages; i++) {
+          const p = await readerDoc.getPage(i), vp = p.getViewport({ scale }), c = document.createElement("canvas");
+          c.width = vp.width; c.height = vp.height;
+          await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
+          const np = out.addPage([vp.width / scale, vp.height / scale]);
+          np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
+        }
+        downloadBytes(await out.save(), `unlocked-${activePdfName}`);
+        return;
+      }
+      downloadBytes(activePdfBytes, `${prefix}${activePdfName}`);
+    }
+
+    async function shareActivePdf() {
+      if (!activePdfBytes) return;
+      const file = new File([activePdfBytes], activePdfName, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: activePdfName });
+      } else {
+        downloadActivePdf();
+      }
+    }
+
+    function shareToolLink() {
+      const url = "https://ankitkrshah.github.io/pdf-studio.html";
+      if (navigator.share) navigator.share({ title: "Private PDF Reader & Studio | CMA Ankit Shah", url });
+      else { navigator.clipboard.writeText(url); alert("Link copied to clipboard!"); }
+    }
+
+    /* =========================================================
+       GLOBAL FILE PICKER, DRAG & DROP, AND APK / OS INTENT HANDLERS
+       ========================================================= */
+    document.getElementById("globalPdfPicker").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      openInReader(await f.arrayBuffer(), f.name);
+      e.target.value = "";
+    });
+
+    const heroDrop = document.getElementById("heroDropBox");
+    ["dragenter", "dragover"].forEach(ev => heroDrop.addEventListener(ev, e => { e.preventDefault(); heroDrop.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach(ev => heroDrop.addEventListener(ev, e => { e.preventDefault(); heroDrop.classList.remove("dragover"); }));
+    heroDrop.addEventListener("drop", async (e) => {
+      const f = e.dataTransfer.files[0];
+      if (f && f.type === "application/pdf") openInReader(await f.arrayBuffer(), f.name);
+    });
+
+    // 1. Android APK Share Target (?shared=1) or Viewer Mode (?mode=viewer)
+    window.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "viewer") {
+        document.body.classList.add("reader-active");
+        document.getElementById("headerTitle").textContent = "PDF Reader";
+        document.getElementById("navSwitchStudioBtn").style.display = "inline-flex";
+        document.getElementById("readerScrollArea").innerHTML = `
+          <div class="pass-card">
+            <h3>Private PDF Reader</h3>
+            <p>Select any PDF from your device to read, search, or edit with one tap.</p>
+            <label class="action-btn" style="display:inline-block;cursor:pointer;" for="globalPdfPicker">Choose PDF File</label>
+          </div>`;
+      }
+      if (params.get("shared") === "1" && "caches" in window) {
+        try {
+          const shareCache = await caches.open("cma-ankit-shared-pdf");
+          const cachedRes = await shareCache.match("/shared-incoming.pdf");
+          if (cachedRes) {
+            const rawName = cachedRes.headers.get("X-File-Name");
+            const fileName = rawName ? decodeURIComponent(rawName) : "Shared-Document.pdf";
+            const buffer = await cachedRes.arrayBuffer();
+            await shareCache.delete("/shared-incoming.pdf");
+            window.history.replaceState({}, "", "/pdf-studio.html");
+            await openInReader(buffer, fileName);
+          }
+        } catch (err) {}
+      }
+    });
+
+    // 2. Android / Desktop OS "Open With" File Handler
+    if ("launchQueue" in window) {
+      window.launchQueue.setConsumer(async (launchParams) => {
+        if (!launchParams.files || !launchParams.files.length) return;
+        const file = await launchParams.files[0].getFile();
+        await openInReader(await file.arrayBuffer(), file.name);
+      });
+    }
+
+    /* =========================================================
+       STUDIO TOOLS HELPERS
+       ========================================================= */
     function openTool(name, btn) {
+      currentToolName = name;
       document.querySelectorAll(".sel-card").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
       document.getElementById("tool-" + name).classList.add("active");
     }
-    function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
-    function downloadBytes(bytes, filename) { downloadBlob(new Blob([bytes], { type: "application/pdf" }), filename); }
-    function hexToRgbNorm(hex) { const n = parseInt(hex.slice(1), 16); return PDFLib.rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function downloadBytes(bytes, filename) {
+      downloadBlob(new Blob([bytes], { type: "application/pdf" }), filename);
+    }
+    function hexToRgbNorm(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return PDFLib.rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+    }
     async function renderPageToDataUrl(doc, n, scale = 0.5) {
       const p = await doc.getPage(n), vp = p.getViewport({ scale }), c = document.createElement("canvas");
       c.width = vp.width; c.height = vp.height;
@@ -352,7 +1371,13 @@
     async function addMergeFiles(fl) {
       for (const f of Array.from(fl)) {
         let thumb = "", pages = "?";
-        try { const doc = await pdfjsLib.getDocument({ data: (await f.arrayBuffer()).slice(0) }).promise; pages = doc.numPages; thumb = await renderPageToDataUrl(doc, 1, 0.35); } catch (e) {}
+        try {
+          const buf = await f.arrayBuffer();
+          if (!activePdfBytes) setActiveDocument(buf, f.name);
+          const doc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+          pages = doc.numPages;
+          thumb = await renderPageToDataUrl(doc, 1, 0.35);
+        } catch (e) {}
         mergeFiles.push({ file: f, thumb, pages });
       }
       renderMergeList();
@@ -369,21 +1394,35 @@
       const st = document.getElementById("merge-status"); st.className = "status-msg"; st.textContent = "Merging...";
       try {
         const out = await PDFLib.PDFDocument.create();
-        for (const it of mergeFiles) { const pdf = await PDFLib.PDFDocument.load(await it.file.arrayBuffer()); (await out.copyPages(pdf, pdf.getPageIndices())).forEach(p => out.addPage(p)); }
-        downloadBytes(await out.save(), "merged-document.pdf"); st.textContent = "Success! Merged PDF downloaded.";
+        for (const it of mergeFiles) {
+          const pdf = await PDFLib.PDFDocument.load(await it.file.arrayBuffer());
+          (await out.copyPages(pdf, pdf.getPageIndices())).forEach(p => out.addPage(p));
+        }
+        downloadBytes(await out.save(), "merged-document.pdf");
+        st.textContent = "Success! Merged PDF downloaded.";
       } catch (e) { st.className = "status-msg err"; st.textContent = "Error: Ensure no PDF is password-protected."; }
     }
 
     /* 2. ORGANIZE */
     let orgBytes = null, orgPages = [];
-    async function loadOrganizePdf() {
-      const f = document.getElementById("org-input").files[0], info = document.getElementById("org-info"); if (!f) return;
+    async function loadOrganizePdfFromInput() {
+      const f = document.getElementById("org-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer();
+      setActiveDocument(buf, f.name);
+      await loadOrganizePdf(buf, f.name);
+    }
+    async function loadOrganizePdf(buf, name) {
+      const info = document.getElementById("org-info");
       info.textContent = "Rendering previews...";
       try {
-        orgBytes = await f.arrayBuffer(); const doc = await pdfjsLib.getDocument({ data: orgBytes.slice(0) }).promise; orgPages = [];
+        orgBytes = buf.slice(0);
+        const doc = await pdfjsLib.getDocument({ data: orgBytes.slice(0) }).promise;
+        orgPages = [];
         for (let i = 1; i <= doc.numPages; i++) orgPages.push({ origIndex: i - 1, thumb: await renderPageToDataUrl(doc, i, 0.45), rotation: 0, selected: false });
-        info.textContent = `Loaded "${f.name}" — ${doc.numPages} page(s).`;
-        document.getElementById("org-controls").style.display = "flex"; document.getElementById("org-actions").style.display = "flex"; renderOrgGrid();
+        info.textContent = `Loaded "${name}" — ${doc.numPages} page(s).`;
+        document.getElementById("org-controls").style.display = "flex";
+        document.getElementById("org-actions").style.display = "flex";
+        renderOrgGrid();
       } catch (e) { info.textContent = "Could not read PDF."; }
     }
     function renderOrgGrid() {
@@ -412,15 +1451,159 @@
       const st = document.getElementById("org-status"), list = selOnly ? orgPages.filter(p => p.selected) : orgPages;
       if (!list.length) { st.className = "status-msg err"; st.textContent = "No pages selected."; return; }
       const src = await PDFLib.PDFDocument.load(orgBytes.slice(0)), out = await PDFLib.PDFDocument.create();
-      for (const it of list) { const [c] = await out.copyPages(src, [it.origIndex]); if (it.rotation) c.setRotation(PDFLib.degrees((c.getRotation().angle + it.rotation) % 360)); out.addPage(c); }
-      downloadBytes(await out.save(), selOnly ? "extracted-pages.pdf" : "organized-document.pdf"); st.className = "status-msg"; st.textContent = `Exported ${list.length} page(s).`;
+      for (const it of list) {
+        const [c] = await out.copyPages(src, [it.origIndex]);
+        if (it.rotation) c.setRotation(PDFLib.degrees((c.getRotation().angle + it.rotation) % 360));
+        out.addPage(c);
+      }
+      downloadBytes(await out.save(), selOnly ? "extracted-pages.pdf" : "organized-document.pdf");
+      st.className = "status-msg"; st.textContent = `Exported ${list.length} page(s).`;
     }
 
-    /* 3. REDACT / BLACKOUT */
+    /* 3. SIGN */
+    const sigPad = document.getElementById("sig-pad"), sigCtx = sigPad.getContext("2d");
+    let drawing = false, hasSig = false, signBytes = null, signDoc = null, sigPos = { x: 0.72, y: 0.85 };
+    sigPad.addEventListener("pointerdown", e => { drawing = true; hasSig = true; const r = sigPad.getBoundingClientRect(); sigCtx.beginPath(); sigCtx.moveTo((e.clientX-r.left)*(sigPad.width/r.width), (e.clientY-r.top)*(sigPad.height/r.height)); sigCtx.strokeStyle = document.getElementById("sig-color").value; sigCtx.lineWidth = 2.8; sigCtx.lineCap = "round"; });
+    sigPad.addEventListener("pointermove", e => { if (!drawing) return; const r = sigPad.getBoundingClientRect(); sigCtx.lineTo((e.clientX-r.left)*(sigPad.width/r.width), (e.clientY-r.top)*(sigPad.height/r.height)); sigCtx.stroke(); });
+    window.addEventListener("pointerup", () => { if (drawing) { drawing = false; renderSignPreview(); } });
+    function clearSigPad() { sigCtx.clearRect(0, 0, sigPad.width, sigPad.height); hasSig = false; renderSignPreview(); }
+    async function loadSignPdfFromInput() {
+      const f = document.getElementById("sign-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadSignPdf(buf);
+    }
+    async function loadSignPdf(buf) {
+      signBytes = buf.slice(0);
+      signDoc = await pdfjsLib.getDocument({ data: signBytes.slice(0) }).promise;
+      document.getElementById("sign-page-sel").innerHTML = Array.from({ length: signDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
+      document.getElementById("sign-stage").classList.add("visible");
+      document.getElementById("sign-btn").disabled = false;
+      renderSignPreview();
+    }
+    document.getElementById("sign-canvas").addEventListener("click", e => { const r = e.target.getBoundingClientRect(); sigPos = { x: (e.clientX-r.left)/r.width, y: (e.clientY-r.top)/r.height }; renderSignPreview(); });
+    async function renderSignPreview() {
+      if (!signDoc) return;
+      const p = await signDoc.getPage(parseInt(document.getElementById("sign-page-sel").value, 10) || 1), vp = p.getViewport({ scale: 0.85 }), c = document.getElementById("sign-canvas");
+      c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d"); await p.render({ canvasContext: ctx, viewport: vp }).promise;
+      if (hasSig) { const sw = c.width * (parseFloat(document.getElementById("sign-scale").value)/100), sh = sw * (sigPad.height/sigPad.width); ctx.drawImage(sigPad, sigPos.x*c.width-sw/2, sigPos.y*c.height-sh/2, sw, sh); }
+    }
+    async function runSignPdf() {
+      if (!hasSig) { document.getElementById("sign-status").textContent = "Please draw your signature first."; return; }
+      const pdf = await PDFLib.PDFDocument.load(signBytes.slice(0)), sigImg = await pdf.embedPng(await (await fetch(sigPad.toDataURL("image/png"))).arrayBuffer());
+      const p = pdf.getPages()[(parseInt(document.getElementById("sign-page-sel").value, 10) || 1) - 1], { width, height } = p.getSize();
+      const sw = width * (parseFloat(document.getElementById("sign-scale").value)/100), sh = sw * (sigPad.height/sigPad.width);
+      p.drawImage(sigImg, { x: sigPos.x*width-sw/2, y: height-(sigPos.y*height)-sh/2, width: sw, height: sh });
+      downloadBytes(await pdf.save(), "signed-document.pdf"); document.getElementById("sign-status").textContent = "Signed PDF downloaded!";
+    }
+
+    /* 4. ANNOTATE & DRAW */
+    let annDoc = null, annBytes = null, annBase = null, annItems = {}, annStroke = null;
+    async function loadAnnotatePdfFromInput() {
+      const f = document.getElementById("ann-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadAnnotatePdf(buf);
+    }
+    async function loadAnnotatePdf(buf) {
+      annBytes = buf.slice(0);
+      annDoc = await pdfjsLib.getDocument({ data: annBytes.slice(0) }).promise;
+      annItems = {};
+      document.getElementById("ann-page-sel").innerHTML = Array.from({ length: annDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
+      document.getElementById("ann-controls").style.display = "flex";
+      document.getElementById("ann-stage").classList.add("visible");
+      renderAnnotatePage();
+    }
+    async function renderAnnotatePage() {
+      if (!annDoc) return;
+      const pNum = parseInt(document.getElementById("ann-page-sel").value, 10) || 1;
+      const page = await annDoc.getPage(pNum), vp = page.getViewport({ scale: 1.05 });
+      const off = document.createElement("canvas"); off.width = vp.width; off.height = vp.height;
+      await page.render({ canvasContext: off.getContext("2d"), viewport: vp }).promise;
+      annBase = off;
+      drawAnnotateOverlay();
+    }
+    function drawAnnotateOverlay() {
+      const c = document.getElementById("ann-canvas"), pNum = parseInt(document.getElementById("ann-page-sel").value, 10) || 1;
+      c.width = annBase.width; c.height = annBase.height;
+      const ctx = c.getContext("2d"); ctx.drawImage(annBase, 0, 0);
+      const list = [...(annItems[pNum] || []), ...(annStroke ? [annStroke] : [])];
+      list.forEach(item => {
+        ctx.save();
+        if (item.type === "text") {
+          ctx.fillStyle = item.color;
+          ctx.font = "700 18px Helvetica, sans-serif";
+          ctx.fillText(item.text, item.x * c.width, item.y * c.height);
+        } else {
+          ctx.strokeStyle = item.color;
+          ctx.globalAlpha = item.type === "highlight" ? 0.35 : 1.0;
+          ctx.lineWidth = item.type === "highlight" ? 18 : 3;
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath();
+          item.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x * c.width, pt.y * c.height) : ctx.lineTo(pt.x * c.width, pt.y * c.height));
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+    const annCanvas = document.getElementById("ann-canvas");
+    annCanvas.addEventListener("pointerdown", e => {
+      const r = annCanvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const mode = document.getElementById("ann-mode").value, color = document.getElementById("ann-color").value;
+      const pNum = parseInt(document.getElementById("ann-page-sel").value, 10) || 1;
+      annItems[pNum] = annItems[pNum] || [];
+      if (mode === "text") {
+        const txt = document.getElementById("ann-text-val").value || "Note";
+        annItems[pNum].push({ type: "text", x, y, text: txt, color });
+        drawAnnotateOverlay();
+      } else {
+        annStroke = { type: mode, color, pts: [{ x, y }] };
+      }
+    });
+    annCanvas.addEventListener("pointermove", e => {
+      if (!annStroke) return;
+      const r = annCanvas.getBoundingClientRect();
+      annStroke.pts.push({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height });
+      drawAnnotateOverlay();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!annStroke) return;
+      const pNum = parseInt(document.getElementById("ann-page-sel").value, 10) || 1;
+      annItems[pNum] = annItems[pNum] || [];
+      annItems[pNum].push(annStroke);
+      annStroke = null;
+      drawAnnotateOverlay();
+    });
+    function undoAnnotate() { const p = parseInt(document.getElementById("ann-page-sel").value, 10) || 1; if (annItems[p]) { annItems[p].pop(); drawAnnotateOverlay(); } }
+    async function runAnnotateExport() {
+      const st = document.getElementById("ann-status"); st.textContent = "Saving annotated PDF...";
+      const out = await PDFLib.PDFDocument.create(), scale = 2.0;
+      for (let i = 1; i <= annDoc.numPages; i++) {
+        const page = await annDoc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        (annItems[i] || []).forEach(item => {
+          ctx.save();
+          if (item.type === "text") { ctx.fillStyle = item.color; ctx.font = `700 ${18 * (scale / 1.05)}px Helvetica, sans-serif`; ctx.fillText(item.text, item.x * c.width, item.y * c.height); }
+          else {
+            ctx.strokeStyle = item.color; ctx.globalAlpha = item.type === "highlight" ? 0.35 : 1.0;
+            ctx.lineWidth = (item.type === "highlight" ? 18 : 3) * (scale / 1.05); ctx.lineCap = "round"; ctx.lineJoin = "round";
+            ctx.beginPath(); item.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x * c.width, pt.y * c.height) : ctx.lineTo(pt.x * c.width, pt.y * c.height)); ctx.stroke();
+          }
+          ctx.restore();
+        });
+        const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
+        const np = out.addPage([vp.width / scale, vp.height / scale]);
+        np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
+      }
+      downloadBytes(await out.save(), "annotated-document.pdf");
+      st.textContent = "Success! Annotated PDF downloaded.";
+    }
+
+    /* 5. REDACT / BLACKOUT */
     let redDoc = null, redBoxes = {}, redBaseCanvas = null, redDrag = null;
-    async function loadRedactPdf() {
+    async function loadRedactPdfFromInput() {
       const f = document.getElementById("red-input").files[0]; if (!f) return;
-      redDoc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadRedactPdf(buf);
+    }
+    async function loadRedactPdf(buf) {
+      redDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
       redBoxes = {};
       document.getElementById("red-page-sel").innerHTML = Array.from({ length: redDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
       document.getElementById("red-controls").style.display = "flex";
@@ -445,17 +1628,8 @@
       if (redDrag) { ctx.fillStyle = "rgba(0,0,0,0.7)"; ctx.fillRect(redDrag.x1, redDrag.y1, redDrag.x2 - redDrag.x1, redDrag.y2 - redDrag.y1); }
     }
     const redCanvas = document.getElementById("red-canvas");
-    redCanvas.addEventListener("pointerdown", e => {
-      const r = redCanvas.getBoundingClientRect();
-      const x = (e.clientX - r.left) * (redCanvas.width / r.width), y = (e.clientY - r.top) * (redCanvas.height / r.height);
-      redDrag = { x1: x, y1: y, x2: x, y2: y };
-    });
-    redCanvas.addEventListener("pointermove", e => {
-      if (!redDrag) return;
-      const r = redCanvas.getBoundingClientRect();
-      redDrag.x2 = (e.clientX - r.left) * (redCanvas.width / r.width); redDrag.y2 = (e.clientY - r.top) * (redCanvas.height / r.height);
-      drawRedactOverlay();
-    });
+    redCanvas.addEventListener("pointerdown", e => { const r = redCanvas.getBoundingClientRect(); const x = (e.clientX - r.left) * (redCanvas.width / r.width), y = (e.clientY - r.top) * (redCanvas.height / r.height); redDrag = { x1: x, y1: y, x2: x, y2: y }; });
+    redCanvas.addEventListener("pointermove", e => { if (!redDrag) return; const r = redCanvas.getBoundingClientRect(); redDrag.x2 = (e.clientX - r.left) * (redCanvas.width / r.width); redDrag.y2 = (e.clientY - r.top) * (redCanvas.height / r.height); drawRedactOverlay(); });
     window.addEventListener("pointerup", () => {
       if (!redDrag) return;
       const pNum = parseInt(document.getElementById("red-page-sel").value, 10) || 1;
@@ -483,14 +1657,44 @@
       st.textContent = "Success! Permanently redacted PDF downloaded.";
     }
 
-    /* 4. UNLOCK */
-    let unlockedDoc = null;
-    function resetUnlock() { unlockedDoc = null; document.getElementById("unlock-btn").disabled = true; document.getElementById("unlock-stage").classList.remove("visible"); }
+    /* 6. COMPRESS */
+    let compBuffer = null;
+    async function previewCompressFromInput() {
+      const f = document.getElementById("comp-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await previewCompress(buf, f.name);
+    }
+    async function previewCompress(buf, name) {
+      compBuffer = buf.slice(0);
+      document.getElementById("comp-info").textContent = `Loaded "${name}" — Original: ${(compBuffer.byteLength / 1024).toFixed(1)} KB`;
+      document.getElementById("comp-btn").disabled = false;
+      const doc = await pdfjsLib.getDocument({ data: compBuffer.slice(0) }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.7 }), c = document.getElementById("comp-canvas");
+      c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      document.getElementById("comp-stage").classList.add("visible");
+    }
+    async function runCompress() {
+      const st = document.getElementById("comp-status"), [qual, scale] = document.getElementById("comp-level").value.split("|").map(Number);
+      st.textContent = "Compressing...";
+      const doc = await pdfjsLib.getDocument({ data: compBuffer.slice(0) }).promise, out = await PDFLib.PDFDocument.create();
+      for (let i = 1; i <= doc.numPages; i++) {
+        const p = await doc.getPage(i), vp = p.getViewport({ scale }), c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+        const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", qual))).arrayBuffer());
+        const np = out.addPage([vp.width / scale, vp.height / scale]); np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
+      }
+      const saved = await out.save(); downloadBytes(saved, "compressed-document.pdf");
+      st.textContent = `Done! New size: ${(saved.length / 1024).toFixed(1)} KB (${Math.max(0, ((1 - saved.length / compBuffer.byteLength) * 100)).toFixed(1)}% smaller).`;
+    }
+
+    /* 7. UNLOCK */
+    let unlockedDoc = null, unlockBuffer = null;
+    function resetUnlock() { unlockedDoc = null; unlockBuffer = null; document.getElementById("unlock-btn").disabled = true; document.getElementById("unlock-stage").classList.remove("visible"); }
     async function previewUnlockPdf() {
       const f = document.getElementById("unlock-input").files[0], pass = document.getElementById("unlock-pass").value, st = document.getElementById("unlock-status");
-      if (!f) return; st.className = "status-msg"; st.textContent = "Verifying...";
+      if (!f && !unlockBuffer) return;
+      st.className = "status-msg"; st.textContent = "Verifying...";
       try {
-        unlockedDoc = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), password: pass }).promise;
+        const buf = f ? await f.arrayBuffer() : unlockBuffer.slice(0);
+        unlockedDoc = await pdfjsLib.getDocument({ data: buf, password: pass }).promise;
         const p = await unlockedDoc.getPage(1), vp = p.getViewport({ scale: 0.85 }), c = document.getElementById("unlock-canvas");
         c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
         document.getElementById("unlock-preview-label").textContent = `Unlocked Preview (Page 1 of ${unlockedDoc.numPages})`;
@@ -510,30 +1714,55 @@
       downloadBytes(await out.save(), "unlocked-document.pdf"); st.textContent = "Success! Unlocked PDF downloaded.";
     }
 
-    /* 5. COMPRESS */
-    let compFile = null;
-    async function previewCompress() {
-      compFile = document.getElementById("comp-input").files[0]; if (!compFile) return;
-      document.getElementById("comp-info").textContent = `Original: ${(compFile.size/1024).toFixed(1)} KB`; document.getElementById("comp-btn").disabled = false;
-      const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.7 }), c = document.getElementById("comp-canvas");
-      c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-      document.getElementById("comp-stage").classList.add("visible");
+    /* 8. CROP MARGINS */
+    let cropBytes = null, cropBase = null;
+    async function loadCropPdfFromInput() {
+      const f = document.getElementById("crop-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadCropPdf(buf);
     }
-    async function runCompress() {
-      const st = document.getElementById("comp-status"), [qual, scale] = document.getElementById("comp-level").value.split("|").map(Number);
-      st.textContent = "Compressing...";
-      const doc = await pdfjsLib.getDocument({ data: await compFile.arrayBuffer() }).promise, out = await PDFLib.PDFDocument.create();
-      for (let i = 1; i <= doc.numPages; i++) {
-        const p = await doc.getPage(i), vp = p.getViewport({ scale }), c = document.createElement("canvas");
-        c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-        const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", qual))).arrayBuffer());
-        const np = out.addPage([vp.width / scale, vp.height / scale]); np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
-      }
-      const saved = await out.save(); downloadBytes(saved, "compressed-document.pdf");
-      st.textContent = `Done! New size: ${(saved.length/1024).toFixed(1)} KB (${Math.max(0, ((1 - saved.length/compFile.size)*100)).toFixed(1)}% smaller).`;
+    async function loadCropPdf(buf) {
+      cropBytes = buf.slice(0);
+      const doc = await pdfjsLib.getDocument({ data: cropBytes.slice(0) }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.85 });
+      cropBase = document.createElement("canvas"); cropBase.width = vp.width; cropBase.height = vp.height;
+      await p.render({ canvasContext: cropBase.getContext("2d"), viewport: vp }).promise;
+      document.getElementById("crop-stage").classList.add("visible");
+      document.getElementById("crop-btn").disabled = false;
+      renderCropPreview();
+    }
+    function renderCropPreview() {
+      if (!cropBase) return;
+      const c = document.getElementById("crop-canvas"); c.width = cropBase.width; c.height = cropBase.height;
+      const ctx = c.getContext("2d"); ctx.drawImage(cropBase, 0, 0);
+      const t = (parseFloat(document.getElementById("crop-top").value) || 0) / 100 * c.height;
+      const b = (parseFloat(document.getElementById("crop-bottom").value) || 0) / 100 * c.height;
+      const l = (parseFloat(document.getElementById("crop-left").value) || 0) / 100 * c.width;
+      const r = (parseFloat(document.getElementById("crop-right").value) || 0) / 100 * c.width;
+      ctx.fillStyle = "rgba(220, 38, 38, 0.25)";
+      ctx.fillRect(0, 0, c.width, t);
+      ctx.fillRect(0, c.height - b, c.width, b);
+      ctx.fillRect(0, t, l, c.height - t - b);
+      ctx.fillRect(c.width - r, t, r, c.height - t - b);
+      ctx.strokeStyle = "#DC2626"; ctx.lineWidth = 2;
+      ctx.strokeRect(l, t, c.width - l - r, c.height - t - b);
+    }
+    async function runCropPdf() {
+      const pdf = await PDFLib.PDFDocument.load(cropBytes.slice(0));
+      const tPct = (parseFloat(document.getElementById("crop-top").value) || 0) / 100;
+      const bPct = (parseFloat(document.getElementById("crop-bottom").value) || 0) / 100;
+      const lPct = (parseFloat(document.getElementById("crop-left").value) || 0) / 100;
+      const rPct = (parseFloat(document.getElementById("crop-right").value) || 0) / 100;
+      pdf.getPages().forEach(p => {
+        const { width, height } = p.getSize();
+        const x = width * lPct, y = height * bPct;
+        const w = Math.max(20, width * (1 - lPct - rPct)), h = Math.max(20, height * (1 - tPct - bPct));
+        p.setCropBox(x, y, w, h);
+        p.setMediaBox(x, y, w, h);
+      });
+      downloadBytes(await pdf.save(), "cropped-document.pdf");
+      document.getElementById("crop-status").textContent = "Success! Cropped PDF downloaded.";
     }
 
-    /* 6. IMAGES TO PDF */
+    /* 9. IMAGES TO PDF */
     let imgItems = [];
     function addImgFiles(fl) { for (const f of Array.from(fl)) imgItems.push({ file: f, url: URL.createObjectURL(f) }); renderImgList(); }
     function moveImg(i, d) { const t = i + d; if (t < 0 || t >= imgItems.length) return; [imgItems[i], imgItems[t]] = [imgItems[t], imgItems[i]]; renderImgList(); }
@@ -557,11 +1786,15 @@
       downloadBytes(await pdf.save(), "images-combined.pdf"); st.textContent = "Success! PDF downloaded.";
     }
 
-    /* 7. PDF TO IMAGES */
+    /* 10. PDF TO IMAGES */
     let p2iDoc = null;
-    async function loadPdf2Img() {
-      const f = document.getElementById("p2i-input").files[0], grid = document.getElementById("p2i-grid"); if (!f) return;
-      grid.innerHTML = ""; p2iDoc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+    async function loadPdf2ImgFromInput() {
+      const f = document.getElementById("p2i-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadPdf2Img(buf);
+    }
+    async function loadPdf2Img(buf) {
+      const grid = document.getElementById("p2i-grid");
+      grid.innerHTML = ""; p2iDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
       for (let i = 1; i <= p2iDoc.numPages; i++) {
         const card = document.createElement("div"); card.className = "page-card";
         card.innerHTML = `<div class="page-thumb-wrap"><img src="${await renderPageToDataUrl(p2iDoc, i, 0.45)}" /></div><div class="page-meta"><span>Page ${i}</span><button class="mini-btn" onclick="dlOneImg(${i})">Save</button></div>`;
@@ -581,15 +1814,21 @@
       downloadBlob(await zip.generateAsync({ type: "blob" }), "pdf-pages.zip");
     }
 
-    /* 8. EXTRACT TEXT */
-    async function runExtractText() {
-      const f = document.getElementById("ext-input").files[0], st = document.getElementById("ext-status"); if (!f) return;
-      st.textContent = "Extracting text...";
-      const doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+    /* 11. EXTRACT TEXT */
+    async function runExtractTextFromInput() {
+      const f = document.getElementById("ext-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await runExtractText(buf);
+    }
+    async function runExtractText(buf) {
+      const st = document.getElementById("ext-status"); st.textContent = "Extracting text...";
+      const doc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
       let full = "";
       for (let i = 1; i <= doc.numPages; i++) {
         const tc = await (await doc.getPage(i)).getTextContent();
-        full += `--- Page ${i} ---\n` + tc.items.map(it => it.str).join(" ") + "\n\n";
+        full += `--- Page ${i} ---
+` + tc.items.map(it => it.str).join(" ") + "
+
+";
       }
       document.getElementById("ext-output").value = full.trim();
       document.getElementById("ext-copy-btn").disabled = false; document.getElementById("ext-dl-btn").disabled = false;
@@ -598,11 +1837,14 @@
     function copyExtractedText() { navigator.clipboard.writeText(document.getElementById("ext-output").value); document.getElementById("ext-status").textContent = "Copied to clipboard!"; }
     function downloadExtractedText() { downloadBlob(new Blob([document.getElementById("ext-output").value], { type: "text/plain" }), "extracted-text.txt"); }
 
-    /* 9. WATERMARK */
+    /* 12. WATERMARK */
     let wmBytes = null, wmBase = null;
-    async function loadWatermarkPdf() {
+    async function loadWatermarkPdfFromInput() {
       const f = document.getElementById("wm-input").files[0]; if (!f) return;
-      wmBytes = await f.arrayBuffer(); const doc = await pdfjsLib.getDocument({ data: wmBytes.slice(0) }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.9 });
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadWatermarkPdf(buf);
+    }
+    async function loadWatermarkPdf(buf) {
+      wmBytes = buf.slice(0); const doc = await pdfjsLib.getDocument({ data: wmBytes.slice(0) }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.9 });
       wmBase = document.createElement("canvas"); wmBase.width = vp.width; wmBase.height = vp.height;
       await p.render({ canvasContext: wmBase.getContext("2d"), viewport: vp }).promise;
       document.getElementById("wm-stage").classList.add("visible"); document.getElementById("wm-btn").disabled = false; renderWatermarkPreview();
@@ -633,11 +1875,14 @@
       downloadBytes(await pdf.save(), "watermarked-document.pdf"); document.getElementById("wm-status").textContent = "Downloaded!";
     }
 
-    /* 10. PAGE NUMBERS */
+    /* 13. PAGE NUMBERS */
     let pnBytes = null, pnBase = null, pnTotal = 1;
-    async function loadPageNumPdf() {
+    async function loadPageNumPdfFromInput() {
       const f = document.getElementById("pn-input").files[0]; if (!f) return;
-      pnBytes = await f.arrayBuffer(); const doc = await pdfjsLib.getDocument({ data: pnBytes.slice(0) }).promise; pnTotal = doc.numPages;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadPageNumPdf(buf);
+    }
+    async function loadPageNumPdf(buf) {
+      pnBytes = buf.slice(0); const doc = await pdfjsLib.getDocument({ data: pnBytes.slice(0) }).promise; pnTotal = doc.numPages;
       const p = await doc.getPage(1), vp = p.getViewport({ scale: 0.9 }); pnBase = document.createElement("canvas"); pnBase.width = vp.width; pnBase.height = vp.height;
       await p.render({ canvasContext: pnBase.getContext("2d"), viewport: vp }).promise;
       document.getElementById("pn-stage").classList.add("visible"); document.getElementById("pn-btn").disabled = false; renderPageNumPreview();
@@ -664,40 +1909,14 @@
       downloadBytes(await pdf.save(), "numbered-document.pdf"); document.getElementById("pn-status").textContent = "Downloaded!";
     }
 
-    /* 11. SIGN */
-    const sigPad = document.getElementById("sig-pad"), sigCtx = sigPad.getContext("2d");
-    let drawing = false, hasSig = false, signBytes = null, signDoc = null, sigPos = { x: 0.72, y: 0.85 };
-    sigPad.addEventListener("pointerdown", e => { drawing = true; hasSig = true; const r = sigPad.getBoundingClientRect(); sigCtx.beginPath(); sigCtx.moveTo((e.clientX-r.left)*(sigPad.width/r.width), (e.clientY-r.top)*(sigPad.height/r.height)); sigCtx.strokeStyle = document.getElementById("sig-color").value; sigCtx.lineWidth = 2.8; sigCtx.lineCap = "round"; });
-    sigPad.addEventListener("pointermove", e => { if (!drawing) return; const r = sigPad.getBoundingClientRect(); sigCtx.lineTo((e.clientX-r.left)*(sigPad.width/r.width), (e.clientY-r.top)*(sigPad.height/r.height)); sigCtx.stroke(); });
-    window.addEventListener("pointerup", () => { if (drawing) { drawing = false; renderSignPreview(); } });
-    function clearSigPad() { sigCtx.clearRect(0, 0, sigPad.width, sigPad.height); hasSig = false; renderSignPreview(); }
-    async function loadSignPdf() {
-      const f = document.getElementById("sign-input").files[0]; if (!f) return;
-      signBytes = await f.arrayBuffer(); signDoc = await pdfjsLib.getDocument({ data: signBytes.slice(0) }).promise;
-      document.getElementById("sign-page-sel").innerHTML = Array.from({ length: signDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
-      document.getElementById("sign-stage").classList.add("visible"); document.getElementById("sign-btn").disabled = false; renderSignPreview();
-    }
-    document.getElementById("sign-canvas").addEventListener("click", e => { const r = e.target.getBoundingClientRect(); sigPos = { x: (e.clientX-r.left)/r.width, y: (e.clientY-r.top)/r.height }; renderSignPreview(); });
-    async function renderSignPreview() {
-      if (!signDoc) return;
-      const p = await signDoc.getPage(parseInt(document.getElementById("sign-page-sel").value, 10) || 1), vp = p.getViewport({ scale: 0.85 }), c = document.getElementById("sign-canvas");
-      c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d"); await p.render({ canvasContext: ctx, viewport: vp }).promise;
-      if (hasSig) { const sw = c.width * (parseFloat(document.getElementById("sign-scale").value)/100), sh = sw * (sigPad.height/sigPad.width); ctx.drawImage(sigPad, sigPos.x*c.width-sw/2, sigPos.y*c.height-sh/2, sw, sh); }
-    }
-    async function runSignPdf() {
-      if (!hasSig) return;
-      const pdf = await PDFLib.PDFDocument.load(signBytes.slice(0)), sigImg = await pdf.embedPng(await (await fetch(sigPad.toDataURL("image/png"))).arrayBuffer());
-      const p = pdf.getPages()[(parseInt(document.getElementById("sign-page-sel").value, 10) || 1) - 1], { width, height } = p.getSize();
-      const sw = width * (parseFloat(document.getElementById("sign-scale").value)/100), sh = sw * (sigPad.height/sigPad.width);
-      p.drawImage(sigImg, { x: sigPos.x*width-sw/2, y: height-(sigPos.y*height)-sh/2, width: sw, height: sh });
-      downloadBytes(await pdf.save(), "signed-document.pdf"); document.getElementById("sign-status").textContent = "Signed PDF downloaded!";
-    }
-
-    /* 12. METADATA */
+    /* 14. METADATA */
     let metaBytes = null;
-    async function loadMetadataPdf() {
+    async function loadMetadataPdfFromInput() {
       const f = document.getElementById("meta-input").files[0]; if (!f) return;
-      metaBytes = await f.arrayBuffer();
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await loadMetadataPdf(buf);
+    }
+    async function loadMetadataPdf(buf) {
+      metaBytes = buf.slice(0);
       const pdf = await PDFLib.PDFDocument.load(metaBytes.slice(0));
       document.getElementById("meta-title").value = pdf.getTitle() || "";
       document.getElementById("meta-author").value = pdf.getAuthor() || "";
@@ -716,11 +1935,17 @@
       document.getElementById("meta-status").textContent = wipe ? "All metadata wiped & downloaded!" : "Metadata updated & downloaded!";
     }
 
-    /* 13. FLATTEN */
+    /* 15. FLATTEN */
+    let flatBuffer = null;
+    async function loadFlattenFromInput() {
+      const f = document.getElementById("flat-input").files[0]; if (!f) return;
+      flatBuffer = await f.arrayBuffer(); setActiveDocument(flatBuffer, f.name);
+      document.getElementById("flat-btn").disabled = false;
+    }
     async function runFlattenPdf() {
-      const f = document.getElementById("flat-input").files[0], st = document.getElementById("flat-status"); if (!f) return;
+      const st = document.getElementById("flat-status"); if (!flatBuffer) return;
       st.textContent = "Flattening PDF...";
-      const doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise, out = await PDFLib.PDFDocument.create(), scale = 2.0;
+      const doc = await pdfjsLib.getDocument({ data: flatBuffer.slice(0) }).promise, out = await PDFLib.PDFDocument.create(), scale = 2.0;
       for (let i = 1; i <= doc.numPages; i++) {
         const p = await doc.getPage(i), vp = p.getViewport({ scale }), c = document.createElement("canvas");
         c.width = vp.width; c.height = vp.height; await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
@@ -730,11 +1955,15 @@
       downloadBytes(await out.save(), "flattened-document.pdf"); st.textContent = "Success! Flattened PDF downloaded.";
     }
 
-    /* 14. GRAYSCALE */
-    let grayFile = null;
-    async function previewGrayscale() {
-      grayFile = document.getElementById("gray-input").files[0]; if (!grayFile) return;
-      const doc = await pdfjsLib.getDocument({ data: await grayFile.arrayBuffer() }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.75 }), c = document.getElementById("gray-canvas");
+    /* 16. GRAYSCALE */
+    let grayBuffer = null;
+    async function previewGrayscaleFromInput() {
+      const f = document.getElementById("gray-input").files[0]; if (!f) return;
+      const buf = await f.arrayBuffer(); setActiveDocument(buf, f.name); await previewGrayscale(buf);
+    }
+    async function previewGrayscale(buf) {
+      grayBuffer = buf.slice(0);
+      const doc = await pdfjsLib.getDocument({ data: grayBuffer.slice(0) }).promise, p = await doc.getPage(1), vp = p.getViewport({ scale: 0.75 }), c = document.getElementById("gray-canvas");
       c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
       await p.render({ canvasContext: ctx, viewport: vp }).promise;
       const imgData = ctx.getImageData(0, 0, c.width, c.height), d = imgData.data;
@@ -744,7 +1973,7 @@
     }
     async function runGrayscalePdf() {
       const st = document.getElementById("gray-status"); st.textContent = "Converting to Grayscale...";
-      const doc = await pdfjsLib.getDocument({ data: await grayFile.arrayBuffer() }).promise, out = await PDFLib.PDFDocument.create(), scale = 1.6;
+      const doc = await pdfjsLib.getDocument({ data: grayBuffer.slice(0) }).promise, out = await PDFLib.PDFDocument.create(), scale = 1.6;
       for (let i = 1; i <= doc.numPages; i++) {
         const p = await doc.getPage(i), vp = p.getViewport({ scale }), c = document.createElement("canvas");
         c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
