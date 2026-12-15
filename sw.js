@@ -2,6 +2,7 @@ const CACHE_NAME = "cma-ankit-hub-v1";
 const CORE_ASSETS = [
   "/",
   "/index.html",
+  "/pdf-viewer.html",
   "/manifest.json",
   "/icon-192.png",
   "/icon-512.png"
