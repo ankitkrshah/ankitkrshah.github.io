@@ -1,7 +1,7 @@
 {
   "name": "CMA Ankit Shah — Finance & Utility Hub",
-  "short_name": "CMA Ankit",
-  "description": "Superfast, ad-free Indian financial calculators, PDF, Image & Audio studios, Market Pulse, and Card Perks.",
+  "short_name": "Ankit's Tools",
+  "description": "Superfast, ad-free Indian financial calculators, PDF, Image, Audio, QR and Doc studios, Market Pulse, and Card Perks.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
@@ -20,6 +20,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/pdf-viewer.html",
+      "accept": {
+        "application/pdf": [".pdf"]
+      }
     }
   ]
 }
