@@ -3,7 +3,6 @@ const SHARE_CACHE = "cma-ankit-shared-pdf";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/pdf-viewer.html",
   "/pdf-studio.html",
   "/manifest.json",
   "/icon-192.png",
@@ -34,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
   // 1. Intercept Android "Share -> CMA Ankit" POST request for PDFs
-  if (event.request.method === "POST" && url.pathname.endsWith("/pdf-viewer.html")) {
+  if (event.request.method === "POST" && url.pathname.endsWith("/pdf-studio.html")) {
     event.respondWith(
       (async () => {
         try {
@@ -53,7 +52,7 @@ self.addEventListener("fetch", (event) => {
             );
           }
         } catch (err) {}
-        return Response.redirect("/pdf-viewer.html?shared=1", 303);
+        return Response.redirect("/pdf-studio.html?shared=1", 303);
       })()
     );
     return;
