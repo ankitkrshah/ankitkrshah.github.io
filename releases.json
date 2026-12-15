@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "14 Dec 2026, 05:50 PM IST",
+  "updated_at_ist": "15 Dec 2026, 08:42 AM IST",
   "date_ranges": {
     "previous_week": "04 Dec – 10 Dec",
     "current_week": "11 Dec – 17 Dec",
@@ -64,18 +64,18 @@
         "imdb_url": "https://www.imdb.com/title/tt27610832/"
       },
       {
-        "title": "Chaalchitro: The Ekchala Murders",
+        "title": "Train",
         "release_date": "2026-12-04",
-        "release_type": "OTT",
-        "platform": "Hoichoi Amazon Channel",
-        "format": "Web Series",
-        "language": "Bengali",
-        "genre": "Thriller",
-        "synopsis": "Kolkata in 2011 witnesses a horrific murder mystery. The pattern of the murders is the same, and Devi's attire is involved in each incident. This time, the three detectives face a mysterious killer whose intelligence is not easy to match.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/8InzascY5JnUKayBUbi3lhaCFmh.jpg",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Tamil",
+        "genre": "Action",
+        "synopsis": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51129935/"
+        "imdb_url": "https://www.imdb.com/title/tt27192640/"
       },
       {
         "title": "Makkal Kaavalan",
@@ -92,18 +92,18 @@
         "imdb_url": "https://www.imdb.com/title/tt43748976/"
       },
       {
-        "title": "Train",
+        "title": "Chaalchitro: The Ekchala Murders",
         "release_date": "2026-12-04",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Action",
-        "synopsis": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
+        "release_type": "OTT",
+        "platform": "Hoichoi Amazon Channel",
+        "format": "Web Series",
+        "language": "Bengali",
+        "genre": "Thriller",
+        "synopsis": "Kolkata in 2011 witnesses a horrific murder mystery. The pattern of the murders is the same, and Devi's attire is involved in each incident. This time, the three detectives face a mysterious killer whose intelligence is not easy to match.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/8InzascY5JnUKayBUbi3lhaCFmh.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt27192640/"
+        "imdb_url": "https://www.imdb.com/title/tt51129935/"
       },
       {
         "title": "Alias Rukmini",
@@ -176,20 +176,6 @@
         "imdb_url": "https://www.imdb.com/title/tt52775110/"
       },
       {
-        "title": "Srimathi",
-        "release_date": "2026-12-04",
-        "release_type": "OTT",
-        "platform": "Zee5",
-        "format": "Movie",
-        "language": "Telugu",
-        "genre": "Drama",
-        "synopsis": "A newlywed woman defies patriarchal traditions when marriage reduces her dreams to endless chores.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/9InqxdLj1dPNosFTzBTnLnfeB49.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51297349/"
-      },
-      {
         "title": "Many Many Happy Returns",
         "release_date": "2026-12-04",
         "release_type": "Theatre",
@@ -202,6 +188,20 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt39390509/"
+      },
+      {
+        "title": "Srimathi",
+        "release_date": "2026-12-04",
+        "release_type": "OTT",
+        "platform": "Zee5",
+        "format": "Movie",
+        "language": "Telugu",
+        "genre": "Drama",
+        "synopsis": "A newlywed woman defies patriarchal traditions when marriage reduces her dreams to endless chores.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/9InqxdLj1dPNosFTzBTnLnfeB49.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt51297349/"
       },
       {
         "title": "Pinnale",
@@ -246,34 +246,6 @@
         "imdb_url": ""
       },
       {
-        "title": "Narayan Pustika 2 - Endless",
-        "release_date": "2026-12-08",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "This movie is the second part of the Narayana Pustika trilogy. In which there is a description of the troubles arising from the opening of the unimaginable door revealed by the great sages.",
-        "poster_url": "",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": ""
-      },
-      {
-        "title": "Ped Chalta Hai",
-        "release_date": "2026-12-04",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Ambitious forest officer Ranvijay Singh dismisses the local legend of walking trees in Junagarh Forest until he uncovers a dark history of greed and brutality. When the forest awakens to seek retribution, he must confront the past in a haunting clash between human sin and natures vengeance.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/jirxO8decuYt8HaG3DtOmCsQFrF.jpg",
-        "imdb_rating": "8.9",
-        "imdb_votes": "759",
-        "imdb_url": "https://www.imdb.com/title/tt43100404/"
-      },
-      {
         "title": "Cousin Isha",
         "release_date": "2026-12-04",
         "release_type": "Theatre",
@@ -286,34 +258,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt37810350/"
-      },
-      {
-        "title": "Itihasa: Ramayana Beyond Borders with Shashi Tharoor",
-        "release_date": "2026-12-07",
-        "release_type": "OTT",
-        "platform": "Discovery+ Amazon Channel",
-        "format": "Web Series",
-        "language": "Hindi",
-        "genre": "Documentary",
-        "synopsis": "An exploration of how depictions of the characters of Ramayana – Rama, Hanuman, Ravana and Sita – shape cultures from around the globe.",
-        "poster_url": "https://m.media-amazon.com/images/M/MV5BNWNhMDYzNTAtNTY3OC00ZDk2LWE1YjQtYzNjM2U1MTA1OWIyXkEyXkFqcGdeQXRyYW5zY29kZS13b3JrZmxvdw@@._V1_QL75_UX1000_CR0,0,1000,563_.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51588232/"
-      },
-      {
-        "title": "Pizza Boys",
-        "release_date": "2026-12-04",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Documentary",
-        "synopsis": "A story of 5 friends who migrated to Bangalore from Tamil Nadu, all facing various family situations. Having issues at work and losing their jobs motivates them to start something of their own. But little did they know that there are people who want to destroy their dreams. Will these poor boys prevail or not? Is there justice to be served?",
-        "poster_url": "https://image.tmdb.org/t/p/w500/wqnjAAttZiCsYljqPBDi4dAJrEr.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "5",
-        "imdb_url": "https://www.imdb.com/title/tt28342681/"
       },
       {
         "title": "Mr. Jack",
@@ -330,32 +274,60 @@
         "imdb_url": "https://www.imdb.com/title/tt33097942/"
       },
       {
-        "title": "Marriage Party",
+        "title": "Pizza Boys",
         "release_date": "2026-12-04",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Kannada",
-        "genre": "Comedy",
-        "synopsis": "A coastal Karnataka village wedding becomes the center of a series of hilarious and unexpected incidents. As family traditions relationships and village characters collide, the celebrations turn into chaos, bringing comedy horror and drama",
-        "poster_url": "https://image.tmdb.org/t/p/w500/iZJXnO4WKkoKwJ5osLH5iPzMW6I.jpg",
+        "language": "Tamil",
+        "genre": "Documentary",
+        "synopsis": "A story of 5 friends who migrated to Bangalore from Tamil Nadu, all facing various family situations. Having issues at work and losing their jobs motivates them to start something of their own. But little did they know that there are people who want to destroy their dreams. Will these poor boys prevail or not? Is there justice to be served?",
+        "poster_url": "https://image.tmdb.org/t/p/w500/wqnjAAttZiCsYljqPBDi4dAJrEr.jpg",
         "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt40771088/"
+        "imdb_votes": "5",
+        "imdb_url": "https://www.imdb.com/title/tt28342681/"
       },
       {
-        "title": "Mahaveer Karna",
+        "title": "Ped Chalta Hai",
         "release_date": "2026-12-04",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Telugu",
-        "genre": "Action",
-        "synopsis": "Based on the Mahabharata, Mahaveer Karna chronicles the tragic, heroic journey of one of the epic’s most complex warriors. Celebrated for his unwavering loyalty and boundless generosity, Karna confronts a lifetime of societal rejection, testing the limits of friendship, honour, and fate.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/AkNUpyCIPfr5E57jDrTYJouqXL5.jpg",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Ambitious forest officer Ranvijay Singh dismisses the local legend of walking trees in Junagarh Forest until he uncovers a dark history of greed and brutality. When the forest awakens to seek retribution, he must confront the past in a haunting clash between human sin and natures vengeance.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/jirxO8decuYt8HaG3DtOmCsQFrF.jpg",
+        "imdb_rating": "8.9",
+        "imdb_votes": "759",
+        "imdb_url": "https://www.imdb.com/title/tt43100404/"
+      },
+      {
+        "title": "Narayan Pustika 2 - Endless",
+        "release_date": "2026-12-08",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "This movie is the second part of the Narayana Pustika trilogy. In which there is a description of the troubles arising from the opening of the unimaginable door revealed by the great sages.",
+        "poster_url": "",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt44687947/"
+        "imdb_url": ""
+      },
+      {
+        "title": "Itihasa: Ramayana Beyond Borders with Shashi Tharoor",
+        "release_date": "2026-12-07",
+        "release_type": "OTT",
+        "platform": "Discovery+ Amazon Channel",
+        "format": "Web Series",
+        "language": "Hindi",
+        "genre": "Documentary",
+        "synopsis": "An exploration of how depictions of the characters of Ramayana – Rama, Hanuman, Ravana and Sita – shape cultures from around the globe.",
+        "poster_url": "https://m.media-amazon.com/images/M/MV5BNWNhMDYzNTAtNTY3OC00ZDk2LWE1YjQtYzNjM2U1MTA1OWIyXkEyXkFqcGdeQXRyYW5zY29kZS13b3JrZmxvdw@@._V1_QL75_UX1000_CR0,0,1000,563_.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt51588232/"
       },
       {
         "title": "Black Warrant: 'The final verdict'",
@@ -388,6 +360,34 @@
         "imdb_url": "https://www.imdb.com/title/tt33059523/"
       },
       {
+        "title": "Kireedam: Vilkkappetta Swapnangal",
+        "release_date": "2026-12-14",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Web Series",
+        "language": "Malayalam",
+        "genre": "Drama",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": ""
+      },
+      {
+        "title": "Madam Police",
+        "release_date": "2026-12-14",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Web Series",
+        "language": "Tamil",
+        "genre": "Drama",
+        "synopsis": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": ""
+      },
+      {
         "title": "Dr. Hassan",
         "release_date": "2026-12-11",
         "release_type": "OTT",
@@ -402,18 +402,18 @@
         "imdb_url": ""
       },
       {
-        "title": "Kireedam: Vilkkappetta Swapnangal",
-        "release_date": "2026-12-14",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Web Series",
-        "language": "Malayalam",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg",
+        "title": "Mr. Bhaarath",
+        "release_date": "2026-12-11",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Tamil",
+        "genre": "Comedy",
+        "synopsis": "Two siblings share a unique bond where, according to their zodiac signs, any good fortune experienced by one is believed to be reflected in the other's life. Believing in this connection, they decide to get married at the same time. However, their plans take an unexpected turn when one sibling's childish behavior creates a series of complications, leading to emotional and family conflicts that put both weddings at risk.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/dtCv7ukIeiein6GKpIVjSzn6qA5.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": ""
+        "imdb_url": "https://www.imdb.com/title/tt35063806/"
       },
       {
         "title": "Paathira Kurukkan",
@@ -444,48 +444,6 @@
         "imdb_url": "https://www.imdb.com/title/tt42644188/"
       },
       {
-        "title": "Mr. Bhaarath",
-        "release_date": "2026-12-11",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Comedy",
-        "synopsis": "Two siblings share a unique bond where, according to their zodiac signs, any good fortune experienced by one is believed to be reflected in the other's life. Believing in this connection, they decide to get married at the same time. However, their plans take an unexpected turn when one sibling's childish behavior creates a series of complications, leading to emotional and family conflicts that put both weddings at risk.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/dtCv7ukIeiein6GKpIVjSzn6qA5.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt35063806/"
-      },
-      {
-        "title": "Mr & Mrs Grey",
-        "release_date": "2026-12-11",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Mystery",
-        "synopsis": "Beneath the surface of Chahat and Manav’s marriage lies a world of desire, obsession and secrets. As love turns into a dangerous game, the line between what’s right and what’s wrong begins to blur.  Because in their world, nothing is black or white. Everything is Grey.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/cQH3XPV97MLdJ5oEmWFW66zCJMp.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt29225502/"
-      },
-      {
-        "title": "Madam Police",
-        "release_date": "2026-12-14",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Web Series",
-        "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": ""
-      },
-      {
         "title": "Pyaade",
         "release_date": "2026-12-11",
         "release_type": "Theatre",
@@ -512,6 +470,20 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt38354266/"
+      },
+      {
+        "title": "Mr & Mrs Grey",
+        "release_date": "2026-12-11",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Mystery",
+        "synopsis": "Beneath the surface of Chahat and Manav’s marriage lies a world of desire, obsession and secrets. As love turns into a dangerous game, the line between what’s right and what’s wrong begins to blur.  Because in their world, nothing is black or white. Everything is Grey.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/cQH3XPV97MLdJ5oEmWFW66zCJMp.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt29225502/"
       },
       {
         "title": "Arivu",
@@ -542,20 +514,6 @@
         "imdb_url": "https://www.imdb.com/title/tt49452211/"
       },
       {
-        "title": "Arikomban",
-        "release_date": "2026-12-11",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Action",
-        "synopsis": "Deep in the wilderness, a tribal village faces an unexpected battle for survival when a mighty wild elephant enters their world.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/nFJGL9P1UZeYY3JPWqBrx8FvBUx.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt50827390/"
-      },
-      {
         "title": "Hubballi Hunters",
         "release_date": "2026-12-11",
         "release_type": "Theatre",
@@ -564,7 +522,7 @@
         "language": "Kannada",
         "genre": "Comedy",
         "synopsis": "The Hubballi Hunters movie, which is set in the North Karnataka, has now made great progress in the post-production stage. The shooting of the film  has already been completed and the dubbing work has now been completed.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/w931ZPg9v3cjUJpICeuN9KeZxQP.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/tQyv9WPXtS85gPk12xPTxvqLBQE.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt39392840/"
@@ -584,18 +542,18 @@
         "imdb_url": "https://www.imdb.com/title/tt43660863/"
       },
       {
-        "title": "Ganesh: Dust to Stardust",
+        "title": "Arikomban",
         "release_date": "2026-12-11",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Hindi",
-        "genre": "Biography",
-        "synopsis": "Choreographer Ganesh Acharya rose from humble roots to become a leading name in Hindi cinema. His journey reflects struggle, sacrifice, and determination, showing how hard work turned challenges into success.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/ns5iE3mnLaDlPYqGARn8zQezJw9.jpg",
+        "language": "Tamil",
+        "genre": "Action",
+        "synopsis": "Deep in the wilderness, a tribal village faces an unexpected battle for survival when a mighty wild elephant enters their world.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nFJGL9P1UZeYY3JPWqBrx8FvBUx.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt48767385/"
+        "imdb_url": "https://www.imdb.com/title/tt50827390/"
       },
       {
         "title": "Family Boy",
@@ -610,6 +568,20 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": ""
+      },
+      {
+        "title": "Ganesh: Dust to Stardust",
+        "release_date": "2026-12-11",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Biography",
+        "synopsis": "Choreographer Ganesh Acharya rose from humble roots to become a leading name in Hindi cinema. His journey reflects struggle, sacrifice, and determination, showing how hard work turned challenges into success.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/ns5iE3mnLaDlPYqGARn8zQezJw9.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt48767385/"
       },
       {
         "title": "Rayavalasa",
@@ -654,18 +626,18 @@
         "imdb_url": "https://www.imdb.com/title/tt33098041/"
       },
       {
-        "title": "Nova : Phase 1 - The Arrival",
+        "title": "America Aavi",
         "release_date": "2026-12-11",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
         "language": "Tamil",
-        "genre": "Fantasy",
-        "synopsis": "Trapped inside an empty mountain mansion overnight, a band of strangers experiences bizarre, reality-altering events. Their frantic search for an escape route leads directly to a dark supernatural mystery from 1969.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/sPnlXwwPew1naqWkwQ6EAXGnNLU.jpg",
+        "genre": "Drama",
+        "synopsis": "An Indian family settling into life in the United States finds their new home is haunted, and as eerie events unfold, they must stick together through scares, laughs and family drama.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/bcBuE7fDGsHVk8ZoLJIxDeWiAG0.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt38277669/"
+        "imdb_url": ""
       },
       {
         "title": "Love Cocktail",
@@ -682,32 +654,32 @@
         "imdb_url": "https://www.imdb.com/title/tt39378270/"
       },
       {
-        "title": "America Aavi",
+        "title": "Nova : Phase 1 - The Arrival",
         "release_date": "2026-12-11",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
         "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "An Indian family settling into life in the United States finds their new home is haunted, and as eerie events unfold, they must stick together through scares, laughs and family drama.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/bcBuE7fDGsHVk8ZoLJIxDeWiAG0.jpg",
+        "genre": "Fantasy",
+        "synopsis": "Trapped inside an empty mountain mansion overnight, a band of strangers experiences bizarre, reality-altering events. Their frantic search for an escape route leads directly to a dark supernatural mystery from 1969.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/sPnlXwwPew1naqWkwQ6EAXGnNLU.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": ""
+        "imdb_url": "https://www.imdb.com/title/tt38277669/"
       },
       {
-        "title": "Domestic Circus",
-        "release_date": "2026-12-16",
+        "title": "Bonolata Sen",
+        "release_date": "2026-12-17",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Malayalam",
+        "language": "Bengali",
         "genre": "Drama",
-        "synopsis": "Domestic Circus: A seemingly small argument between a married couple over the sale of their flat sets off a chain of events that reverberates through the lives of various individuals, illustrating the profound interconnectedness of our actions.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/5gKzsevYA8YZKzclqD3QcMsUuIp.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt43685640/"
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/7lFy1QECz6PVkLMHGVE98eC0VVq.jpg",
+        "imdb_rating": "8.0",
+        "imdb_votes": "8",
+        "imdb_url": "https://www.imdb.com/title/tt42740924/"
       }
     ],
     "next_two_weeks": [
@@ -866,32 +838,18 @@
         "imdb_url": "https://www.imdb.com/title/tt28764587/"
       },
       {
-        "title": "Adhure Hum Adhure Tum",
-        "release_date": "2026-12-24",
+        "title": "The Audition",
+        "release_date": "2026-12-27",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
         "language": "Hindi",
-        "genre": "Comedy",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/8JLe1HskOCqPBGvj0NsoOunars.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt38866383/"
-      },
-      {
-        "title": "Paripadi",
-        "release_date": "2026-12-24",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Malayalam",
-        "genre": "Action",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/A4i9coEzFS7oGjYp1aDZGulK8Go.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt41856396/"
+        "genre": "Short",
+        "synopsis": "A struggling actor, Nikhil Dagga , 31 stands at the brink of surrender. Broke and beaten down, he retreats to a claustrophobic Mumbai apartment where intrusive neighbors and mounting debts test his resolve. When his final chance at redemption collapses, one desperate, late-night performance becomes an unexpected act of rebellion.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/2gfU7rNQopquBFyuAU4Cdt0gbuj.jpg",
+        "imdb_rating": "6.6",
+        "imdb_votes": "4,661",
+        "imdb_url": "https://www.imdb.com/title/tt4016250/"
       },
       {
         "title": "Bike Ambulance Dada",
@@ -908,18 +866,46 @@
         "imdb_url": "https://www.imdb.com/title/tt39263512/"
       },
       {
-        "title": "The Audition",
-        "release_date": "2026-12-27",
+        "title": "Paripadi",
+        "release_date": "2026-12-24",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Malayalam",
+        "genre": "Action",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/A4i9coEzFS7oGjYp1aDZGulK8Go.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt41856396/"
+      },
+      {
+        "title": "Adhure Hum Adhure Tum",
+        "release_date": "2026-12-24",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
         "language": "Hindi",
-        "genre": "Short",
-        "synopsis": "A struggling actor, Nikhil Dagga , 31 stands at the brink of surrender. Broke and beaten down, he retreats to a claustrophobic Mumbai apartment where intrusive neighbors and mounting debts test his resolve. When his final chance at redemption collapses, one desperate, late-night performance becomes an unexpected act of rebellion.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/2gfU7rNQopquBFyuAU4Cdt0gbuj.jpg",
-        "imdb_rating": "6.6",
-        "imdb_votes": "4,661",
-        "imdb_url": "https://www.imdb.com/title/tt4016250/"
+        "genre": "Comedy",
+        "synopsis": "Former cricket star Raghav Dhawan scrambles to reclaim his life and estranged wife, only to find her dating the captain of the team he coaches.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/bskO1SdsjPQPc4tOaayb0Z3Gpf5.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt38866383/"
+      },
+      {
+        "title": "Chiranjeevi's Megaverse",
+        "release_date": "2026-12-18",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Web Series",
+        "language": "Telugu",
+        "genre": "Drama",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/lFflaQ1IRzf4nmHrp6M6voqFXQt.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt50276390/"
       },
       {
         "title": "Alcohol",
@@ -950,20 +936,6 @@
         "imdb_url": ""
       },
       {
-        "title": "Chiranjeevi's Megaverse",
-        "release_date": "2026-12-18",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Web Series",
-        "language": "Telugu",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/lFflaQ1IRzf4nmHrp6M6voqFXQt.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt50276390/"
-      },
-      {
         "title": "FamilyWala",
         "release_date": "2026-12-24",
         "release_type": "Theatre",
@@ -976,6 +948,20 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt52631117/"
+      },
+      {
+        "title": "Chiranjeevi Hanuman: The Eternal",
+        "release_date": "2026-12-25",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Animation",
+        "synopsis": "An AI-generated film about the Hindu god Hanuman; it will draw from the sacred texts of Indian epic 'Ramayana' and Puranic literature to create what producers describe as an “awe-inspiring, visual odyssey designed to be enjoyed as a shared experience in theaters.”",
+        "poster_url": "https://image.tmdb.org/t/p/w500/5PJNeckEmOcMVh8xT4YVjdUf5nj.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt37959966/"
       }
     ]
   }
