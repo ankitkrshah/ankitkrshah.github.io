@@ -1,5 +1,5 @@
 {
-  "screen_updated_at": "15 Dec 2026, 05:29 PM IST",
+  "screen_updated_at": "16 Dec 2026, 09:05 AM IST",
   "price_as_of": "15 Dec 2026",
   "count": 20,
   "stocks": [
@@ -20,9 +20,9 @@
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
       "stance": "Core Compounder",
-      "thesis": "Market leader in retail credit with superior low-cost CASA deposit mobilization protecting net interest margins. Strong balance sheet strength anchors consistent compounding of book value.",
-      "risks": "Credit cost escalation in the unsecured retail book and systemic compression of deposit margins pose key downside risks.",
-      "metric": "Track: CASA Ratio & NIM"
+      "thesis": "Market leader in retail credit with a sprawling distribution network, driving structural deposit mobilization and industry-leading low cost of funds. Unit economics benefit from cross-selling high-margin retail products and superior asset quality management.",
+      "risks": "Compression in net interest margins due to elevated systemic cost of funds and slow CASA ratio recovery post-merger.",
+      "metric": "Track: CASA Ratio & Net Interest Margin"
     },
     {
       "id": "ICICIBANK",
@@ -40,10 +40,10 @@
       "roe_pct": 16.5,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Core Compounder",
-      "thesis": "Robust digital ecosystem driving high-margin granular retail asset growth alongside a well-provisioned corporate book. Delivers industry-leading return on assets through operational efficiency.",
-      "risks": "Unanticipated macro shocks spiking corporate slippages could pressure profitability metrics.",
-      "metric": "Track: RoA & Credit Cost Ratio"
+      "stance": "Quality Compounder",
+      "thesis": "Prudent digital-first underwriting and robust retail-corporate portfolio rebalancing have structurally elevated return on equity. Unit economics are anchored by high-yielding domestic loan book growth and stable fee income streams.",
+      "risks": "Cyclical slippages in the unsecured retail book during macroeconomic downturns.",
+      "metric": "Track: Net NPA & Return on Assets"
     },
     {
       "id": "TCS",
@@ -61,10 +61,10 @@
       "roe_pct": 45.6,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Valuation Check",
-      "thesis": "High-margin global IT services provider leveraging domain expertise and scalable offshore delivery models to generate superlative free cash flows. Capital allocation prioritizes steady shareholder payouts.",
-      "risks": "Prolonged discretionary tech spending freezes by key Western clients threaten revenue growth visibility.",
-      "metric": "Track: OCF/EBITDA & DSO"
+      "stance": "Cash Cow",
+      "thesis": "Dominant global IT services provider leveraging scale, deep domain expertise, and a resilient subcontracting model to secure long-duration digital transformation contracts. Unit economics feature high operating margins and superior free cash flow conversion.",
+      "risks": "Discretionary IT spending cuts by North American and European BFSI clients.",
+      "metric": "Track: FCF/PAT & Attrition Rate"
     },
     {
       "id": "INFY",
@@ -78,14 +78,14 @@
       "low_52w": 980.4,
       "high_52w": 1728.0,
       "off_52w_high_pct": -32.63,
-      "pe": 15.5,
+      "pe": 15.4,
       "roe_pct": 30.0,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Valuation Check",
-      "thesis": "Digital transformation leader leveraging automation and large deal pipelines to sustain predictable operating margins. Unit economics benefit from high employee utilization and pyramid optimization.",
-      "risks": "Attrition spikes and wage inflation eroding operational margins before pricing power recovery.",
-      "metric": "Track: Operating Margin & Attrition"
+      "stance": "Margin Watch",
+      "thesis": "Tier-1 technology services firm driving enterprise modernization through proprietary AI platforms and agile delivery models. Unit economics optimize via employee pyramid rationalization and automation-led efficiency gains.",
+      "risks": "Pricing pressure in legacy outsourcing contracts and wage inflation eating into operating margins.",
+      "metric": "Track: Operating Margin & Deal Wins (TCV)"
     },
     {
       "id": "SUNPHARMA",
@@ -103,10 +103,10 @@
       "roe_pct": 13.1,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Pharma R&D Play",
-      "thesis": "Specialty pharma powerhouse blending high-margin global branded generics with a complex specialty pipeline. Superior fixed-cost absorption supports robust return on capital employed.",
-      "risks": "US FDA regulatory compliance issues at critical manufacturing facilities could disrupt revenue streams.",
-      "metric": "Track: R&D Spend to Sales & ROCE"
+      "stance": "Valuation Check",
+      "thesis": "Vertically integrated global specialty pharma player with a robust complex generics pipeline and strong domestic formulation footprint. Unit economics are bolstered by high-margin specialty product commercialization in regulated markets.",
+      "risks": "US FDA compliance issues at key manufacturing facilities leading to remediation costs and revenue delays.",
+      "metric": "Track: R&D Spend % to Sales & ROCE"
     },
     {
       "id": "CIPLA",
@@ -120,14 +120,14 @@
       "low_52w": 1165.7,
       "high_52w": 1539.7,
       "off_52w_high_pct": -1.08,
-      "pe": 42.1,
+      "pe": 42.5,
       "roe_pct": 8.3,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Steady Performer",
-      "thesis": "Strong domestic respiratory franchise coupled with a growing North America complex generics portfolio. Cost-conscious manufacturing processes preserve strong working capital cycles.",
-      "risks": "Price erosion in the US generic portfolio can significantly impact gross margins.",
-      "metric": "Track: Working Capital Days & EBITDA Margin"
+      "stance": "Defensive Anchor",
+      "thesis": "Strong respiratory franchise in domestic and North American markets backed by robust cash generation from branded generics. Unit economics benefit from disciplined cost optimization and favorable product mix shifts toward complex generics.",
+      "risks": "Pricing erosion in the US generic respiratory portfolio due to intense competitive intensity.",
+      "metric": "Track: EBITDA Margin & Working Capital Days"
     },
     {
       "id": "M&M",
@@ -141,14 +141,14 @@
       "low_52w": 2744.3,
       "high_52w": 3839.9,
       "off_52w_high_pct": -8.25,
-      "pe": 20.4,
+      "pe": 20.2,
       "roe_pct": 20.1,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
       "stance": "Cyclical Leader",
-      "thesis": "Dominant tractor and SUV manufacturer capturing rural and urban demand through successful product launches. Capital efficiency is bolstered by strict inventory control and strong operating leverage.",
-      "risks": "Monsoons failure directly hitting rural purchasing power and tractor volume off-take.",
-      "metric": "Track: Inventory Turnover & Segment ROCE"
+      "thesis": "Market leader in tractors and robust contender in SUVs, driven by strong rural cash flows and successful new product launches. Unit economics thrive on operating leverage and aggressive capital allocation discipline across auto and farm equipment segments.",
+      "risks": "Erratic monsoon patterns adversely impacting rural disposable incomes and tractor demand.",
+      "metric": "Track: Segment ROCE & Operating Leverage"
     },
     {
       "id": "MARUTI",
@@ -166,10 +166,10 @@
       "roe_pct": 12.9,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Cyclical Watch",
-      "thesis": "Passenger vehicle market leader benefiting from widespread dealership networks and cost-efficient manufacturing. Robust cash reserves cushion cyclical downturns in consumer discretionary spending.",
-      "risks": "Aggressive EV transition execution lag and rising raw material costs squeezing margins.",
-      "metric": "Track: Capacity Utilization & Free Cash Flow"
+      "stance": "Volume Play",
+      "thesis": "Dominant passenger vehicle manufacturer leveraging unmatched scale, deep localized supply chains, and extensive dealer networks. Unit economics are driven by high capacity utilization and a strategic pivot toward higher-margin utility vehicles.",
+      "risks": "Aggressive EV transition execution by domestic and foreign competitors capturing market share.",
+      "metric": "Track: EBITDA per Vehicle & Capacity Utilization"
     },
     {
       "id": "ITC",
@@ -187,10 +187,10 @@
       "roe_pct": 26.8,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Cash Cow",
-      "thesis": "FMCG conglomerate with a high-margin tobacco cash cow funding scale-up in hotels, paperboards, and packaged foods. Exceptional return ratios and robust free cash generation anchor value creation.",
-      "risks": "Adverse regulatory changes and steep tax hikes on tobacco products threaten core cash flows.",
-      "metric": "Track: FCF/PAT & Segment EBIT Growth"
+      "stance": "Cash Compounder",
+      "thesis": "Cash-generative cigarette monopoly cross-subsidizing a rapidly scaling FMCG portfolio and asset-right hotel business. Unit economics feature exceptional capital efficiency, high ROCE, and consistent dividend payout ratios.",
+      "risks": "Unfavorable regulatory shifts or punitive taxation hikes on tobacco products.",
+      "metric": "Track: ROCE & FCF Yield"
     },
     {
       "id": "TITAN",
@@ -208,10 +208,10 @@
       "roe_pct": 45.3,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Consumer Compounder",
-      "thesis": "Unmatched organized jewelry and lifestyle retailer capturing market share from unorganized players via trusted brands. Superior inventory management underpins healthy asset turnover and high capital returns.",
-      "risks": "Sharp volatility in gold import duties and raw material prices dampening consumer demand.",
-      "metric": "Track: Inventory Days & ROCE"
+      "stance": "Luxury Compounder",
+      "thesis": "Uncontested leader in organized jewelry and watches, leveraging strong consumer trust and aspirational lifestyle brands. Unit economics benefit from network expansion, gold metal loan hedging efficiency, and premium segment mix.",
+      "risks": "Sharp volatility in gold prices impacting inventory valuation and consumer purchasing behavior.",
+      "metric": "Track: Inventory Turnover & EBIT Margin (Jewellery)"
     },
     {
       "id": "LT",
@@ -225,13 +225,13 @@
       "low_52w": 3288.1,
       "high_52w": 4440.0,
       "off_52w_high_pct": -4.03,
-      "pe": 32.8,
+      "pe": 32.2,
       "roe_pct": 17.9,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
       "stance": "Infra Proxy",
-      "thesis": "Monopolistic EPC contractor with a massive order book driving top-line visibility across infrastructure and defense. Working capital discipline ensures efficient conversion of operating profits into cash.",
-      "risks": "Project execution delays and commodity price spikes eroding fixed-price contract margins.",
+      "thesis": "Monopoly-like scale in domestic engineering, procurement, and construction (EPC) with a massive, diversified order book. Unit economics improve through disciplined working capital management, asset monetization, and execution efficiency on complex projects.",
+      "risks": "Geopolitical disruptions in the Middle East delaying order execution and receivable collections.",
       "metric": "Track: Order Book to Bill Ratio & Net Working Capital Days"
     },
     {
@@ -241,19 +241,19 @@
       "screenerUrl": "https://www.screener.in/company/CUMMINSIND/consolidated/",
       "tvUrl": "https://in.tradingview.com/symbols/BSE-CUMMINSIND/",
       "sector": "Capital Goods",
-      "cmp_num": 4313.0,
-      "change_pct": 1.7,
+      "cmp_num": 4241.0,
+      "change_pct": -0.24,
       "low_52w": 3883.1,
       "high_52w": 6100.0,
-      "off_52w_high_pct": -29.3,
+      "off_52w_high_pct": -30.48,
       "pe": 53.1,
       "roe_pct": 27.8,
-      "price_date": "15 Dec 2026",
+      "price_date": "14 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Capital Goods Play",
-      "thesis": "Market leader in industrial and power-generation engines benefiting from robust domestic industrial capex. High aftermarket service revenue ensures resilient through-cycle margin profiles.",
-      "risks": "Cyclical slowdown in core industrial infrastructure investment freezing new order inflows.",
-      "metric": "Track: ROCE & Operating Cash Flow to EBITDA"
+      "stance": "Industrial Play",
+      "thesis": "Premier power solutions provider dominating industrial and power generation engine markets with strong technological backing. Unit economics are anchored by high aftermarket service revenues and robust pricing power on emission-compliant upgrades.",
+      "risks": "Cyclical slowdown in industrial capex and power backup equipment demand.",
+      "metric": "Track: ROCE & Aftermarket Revenue Share"
     },
     {
       "id": "SIEMENS",
@@ -267,14 +267,14 @@
       "low_52w": 2826.0,
       "high_52w": 4149.4,
       "off_52w_high_pct": -10.79,
-      "pe": 89.6,
+      "pe": 89.0,
       "roe_pct": null,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Valuation Check",
-      "thesis": "Global technology powerhouse capitalizing on industrial automation, smart infrastructure, and electrification trends. Strong pricing power preserves high value-add operating margins.",
-      "risks": "High valuation multiples leaving zero margin for execution delays or margin misses.",
-      "metric": "Track: Asset Turnover & EBIT Margin"
+      "stance": "Automation Leader",
+      "thesis": "Technological powerhouse capitalizing on industrial automation, smart infrastructure, and digital enterprise transformation. Unit economics are supported by high-margin localized manufacturing and lucrative software-hardware integration contracts.",
+      "risks": "Delays in private sector capital expenditure cycles impacting high-margin product orders.",
+      "metric": "Track: EBITDA Margin & Order Inflow Growth"
     },
     {
       "id": "NTPC",
@@ -288,14 +288,14 @@
       "low_52w": 292.05,
       "high_52w": 414.4,
       "off_52w_high_pct": -23.02,
-      "pe": 10.7,
+      "pe": 10.6,
       "roe_pct": 14.5,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Regulated Utility",
-      "thesis": "State-backed power generation giant offering steady earnings predictability via regulated return on equity. Aggressive renewable energy pivot secures long-term sustainability mandates.",
-      "risks": "Delayed payments from financially stressed state distribution utilities disrupting cash flows.",
-      "metric": "Track: Regulated RoE & Debt-to-Equity"
+      "stance": "Energy Transition",
+      "thesis": "Dominant thermal power generator securing steady cash flows via regulated return on equity while aggressively scaling renewables. Unit economics are underpinned by long-term power purchase agreements and guaranteed capacity charges.",
+      "risks": "Delayed execution of renewable energy capacity additions and coal supply constraints.",
+      "metric": "Track: Regulated Equity Base & Plant Load Factor (PLF)"
     },
     {
       "id": "ONGC",
@@ -314,9 +314,9 @@
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
       "stance": "Commodity Play",
-      "thesis": "Dominant upstream oil and gas explorer benefiting from sovereign asset backing and stable hydrocarbon extraction. Strong dividend payout track record underpinned by global commodity realizations.",
-      "risks": "Government-mandated windfall profit taxes and domestic gas price caps eroding net realizations.",
-      "metric": "Track: Net Realization per Barrel & Dividend Payout"
+      "thesis": "Flagship upstream oil and gas producer benefiting from domestic production security and integrated refining operations through subsidiaries. Unit economics are heavily dictated by global crude realization benchmarks and domestic gas pricing ceilings.",
+      "risks": "Adverse government windfall tax revisions and subsidy burdens on domestic crude realizations.",
+      "metric": "Track: Finding & Development Costs & Net Realization per Barrel"
     },
     {
       "id": "BAJFINANCE",
@@ -325,19 +325,19 @@
       "screenerUrl": "https://www.screener.in/company/BAJFINANCE/consolidated/",
       "tvUrl": "https://in.tradingview.com/symbols/BSE-BAJFINANCE/",
       "sector": "Financial Services",
-      "cmp_num": 1094.7,
-      "change_pct": -0.8,
+      "cmp_num": 1103.5,
+      "change_pct": 0.68,
       "low_52w": 787.9,
       "high_52w": 1176.4,
-      "off_52w_high_pct": -6.94,
+      "off_52w_high_pct": -6.2,
       "pe": 31.5,
       "roe_pct": 19.0,
-      "price_date": "15 Dec 2026",
+      "price_date": "14 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Growth Compounder",
-      "thesis": "Tech-driven NBFC leveraging cross-sell strategies and point-of-sale financing for stellar asset growth. Risk-adjusted net interest margins comfortably absorb elevated credit costs.",
-      "risks": "Regulatory tightening on unsecured lending restricting volume growth and liquidity access.",
-      "metric": "Track: Net Interest Margin & Gross NPA Ratio"
+      "stance": "Retail Fintech",
+      "thesis": "Diversified non-banking financial powerhouse leveraging cross-sell ecosystems, granular data analytics, and point-of-sale financing. Unit economics benefit from low marginal borrowing costs and high-yielding consumer loan portfolios.",
+      "risks": "Regulatory tightening on unsecured lending and unsecured book credit cost escalation.",
+      "metric": "Track: Cost-to-Income Ratio & Credit Costs"
     },
     {
       "id": "CDSL",
@@ -355,10 +355,10 @@
       "roe_pct": 26.4,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Market Infra Monopoly",
-      "thesis": "Asset-light depository business model benefiting from structural secular growth in demat account openings. High operating leverage results in exceptional return on equity and cash conversion.",
-      "risks": "Severe downturn in secondary market trading volumes directly impacting transactional revenue.",
-      "metric": "Track: Operating Margin & ROCE"
+      "stance": "Monopoly Moat",
+      "thesis": "Asset-light market infrastructure institution enjoying an effective duopoly in dematerialized securities depository services. Unit economics feature staggering operating leverage, high EBITDA margins, and minimal maintenance capital expenditure.",
+      "risks": "Sharp structural downturn in capital market retail trading volumes and new account additions.",
+      "metric": "Track: Operating Margin & Transaction Revenue Growth"
     },
     {
       "id": "PIIND",
@@ -376,10 +376,10 @@
       "roe_pct": 7.9,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Specialty Chemical Play",
-      "thesis": "Custom synthesis and manufacturing leader with long-term global client contracts ensuring revenue visibility. Strong R&D focus preserves high-margin custom synthesis positioning.",
-      "risks": "Global agrochemical inventory destocking cycles delaying export order execution.",
-      "metric": "Track: Asset Turnover & CFO/EBITDA"
+      "stance": "Specialty Chem",
+      "thesis": "Custom synthesis and manufacturing (CRAMS) pioneer with deep global client relationships in agrochemicals and pharma intermediates. Unit economics are driven by high-barrier proprietary chemistries and multi-year visibility from order pipelines.",
+      "risks": "Inventory destocking cycles by global innovators and supply chain disruptions for critical raw materials.",
+      "metric": "Track: Asset Turnover & ROCE"
     },
     {
       "id": "TRENT",
@@ -397,10 +397,10 @@
       "roe_pct": 27.1,
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
-      "stance": "Retail High Flyer",
-      "thesis": "Value fashion disrupter leveraging agile supply chains and localized design capabilities for superior store economics. Rapid inventory turns drive exceptional sales per square foot metrics.",
-      "risks": "Unsustained store expansion or supply chain bottlenecks degrading high unit-level profitability.",
-      "metric": "Track: Sales per Sq. Ft. & Inventory Turns"
+      "stance": "Retail Growth",
+      "thesis": "Exceptional retail operator scaling fast fashion (Westside) and hypermarket (Zudio) formats with an extremely tight working capital cycle. Unit economics thrive on low store breakeven times, private label dominance, and rapid inventory turns.",
+      "risks": "Intensifying competition in value fashion eroding pricing power and store productivity.",
+      "metric": "Track: Revenue per Sq. Ft. & Inventory Days"
     },
     {
       "id": "BEL",
@@ -419,9 +419,9 @@
       "price_date": "15 Dec 2026",
       "exchange_used": "NS",
       "stance": "Defence Monopoly",
-      "thesis": "State-owned defense electronics monopoly benefiting from indigenization policies and robust order backlogs. In-house R&D capabilities ensure high value addition and robust margin profiles.",
-      "risks": "Delays in defense procurement approvals and budget disbursements stalling execution.",
-      "metric": "Track: Order Book to Revenue & Working Capital Days"
+      "thesis": "Strategic PSU defence electronics manufacturer benefiting from indigenous sourcing mandates and massive domestic procurement pipelines. Unit economics are supported by high entry barriers, strong R&D absorption, and healthy operating margins.",
+      "risks": "Delays in military procurement approvals and supply chain dependencies for specialized semiconductor components.",
+      "metric": "Track: Order Book to Sales Ratio & ROCE"
     }
   ]
 }
