@@ -1,0 +1,6 @@
+{
+  "latest_version_code": 1,
+  "latest_version_name": "1.0",
+  "apk_download_url": "https://github.com/ankitkrshah/smartstudio/releases/latest",
+  "release_notes": "Initial SmartStudio release with Doc Scanner (ML Kit edges, ID Sheet, PDF/JPG export), PDF Viewer, and QR Studio."
+}
