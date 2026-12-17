@@ -9,10 +9,11 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickDrop — P2P File & Text Transfer</title>
-  <!-- Free CDN Libraries: PeerJS for WebRTC & QRCode.js for instant pairing -->
+  <title>QuickDrop — P2P File & Text Transfer | CMA Ankit Shah</title>
+  <!-- Free CDN Libraries: PeerJS for WebRTC, QRCode.js for pairing & jsQR for live camera scanning -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -29,43 +30,83 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px 16px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 12px 16px 24px; }
     .container { width: 100%; max-width: 680px; }
 
-    /* Top Utility Bar */
+    /* Standardized Subpage Top Bar: Home Left | Page Name + Icon Center | Share, WA, Copy Right */
     .top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      position: relative;
     }
-    .home-link {
-      display: inline-flex; align-items: center; gap: 5px;
-      color: var(--muted); text-decoration: none; font-size: 0.74rem; font-weight: 600;
-      padding: 4px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--border);
-      transition: all 0.15s;
+    .top-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
-    .home-link:hover { color: var(--text); border-color: var(--accent); }
-    .share-strip { display: inline-flex; align-items: center; gap: 6px; }
-    .share-label { font-size: 0.68rem; color: var(--muted); margin-right: 2px; }
+    .top-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .top-center .page-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      position: relative;
+    }
     .icon-btn {
-      width: 28px; height: 28px; padding: 0; border-radius: 6px;
+      width: 30px; height: 30px; padding: 0; border-radius: 7px;
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
       display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: all 0.15s; position: relative;
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
     }
     .icon-btn:hover { color: #fff; border-color: var(--accent); background: var(--card-hover); }
     .icon-btn.wa:hover { color: #25D366; border-color: #25D366; }
-    .icon-btn.ig:hover { color: #E1306C; border-color: #E1306C; }
-    .icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
+    .icon-btn svg { width: 15px; height: 15px; fill: currentColor; }
     .share-toast {
-      font-size: 0.66rem; color: var(--success); font-weight: 600;
-      opacity: 0; transition: opacity 0.2s; margin-left: 2px;
+      position: absolute;
+      right: 0;
+      top: 36px;
+      font-size: 0.66rem;
+      color: #fff;
+      background: var(--success);
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      z-index: 20;
     }
     .share-toast.show { opacity: 1; }
 
-    /* Header & Status */
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .brand p { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    /* Sub-header / Status Strip */
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sub-header p { font-size: 0.74rem; color: var(--muted); }
     .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
     .dot.connected { background: var(--success); box-shadow: 0 0 8px var(--success); }
@@ -80,9 +121,9 @@
     .pair-grid { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
     #qrcode { background: #fff; padding: 8px; border-radius: 8px; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
     #qrcode img { max-width: 100%; }
-    .code-box { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    .code-box { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
     .room-code { font-family: monospace; font-size: 1.35rem; font-weight: 700; letter-spacing: 3px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); color: var(--accent); }
-    .manual-join { display: flex; gap: 6px; margin-top: 8px; }
+    .manual-join { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
     input[type="text"], textarea {
       width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
       border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; outline: none;
@@ -100,6 +141,94 @@
     button.btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
     button.btn.secondary:hover { background: var(--card-hover); }
 
+    /* Camera Scan Icon Button next to Connect */
+    .scan-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .scan-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .scan-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Live QR Scanner Modal */
+    .scanner-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .scanner-modal.open {
+      display: flex;
+    }
+    .scanner-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .scanner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .scanner-head strong { font-size: 0.88rem; }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    #qrVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scan-frame {
+      position: absolute;
+      inset: 18%;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.4);
+      pointer-events: none;
+    }
+    #scanStatus {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 16px;
+    }
+
     /* Dropzone */
     .dropzone {
       border: 2px dashed var(--border); border-radius: 10px; padding: 22px 14px;
@@ -110,7 +239,7 @@
     .dropzone-sub { font-size: 0.7rem; color: var(--muted); }
 
     /* Text Sender */
-    .text-actions { display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; }
+    .text-actions { display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
     /* Toggle Switch */
     .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--muted); }
@@ -142,48 +271,51 @@
     @media (max-width: 520px) {
       .pair-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .code-box, .manual-join { justify-content: center; }
+      .top-center { font-size: 0.88rem; }
+      .icon-btn { width: 28px; height: 28px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Bar: Back to Home & Tiny Share Icons -->
-    <nav class="top-bar">
-      <a href="https://ankitkrshah.github.io/index.html" class="home-link" title="Back to Home">
-        ← Back to Home
-      </a>
-      <div class="share-strip">
-        <span class="share-label">Share:</span>
-        <span class="share-toast" id="shareToast">Link copied!</span>
+    <!-- Standardized Subpage Header: Home (Left) | Page Name + Icon (Center) | Share, WhatsApp, Copy (Right) -->
+    <nav class="top-bar" aria-label="Page navigation">
+      <div class="top-left">
+        <a href="index.html" class="icon-btn" title="Home" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </a>
+      </div>
 
-        <!-- WhatsApp Share -->
-        <button class="icon-btn wa" onclick="shareWhatsApp()" title="Share via WhatsApp" aria-label="Share on WhatsApp">
+      <div class="top-center">
+        <span class="page-icon" aria-hidden="true">⚡</span>
+        <span>QuickDrop</span>
+      </div>
+
+      <div class="top-right">
+        <button class="icon-btn" onclick="nativeShare()" title="Share page" aria-label="Share page">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+        </button>
+
+        <button class="icon-btn wa" onclick="shareWhatsApp()" title="Share on WhatsApp" aria-label="Share on WhatsApp">
           <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.923 9.923 0 0 0 4.843 1.25h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.08 4.918 9.903 9.903 0 0 0 12.031 2zm5.805 14.129c-.246.691-1.426 1.32-1.977 1.402-.508.074-1.148.105-1.855-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.066.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.938-1.156.195-.297.391-.246.66-.148.27.098 1.719.813 2.016.961.297.148.492.223.563.344.074.125.074.715-.172 1.406z"/></svg>
         </button>
 
-        <!-- Instagram Share (Copies URL & opens IG) -->
-        <button class="icon-btn ig" onclick="shareInstagram()" title="Copy link & open Instagram" aria-label="Share on Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </button>
-
-        <!-- Copy Page Link -->
         <button class="icon-btn" onclick="copyPageUrl()" title="Copy page link" aria-label="Copy page link">
           <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
         </button>
+
+        <span class="share-toast" id="shareToast">Link copied!</span>
       </div>
     </nav>
 
-    <!-- Header -->
-    <header>
-      <div class="brand">
-        <h1>⚡ QuickDrop P2P</h1>
-        <p>Direct browser-to-browser file & text bridge • Zero server storage</p>
-      </div>
+    <!-- Status Strip -->
+    <div class="sub-header">
+      <p>Direct browser-to-browser file & text bridge • Zero server storage</p>
       <div class="status-badge">
         <span class="dot" id="statusDot"></span>
         <span id="statusText">Initializing...</span>
       </div>
-    </header>
+    </div>
 
     <!-- Step 1: Connect Devices -->
     <div class="card" id="pairCard">
@@ -205,8 +337,11 @@
           </div>
           <div class="hint" style="margin-top: 8px; margin-bottom: 4px;">Or connect to another open screen:</div>
           <div class="manual-join">
-            <input type="text" id="remoteCodeInput" placeholder="Enter 4-letter code" maxlength="6" style="text-transform: uppercase; max-width: 165px;" />
+            <input type="text" id="remoteCodeInput" placeholder="Enter 4-letter code" maxlength="6" style="text-transform: uppercase; max-width: 155px;" />
             <button class="btn" id="connectBtn" onclick="connectManual()">Connect</button>
+            <button class="scan-btn" id="scanQrBtn" onclick="openQrScanner()" title="Scan QR Code with Camera" aria-label="Scan QR Code with Camera">
+              <svg viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -273,7 +408,7 @@
       <div class="guide-grid">
         <div class="guide-step">
           <strong>Mobile → Desktop</strong>
-          <span>Keep this page open on your PC. Scan the QR code with your phone camera, pick photos/files, and they appear on your PC immediately.</span>
+          <span>Keep this page open on your PC. Tap the camera icon next to Connect or scan the QR code with your phone camera, pick photos/files, and they appear on your PC immediately.</span>
         </div>
         <div class="guide-step">
           <strong>Desktop → Mobile</strong>
@@ -291,6 +426,22 @@
     </div>
   </div>
 
+  <!-- Live QR Camera Scanner Modal -->
+  <div class="scanner-modal" id="scannerModal" role="dialog" aria-modal="true" aria-label="QR Code Scanner">
+    <div class="scanner-box">
+      <div class="scanner-head">
+        <strong>📷 Scan Device QR Code</strong>
+        <button class="btn secondary" onclick="closeQrScanner()" style="padding: 4px 10px; font-size: 0.72rem;">Close</button>
+      </div>
+      <div class="video-wrap">
+        <video id="qrVideo" playsinline muted></video>
+        <div class="scan-frame"></div>
+      </div>
+      <canvas id="qrCanvas" hidden></canvas>
+      <div id="scanStatus">Point your camera at the other device's QR code...</div>
+    </div>
+  </div>
+
   <script>
     const PEER_PREFIX = "qd-p2p-";
     const CHUNK_SIZE = 64 * 1024; // 64KB chunks for reliable WebRTC streaming
@@ -301,6 +452,10 @@
     let myShortCode = generateCode(4);
     let incomingBuffers = {};
 
+    // QR Scanner State
+    let scanStream = null;
+    let scanRafId = null;
+
     // Top Bar Share Actions
     function showShareToast(msg) {
       const toast = document.getElementById("shareToast");
@@ -309,23 +464,133 @@
       setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
+    async function nativeShare() {
+      const shareData = {
+        title: "QuickDrop — P2P File & Text Transfer",
+        text: "Transfer files & links directly between phone and PC with QuickDrop:",
+        url: PAGE_URL
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      copyPageUrl();
+    }
+
     function shareWhatsApp() {
       const text = encodeURIComponent("Transfer files & links directly between phone and PC with QuickDrop: " + PAGE_URL);
       window.open(`https://wa.me/?text=${text}`, "_blank", "noopener");
     }
 
-    function shareInstagram() {
-      navigator.clipboard.writeText(PAGE_URL);
-      showShareToast("Copied for IG!");
-      setTimeout(() => {
-        window.open("https://www.instagram.com/", "_blank", "noopener");
-      }, 400);
+    function copyPageUrl() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(() => showShareToast("Link copied!")).catch(() => fallbackCopy(PAGE_URL));
+      } else {
+        fallbackCopy(PAGE_URL);
+      }
     }
 
-    function copyPageUrl() {
-      navigator.clipboard.writeText(PAGE_URL);
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
       showShareToast("Link copied!");
     }
+
+    // Live Camera QR Scanner
+    async function openQrScanner() {
+      const modal = document.getElementById("scannerModal");
+      const status = document.getElementById("scanStatus");
+      const video = document.getElementById("qrVideo");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Camera access is not supported in this browser or requires HTTPS.");
+        return;
+      }
+
+      modal.classList.add("open");
+      status.textContent = "Starting camera...";
+
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        video.srcObject = scanStream;
+        await video.play();
+        status.textContent = "Point your camera at the other device's QR code...";
+        scanRafId = requestAnimationFrame(scanQrFrame);
+      } catch (err) {
+        status.textContent = "Camera permission denied or unavailable.";
+      }
+    }
+
+    function scanQrFrame() {
+      const video = document.getElementById("qrVideo");
+      const canvas = document.getElementById("qrCanvas");
+      if (!scanStream) return;
+
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+        if (typeof jsQR === "function") {
+          const qr = jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: "dontInvert"
+          });
+          if (qr && qr.data) {
+            const code = extractCodeFromQr(qr.data);
+            if (code) {
+              document.getElementById("scanStatus").textContent = "Found code: " + code + " — Connecting...";
+              document.getElementById("remoteCodeInput").value = code;
+              closeQrScanner();
+              connectToPeer(code);
+              return;
+            }
+          }
+        }
+      }
+      scanRafId = requestAnimationFrame(scanQrFrame);
+    }
+
+    function extractCodeFromQr(raw) {
+      const text = raw.trim();
+      if (text.includes("#")) {
+        const hashPart = text.split("#").pop().trim().toUpperCase();
+        if (/^[A-Z0-9]{4,6}$/.test(hashPart)) return hashPart;
+      }
+      const clean = text.toUpperCase();
+      if (/^[A-Z0-9]{4,6}$/.test(clean)) return clean;
+      return null;
+    }
+
+    function closeQrScanner() {
+      if (scanRafId) {
+        cancelAnimationFrame(scanRafId);
+        scanRafId = null;
+      }
+      if (scanStream) {
+        scanStream.getTracks().forEach(t => t.stop());
+        scanStream = null;
+      }
+      const video = document.getElementById("qrVideo");
+      video.srcObject = null;
+      document.getElementById("scannerModal").classList.remove("open");
+    }
+
+    document.getElementById("scannerModal").addEventListener("click", (e) => {
+      if (e.target.id === "scannerModal") closeQrScanner();
+    });
 
     // Enable auto-download by default on desktop screens
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -407,6 +672,9 @@
 
     function connectToPeer(targetCode) {
       if (!peer) return;
+      if (targetCode === myShortCode) {
+        return alert("That is this device's own code. Scan or enter the other device's code.");
+      }
       setStatus("connecting", "Connecting to " + targetCode + "...");
       const outgoingConn = peer.connect(PEER_PREFIX + targetCode, { reliable: true });
       setupConnection(outgoingConn);
@@ -581,8 +849,11 @@
 
     function copyShareLink() {
       const url = `${window.location.href.split("#")[0]}#${myShortCode}`;
-      navigator.clipboard.writeText(url);
-      alert("Pairing link copied! Open it on your other device.");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showShareToast("Pair link copied!")).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
     }
 
     // Feed UI Helpers
