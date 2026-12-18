@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV Studio — 52 CV Templates, Analyzer &amp; Builder | CMA Ankit Shah</title>
-  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 52 distinct templates including sidebar, photo, bento &amp; editorial CVs, 34 skill chips, editable Word (.docx) downloads, and PDF export." />
-  <meta name="keywords" content="free cv builder, cv analyzer, resume revamp, editable word cv template, docx resume download, ats friendly resume, cma ankit shah" />
+  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 52 distinct templates with color-accurate Word (.docx) &amp; direct PDF downloads, WhatsApp PDF sharing, and mobile-first preview." />
+  <meta name="keywords" content="free cv builder, cv analyzer, resume revamp, editable word cv template, docx resume download, pdf resume export, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
-  <meta property="og:title" content="CV Studio — 52 Templates, Upload Revamp &amp; Builder" />
-  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Fix messy PDFs, polish bullets, add skills, and export editable .docx or PDF." />
+  <meta property="og:title" content="CV Studio — 52 Templates, Direct PDF &amp; Word Exports" />
+  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Fix messy PDFs, polish bullets, and export color-accurate Word (.docx) or PDF directly." />
   <meta property="og:url" content="https://ankitkrshah.github.io/cv-studio.html" />
   <meta property="og:type" content="website" />
 
@@ -24,8 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <!-- Client-side DOCX, FileSaver, Direct PDF (html2pdf), Mammoth & PDF.js -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -43,7 +45,7 @@
       --font-cv: 'Inter', sans-serif;
       --cv-scale: 1;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg);
@@ -90,7 +92,6 @@
 
     .container { max-width: 1440px; margin: 0 auto; padding: 12px 14px 20px; }
 
-    /* Compact Guide Line */
     .guide-strip {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
@@ -102,7 +103,6 @@
       color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px;
     }
 
-    /* Mode Cards */
     .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 700px) { .mode-switch { grid-template-columns: 1fr; } }
     .mode-card {
@@ -129,7 +129,13 @@
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* Dropzone & Chips */
+    /* One-click Collapse/Expand Bar for Mobile Speed */
+    .collapse-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--accent-soft); border: 1px solid rgba(15,61,102,0.18);
+      border-radius: 9px; padding: 7px 10px; margin-bottom: 10px;
+    }
+
     .dropzone {
       border: 2px dashed #94a3b8; border-radius: 11px; padding: 16px 12px;
       text-align: center; background: #f8fafc; cursor: pointer;
@@ -146,10 +152,7 @@
     .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 0.78rem; }
     .diff-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.77rem; }
     @media (max-width: 700px) { .diff-row { grid-template-columns: 1fr; } }
-    .revamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .revamp-card { border: 1px solid var(--border); border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
 
-    /* Builder */
     .builder-grid { display: grid; grid-template-columns: 410px 1fr; gap: 16px; align-items: start; }
     @media (max-width: 1060px) { .builder-grid { grid-template-columns: 1fr; } }
     details.sec { border: 1px solid var(--border); border-radius: 9px; margin-bottom: 8px; overflow: hidden; }
@@ -204,7 +207,7 @@
     .cv-pill { font-size: 7.2pt; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 10px; font-size: 7.6pt; color: #334155; }
 
-    /* Template Style Families (supports all 52 distinct variants) */
+    /* Template Style Families */
     .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 35% 65%; }
     .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 11mm 8mm; min-height: 297mm; overflow-wrap: anywhere; }
     .tpl-sidebar .cv-side .cv-name, .tpl-sidebar .cv-side .cv-sec { color: #fff; border-color: rgba(255,255,255,0.35); }
@@ -234,6 +237,43 @@
     .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 8px; }
     .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 8px; }
 
+    /* Quick Template Suggestions Strip Below Preview */
+    .quick-tpl-wrap {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .quick-tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .qtpl-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .qtpl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .qtpl-card.selected {
+      border-color: var(--accent);
+      background: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 10px 22px rgba(15, 61, 102, 0.18);
+      z-index: 2;
+    }
+    .qtpl-swatch {
+      height: 36px; border-radius: 6px; margin-bottom: 6px;
+      display: flex; overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
+    }
+    .qtpl-name { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+    .qtpl-cat { font-size: 0.65rem; color: var(--muted); }
+
     /* Gallery */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .filter-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.79rem; font-weight: 600; cursor: pointer; }
@@ -257,6 +297,7 @@
       color: #fff; font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: transform 0.14s;
     }
     .export-box:hover { transform: translateY(-2px); }
+    .export-box:disabled { opacity: 0.6; cursor: wait; }
     .export-box i { font-size: 1.05rem; }
     .box-docx { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
     .box-pdf  { background: linear-gradient(135deg, #b91c1c, #ef4444); }
@@ -273,14 +314,6 @@
     .hidden { display: none !important; }
     footer { text-align: center; padding: 16px; font-size: 0.78rem; color: var(--muted); }
     footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .sub-header, .guide-strip, .mode-switch, .sticky-dock, .builder-col, #analyzerView, #galleryView, footer, .toast { display: none !important; }
-      .container, .builder-grid, .preview-stage, .scale-frame { display: block; padding: 0; margin: 0; width: 100%; height: auto; background: #fff; }
-      .a4 { transform: none !important; box-shadow: none; width: 100%; min-height: auto; }
-      @page { size: A4; margin: 0; }
-    }
   </style>
 </head>
 <body>
@@ -304,7 +337,7 @@
 
   <main class="container">
     <div class="guide-strip">
-      <div><strong>1. Upload</strong> → <strong>2. Edit Fields</strong> → <strong>3. Switch 52 Templates</strong> → Export below</div>
+      <div><strong>1. Upload</strong> → <strong>2. Edit Fields</strong> → <strong>3. Pick Template</strong> → Direct <strong>Word / PDF / WhatsApp</strong></div>
       <div class="privacy-pill"><i class="fa-solid fa-shield-halved"></i> Browser-only • Sample data</div>
     </div>
 
@@ -329,7 +362,7 @@
         <div class="dropzone" id="dropzone">
           <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.7rem;color:var(--accent);margin-bottom:5px;"></i>
           <h2 style="font-size:1rem;">Upload CV (.pdf, .docx, .txt)</h2>
-          <p class="tip-inline"><i class="fa-solid fa-arrow-right"></i> Auto-repairs split emails &amp; rows; tap <strong>Edit Fields</strong> after to fine-tune.</p>
+          <p class="tip-inline"><i class="fa-solid fa-arrow-right"></i> Auto-repairs split emails &amp; rows; tap <strong>Edit Fields</strong> to fine-tune.</p>
           <label class="btn btn-primary btn-sm" style="margin-top:8px;cursor:pointer;">
             <i class="fa-solid fa-folder-open"></i> Pick File
             <input type="file" id="cvFileInput" accept=".pdf,.docx,.txt" hidden />
@@ -363,7 +396,6 @@
                 <option value="exec">Executive Concise</option>
                 <option value="ats">ATS Crisp</option>
               </select>
-              <button class="btn btn-outline btn-sm" id="localAiBtn">Local AI (Opt-In)</button>
             </div>
           </div>
         </details>
@@ -383,11 +415,10 @@
             <strong style="font-size:0.82rem;">Before → Polished Bullets</strong>
             <div id="diffList"></div>
           </div>
-          <div class="revamp-grid" id="revampCards"></div>
         </div>
       </div>
 
-      <div class="panel" style="margin-top:12px;">
+      <div class="panel" style="margin-top:12px;" id="analyzerPreviewAnchor">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
           <strong id="revampPreviewLabel" style="font-size:0.84rem;"><i class="fa-regular fa-eye"></i> Preview</strong>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -399,13 +430,28 @@
         <div class="preview-stage">
           <div class="scale-frame"><div id="revampPreview" class="a4"></div></div>
         </div>
+        <div class="quick-tpl-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.82rem;"><i class="fa-solid fa-palette"></i> Quick Template Suggestions</strong>
+            <button class="btn btn-outline btn-xs" id="toggleMoreTplAnalyzer">+ Show More</button>
+          </div>
+          <div class="quick-tpl-grid" id="quickTplAnalyzer"></div>
+        </div>
       </div>
     </section>
 
     <!-- MODE 2: BUILDER -->
     <section id="builderView" class="builder-grid hidden">
       <div class="panel builder-col">
-        <div class="row2" style="margin-bottom:10px;">
+        <!-- One-Click Collapse/Expand All (dismisses mobile keyboard & reveals preview) -->
+        <div class="collapse-bar">
+          <span style="font-size:0.75rem;font-weight:700;color:var(--accent);"><i class="fa-solid fa-mobile-screen"></i> Quick Mobile Preview</span>
+          <button type="button" class="btn btn-primary btn-xs" id="toggleAllSectionsBtn">
+            <i class="fa-solid fa-compress-alt"></i> Collapse &amp; View CV
+          </button>
+        </div>
+
+        <div class="row2" style="margin-bottom:8px;">
           <div><label>Template (52)</label><select id="tplSelect"></select></div>
           <div>
             <label>Font</label>
@@ -416,7 +462,7 @@
             </select>
           </div>
         </div>
-        <div style="display:flex;gap:6px;margin-bottom:10px;" id="swatches">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;" id="swatches">
           <button type="button" class="chip active" style="background:#0f3d66;color:#fff;border:none;" data-c="#0f3d66" data-s="#e6eff8">Navy</button>
           <button type="button" class="chip" style="background:#065f46;color:#fff;border:none;" data-c="#065f46" data-s="#ecfdf5">Emerald</button>
           <button type="button" class="chip" style="background:#334155;color:#fff;border:none;" data-c="#334155" data-s="#f1f5f9">Slate</button>
@@ -424,98 +470,107 @@
           <button type="button" class="chip" style="background:#1d4ed8;color:#fff;border:none;" data-c="#1d4ed8" data-s="#eff6ff">Royal</button>
         </div>
 
-        <details class="sec" open>
-          <summary><span><i class="fa-regular fa-user"></i> Identity &amp; Photo</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <img id="photoThumb" class="cv-avatar" style="width:44px;height:44px;" alt="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect fill='%23e2e8f0' width='64' height='64'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2394a3b8'/%3E%3Cpath d='M12 58c2-12 10-18 20-18s18 6 20 18' fill='%2394a3b8'/%3E%3C/svg%3E" />
-              <label class="btn btn-outline btn-xs" style="cursor:pointer;">Photo <input type="file" id="photoFile" accept="image/*" hidden /></label>
-              <button class="btn btn-outline btn-xs" id="clearPhoto">Clear</button>
-            </div>
-            <div><label>Name</label><input id="f_name" /></div>
-            <div><label>Role</label><input id="f_role" /></div>
-            <div class="row2">
-              <div><label>Email</label><input id="f_email" /></div>
-              <div><label>Phone</label><input id="f_phone" /></div>
-            </div>
-            <div class="row2">
-              <div><label>Location</label><input id="f_location" /></div>
-              <div><label>LinkedIn / Link</label><input id="f_link" /></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="sec">
-          <summary><span><i class="fa-solid fa-id-card"></i> Optional CTC &amp; Info</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div class="row2">
-              <div><label>Current CTC</label><input id="f_curr_ctc" /></div>
-              <div><label>Expected CTC</label><input id="f_exp_ctc" /></div>
-            </div>
-            <div class="row2">
-              <div><label>Marital Status</label><input id="f_marital" /></div>
-              <div><label>Sex</label><input id="f_sex" /></div>
-            </div>
-            <div class="row2">
-              <div><label>Nationality</label><input id="f_nationality" /></div>
-              <div><label>Religion</label><input id="f_religion" /></div>
-            </div>
-            <div><label>Languages Known</label><input id="f_languages" /></div>
-          </div>
-        </details>
-
-        <details class="sec" open>
-          <summary><span><i class="fa-solid fa-bullseye"></i> Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div class="label-row">
-              <label>2–3 lines + metric</label>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-outline btn-xs" onclick="pasteInto('f_summary',true)"><i class="fa-regular fa-paste"></i></button>
-                <button class="btn btn-outline btn-xs" onclick="copyFrom('f_summary')"><i class="fa-regular fa-copy"></i></button>
-                <button class="btn btn-outline btn-xs" onclick="polishSummaryField()"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+        <div id="builderSections">
+          <details class="sec" open>
+            <summary><span><i class="fa-regular fa-user"></i> Identity &amp; Photo</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img id="photoThumb" class="cv-avatar" style="width:44px;height:44px;" alt="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect fill='%23e2e8f0' width='64' height='64'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2394a3b8'/%3E%3Cpath d='M12 58c2-12 10-18 20-18s18 6 20 18' fill='%2394a3b8'/%3E%3C/svg%3E" />
+                <label class="btn btn-outline btn-xs" style="cursor:pointer;">Photo <input type="file" id="photoFile" accept="image/*" hidden /></label>
+                <button class="btn btn-outline btn-xs" id="clearPhoto">Clear</button>
+              </div>
+              <div><label>Name</label><input id="f_name" /></div>
+              <div><label>Role</label><input id="f_role" /></div>
+              <div class="row2">
+                <div><label>Email</label><input id="f_email" /></div>
+                <div><label>Phone</label><input id="f_phone" /></div>
+              </div>
+              <div class="row2">
+                <div><label>Location</label><input id="f_location" /></div>
+                <div><label>LinkedIn / Link</label><input id="f_link" /></div>
               </div>
             </div>
-            <textarea id="f_summary"></textarea>
-          </div>
-        </details>
+          </details>
 
-        <details class="sec">
-          <summary><span><i class="fa-solid fa-briefcase"></i> Experience</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div id="expBox" style="display:grid;gap:6px;"></div>
-            <button class="btn btn-outline btn-sm" id="addExp">+ Add Role</button>
-          </div>
-        </details>
-
-        <details class="sec">
-          <summary><span><i class="fa-solid fa-graduation-cap"></i> Education</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div id="eduBox" style="display:grid;gap:6px;"></div>
-            <button class="btn btn-outline btn-sm" id="addEdu">+ Add Education</button>
-          </div>
-        </details>
-
-        <details class="sec" open>
-          <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Certs</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <div class="label-row">
-              <label>Skills (comma separated)</label>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-outline btn-xs" onclick="pasteInto('f_skills',true)"><i class="fa-regular fa-paste"></i></button>
-                <button class="btn btn-outline btn-xs" onclick="copyFrom('f_skills')"><i class="fa-regular fa-copy"></i></button>
+          <details class="sec">
+            <summary><span><i class="fa-solid fa-id-card"></i> Optional CTC &amp; Info</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div class="row2">
+                <div><label>Current CTC</label><input id="f_curr_ctc" /></div>
+                <div><label>Expected CTC</label><input id="f_exp_ctc" /></div>
               </div>
+              <div class="row2">
+                <div><label>Marital Status</label><input id="f_marital" /></div>
+                <div><label>Sex</label><input id="f_sex" /></div>
+              </div>
+              <div class="row2">
+                <div><label>Nationality</label><input id="f_nationality" /></div>
+                <div><label>Religion</label><input id="f_religion" /></div>
+              </div>
+              <div><label>Languages Known</label><input id="f_languages" /></div>
             </div>
-            <textarea id="f_skills" style="min-height:48px;"></textarea>
-            <div class="chips" id="skillSuggestions"></div>
-            <label>Certifications (one per line)</label>
-            <textarea id="f_certs" style="min-height:48px;"></textarea>
-          </div>
-        </details>
+          </details>
+
+          <details class="sec" open>
+            <summary><span><i class="fa-solid fa-bullseye"></i> Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div class="label-row">
+                <label>2–3 lines + metric</label>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-outline btn-xs" onclick="pasteInto('f_summary',true)"><i class="fa-regular fa-paste"></i></button>
+                  <button class="btn btn-outline btn-xs" onclick="copyFrom('f_summary')"><i class="fa-regular fa-copy"></i></button>
+                  <button class="btn btn-outline btn-xs" onclick="polishSummaryField()"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                </div>
+              </div>
+              <textarea id="f_summary"></textarea>
+            </div>
+          </details>
+
+          <details class="sec">
+            <summary><span><i class="fa-solid fa-briefcase"></i> Experience</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div id="expBox" style="display:grid;gap:6px;"></div>
+              <button class="btn btn-outline btn-sm" id="addExp">+ Add Role</button>
+            </div>
+          </details>
+
+          <details class="sec">
+            <summary><span><i class="fa-solid fa-graduation-cap"></i> Education</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div id="eduBox" style="display:grid;gap:6px;"></div>
+              <button class="btn btn-outline btn-sm" id="addEdu">+ Add Education</button>
+            </div>
+          </details>
+
+          <details class="sec" open>
+            <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Certs</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div class="label-row">
+                <label>Skills (comma separated)</label>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-outline btn-xs" onclick="pasteInto('f_skills',true)"><i class="fa-regular fa-paste"></i></button>
+                  <button class="btn btn-outline btn-xs" onclick="copyFrom('f_skills')"><i class="fa-regular fa-copy"></i></button>
+                </div>
+              </div>
+              <textarea id="f_skills" style="min-height:48px;"></textarea>
+              <div class="chips" id="skillSuggestions"></div>
+              <label>Certifications (one per line)</label>
+              <textarea id="f_certs" style="min-height:48px;"></textarea>
+            </div>
+          </details>
+        </div>
       </div>
 
-      <div>
+      <div id="builderPreviewAnchor">
         <div class="preview-stage">
           <div class="scale-frame"><div id="builderPreview" class="a4"></div></div>
+        </div>
+        <div class="quick-tpl-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.82rem;"><i class="fa-solid fa-palette"></i> Quick Template Suggestions</strong>
+            <button class="btn btn-outline btn-xs" id="toggleMoreTplBuilder">+ Show More</button>
+          </div>
+          <div class="quick-tpl-grid" id="quickTplBuilder"></div>
         </div>
       </div>
     </section>
@@ -535,11 +590,11 @@
     </section>
   </main>
 
-  <!-- Colorful Export Icon Boxes -->
+  <!-- Colorful Direct Export Boxes -->
   <div class="sticky-dock">
-    <button class="export-box box-docx" id="dockDocxBtn" title="Download Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
-    <button class="export-box box-pdf" onclick="window.print()" title="Download PDF"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
-    <button class="export-box box-wa" id="waCvShareBtn" title="Share CV on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button>
+    <button class="export-box box-docx" id="dockDocxBtn" title="Download Color-Accurate Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
+    <button class="export-box box-pdf" id="dockPdfBtn" title="Direct Save PDF (Retains Colors)"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
+    <button class="export-box box-wa" id="waCvShareBtn" title="Share PDF Directly on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button>
     <button class="export-box box-ats" id="copyAtsBtn" title="Copy ATS Plain Text"><i class="fa-solid fa-align-left"></i><span>ATS Text</span></button>
   </div>
 
@@ -548,11 +603,9 @@
 
   <script>
     const TOP_SKILLS = [
-      // Original 14
       'FP&A','Financial Modeling','Variance Analysis','Budgeting & Forecasting','Advanced Excel',
       'Power Query','Power BI','SQL','SAP FICO','GST & Tax','Internal Audit','SOX Compliance',
       'Stakeholder Management','Cost Optimization',
-      // +20 Generic Skills
       'Communication','Problem Solving','Leadership','Project Management','Agile & Scrum',
       'Cross-Functional Collaboration','Analytical Thinking','Time Management','Decision Making',
       'Negotiation','Client Relations','Presentation Skills','Strategic Planning','Risk Management',
@@ -613,12 +666,14 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', curr_ctc:'₹10 LPA', exp_ctc:'₹13.5 LPA', marital:'Married', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v6') || 'null') || {}) };
-    let activeTplId = 'v2-2'; // Bento Executive
+    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v7') || 'null') || {}) };
+    let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, undoSnapshot = null;
+    let showAllQuickTpls = false;
+    let sectionsCollapsed = false;
 
-    const save = () => localStorage.setItem('cv_studio_v6', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v7', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     function showToast(msg, allowUndo = false) {
       const t = document.getElementById('toast');
@@ -633,14 +688,29 @@
     function updateMobileScale() {
       document.querySelectorAll('.preview-stage').forEach(stage => {
         const usable = Math.max(260, stage.clientWidth - 24);
-        const a4px = 793.7;
-        const scale = Math.min(1, usable / a4px);
+        const scale = Math.min(1, usable / 793.7);
         stage.style.setProperty('--cv-scale', scale.toFixed(3));
       });
     }
     window.addEventListener('resize', updateMobileScale);
 
-    document.getElementById('cvStudioHomeBtn').onclick = () => { tightMode = false; anonMode = false; switchMode('analyzer'); selectTemplate('v2-2'); window.scrollTo({top:0,behavior:'smooth'}); };
+    // One-click Collapse/Expand All Edit Fields (dismisses mobile keyboard & scrolls to preview)
+    document.getElementById('toggleAllSectionsBtn').onclick = () => {
+      sectionsCollapsed = !sectionsCollapsed;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      document.querySelectorAll('#builderSections details.sec').forEach(d => d.open = !sectionsCollapsed);
+      const btn = document.getElementById('toggleAllSectionsBtn');
+      if (sectionsCollapsed) {
+        btn.innerHTML = '<i class="fa-solid fa-expand-alt"></i> Expand Edit Fields';
+        document.getElementById('builderPreviewAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-compress-alt"></i> Collapse & View CV';
+      }
+    };
+
+    document.getElementById('cvStudioHomeBtn').onclick = () => { tightMode = false; anonMode = false; switchMode('analyzer'); selectTemplate('sidebar'); window.scrollTo({top:0,behavior:'smooth'}); };
     window.copyFrom = async (id) => { const el = document.getElementById(id); try { await navigator.clipboard.writeText(el?.value || ''); } catch {} showToast('Copied!'); };
     window.pasteInto = async (id, sync=false) => {
       const el = document.getElementById(id); if (!el) return;
@@ -704,7 +774,6 @@
       document.getElementById('auditBox').classList.remove('hidden');
       document.getElementById('auditCards').innerHTML = `<div class="audit-card"><strong>Parsed</strong><div>${meta.diffPairs.length} bullets</div></div><div class="audit-card"><strong>Next</strong><div>Tap Edit Fields</div></div>`;
       document.getElementById('diffList').innerHTML = meta.diffPairs.map((d,i)=>`<div class="diff-row"><div>${esc(d.before)}</div><div style="color:#065f46;font-weight:600;">${esc(d.after)}</div><button class="btn btn-outline btn-xs" onclick="acceptDiff(${i},${JSON.stringify(d.after).replace(/"/g,'&quot;')})">Accept</button></div>`).join('');
-      document.getElementById('revampCards').innerHTML = ['v2-2','photo-sidebar','v2-5','classic'].map(id=>{const t=TEMPLATES.find(x=>x.id===id);return `<div class="revamp-card"><strong>${t.name}</strong><div style="display:flex;gap:5px;"><button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}')">Preview</button><button class="btn btn-primary btn-xs" onclick="exportDocx('${t.color}','${t.id}.docx')">.docx</button></div></div>`;}).join('');
     }
     window.acceptDiff = (i,txt)=>{if(!state.exp.length)return;const a=(state.exp[0].bullets||'').split('\n').filter(Boolean);a[i]=txt;state.exp[0].bullets=a.join('\n');save();bindBuilder();renderAllPreviews();};
 
@@ -724,7 +793,6 @@
     dz.ondrop=e=>{e.preventDefault();dz.classList.remove('drag');handleFile(e.dataTransfer.files?.[0]);};
     document.getElementById('cvFileInput').onchange=e=>handleFile(e.target.files?.[0]);
     document.getElementById('analyzePastedBtn').onclick=()=>{const t=document.getElementById('pasteCvText').value.trim();if(!t)return;undoSnapshot=structuredClone(state);const m=parseCv(t);state=m.next;save();bindBuilder();renderAllPreviews();renderAudit(m);showToast('Polished!',true);};
-    document.getElementById('localAiBtn').onclick=()=>showToast('Instant 0 MB polish active');
     document.getElementById('matchJdBtn').onclick=()=>{const jd=document.getElementById('jdText').value.toLowerCase();const cv=JSON.stringify(state).toLowerCase();const ks=[...new Set((jd.match(/\b(sql|python|excel|power bi|sap|fp&a|audit|gst|agile|crm)\b/gi)||[]).map(x=>x.toLowerCase()))];const miss=ks.filter(k=>!cv.includes(k));document.getElementById('jdResult').innerHTML=miss.length?`Missing: ${miss.join(', ')}`:'Core keywords covered.';};
 
     function getData(){return anonMode?{...state,name:'Candidate',email:'candidate@example.com',phone:'+91 90000 00000',link:'',curr_ctc:'',exp_ctc:'',marital:'',sex:'',religion:''}:state;}
@@ -745,11 +813,39 @@
       el.innerHTML=`<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}`;
     }
 
+    // Quick Template Suggestions Strip (enlarges selected card)
+    function renderQuickTemplates() {
+      const list = showAllQuickTpls ? TEMPLATES : TEMPLATES.slice(0, 6);
+      const html = list.map(t => {
+        const isSel = t.id === activeTplId;
+        const swatch = t.style === 'sidebar'
+          ? `<div style="width:34%;background:${t.color};"></div><div style="flex:1;background:#fff;"></div>`
+          : t.style === 'sidebar-right'
+          ? `<div style="flex:1;background:#fff;"></div><div style="width:34%;background:${t.soft};border-left:2px solid ${t.color};"></div>`
+          : t.style === 'modern' || t.style === 'diagonal'
+          ? `<div style="width:100%;height:100%;background:linear-gradient(180deg,${t.color} 42%,#fff 42%);"></div>`
+          : `<div style="width:100%;height:100%;background:#fff;border-top:5px solid ${t.color};"></div>`;
+        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')">
+          <div class="qtpl-swatch">${swatch}</div>
+          <div class="qtpl-name">${esc(t.name)}</div>
+          <div class="qtpl-cat">${esc(t.cat)}${isSel?' • Selected':''}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('quickTplAnalyzer').innerHTML = html;
+      document.getElementById('quickTplBuilder').innerHTML = html;
+      const btnText = showAllQuickTpls ? 'Show Less' : '+ Show More';
+      document.getElementById('toggleMoreTplAnalyzer').textContent = btnText;
+      document.getElementById('toggleMoreTplBuilder').textContent = btnText;
+    }
+    document.getElementById('toggleMoreTplAnalyzer').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
+    document.getElementById('toggleMoreTplBuilder').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
+
     function renderAllPreviews(){
       const tpl=TEMPLATES.find(t=>t.id===activeTplId)||TEMPLATES[0];
       renderSheet(document.getElementById('revampPreview'),tpl);
       renderSheet(document.getElementById('builderPreview'),tpl);
       document.getElementById('revampPreviewLabel').innerHTML=`<i class="fa-regular fa-eye"></i> <strong>${esc(tpl.name)}</strong>`;
+      renderQuickTemplates();
       updateMobileScale();
     }
     window.selectTemplate=(id)=>{const t=TEMPLATES.find(x=>x.id===id)||TEMPLATES[0];activeTplId=t.id;activeColor=t.color;activeSoft=t.soft;document.documentElement.style.setProperty('--accent',activeColor);document.documentElement.style.setProperty('--accent-soft',activeSoft);document.getElementById('tplSelect').value=t.id;renderAllPreviews();};
@@ -762,29 +858,167 @@
       document.getElementById('eduBox').innerHTML=state.edu.map((e,i)=>`<div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button><input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();renderAllPreviews()" placeholder="Degree"/><div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();renderAllPreviews()" placeholder="Institute"/><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();renderAllPreviews()" placeholder="Year"/></div></div>`).join('');
     }
 
-    async function buildDocxBlob(hex){
-      const d=getData(),{Document,Packer,Paragraph,TextRun,BorderStyle}=window.docx,acc=(hex||activeColor).replace('#','');
-      const sec=t=>new Paragraph({spacing:{before:180,after:60},border:{bottom:{color:acc,space:2,style:BorderStyle.SINGLE,size:8}},children:[new TextRun({text:t.toUpperCase(),bold:true,size:20,color:acc})]});
-      const ch=[new Paragraph({children:[new TextRun({text:d.name||'CV',bold:true,size:36,color:acc})]}),new Paragraph({children:[new TextRun({text:[d.role,d.email,d.phone,d.location].filter(Boolean).join(' • '),size:18})]}),sec('Summary'),new Paragraph({children:[new TextRun({text:d.summary||'',size:18})]}),sec('Experience')];
-      (d.exp||[]).forEach(e=>{ch.push(new Paragraph({children:[new TextRun({text:`${e.title||''} | ${e.org||''} (${e.date||''})`,bold:true,size:19})]}));(e.bullets||'').split('\n').filter(Boolean).forEach(b=>ch.push(new Paragraph({bullet:{level:0},children:[new TextRun({text:b,size:18})]})));});
-      ch.push(sec('Education'));(d.edu||[]).forEach(e=>ch.push(new Paragraph({children:[new TextRun({text:`${e.title||''} — ${e.org||''} (${e.date||''})`,size:18})]})));
-      ch.push(sec('Skills'),new Paragraph({children:[new TextRun({text:d.skills||'',size:18})]}));
-      return Packer.toBlob(new Document({sections:[{properties:{},children:ch}]}));
+    // Color-Accurate Word (.docx) using real Table shading & layout
+    async function buildDocxBlob(tplOverride){
+      const d = getData();
+      const tpl = tplOverride || TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
+      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle } = window.docx;
+      const acc = (activeColor || tpl.color).replace('#','');
+      const soft = (activeSoft || tpl.soft).replace('#','');
+      const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+      const cleanBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
+      const pad = { top: 140, bottom: 140, left: 180, right: 180 };
+
+      const secHdr = (t, color=acc, borderColor=acc) => new Paragraph({
+        spacing: { before: 160, after: 60 },
+        border: { bottom: { color: borderColor, space: 2, style: BorderStyle.SINGLE, size: 8 } },
+        children: [new TextRun({ text: t.toUpperCase(), bold: true, size: 20, color })]
+      });
+
+      const expParas = [];
+      (d.exp||[]).forEach(e => {
+        expParas.push(new Paragraph({ spacing:{before:80,after:30}, children:[
+          new TextRun({ text: `${e.title||''} `, bold: true, size: 19, color: '0F172A' }),
+          new TextRun({ text: `| ${e.org||''} (${e.date||''})`, italics: true, size: 17, color: acc })
+        ]}));
+        (e.bullets||'').split('\n').filter(Boolean).forEach(b => expParas.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({ text: b, size: 18, color: '334155' })] })));
+      });
+      const eduParas = (d.edu||[]).map(e => new Paragraph({ spacing:{after:40}, children:[
+        new TextRun({ text: e.title||'', bold: true, size: 18 }),
+        new TextRun({ text: ` — ${e.org||''} (${e.date||''})`, size: 18, color: '475569' })
+      ]}));
+      const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality,d.marital,d.sex,d.religion].filter(Boolean);
+
+      if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft' || tpl.style === 'sidebar-right') {
+        const isDark = tpl.style === 'sidebar';
+        const sideBg = isDark ? acc : soft;
+        const sideTxt = isDark ? 'FFFFFF' : '0F172A';
+        const sideSub = isDark ? 'E2E8F0' : acc;
+        const sideChildren = [
+          new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 30, color: sideTxt })] }),
+          new Paragraph({ spacing:{after:100}, children:[new TextRun({ text: d.role||'', bold: true, size: 18, color: sideSub })] }),
+          new Paragraph({ spacing:{after:100}, children:[new TextRun({ text: [d.email,d.phone,d.location,d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }),
+          secHdr('Skills', sideTxt, isDark ? 'FFFFFF' : acc),
+          new Paragraph({ children:[new TextRun({ text: d.skills||'', size: 17, color: sideTxt })] }),
+          ...(meta.length ? [secHdr('Details', sideTxt, isDark ? 'FFFFFF' : acc), new Paragraph({ children:[new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })] : [])
+        ];
+        const mainChildren = [
+          secHdr('Summary', acc, acc),
+          new Paragraph({ children:[new TextRun({ text: d.summary||'', size: 18, color: '334155' })] }),
+          secHdr('Experience', acc, acc), ...expParas,
+          secHdr('Education', acc, acc), ...eduParas
+        ];
+        const sideCell = new TableCell({ width:{size:34,type:WidthType.PERCENTAGE}, shading:{type:ShadingType.CLEAR,fill:sideBg}, borders:cleanBorders, margins:pad, children:sideChildren });
+        const mainCell = new TableCell({ width:{size:66,type:WidthType.PERCENTAGE}, borders:cleanBorders, margins:pad, children:mainChildren });
+        const row = new TableRow({ children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] });
+        const tbl = new Table({ width:{size:100,type:WidthType.PERCENTAGE}, borders:cleanBorders, rows:[row] });
+        return Packer.toBlob(new Document({ sections:[{ properties:{page:{margin:{top:360,bottom:360,left:360,right:360}}}, children:[tbl] }] }));
+      }
+
+      const headerBg = (tpl.style === 'modern' || tpl.style === 'diagonal') ? acc : 'FFFFFF';
+      const headerTxt = headerBg === acc ? 'FFFFFF' : acc;
+      const subTxt = headerBg === acc ? 'E2E8F0' : '475569';
+      const headerTbl = new Table({
+        width:{size:100,type:WidthType.PERCENTAGE}, borders:cleanBorders,
+        rows:[new TableRow({ children:[new TableCell({
+          shading:{type:ShadingType.CLEAR,fill:headerBg}, borders:cleanBorders, margins:pad,
+          children:[
+            new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 36, color: headerTxt })] }),
+            new Paragraph({ children:[new TextRun({ text: d.role||'', bold: true, size: 19, color: subTxt })] }),
+            new Paragraph({ children:[new TextRun({ text: [d.email,d.phone,d.location,d.link].filter(Boolean).join('  •  '), size: 16, color: subTxt })] })
+          ]
+        })] })]
+      });
+      const bodyChildren = [
+        headerTbl,
+        secHdr('Summary', acc, acc), new Paragraph({ children:[new TextRun({ text: d.summary||'', size: 18, color: '334155' })] }),
+        secHdr('Experience', acc, acc), ...expParas,
+        secHdr('Education', acc, acc), ...eduParas,
+        secHdr('Skills', acc, acc), new Paragraph({ children:[new TextRun({ text: d.skills||'', size: 18, color: '334155' })] }),
+        ...(meta.length ? [secHdr('Details', acc, acc), new Paragraph({ children:[new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])
+      ];
+      return Packer.toBlob(new Document({ sections:[{ properties:{page:{margin:{top:420,bottom:420,left:420,right:420}}}, children:bodyChildren }] }));
     }
-    window.exportDocx=async(hex,fname)=>{try{saveAs(await buildDocxBlob(hex),fname||'CV.docx');showToast('.docx downloaded!');}catch{showToast('Export error');}};
-    document.getElementById('dockDocxBtn').onclick=()=>exportDocx(activeColor,`${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
-    document.getElementById('waCvShareBtn').onclick=async()=>{
-      const d=getData(),fname=`${(d.name||'CV').replace(/\W+/g,'_')}_CV.docx`,msg=`CV: ${d.name} (${d.role}) — ${location.href}`;
-      try{const blob=await buildDocxBlob(activeColor),file=new File([blob],fname,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:d.name,text:msg,files:[file]});return;}saveAs(blob,fname);}catch{}
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank','noopener'); showToast('.docx saved — attach in WhatsApp');
+
+    // Direct PDF Blob (retains background colors, no print dialog)
+    async function buildPdfBlob() {
+      const tpl = TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
+      const host = document.createElement('div');
+      host.style.position = 'fixed';
+      host.style.left = '-9999px';
+      host.style.top = '0';
+      const clone = document.createElement('div');
+      clone.className = `a4 tpl-${tpl.style}${tightMode?' tight':''}`;
+      clone.style.transform = 'none';
+      clone.style.boxShadow = 'none';
+      clone.style.setProperty('--accent', activeColor);
+      clone.style.setProperty('--accent-soft', activeSoft);
+      renderSheet(clone, tpl);
+      host.appendChild(clone);
+      document.body.appendChild(host);
+      try {
+        const opt = {
+          margin: 0,
+          filename: `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        return await window.html2pdf().set(opt).from(clone).outputPdf('blob');
+      } finally {
+        host.remove();
+      }
+    }
+
+    window.exportDocx = async (hex, fname) => {
+      try { saveAs(await buildDocxBlob(), fname || `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`); showToast('Color-accurate Word (.docx) saved!'); }
+      catch (e) { console.error(e); showToast('Export error'); }
     };
-    document.getElementById('copyAtsBtn').onclick=async()=>{const d=getData();try{await navigator.clipboard.writeText(`${d.name}\n${d.role}\n\n${d.summary}\n\n${d.skills}`);showToast('ATS text copied!');}catch{}};
-    document.getElementById('tightenBtn').onclick=()=>{tightMode=!tightMode;renderAllPreviews();};
-    document.getElementById('anonBtn').onclick=()=>{anonMode=!anonMode;renderAllPreviews();};
-    document.getElementById('addExp').onclick=()=>{state.exp.push({title:'Role',org:'Company',date:'2025',bullets:'Impact bullet.'});save();bindBuilder();renderAllPreviews();};
-    document.getElementById('addEdu').onclick=()=>{state.edu.push({title:'Degree',org:'Institute',date:'2022'});save();bindBuilder();renderAllPreviews();};
-    document.getElementById('photoFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.photo=r.result;document.getElementById('photoThumb').src=r.result;save();renderAllPreviews();};r.readAsDataURL(f);};
-    document.getElementById('clearPhoto').onclick=()=>{state.photo='';save();renderAllPreviews();};
+
+    document.getElementById('dockDocxBtn').onclick = () => exportDocx(activeColor, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
+
+    document.getElementById('dockPdfBtn').onclick = async () => {
+      const btn = document.getElementById('dockPdfBtn');
+      btn.disabled = true; showToast('Generating direct PDF...');
+      try {
+        const blob = await buildPdfBlob();
+        saveAs(blob, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`);
+        showToast('PDF saved directly!');
+      } catch (e) { console.error(e); showToast('PDF error'); }
+      finally { btn.disabled = false; }
+    };
+
+    document.getElementById('waCvShareBtn').onclick = async () => {
+      const btn = document.getElementById('waCvShareBtn');
+      btn.disabled = true; showToast('Preparing PDF for WhatsApp...');
+      const d = getData(), fname = `${(d.name||'CV').replace(/\W+/g,'_')}_CV.pdf`, msg = `CV: ${d.name} (${d.role})`;
+      try {
+        const blob = await buildPdfBlob();
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ title: d.name, text: msg, files: [file] });
+          return;
+        }
+        saveAs(blob, fname);
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg + ' — PDF saved, please attach.')}`, '_blank', 'noopener');
+        showToast('PDF saved — attach in WhatsApp');
+      } catch (e) {
+        console.error(e);
+        showToast('Could not share PDF');
+      } finally { btn.disabled = false; }
+    };
+
+    document.getElementById('copyAtsBtn').onclick = async () => {
+      const d = getData();
+      try { await navigator.clipboard.writeText(`${d.name}\n${d.role}\n\n${d.summary}\n\n${d.skills}`); showToast('ATS text copied!'); } catch {}
+    };
+
+    document.getElementById('tightenBtn').onclick = () => { tightMode = !tightMode; renderAllPreviews(); };
+    document.getElementById('anonBtn').onclick = () => { anonMode = !anonMode; renderAllPreviews(); };
+    document.getElementById('addExp').onclick = () => { state.exp.push({title:'Role',org:'Company',date:'2025',bullets:'Impact bullet.'}); save(); bindBuilder(); renderAllPreviews(); };
+    document.getElementById('addEdu').onclick = () => { state.edu.push({title:'Degree',org:'Institute',date:'2022'}); save(); bindBuilder(); renderAllPreviews(); };
+    document.getElementById('photoFile').onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{state.photo=r.result;document.getElementById('photoThumb').src=r.result;save();renderAllPreviews();}; r.readAsDataURL(f); };
+    document.getElementById('clearPhoto').onclick = () => { state.photo=''; save(); renderAllPreviews(); };
 
     function renderGallery(filter='All'){
       const items=filter==='All'?TEMPLATES:filter==='Photo'?TEMPLATES.filter(t=>t.photo):TEMPLATES.filter(t=>t.cat===filter);
