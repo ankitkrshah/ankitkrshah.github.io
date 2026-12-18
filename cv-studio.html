@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Studio — CV Analyzer, Revamp &amp; Builder | CMA Ankit Shah</title>
-  <meta name="description" content="Upload or paste your CV to analyze, paraphrase, and download revamped Word (.docx) or PDF resumes. Includes 22 templates with photo options and a guided CV builder." />
+  <title>CV Studio — Free CV Analyzer, Revamp &amp; Builder | CMA Ankit Shah</title>
+  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 22 templates including profile photo CVs, JD keyword matcher, editable Word (.docx) downloads, and PDF export." />
+  <meta name="keywords" content="free cv builder, cv analyzer, resume revamp, editable word cv template, docx resume download, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
+  <meta property="og:title" content="CV Studio — Analyze, Polish &amp; Build Premium CVs Free" />
+  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Fix messy PDFs, polish bullets, match job descriptions, and export editable .docx or PDF." />
+  <meta property="og:url" content="https://ankitkrshah.github.io/cv-studio.html" />
+  <meta property="og:type" content="website" />
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -19,29 +24,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- DOCX, FileSaver & Mammoth -->
+  <!-- Client-side DOCX, FileSaver, Mammoth (.docx) & PDF.js -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
-
-  <!-- PDF.js (UMD/legacy-friendly fallback + ESM) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     :root {
-      --bg: #f4f6fa; --surface: #ffffff; --border: #e2e8f0;
+      --bg: #f3f6fb; --surface: #ffffff; --border: #e2e8f0;
       --text: #0f172a; --muted: #64748b; --accent: #0f3d66;
       --accent-soft: #e8f0f7; --radius: 12px; --font-cv: 'Inter', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    body {
+      font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text);
+      line-height: 1.5; min-height: 100vh; padding-bottom: 78px;
+    }
 
-    /* Header */
+    /* Subpage Header */
     .sub-header {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 120;
       background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 11px 18px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 18px;
     }
     .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
     .header-right { justify-content: flex-end; }
@@ -51,112 +57,161 @@
       text-decoration: none; cursor: pointer; transition: 0.18s;
     }
     .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .page-title { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 800; color: var(--accent); }
+    .page-title { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; font-weight: 800; color: var(--accent); }
 
-    .container { max-width: 1440px; margin: 0 auto; padding: 16px 18px 44px; }
-    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .mode-switch { display: inline-flex; flex-wrap: wrap; background: #fff; border: 1px solid var(--border); padding: 4px; border-radius: 12px; gap: 4px; }
-    .mode-btn {
-      border: none; background: transparent; padding: 9px 16px; border-radius: 9px;
-      font-weight: 700; font-size: 0.88rem; color: var(--muted); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
+    .container { max-width: 1440px; margin: 0 auto; padding: 14px 18px 24px; }
+
+    /* Micro Step Bar & Privacy */
+    .micro-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 14px; margin-bottom: 14px; font-size: 0.8rem;
     }
-    .mode-btn.active { background: var(--accent); color: #fff; }
+    .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 600; color: var(--muted); }
+    .steps span.active { color: var(--accent); }
     .privacy-pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600;
-      color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600;
+      color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;
     }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
-      font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.18s;
+    /* Mode Switcher */
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
     }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    @media (max-width: 720px) { .mode-switch { grid-template-columns: 1fr; } }
+    .mode-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; text-align: left; cursor: pointer; transition: 0.18s;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .mode-card i { font-size: 1.15rem; color: var(--accent); margin-top: 2px; }
+    .mode-card strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .mode-card small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .mode-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .micro-tip {
+      font-size: 0.73rem; color: var(--muted); margin-top: 3px; display: block;
+    }
+    .micro-tip i { color: var(--accent); margin-right: 4px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; border: 1px solid transparent;
+      font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: 0.18s;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+    .btn-xs { padding: 3px 7px; font-size: 0.72rem; border-radius: 6px; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { filter: brightness(1.08); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* Analyzer Section */
+    /* Analyzer */
     .dropzone {
-      border: 2px dashed #94a3b8; border-radius: var(--radius); padding: 24px 18px;
+      border: 2px dashed #94a3b8; border-radius: var(--radius); padding: 20px 16px;
       text-align: center; background: #f8fafc; cursor: pointer; transition: 0.2s;
     }
     .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
-    .status-msg { margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: var(--accent); }
-
-    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
-    .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .score-big { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
-
-    .revamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
-    .revamp-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 8px; transition: 0.18s;
+    .starter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .chip {
+      font-size: 0.75rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; cursor: pointer; transition: 0.15s;
     }
-    .revamp-card:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(15,23,42,0.06); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    /* Builder Layout */
-    .builder-grid { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+    .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+    .score-big { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+
+    /* Before / After Diff Drawer */
+    .diff-box {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fcfdff; margin-top: 12px;
+    }
+    .diff-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.8rem; }
+    @media (max-width: 720px) { .diff-row { grid-template-columns: 1fr; } }
+    .diff-row:last-child { border-bottom: none; }
+    .diff-before { color: #64748b; }
+    .diff-after { color: #065f46; font-weight: 600; }
+
+    .revamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; margin-top: 12px; }
+    .revamp-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 12px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .revamp-card:hover { border-color: var(--accent); }
+
+    /* Builder */
+    .builder-grid { display: grid; grid-template-columns: 430px 1fr; gap: 20px; align-items: start; }
     @media (max-width: 1080px) { .builder-grid { grid-template-columns: 1fr; } }
-
-    .customizer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .customizer {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
     .swatches { display: flex; gap: 6px; }
     .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .swatch.active { border-color: #0f172a; transform: scale(1.12); }
 
     details.sec { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 9px; overflow: hidden; }
-    details.sec summary { padding: 10px 13px; font-weight: 700; font-size: 0.88rem; background: #f8fafc; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    details.sec summary {
+      padding: 10px 12px; font-weight: 700; font-size: 0.87rem; background: #f8fafc;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
     details.sec summary::-webkit-details-marker { display: none; }
-    .sec-body { padding: 12px; display: grid; gap: 8px; background: #fff; }
+    .sec-body { padding: 11px 12px; display: grid; gap: 8px; background: #fff; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
-    input, textarea, select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.84rem; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .label-row label { margin: 0; }
+    .mini-actions { display: inline-flex; gap: 4px; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    input, textarea, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.84rem; color: var(--text);
+    }
     textarea { min-height: 66px; resize: vertical; }
     .item-card { border: 1px solid var(--border); border-radius: 8px; padding: 9px; background: #fcfdff; position: relative; display: grid; gap: 6px; }
     .del-btn { position: absolute; top: 6px; right: 6px; border: none; background: #fee2e2; color: #b91c1c; width: 22px; height: 22px; border-radius: 6px; cursor: pointer; }
 
-    /* A4 Preview */
-    .preview-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    /* A4 Sheet */
     .preview-stage { background: #cbd5e1; padding: 16px; border-radius: var(--radius); overflow-x: auto; display: flex; justify-content: center; }
     .a4 {
       width: 210mm; min-height: 297mm; background: #fff; color: #1e293b;
       font-family: var(--font-cv); box-shadow: 0 10px 28px rgba(0,0,0,0.16);
-      padding: 14mm 15mm;
+      padding: 13mm 14mm;
     }
-    .cv-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--accent); flex-shrink: 0; }
+    .a4.tight { padding: 10mm 11mm; font-size: 0.92em; }
+    .cv-avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--accent); flex-shrink: 0; }
     .cv-flex { display: flex; align-items: center; gap: 14px; }
-    .cv-name { font-size: 21pt; font-weight: 800; line-height: 1.12; color: var(--accent); word-break: break-word; }
-    .cv-role { font-size: 10.5pt; font-weight: 600; color: #475569; margin-top: 2px; }
-    .cv-contact { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 8.3pt; color: #334155; margin-top: 6px; word-break: break-word; }
+    .cv-name { font-size: 20pt; font-weight: 800; line-height: 1.12; color: var(--accent); word-break: break-word; }
+    .cv-role { font-size: 10.2pt; font-weight: 600; color: #475569; margin-top: 2px; }
+    .cv-contact { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 8.2pt; color: #334155; margin-top: 6px; word-break: break-word; }
     .cv-contact span { display: inline-flex; align-items: center; gap: 4px; }
     .cv-contact i { color: var(--accent); }
-    .cv-sec { font-size: 9.6pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; margin: 11px 0 6px; }
-    .cv-summary { font-size: 8.8pt; color: #334155; }
+    .cv-sec { font-size: 9.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; margin: 10px 0 6px; }
+    .cv-summary { font-size: 8.7pt; color: #334155; }
     .cv-exp { margin-bottom: 7px; }
     .cv-exp-head { display: flex; justify-content: space-between; gap: 8px; }
-    .cv-exp-title { font-size: 9.3pt; font-weight: 700; color: #0f172a; }
-    .cv-exp-org { font-size: 8.5pt; font-weight: 600; color: var(--accent); }
-    .cv-exp-date { font-size: 8pt; color: #64748b; white-space: nowrap; }
-    .cv-ul { margin: 3px 0 0 15px; font-size: 8.4pt; color: #334155; }
+    .cv-exp-title { font-size: 9.2pt; font-weight: 700; color: #0f172a; }
+    .cv-exp-org { font-size: 8.4pt; font-weight: 600; color: var(--accent); }
+    .cv-exp-date { font-size: 7.9pt; color: #64748b; white-space: nowrap; }
+    .cv-ul { margin: 3px 0 0 15px; font-size: 8.3pt; color: #334155; }
     .cv-ul li { margin-bottom: 2px; }
     .cv-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-    .cv-pill { font-size: 7.8pt; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .cv-pill { font-size: 7.7pt; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 
-    /* Sidebar fix: capped bullets + clean wrap so it NEVER overflows */
     .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 35% 65%; }
-    .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 13mm 9mm; min-height: 297mm; overflow-wrap: anywhere; }
-    .tpl-sidebar .cv-side .cv-name { color: #fff; font-size: 16pt; }
-    .tpl-sidebar .cv-side .cv-role { color: #e2e8f0; font-size: 9pt; }
-    .tpl-sidebar .cv-side .cv-contact { flex-direction: column; color: #f1f5f9; gap: 5px; font-size: 8pt; }
+    .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 12mm 9mm; min-height: 297mm; overflow-wrap: anywhere; }
+    .tpl-sidebar .cv-side .cv-name { color: #fff; font-size: 15.5pt; }
+    .tpl-sidebar .cv-side .cv-role { color: #e2e8f0; font-size: 8.8pt; }
+    .tpl-sidebar .cv-side .cv-contact { flex-direction: column; color: #f1f5f9; gap: 5px; font-size: 7.9pt; }
     .tpl-sidebar .cv-side .cv-contact i { color: #fff; }
     .tpl-sidebar .cv-side .cv-sec { color: #fff; border-color: rgba(255,255,255,0.35); margin-top: 12px; }
     .tpl-sidebar .cv-side .cv-pill { background: rgba(255,255,255,0.18); color: #fff; }
-    .tpl-sidebar .cv-main { padding: 13mm 13mm; }
-
-    .tpl-modern .cv-head { background: var(--accent); color: #fff; margin: -14mm -15mm 12px; padding: 13mm 15mm 10px; }
+    .tpl-sidebar .cv-main { padding: 12mm 13mm; }
+    .tpl-modern .cv-head { background: var(--accent); color: #fff; margin: -13mm -14mm 12px; padding: 12mm 14mm 10px; }
     .tpl-modern .cv-name, .tpl-modern .cv-role, .tpl-modern .cv-contact, .tpl-modern .cv-contact i { color: #fff; }
     .tpl-minimal .cv-head { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; }
     .tpl-minimal .cv-flex { flex-direction: column; justify-content: center; }
@@ -168,20 +223,34 @@
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .filter-pill { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .tpl-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .tag { font-size: 0.69rem; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .tag.photo { background: #fef3c7; color: #92400e; }
 
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 999; }
-    .toast.show { opacity: 1; }
+    /* Sticky Export Dock */
+    .sticky-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 110;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 -4px 16px rgba(15,23,42,0.06);
+    }
+
+    .toast {
+      position: fixed; bottom: 72px; right: 18px; background: #0f172a; color: #fff;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 999;
+    }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast button { background: #334155; color: #fff; border: none; padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 0.74rem; }
     .hidden { display: none !important; }
-    footer { text-align: center; padding: 20px; font-size: 0.82rem; color: var(--muted); }
+    footer { text-align: center; padding: 18px; font-size: 0.8rem; color: var(--muted); }
     footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
     @media print {
-      body { background: #fff; }
-      .sub-header, .top-bar, .builder-col, .preview-bar, #analyzerView, #galleryView, footer, .toast { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .sub-header, .micro-bar, .mode-switch, .sticky-dock, .builder-col, #analyzerView, #galleryView, footer, .toast { display: none !important; }
       .container, .builder-grid, .preview-stage { display: block; padding: 0; margin: 0; background: #fff; }
       .a4 { box-shadow: none; width: 100%; min-height: auto; }
       @page { size: A4; margin: 0; }
@@ -196,78 +265,127 @@
     <div class="page-title"><i class="fa-solid fa-file-signature"></i><span>CV Studio</span></div>
     <div class="header-right">
       <button class="icon-btn" id="shareBtn" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
-      <a class="icon-btn" id="waBtn" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-      <button class="icon-btn" id="copyBtn" title="Copy Link"><i class="fa-regular fa-copy"></i></button>
+      <a class="icon-btn" id="waBtn" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <button class="icon-btn" id="copyBtn" title="Copy Page Link"><i class="fa-regular fa-copy"></i></button>
     </div>
   </header>
 
   <main class="container">
-    <div class="top-bar">
-      <div class="mode-switch">
-        <button class="mode-btn active" data-mode="analyzer"><i class="fa-solid fa-wand-magic-sparkles"></i> 1. CV Analyzer &amp; Revamp</button>
-        <button class="mode-btn" data-mode="builder"><i class="fa-solid fa-pen-ruler"></i> 2. Guided CV Builder</button>
-        <button class="mode-btn" data-mode="gallery"><i class="fa-solid fa-layer-group"></i> 3. 22 Word Templates</button>
+    <div class="micro-bar">
+      <div class="steps">
+        <span class="active">1. Upload or Start</span> <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+        <span>2. Polish &amp; Match JD</span> <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+        <span>3. Export .docx / PDF</span>
       </div>
-      <div class="privacy-pill"><i class="fa-solid fa-shield-halved"></i> 100% Browser-Based • No Server Upload</div>
+      <div class="privacy-pill"><i class="fa-solid fa-shield-halved"></i> Browser-only • Neutral sample until edited</div>
     </div>
 
-    <!-- SECTION 1: CV ANALYZER & INSTANT REVAMP -->
+    <div class="mode-switch">
+      <button class="mode-card active" data-mode="analyzer">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <div><strong>1. Analyze &amp; Revamp</strong><small>Upload PDF/DOCX or paste notes for instant polish.</small></div>
+      </button>
+      <button class="mode-card" data-mode="builder">
+        <i class="fa-solid fa-pen-ruler"></i>
+        <div><strong>2. Quick Guided Builder</strong><small>Edit blocks with 1-click copy, paste &amp; tips.</small></div>
+      </button>
+      <button class="mode-card" data-mode="gallery">
+        <i class="fa-solid fa-layer-group"></i>
+        <div><strong>3. 22 Word Templates</strong><small>ATS, Executive, Modern &amp; Profile Photo CVs.</small></div>
+      </button>
+    </div>
+
+    <!-- MODE 1: ANALYZER & REVAMP -->
     <section id="analyzerView">
       <div class="panel">
         <div class="dropzone" id="dropzone">
-          <i class="fa-solid fa-cloud-arrow-up" style="font-size:2rem;color:var(--accent);margin-bottom:8px;"></i>
-          <h2 style="font-size:1.05rem;">Upload Existing CV (.pdf, .docx, .txt) to Analyze &amp; Revamp</h2>
-          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 12px;">Handles multi-column PDFs, broken emails/links, and long finance CVs. Or paste text below.</p>
-          <label class="btn btn-primary" style="cursor:pointer;">
-            <i class="fa-solid fa-folder-open"></i> Select CV File
+          <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.8rem;color:var(--accent);margin-bottom:6px;"></i>
+          <h2 style="font-size:1.02rem;">Upload Existing CV (.pdf, .docx, .txt)</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin:3px 0 10px;">PDF/DOCX auto-repairs split emails &amp; multi-column rows. Scanned image PDFs? Paste text below.</p>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            <i class="fa-solid fa-folder-open"></i> Choose CV File
             <input type="file" id="cvFileInput" accept=".pdf,.docx,.txt" hidden />
           </label>
-          <div class="status-msg" id="parseStatus"></div>
+          <div id="parseStatus" style="margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--accent);"></div>
+        </div>
+
+        <div class="starter-chips">
+          <span style="font-size:0.75rem;color:var(--muted);font-weight:600;">Instant Role Starters:</span>
+          <button class="chip" onclick="loadPreset('finance')">Finance / CMA</button>
+          <button class="chip" onclick="loadPreset('fresher')">Fresher / Campus</button>
+          <button class="chip" onclick="loadPreset('tech')">Tech / Analyst</button>
+          <button class="chip" onclick="loadPreset('ops')">Ops / Sales</button>
         </div>
 
         <details class="sec" style="margin-top:12px;">
-          <summary><span><i class="fa-regular fa-paste"></i> Fallback: Paste CV Text Directly (Always Works)</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <summary><span><i class="fa-regular fa-paste"></i> Paste Raw CV Text (Always Works)</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="sec-body">
-            <textarea id="pasteCvText" placeholder="Paste your CV text here if a PDF is scanned/image-only..."></textarea>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" id="analyzePastedBtn"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyze &amp; Revamp Pasted CV</button>
-              <button class="btn btn-outline btn-sm" id="loadSampleBtn">Load Sample CMA CV</button>
+            <div class="label-row">
+              <label>Paste summary, experience, or full CV</label>
+              <div class="mini-actions">
+                <button class="btn btn-outline btn-xs" onclick="pasteInto('pasteCvText')"><i class="fa-regular fa-paste"></i> Paste</button>
+                <button class="btn btn-outline btn-xs" onclick="copyFrom('pasteCvText')"><i class="fa-regular fa-copy"></i> Copy</button>
+              </div>
             </div>
+            <textarea id="pasteCvText" placeholder="Paste rough CV text here..."></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button class="btn btn-primary btn-sm" id="analyzePastedBtn"><i class="fa-solid fa-magnifying-glass-chart"></i> Analyze &amp; Revamp</button>
+              <select id="toneSelect" style="width:auto;min-width:170px;padding:5px 8px;font-size:0.78rem;">
+                <option value="impact">Tone: Impact / Metrics (X-Y-Z)</option>
+                <option value="exec">Tone: Executive Concise</option>
+                <option value="ats">Tone: ATS Plain &amp; Crisp</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="localAiBtn"><i class="fa-solid fa-microchip"></i> Local AI Polish (Opt-In)</button>
+            </div>
+            <span class="micro-tip"><i class="fa-solid fa-circle-info"></i> Instant cleanup uses 0 MB. Local AI runs in-browser and downloads a compact model on Wi-Fi only if you click it.</span>
+          </div>
+        </details>
+
+        <details class="sec">
+          <summary><span><i class="fa-solid fa-bullseye"></i> Job Description Keyword Matcher (Optional)</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="sec-body">
+            <div class="label-row">
+              <label>Paste target JD to spot missing skills</label>
+              <button class="btn btn-outline btn-xs" onclick="pasteInto('jdText')"><i class="fa-regular fa-paste"></i> Paste JD</button>
+            </div>
+            <textarea id="jdText" placeholder="Paste job description here..."></textarea>
+            <button class="btn btn-outline btn-sm" id="matchJdBtn" style="justify-self:start;">Highlight Missing Keywords</button>
+            <div id="jdResult" style="font-size:0.8rem;color:var(--text);"></div>
           </div>
         </details>
 
         <div id="auditBox" class="hidden">
           <div class="audit-grid" id="auditCards"></div>
-
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;">
-            <strong><i class="fa-solid fa-sparkles"></i> Revamped CV Options (Auto-Polished &amp; Ready to Download)</strong>
-            <button class="btn btn-outline btn-sm" id="rephraseBtn"><i class="fa-solid fa-rotate"></i> Paraphrase Bullets Stronger</button>
+          <div class="diff-box">
+            <strong style="font-size:0.86rem;"><i class="fa-solid fa-code-compare"></i> Before vs. Polished Bullets (Accept Individual Changes)</strong>
+            <div id="diffList"></div>
           </div>
+          <strong style="display:block;font-size:0.88rem;margin-top:14px;">Top Revamped Options:</strong>
           <div class="revamp-grid" id="revampCards"></div>
         </div>
       </div>
 
-      <div class="panel" style="margin-top:16px;">
-        <div class="preview-bar">
-          <strong id="revampPreviewLabel"><i class="fa-regular fa-eye"></i> Revamped Preview</strong>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="window.print()"><i class="fa-solid fa-file-pdf" style="color:#dc2626;"></i> Download PDF</button>
-            <button class="btn btn-primary btn-sm" id="revampDocxBtn"><i class="fa-solid fa-file-word"></i> Download Word (.docx)</button>
-            <button class="btn btn-outline btn-sm" onclick="switchMode('builder')"><i class="fa-solid fa-sliders"></i> Fine-Tune in Builder</button>
+      <div class="panel" style="margin-top:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong id="revampPreviewLabel" style="font-size:0.88rem;"><i class="fa-regular fa-eye"></i> Revamped Preview (Sample)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-xs" id="tightenBtn"><i class="fa-solid fa-compress"></i> Tighten to 1 Page</button>
+            <button class="btn btn-outline btn-xs" id="anonBtn"><i class="fa-regular fa-eye-slash"></i> Anonymize</button>
+            <button class="btn btn-outline btn-xs" onclick="switchMode('builder')"><i class="fa-solid fa-sliders"></i> Edit Fields</button>
           </div>
         </div>
         <div class="preview-stage"><div id="revampPreview" class="a4"></div></div>
       </div>
     </section>
 
-    <!-- SECTION 2: GUIDED CV BUILDER -->
+    <!-- MODE 2: GUIDED BUILDER -->
     <section id="builderView" class="builder-grid hidden">
       <div class="panel builder-col">
         <div class="customizer">
-          <div><label>Template</label><select id="tplSelect" style="width:170px;"></select></div>
+          <div><label>Template (22)</label><select id="tplSelect" style="width:170px;"></select></div>
           <div>
             <label>Font</label>
-            <select id="fontSelect" style="width:112px;">
+            <select id="fontSelect" style="width:110px;">
               <option value="'Inter', sans-serif">Inter</option>
               <option value="'Merriweather', serif">Merriweather</option>
               <option value="'Roboto', sans-serif">Roboto</option>
@@ -289,31 +407,43 @@
           <summary><span><i class="fa-regular fa-user"></i> Identity &amp; Photo</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="sec-body">
             <div style="display:flex;align-items:center;gap:10px;">
-              <img id="photoThumb" class="cv-avatar" style="width:52px;height:52px;" alt="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect fill='%23e2e8f0' width='64' height='64'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2394a3b8'/%3E%3Cpath d='M12 58c2-12 10-18 20-18s18 6 20 18' fill='%2394a3b8'/%3E%3C/svg%3E" />
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;"><i class="fa-solid fa-camera"></i> Photo <input type="file" id="photoFile" accept="image/*" hidden /></label>
-              <button class="btn btn-outline btn-sm" id="clearPhoto">Remove</button>
+              <img id="photoThumb" class="cv-avatar" style="width:48px;height:48px;" alt="Profile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect fill='%23e2e8f0' width='64' height='64'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2394a3b8'/%3E%3Cpath d='M12 58c2-12 10-18 20-18s18 6 20 18' fill='%2394a3b8'/%3E%3C/svg%3E" />
+              <label class="btn btn-outline btn-xs" style="cursor:pointer;"><i class="fa-solid fa-camera"></i> Upload Photo <input type="file" id="photoFile" accept="image/*" hidden /></label>
+              <button class="btn btn-outline btn-xs" id="clearPhoto">Remove</button>
             </div>
+            <span class="micro-tip"><i class="fa-solid fa-circle-info"></i> Use single-column ATS templates without photo for strict portals.</span>
             <div><label>Full Name</label><input id="f_name" /></div>
-            <div><label>Headline / Role</label><input id="f_role" /></div>
+            <div><label>Headline / Target Role</label><input id="f_role" /></div>
             <div class="row2">
               <div><label>Email</label><input id="f_email" /></div>
               <div><label>Phone</label><input id="f_phone" /></div>
             </div>
             <div class="row2">
-              <div><label>Location</label><input id="f_location" /></div>
-              <div><label>LinkedIn / Link</label><input id="f_link" /></div>
+              <div><label>City, Country</label><input id="f_location" /></div>
+              <div><label>LinkedIn / Portfolio</label><input id="f_link" /></div>
             </div>
           </div>
         </details>
 
         <details class="sec" open>
-          <summary><span><i class="fa-solid fa-bullseye"></i> Executive Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body"><textarea id="f_summary"></textarea></div>
+          <summary><span><i class="fa-solid fa-bullseye"></i> Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="sec-body">
+            <div class="label-row">
+              <label>2–3 lines: role, years, 1 win</label>
+              <div class="mini-actions">
+                <button class="btn btn-outline btn-xs" onclick="pasteInto('f_summary', true)"><i class="fa-regular fa-paste"></i></button>
+                <button class="btn btn-outline btn-xs" onclick="copyFrom('f_summary')"><i class="fa-regular fa-copy"></i></button>
+                <button class="btn btn-outline btn-xs" onclick="polishSummaryField()"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+              </div>
+            </div>
+            <textarea id="f_summary"></textarea>
+          </div>
         </details>
 
         <details class="sec">
           <summary><span><i class="fa-solid fa-briefcase"></i> Experience</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="sec-body">
+            <span class="micro-tip"><i class="fa-solid fa-circle-info"></i> Start each bullet with an action verb + metric (%, ₹, time saved).</span>
             <div id="expBox" style="display:grid;gap:7px;"></div>
             <button class="btn btn-outline btn-sm" id="addExp">+ Add Role</button>
           </div>
@@ -330,25 +460,29 @@
         <details class="sec">
           <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Certifications</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="sec-body">
-            <div><label>Skills (comma separated)</label><textarea id="f_skills" style="min-height:54px;"></textarea></div>
-            <div><label>Certifications (one per line)</label><textarea id="f_certs" style="min-height:54px;"></textarea></div>
+            <div class="label-row">
+              <label>Skills (comma separated)</label>
+              <div class="mini-actions">
+                <button class="btn btn-outline btn-xs" onclick="pasteInto('f_skills', true)"><i class="fa-regular fa-paste"></i></button>
+                <button class="btn btn-outline btn-xs" onclick="copyFrom('f_skills')"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+            <textarea id="f_skills" style="min-height:52px;"></textarea>
+            <label>Certifications (one per line)</label>
+            <textarea id="f_certs" style="min-height:52px;"></textarea>
           </div>
         </details>
       </div>
 
       <div>
-        <div class="preview-bar">
-          <strong id="builderPreviewLabel"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="window.print()"><i class="fa-solid fa-file-pdf" style="color:#dc2626;"></i> Download PDF</button>
-            <button class="btn btn-primary btn-sm" id="builderDocxBtn"><i class="fa-solid fa-file-word"></i> Download Word (.docx)</button>
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="builderPreviewLabel" style="font-size:0.88rem;"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
         </div>
         <div class="preview-stage"><div id="builderPreview" class="a4"></div></div>
       </div>
     </section>
 
-    <!-- SECTION 3: 22 WORD TEMPLATES -->
+    <!-- MODE 3: 22 WORD TEMPLATES -->
     <section id="galleryView" class="hidden">
       <div class="filter-bar" id="filterBar">
         <button class="filter-pill active" data-f="All">All (22)</button>
@@ -362,88 +496,210 @@
     </section>
   </main>
 
+  <!-- Sticky Export Dock -->
+  <div class="sticky-dock">
+    <button class="btn btn-outline btn-sm" id="copyAtsBtn"><i class="fa-regular fa-copy"></i> Copy ATS Plain Text</button>
+    <button class="btn btn-outline btn-sm" onclick="window.print()"><i class="fa-solid fa-file-pdf" style="color:#dc2626;"></i> Download PDF</button>
+    <button class="btn btn-primary btn-sm" id="dockDocxBtn"><i class="fa-solid fa-file-word"></i> Download Word (.docx)</button>
+  </div>
+
   <footer>Built by <a href="https://ankitkrshah.github.io/">CMA Ankit Shah</a> • Free, Ad-Free &amp; Client-Side</footer>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast"><span id="toastText"></span><button id="undoBtn" class="hidden">Undo</button></div>
 
   <script>
     const TEMPLATES = [
-      { id:'classic', name:'Classic Executive', cat:'ATS', photo:false, style:'classic', color:'#0f3d66', soft:'#e8f0f7', desc:'Clean single-column ATS standard.' },
-      { id:'modern', name:'Modern Finance Pro', cat:'Modern', photo:false, style:'modern', color:'#0f3d66', soft:'#e8f0f7', desc:'Executive header banner for finance.' },
-      { id:'minimal', name:'Minimalist Slate', cat:'ATS', photo:false, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Calm, airy typography.' },
-      { id:'sidebar', name:'Two-Column Sidebar', cat:'Modern', photo:false, style:'sidebar', color:'#065f46', soft:'#ecfdf5', desc:'Auto-balanced sidebar & skills rail.' },
-      { id:'charcoal', name:'Corporate Charcoal', cat:'Executive', photo:false, style:'classic', color:'#1e293b', soft:'#f1f5f9', desc:'Sharp charcoal hierarchy.' },
+      { id:'classic', name:'Classic Executive', cat:'ATS', photo:false, style:'classic', color:'#0f3d66', soft:'#e8f0f7', desc:'Single-column ATS standard.' },
+      { id:'modern', name:'Modern Finance Pro', cat:'Modern', photo:false, style:'modern', color:'#0f3d66', soft:'#e8f0f7', desc:'Header banner for finance roles.' },
+      { id:'minimal', name:'Minimalist Slate', cat:'ATS', photo:false, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Calm, airy spacing.' },
+      { id:'sidebar', name:'Two-Column Sidebar', cat:'Modern', photo:false, style:'sidebar', color:'#065f46', soft:'#ecfdf5', desc:'Balanced sidebar & skills rail.' },
+      { id:'charcoal', name:'Corporate Charcoal', cat:'Executive', photo:false, style:'classic', color:'#1e293b', soft:'#f1f5f9', desc:'Sharp executive hierarchy.' },
       { id:'creative', name:'Creative Accent', cat:'Creative', photo:false, style:'carded', color:'#1d4ed8', soft:'#eff6ff', desc:'Soft role cards & pill tags.' },
-      { id:'compact', name:'Compact One-Pager', cat:'ATS', photo:false, style:'classic', color:'#0f3d66', soft:'#e8f0f7', desc:'Tightly structured for fast screening.' },
-      { id:'executive', name:'Senior Leadership', cat:'Executive', photo:false, style:'executive', color:'#7f1d1d', soft:'#fef2f2', desc:'Framed leadership header.' },
-      { id:'timeline', name:'Timeline Visual CV', cat:'Creative', photo:false, style:'carded', color:'#065f46', soft:'#ecfdf5', desc:'Milestone-focused cards.' },
-      { id:'editorial', name:'Clean Editorial', cat:'Creative', photo:false, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Editorial header & crisp dividers.' },
+      { id:'compact', name:'Compact One-Pager', cat:'ATS', photo:false, style:'classic', color:'#0f3d66', soft:'#e8f0f7', desc:'Dense grid for fast screening.' },
+      { id:'executive', name:'Senior Leadership', cat:'Executive', photo:false, style:'executive', color:'#7f1d1d', soft:'#fef2f2', desc:'Framed leadership banner.' },
+      { id:'timeline', name:'Timeline Visual', cat:'Creative', photo:false, style:'carded', color:'#065f46', soft:'#ecfdf5', desc:'Milestone-focused blocks.' },
+      { id:'editorial', name:'Clean Editorial', cat:'Creative', photo:false, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Crisp editorial dividers.' },
       { id:'tech', name:'Tech & Analytics', cat:'Modern', photo:false, style:'modern', color:'#1d4ed8', soft:'#eff6ff', desc:'Built for analysts & PMs.' },
       { id:'academic', name:'Academic & Audit', cat:'Executive', photo:false, style:'executive', color:'#0f3d66', soft:'#e8f0f7', desc:'Credential-forward layout.' },
-      { id:'photo-exec', name:'Photo Executive', cat:'Photo', photo:true, style:'executive', color:'#0f3d66', soft:'#e8f0f7', desc:'Portrait + executive framing.' },
+      { id:'photo-exec', name:'Photo Executive', cat:'Photo', photo:true, style:'executive', color:'#0f3d66', soft:'#e8f0f7', desc:'Portrait + executive rules.' },
       { id:'photo-sidebar', name:'Photo Sidebar Pro', cat:'Photo', photo:true, style:'sidebar', color:'#0f3d66', soft:'#e8f0f7', desc:'Headshot inside navy sidebar.' },
-      { id:'photo-modern', name:'Photo Finance Banner', cat:'Photo', photo:true, style:'modern', color:'#065f46', soft:'#ecfdf5', desc:'Emerald banner with profile photo.' },
-      { id:'photo-minimal', name:'Photo Minimalist', cat:'Photo', photo:true, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Centered headshot & clean lines.' },
-      { id:'photo-carded', name:'Photo Carded Impact', cat:'Photo', photo:true, style:'carded', color:'#1d4ed8', soft:'#eff6ff', desc:'Photo + structured impact cards.' },
-      { id:'photo-burgundy', name:'Photo Director Suite', cat:'Photo', photo:true, style:'executive', color:'#7f1d1d', soft:'#fef2f2', desc:'Burgundy accent for leadership.' },
-      { id:'carded-ats', name:'Carded Matrix ATS', cat:'ATS', photo:false, style:'carded', color:'#0f3d66', soft:'#e8f0f7', desc:'Accent-bordered experience blocks.' },
+      { id:'photo-modern', name:'Photo Emerald Banner', cat:'Photo', photo:true, style:'modern', color:'#065f46', soft:'#ecfdf5', desc:'Full-width header with avatar.' },
+      { id:'photo-minimal', name:'Photo Minimalist', cat:'Photo', photo:true, style:'minimal', color:'#334155', soft:'#f1f5f9', desc:'Centered headshot & clean rules.' },
+      { id:'photo-carded', name:'Photo Carded Impact', cat:'Photo', photo:true, style:'carded', color:'#1d4ed8', soft:'#eff6ff', desc:'Photo + framed role cards.' },
+      { id:'photo-burgundy', name:'Photo Director Suite', cat:'Photo', photo:true, style:'executive', color:'#7f1d1d', soft:'#fef2f2', desc:'Burgundy senior leadership.' },
+      { id:'carded-ats', name:'Carded Matrix ATS', cat:'ATS', photo:false, style:'carded', color:'#0f3d66', soft:'#e8f0f7', desc:'Accent-bordered role cards.' },
       { id:'split-slate', name:'Split Header Slate', cat:'Executive', photo:false, style:'modern', color:'#334155', soft:'#f1f5f9', desc:'Consulting-grade slate banner.' },
-      { id:'royal-timeline', name:'Royal Impact CV', cat:'Creative', photo:false, style:'carded', color:'#1d4ed8', soft:'#eff6ff', desc:'Royal blue achievement cards.' },
-      { id:'emerald-ed', name:'Emerald Finance Pro', cat:'Modern', photo:false, style:'executive', color:'#065f46', soft:'#ecfdf5', desc:'FP&A / Controllership layout.' }
+      { id:'royal-impact', name:'Royal Impact CV', cat:'Creative', photo:false, style:'carded', color:'#1d4ed8', soft:'#eff6ff', desc:'Royal blue achievement cards.' },
+      { id:'emerald-ed', name:'Emerald Finance Pro', cat:'Modern', photo:false, style:'executive', color:'#065f46', soft:'#ecfdf5', desc:'FP&A & controllership layout.' }
     ];
 
-    const SAMPLE = {
-      name: 'Ankit Kumar Shah, CMA',
-      role: 'Associate Manager — FP&A, Controllership & Financial Analytics',
-      email: 'ankitkrshah@gmail.com',
-      phone: '+91 98830 67351',
-      location: 'Kolkata, India',
-      link: 'linkedin.com/in/ankitkrshah1',
-      photo: '',
-      summary: 'CMA professional with 11+ years of FP&A, month-end close, and cross-border controllership experience across DXC Technology, Capgemini, Genpact, and L&T. Proven track record automating reporting with Excel, Power Query, and SAP.',
-      exp: [
-        { title: 'Associate Manager — Financial Analyst', org: 'DXC Technology', date: 'Dec 2024 – Present', bullets: 'Consolidated multi-unit financial reporting, variance analysis, and rolling forecasts.\nAutomated close workflows with Power Query, Excel Macros, and SAP Analytics.' },
-        { title: 'Financial Management Analyst', org: 'Capgemini', date: 'May 2022 – Dec 2024', bullets: 'Led project controllership, revenue recognition, margin analysis, and cash forecasting.\nStreamlined invoicing, accruals, and reconciliation packs across Oracle GFS & Ariba.' }
-      ],
-      edu: [
-        { title: 'CMA (Cost & Management Accountant)', org: 'ICMAI', date: '2016' },
-        { title: 'B.Com (Hons) — Accounts & Finance', org: 'University of Calcutta', date: '2012' }
-      ],
-      skills: 'FP&A, Month-End Close, Variance Analysis, Power Query, Excel Macros, SAP Analytics, Oracle GFS, SOX Compliance',
-      certs: 'ICMAI Associate Member\nSIBM Pune — Executive Development Programme'
+    const PRESETS = {
+      finance: {
+        name: 'Rohan Kulkarni',
+        role: 'Senior Financial Analyst • FP&A & Reporting',
+        email: 'rohan.kulkarni@example.com',
+        phone: '+91 90000 12345',
+        location: 'Mumbai, India',
+        link: 'linkedin.com/in/rohan-sample',
+        photo: '',
+        summary: 'Sample finance professional with 6+ years leading budgeting, variance analysis, and automated MIS reporting. Cut monthly close time by ~25% using spreadsheet and BI workflows.',
+        exp: [
+          { title: 'Senior Financial Analyst', org: 'Example Corp Pvt. Ltd.', date: '2022 – Present', bullets: 'Automated rolling cash-flow forecasts, reducing prep time by ~35%.\nLed variance analysis across 4 business units to flag margin leakage.' },
+          { title: 'Finance Executive', org: 'Sample Advisory LLP', date: '2019 – 2022', bullets: 'Prepared monthly MIS packs, reconciliations, and statutory schedules.\nCoordinated audit deliverables across finance and operations teams.' }
+        ],
+        edu: [
+          { title: 'Cost & Management Accountant (Sample)', org: 'Professional Institute', date: '2019' },
+          { title: 'B.Com (Hons) — Finance', org: 'State University', date: '2017' }
+        ],
+        skills: 'FP&A, Budgeting, Variance Analysis, Financial Modeling, Excel, Power BI, SQL, ERP Reporting',
+        certs: 'Data Analytics Certificate (Sample)'
+      },
+      fresher: {
+        name: 'Ananya Verma',
+        role: 'Graduate Analyst • Commerce & Operations',
+        email: 'ananya.verma@example.com',
+        phone: '+91 90000 54321',
+        location: 'Pune, India',
+        link: 'linkedin.com/in/ananya-sample',
+        photo: '',
+        summary: 'Detail-oriented graduate with internship exposure in reconciliation, Excel reporting, and customer operations. Quick learner focused on accurate execution.',
+        exp: [
+          { title: 'Operations Intern', org: 'Sample Retail Co.', date: '2025 – 2026', bullets: 'Built weekly inventory tracker in Excel, improving reorder visibility.\nVerified 150+ monthly invoices with zero reconciliation backlog.' }
+        ],
+        edu: [{ title: 'B.Com (Hons)', org: 'City University', date: '2026' }],
+        skills: 'Excel, Tally, Communication, Data Entry, Reporting, Time Management',
+        certs: 'Basic Financial Modeling Workshop'
+      },
+      tech: {
+        name: 'Karthik Nair',
+        role: 'Product & Data Analyst',
+        email: 'karthik.nair@example.com',
+        phone: '+91 90000 67890',
+        location: 'Bengaluru, India',
+        link: 'linkedin.com/in/karthik-sample',
+        photo: '',
+        summary: 'Data-focused analyst translating SQL, dashboarding, and A/B experiments into measurable funnel improvements.',
+        exp: [{ title: 'Data Analyst', org: 'Sample SaaS Inc.', date: '2022 – Present', bullets: 'Built self-serve KPI dashboards adopted by 30+ stakeholders.\nIdentified onboarding drop-off driving a ~12% activation lift.' }],
+        edu: [{ title: 'B.Tech — Information Technology', org: 'National Institute (Sample)', date: '2021' }],
+        skills: 'SQL, Python, Power BI, Tableau, Product Analytics, A/B Testing, Excel',
+        certs: 'SQL Analytics Credential (Sample)'
+      },
+      ops: {
+        name: 'Meera Joshi',
+        role: 'Operations & Client Success Lead',
+        email: 'meera.joshi@example.com',
+        phone: '+91 90000 24680',
+        location: 'Delhi, India',
+        link: 'linkedin.com/in/meera-sample',
+        photo: '',
+        summary: 'Operations lead coordinating vendor SLA tracking, onboarding playbooks, and retention across regional accounts.',
+        exp: [{ title: 'Client Operations Lead', org: 'Sample Logistics Ltd.', date: '2021 – Present', bullets: 'Standardized client onboarding checklists, cutting turnaround by ~20%.\nManaged vendor SLA reviews across 15+ active partners.' }],
+        edu: [{ title: 'BBA — Operations', org: 'Metro University', date: '2020' }],
+        skills: 'Vendor Management, SLA Tracking, CRM, Excel, SOP Design, Negotiation',
+        certs: 'Lean Six Sigma Yellow Belt (Sample)'
+      }
     };
 
-    let state = JSON.parse(localStorage.getItem('cv_studio_v3') || 'null') || structuredClone(SAMPLE);
-    let activeTplId = 'photo-exec';
+    let state = JSON.parse(localStorage.getItem('cv_studio_v4') || 'null') || structuredClone(PRESETS.finance);
+    let activeTplId = 'classic';
     let activeColor = '#0f3d66';
     let activeSoft = '#e8f0f7';
+    let tightMode = false;
+    let anonMode = false;
+    let undoSnapshot = null;
 
-    const save = () => localStorage.setItem('cv_studio_v3', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v4', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
 
-    // Repair broken column wraps like "email.co\nm" or "linkedin.com/in/an\ninda1991"
-    function cleanExtractedText(raw) {
+    function pushEvent(name, params = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name, ...params });
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      const ub = document.getElementById('undoBtn');
+      ub.classList.toggle('hidden', !allowUndo);
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), allowUndo ? 4500 : 2300);
+    }
+
+    document.getElementById('undoBtn').onclick = () => {
+      if (!undoSnapshot) return;
+      state = structuredClone(undoSnapshot); undoSnapshot = null;
+      save(); bindBuilder(); renderAllPreviews(); showToast('Undone');
+    };
+
+    // Safe Clipboard Helpers
+    window.copyFrom = async (id) => {
+      const el = document.getElementById(id);
+      const val = el ? (el.value || el.innerText || '') : '';
+      try { await navigator.clipboard.writeText(val); }
+      catch { const ta = document.createElement('textarea'); ta.value = val; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      showToast('Copied!');
+    };
+
+    window.pasteInto = async (id, triggerSync = false) => {
+      const el = document.getElementById(id); if (!el) return;
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) return showToast('Clipboard is empty');
+        undoSnapshot = structuredClone(state);
+        el.value = text;
+        if (triggerSync) el.dispatchEvent(new Event('input'));
+        showToast('Pasted!', true);
+      } catch {
+        el.focus();
+        showToast('Press Ctrl+V / long-press to paste');
+      }
+    };
+
+    window.loadPreset = (key) => {
+      undoSnapshot = structuredClone(state);
+      state = structuredClone(PRESETS[key] || PRESETS.finance);
+      save(); bindBuilder(); renderAllPreviews();
+      showToast('Sample starter loaded', true);
+    };
+
+    // Text cleanup & paraphrasing
+    function cleanText(raw) {
       return raw
         .replace(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.)\s*\n?\s*([A-Z]{2,6})\b/gi, '$1$2')
         .replace(/(linkedin\.com\/in\/[a-z0-9-]+)\s*\n?\s*([a-z0-9-]+)\b/gi, '$1$2')
-        .replace(/[ \t]+/g, ' ')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+        .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     }
+
+    function polishLine(b, tone = 'impact') {
+      let s = b.replace(/^[•●▪✓■\-–—|]+\s*/, '').replace(/\s+/g, ' ').trim();
+      if (!s) return s;
+      const weak = /^(responsible for|worked on|handled|helped with|assisted in|tasked with)\s+/i;
+      const verb = tone === 'exec' ? 'Directed' : tone === 'ats' ? 'Managed' : 'Delivered';
+      if (weak.test(s)) s = `${verb} ${s.replace(weak, '')}`;
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      if (tone === 'exec' && s.length > 135) s = s.slice(0, 132).trim() + '...';
+      if (!/[.!?]$/.test(s)) s += '.';
+      return s;
+    }
+
+    window.polishSummaryField = () => {
+      undoSnapshot = structuredClone(state);
+      state.summary = polishLine(state.summary || '', document.getElementById('toneSelect').value);
+      save(); bindBuilder(); renderAllPreviews();
+      showToast('Summary polished', true);
+    };
 
     async function extractPdfLines(file) {
       const pdfjs = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
-      if (!pdfjs) throw new Error('PDF library not loaded');
+      if (!pdfjs) throw new Error('PDF library unavailable');
       if (pdfjs.GlobalWorkerOptions) {
         pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
-      const data = new Uint8Array(await file.arrayBuffer());
-      const doc = await pdfjs.getDocument({ data, disableWorker: false }).promise;
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const pages = [];
       for (let p = 1; p <= doc.numPages; p++) {
         const page = await doc.getPage(p);
         const tc = await page.getTextContent();
-        // Group items by Y coordinate to keep rows clean
         const rows = new Map();
         for (const item of tc.items) {
           if (!item.str || !item.str.trim()) continue;
@@ -452,208 +708,123 @@
           rows.get(y).push({ x: item.transform[4], str: item.str.trim() });
         }
         const sortedY = [...rows.keys()].sort((a, b) => b - a);
-        const pageText = sortedY.map(y => rows.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).join('\n');
-        pages.push(pageText);
+        pages.push(sortedY.map(y => rows.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).join('\n'));
       }
-      const combined = cleanExtractedText(pages.join('\n'));
-      if (combined.length < 40) throw new Error('Scanned/image PDF detected (no selectable text)');
-      return combined;
+      const out = cleanText(pages.join('\n'));
+      if (out.length < 40) throw new Error('Scanned/image PDF detected');
+      return out;
     }
 
-    async function extractDocxText(file) {
-      if (!window.mammoth) throw new Error('DOCX parser not loaded');
-      const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
-      return cleanExtractedText(res.value || '');
-    }
+    function parseCv(raw) {
+      const text = cleanText(raw);
+      const tone = document.getElementById('toneSelect').value;
+      const lines = text.split(/\r?\n/).map(l => l.replace(/^[•●▪✓■\-–—|]+\s*/, '').trim()).filter(Boolean);
+      const email = (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [])[0] || state.email;
+      const phone = (text.match(/(?:\+?\d{1,3}[\s-]?)?\d{5}[\s-]?\d{5}/) || [])[0] || state.phone;
+      const link = (text.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_-]+/i) || [])[0] || state.link;
+      const loc = (text.match(/\b(Kolkata|Bengaluru|Bangalore|Mumbai|Delhi|Hyderabad|Pune|Chennai|Noida|Gurugram)\b/i) || [])[0];
+      const name = lines.find(l => !/@|phone|email|resume|curriculum|skills|experience/i.test(l) && l.length < 55) || state.name;
+      const role = lines.find(l => l !== name && /(manager|analyst|accountant|engineer|consultant|lead|director|ca|cma|developer|finance)/i.test(l) && l.length < 95) || state.role;
 
-    function parseCvTextToState(text) {
-      const cleaned = cleanExtractedText(text);
-      const lines = cleaned.split(/\r?\n/).map(l => l.replace(/^[•●▪✓■\-–—|]+\s*/, '').trim()).filter(Boolean);
-
-      const email = (cleaned.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [])[0] || state.email;
-      const phone = (cleaned.match(/(?:\+?\d{1,3}[\s-]?)?\d{5}[\s-]?\d{5}/) || [])[0] || state.phone;
-      const link = (cleaned.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_-]+/i) || [])[0] || state.link;
-      const locMatch = cleaned.match(/\b(Kolkata|Bengaluru|Bangalore|Mumbai|Delhi|NCR|Hyderabad|Pune|Chennai|Noida|Gurugram)\b/i);
-
-      // Name: first clean line without email/phone/heading
-      const nameCandidate = lines.find(l => !/@|phone|email|resume|curriculum|skills|experience/i.test(l) && l.length < 60) || state.name;
-      const roleCandidate = lines.find(l => l !== nameCandidate && /(manager|analyst|accountant|engineer|consultant|lead|director|ca|cma|developer|finance)/i.test(l) && l.length < 95) || state.role;
-
-      // Section slicing
-      const lower = cleaned.toLowerCase();
-      const grabSection = (keys) => {
+      const lower = text.toLowerCase();
+      const grab = (keys) => {
         for (const k of keys) {
-          const idx = lower.indexOf('\n' + k);
-          if (idx !== -1) {
-            const slice = cleaned.slice(idx + k.length + 1, idx + 1400);
-            const nextHeading = slice.search(/\n(work experience|experience|education|academic|skills|key skills|certifications|projects|languages|declaration)\b/i);
-            return (nextHeading > 0 ? slice.slice(0, nextHeading) : slice).trim();
+          const i = lower.indexOf('\n' + k);
+          if (i !== -1) {
+            const sub = text.slice(i + k.length + 1, i + 1500);
+            const stop = sub.search(/\n(work experience|experience|education|academic|skills|key skills|certifications|projects|languages|declaration)\b/i);
+            return (stop > 0 ? sub.slice(0, stop) : sub).trim();
           }
         }
         return '';
       };
 
-      const sumSec = grabSection(['profile summary', 'summary', 'objective', 'about']);
-      const expSec = grabSection(['work experience', 'experience', 'employment']);
-      const eduSec = grabSection(['education', 'academic']);
-      const skillSec = grabSection(['key skills', 'skills', 'core competencies', 'tools']);
-      const certSec = grabSection(['certifications', 'certificates', 'awards']);
+      const sumSec = grab(['profile summary', 'summary', 'objective', 'about']);
+      const expSec = grab(['work experience', 'experience', 'employment']);
+      const eduSec = grab(['education', 'academic']);
+      const skillSec = grab(['key skills', 'skills', 'core competencies', 'tools']);
+      const certSec = grab(['certifications', 'certificates', 'awards']);
 
-      const expBullets = expSec.split(/\n+/).map(l => l.replace(/^[•●▪✓■\-–—|]+\s*/, '').trim()).filter(l => l.length > 25);
-      const parsedExp = [];
-      if (expBullets.length) {
-        parsedExp.push({
-          title: roleCandidate || 'Finance & Operations Professional',
-          org: 'Extracted Experience',
-          date: 'Recent',
-          bullets: expBullets.slice(0, 5).map(polishBullet).join('\n')
-        });
-      }
+      const rawBullets = expSec.split(/\n+/).map(l => l.replace(/^[•●▪✓■\-–—|]+\s*/, '').trim()).filter(l => l.length > 22).slice(0, 5);
+      const diffPairs = rawBullets.map(b => ({ before: b, after: polishLine(b, tone) }));
 
-      const eduLines = eduSec.split(/\n+/).map(l => l.trim()).filter(l => l.length > 5).slice(0, 3);
-      const parsedEdu = eduLines.map(l => ({ title: l.slice(0, 90), org: 'Verified Institution', date: (l.match(/\b(19|20)\d{2}\b/) || [''])[0] }));
-
-      const nextState = {
+      const next = {
         ...state,
-        name: nameCandidate,
-        role: roleCandidate,
-        email, phone,
-        link,
-        location: locMatch ? `${locMatch[0]}, India` : state.location,
-        summary: polishSummary(sumSec || lines.slice(1, 5).join(' ')),
-        exp: parsedExp.length ? parsedExp : state.exp,
-        edu: parsedEdu.length ? parsedEdu : state.edu,
+        name, role, email, phone, link,
+        location: loc ? `${loc}, India` : state.location,
+        summary: polishLine((sumSec || lines.slice(1, 4).join(' ')).slice(0, 320), tone),
+        exp: diffPairs.length ? [{ title: role, org: 'Uploaded Experience', date: 'Recent', bullets: diffPairs.map(d => d.after).join('\n') }] : state.exp,
+        edu: eduSec ? eduSec.split(/\n+/).filter(Boolean).slice(0, 3).map(l => ({ title: l.slice(0, 85), org: 'Institution', date: (l.match(/\b(19|20)\d{2}\b/) || [''])[0] })) : state.edu,
         skills: skillSec ? skillSec.replace(/\n+/g, ', ').replace(/[•●▪]/g, '').slice(0, 220) : state.skills,
         certs: certSec ? certSec.split(/\n+/).slice(0, 4).join('\n') : state.certs
       };
 
-      const metrics = (cleaned.match(/(\d+%|\$|₹|INR|crore|lakh|\d+x)/gi) || []).length;
-      const foundSections = [sumSec, expSec, eduSec, skillSec, certSec].filter(Boolean).length;
-      const score = Math.min(98, 32 + foundSections * 11 + (email ? 7 : 0) + Math.min(18, metrics * 4));
-
-      return { nextState, score, foundSections, metrics, cleaned };
-    }
-
-    function polishBullet(b) {
-      const s = b.replace(/^[•●▪✓■\-–—|]+\s*/, '').replace(/\s+/g, ' ').trim();
-      if (!s) return s;
-      const verbs = ['Spearheaded', 'Automated', 'Delivered', 'Optimized', 'Streamlined', 'Directed'];
-      if (/^(responsible for|worked on|handled|helped with|assisted in)/i.test(s)) {
-        const v = verbs[s.length % verbs.length];
-        return `${v} ${s.replace(/^(responsible for|worked on|handled|helped with|assisted in)\s+/i, '')}`;
-      }
-      return s.charAt(0).toUpperCase() + s.slice(1);
-    }
-
-    function polishSummary(s) {
-      const clean = s.replace(/\s+/g, ' ').trim().slice(0, 360);
-      return clean || state.summary;
-    }
-
-    function renderAuditAndRevamps(meta) {
-      document.getElementById('auditBox').classList.remove('hidden');
-      document.getElementById('auditCards').innerHTML = `
-        <div class="audit-card"><div style="font-size:0.74rem;color:var(--muted);">ATS Readiness Score</div><div class="score-big">${meta.score}/100</div></div>
-        <div class="audit-card"><div style="font-size:0.74rem;color:var(--muted);">Sections Recognized</div><div style="font-weight:700;margin-top:4px;">${meta.foundSections} / 5 Core Sections</div></div>
-        <div class="audit-card"><div style="font-size:0.74rem;color:var(--muted);">Quantified Metrics</div><div style="font-weight:700;margin-top:4px;">${meta.metrics} impact markers ${meta.metrics < 2 ? '(add %, ₹, time saved)' : '(strong)'}</div></div>`;
-
-      const picks = [
-        { id:'classic', label:'Revamp 1: ATS Executive', note:'Clean single-column layout for recruiters & ATS.' },
-        { id:'photo-exec', label:'Revamp 2: Photo Executive', note:'Portrait + structured finance hierarchy.' },
-        { id:'sidebar', label:'Revamp 3: Balanced Sidebar', note:'Overflow-safe navy sidebar + impact bullets.' },
-        { id:'carded-ats', label:'Revamp 4: Modern Carded', note:'Accent-bordered role blocks for clarity.' }
+      const metrics = (text.match(/(\d+%|\$|₹|INR|crore|lakh|\d+x)/gi) || []).length;
+      const checks = [
+        { label: 'Contact & Email', ok: /@/.test(next.email) },
+        { label: 'Action Verbs', ok: diffPairs.length > 0 },
+        { label: 'Metrics / Outcomes', ok: metrics >= 2 },
+        { label: 'Core Skills Found', ok: Boolean(skillSec) }
       ];
-      document.getElementById('revampCards').innerHTML = picks.map(p => {
-        const tpl = TEMPLATES.find(t => t.id === p.id);
-        return `
-          <div class="revamp-card">
-            <strong style="font-size:0.92rem;color:var(--accent);">${p.label}</strong>
-            <span style="font-size:0.8rem;color:var(--muted);">${p.note}</span>
-            <div style="display:flex;gap:6px;margin-top:auto;">
-              <button class="btn btn-outline btn-sm" onclick="previewRevamp('${tpl.id}')">Preview</button>
-              <button class="btn btn-primary btn-sm" onclick="downloadDocx(state,'${tpl.color}','${tpl.id}_CV.docx')"><i class="fa-solid fa-file-word"></i> .docx</button>
-            </div>
-          </div>`;
-      }).join('');
-      previewRevamp('classic');
+      return { next, checks, diffPairs, metrics, cleaned: text };
     }
 
-    window.previewRevamp = function(id) {
-      activeTplId = id;
-      const tpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
-      activeColor = tpl.color; activeSoft = tpl.soft;
-      document.documentElement.style.setProperty('--accent', activeColor);
-      document.documentElement.style.setProperty('--accent-soft', activeSoft);
-      document.getElementById('revampPreviewLabel').innerHTML = `<i class="fa-regular fa-eye"></i> Revamped Preview — <strong>${esc(tpl.name)}</strong>`;
-      renderSheet(document.getElementById('revampPreview'), tpl, true);
-      renderSheet(document.getElementById('builderPreview'), tpl, false);
-      document.getElementById('tplSelect').value = tpl.id;
-    };
+    function renderAudit(meta) {
+      document.getElementById('auditBox').classList.remove('hidden');
+      const done = meta.checks.filter(c => c.ok).length;
+      document.getElementById('auditCards').innerHTML = `
+        <div class="audit-card"><div style="font-size:0.74rem;color:var(--muted);">Completeness Checklist</div><div class="score-big">${done} / 4 Ready</div></div>
+        ${meta.checks.map(c => `<div class="audit-card"><i class="fa-solid ${c.ok ? 'fa-circle-check' : 'fa-circle-exclamation'}" style="color:${c.ok ? '#059669' : '#d97706'};"></i> <strong style="font-size:0.83rem;">${c.label}</strong><div style="font-size:0.74rem;color:var(--muted);">${c.ok ? 'Looks good' : 'Worth adding before export'}</div></div>`).join('')}`;
 
-    function renderSheet(el, tpl, compactSidebarBullets) {
-      el.className = 'a4 tpl-' + tpl.style;
-      const avatar = (tpl.photo && state.photo) ? `<img src="${state.photo}" class="cv-avatar" alt="Profile" />` : '';
-      const contact = `<div class="cv-contact">
-        ${state.email ? `<span><i class="fa-solid fa-envelope"></i>${esc(state.email)}</span>` : ''}
-        ${state.phone ? `<span><i class="fa-solid fa-phone"></i>${esc(state.phone)}</span>` : ''}
-        ${state.location ? `<span><i class="fa-solid fa-location-dot"></i>${esc(state.location)}</span>` : ''}
-        ${state.link ? `<span><i class="fa-solid fa-link"></i>${esc(state.link)}</span>` : ''}
-      </div>`;
-      const skills = (state.skills || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 14).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
-      const certs = (state.certs || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4).map(s => `<li>${esc(s)}</li>`).join('');
-      const exp = (state.exp || []).slice(0, 4).map(e => {
-        const bullets = (e.bullets || '').split('\n').map(b => b.trim()).filter(Boolean).slice(0, compactSidebarBullets ? 3 : 5);
-        return `<div class="cv-exp">
-          <div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> <span class="cv-exp-org">| ${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div>
-          <ul class="cv-ul">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+      document.getElementById('diffList').innerHTML = meta.diffPairs.length
+        ? meta.diffPairs.map((d, i) => `
+            <div class="diff-row">
+              <div class="diff-before"><strong>Raw:</strong> ${esc(d.before)}</div>
+              <div class="diff-after"><strong>Polished:</strong> ${esc(d.after)}</div>
+              <button class="btn btn-outline btn-xs" onclick="acceptSingleDiff(${i}, ${JSON.stringify(d.after).replace(/"/g, '&quot;')})">Accept</button>
+            </div>`).join('')
+        : '<div style="font-size:0.78rem;color:var(--muted);padding-top:6px;">Paste rough bullet lines to compare raw vs. polished phrasing.</div>';
+
+      const picks = ['classic', 'photo-exec', 'sidebar', 'carded-ats'];
+      document.getElementById('revampCards').innerHTML = picks.map(id => {
+        const t = TEMPLATES.find(x => x.id === id);
+        return `<div class="revamp-card">
+          <strong style="font-size:0.9rem;color:var(--accent);">${t.name}</strong>
+          <span style="font-size:0.78rem;color:var(--muted);">${t.desc}</span>
+          <div style="display:flex;gap:6px;margin-top:auto;">
+            <button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}')">Preview</button>
+            <button class="btn btn-primary btn-xs" onclick="exportDocx('${t.color}','${t.id}_CV.docx')"><i class="fa-solid fa-file-word"></i> .docx</button>
+          </div>
         </div>`;
       }).join('');
-      const edu = (state.edu || []).slice(0, 3).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> — <span class="cv-exp-org">${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
-
-      if (tpl.style === 'sidebar') {
-        el.innerHTML = `
-          <div class="cv-side">
-            <div class="cv-flex">${avatar}<div><div class="cv-name">${esc(state.name)}</div><div class="cv-role">${esc(state.role)}</div></div></div>
-            ${contact}
-            <div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>
-            ${certs ? `<div class="cv-sec">Certifications</div><ul class="cv-ul" style="color:#f1f5f9;">${certs}</ul>` : ''}
-          </div>
-          <div class="cv-main">
-            <div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary">${esc(state.summary)}</p>
-            <div class="cv-sec">Experience</div>${exp}
-            <div class="cv-sec">Education</div>${edu}
-          </div>`;
-        return;
-      }
-      el.innerHTML = `
-        <div class="cv-head"><div class="cv-flex">${avatar}<div style="flex:1;"><div class="cv-name">${esc(state.name)}</div><div class="cv-role">${esc(state.role)}</div>${contact}</div></div></div>
-        <div class="cv-sec">Executive Summary</div><p class="cv-summary">${esc(state.summary)}</p>
-        <div class="cv-sec">Experience</div>${exp}
-        <div class="cv-sec">Education</div>${edu}
-        <div class="cv-sec">Core Skills</div><div class="cv-pills">${skills}</div>
-        ${certs ? `<div class="cv-sec">Certifications</div><ul class="cv-ul">${certs}</ul>` : ''}`;
+      pushEvent('cv_parsed', { checks_passed: done });
     }
+
+    window.acceptSingleDiff = (idx, text) => {
+      if (!state.exp.length) return;
+      const arr = (state.exp[0].bullets || '').split('\n').filter(Boolean);
+      arr[idx] = text; state.exp[0].bullets = arr.join('\n');
+      save(); bindBuilder(); renderAllPreviews(); showToast('Bullet updated');
+    };
 
     async function handleFile(file) {
       if (!file) return;
-      const status = document.getElementById('parseStatus');
-      status.textContent = `Parsing ${file.name}...`;
+      const st = document.getElementById('parseStatus');
+      st.textContent = `Reading ${file.name}...`;
       try {
-        let text = '';
-        if (file.name.toLowerCase().endsWith('.pdf')) text = await extractPdfLines(file);
-        else if (file.name.toLowerCase().endsWith('.docx')) text = await extractDocxText(file);
-        else text = await file.text();
-
-        const meta = parseCvTextToState(text);
-        state = meta.nextState; save(); bindBuilder();
+        let txt = '';
+        if (file.name.toLowerCase().endsWith('.pdf')) txt = await extractPdfLines(file);
+        else if (file.name.toLowerCase().endsWith('.docx')) txt = cleanText((await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value || '');
+        else txt = await file.text();
+        undoSnapshot = structuredClone(state);
+        const meta = parseCv(txt);
+        state = meta.next; save(); bindBuilder(); renderAllPreviews();
         document.getElementById('pasteCvText').value = meta.cleaned.slice(0, 6000);
-        status.textContent = `Parsed ${file.name} successfully (${meta.cleaned.length} chars).`;
-        renderAuditAndRevamps(meta);
-        toast('CV analyzed & revamped!');
-      } catch (err) {
-        status.textContent = `Could not auto-extract (${err.message}). Paste text in the box below — it works 100%.`;
+        st.textContent = `Parsed ${file.name} (${meta.cleaned.length} chars). Review below.`;
+        renderAudit(meta); showToast('CV analyzed!', true);
+      } catch (e) {
+        st.textContent = `${e.message}. Use the Paste Raw CV Text box below.`;
         document.getElementById('pasteCvText').closest('details').open = true;
-        toast('Use Paste CV Text fallback');
       }
     }
 
@@ -666,122 +837,185 @@
 
     document.getElementById('analyzePastedBtn').onclick = () => {
       const txt = document.getElementById('pasteCvText').value.trim();
-      if (!txt) return toast('Paste CV text first');
-      const meta = parseCvTextToState(txt);
-      state = meta.nextState; save(); bindBuilder();
-      renderAuditAndRevamps(meta);
-      toast('Pasted CV revamped!');
+      if (!txt) return showToast('Paste text first');
+      undoSnapshot = structuredClone(state);
+      const meta = parseCv(txt);
+      state = meta.next; save(); bindBuilder(); renderAllPreviews(); renderAudit(meta);
+      showToast('Pasted CV polished!', true);
     };
 
-    document.getElementById('loadSampleBtn').onclick = () => {
-      state = structuredClone(SAMPLE); save(); bindBuilder();
-      renderAuditAndRevamps({ score: 91, foundSections: 5, metrics: 4 });
-      toast('Sample CMA CV loaded');
+    // Opt-In Local AI Hook (Option A)
+    document.getElementById('localAiBtn').onclick = () => {
+      pushEvent('local_ai_opt_in');
+      const ok = confirm('Local AI Polish uses in-browser inference (no data leaves your device). On mobile data it may download a large model. Run instant rule-based polish instead if you want 0 MB download?');
+      if (ok) {
+        document.getElementById('analyzePastedBtn').click();
+        showToast('Applied instant 0 MB polish');
+      } else {
+        showToast('Tip: Connect to Wi-Fi for WebGPU model caching');
+      }
     };
 
-    document.getElementById('rephraseBtn').onclick = () => {
-      state.summary = polishSummary(`Results-driven ${state.role || 'Finance Leader'} delivering measurable reporting automation, cost discipline, and executive decision support.`);
-      state.exp = state.exp.map(e => ({ ...e, bullets: (e.bullets || '').split('\n').filter(Boolean).map(polishBullet).join('\n') }));
-      save(); bindBuilder(); previewRevamp(activeTplId);
-      toast('Bullets paraphrased for stronger impact');
+    // JD Keyword Matcher
+    document.getElementById('matchJdBtn').onclick = () => {
+      const jd = document.getElementById('jdText').value.toLowerCase();
+      if (!jd.trim()) return showToast('Paste a job description first');
+      const cvText = JSON.stringify(state).toLowerCase();
+      const keywords = [...new Set((jd.match(/\b(sql|python|excel|power bi|tableau|sap|oracle|fp&a|budgeting|forecasting|variance|audit|gst|tax|sox|reconciliation|agile|jira|aws|crm|leadership|stakeholder)\b/gi) || []).map(k => k.toLowerCase()))];
+      const missing = keywords.filter(k => !cvText.includes(k));
+      document.getElementById('jdResult').innerHTML = keywords.length
+        ? (missing.length ? `<strong>Missing JD terms:</strong> ${missing.map(m => `<span class="cv-pill" style="background:#fef3c7;color:#92400e;">${m}</span>`).join(' ')}` : '<span style="color:#065f46;font-weight:600;">All detected core keywords already appear in your CV.</span>')
+        : 'No standard technical/finance keywords detected—try pasting the requirements section.';
     };
 
-    // Builder bindings
+    // Preview & Rendering
+    function getRenderData() {
+      if (!anonMode) return state;
+      return { ...state, name: 'Candidate Name', email: 'candidate@example.com', phone: '+91 90000 00000', link: 'linkedin.com/in/candidate' };
+    }
+
+    function renderSheet(el, tpl) {
+      const d = getRenderData();
+      el.className = `a4 tpl-${tpl.style}${tightMode ? ' tight' : ''}`;
+      const avatar = (tpl.photo && d.photo) ? `<img src="${d.photo}" class="cv-avatar" alt="Profile" />` : '';
+      const contact = `<div class="cv-contact">
+        ${d.email ? `<span><i class="fa-solid fa-envelope"></i>${esc(d.email)}</span>` : ''}
+        ${d.phone ? `<span><i class="fa-solid fa-phone"></i>${esc(d.phone)}</span>` : ''}
+        ${d.location ? `<span><i class="fa-solid fa-location-dot"></i>${esc(d.location)}</span>` : ''}
+        ${d.link ? `<span><i class="fa-solid fa-link"></i>${esc(d.link)}</span>` : ''}
+      </div>`;
+      const skills = (d.skills || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 14).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
+      const certs = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4).map(s => `<li>${esc(s)}</li>`).join('');
+      const exp = (d.exp || []).slice(0, tightMode ? 3 : 5).map(e => `
+        <div class="cv-exp">
+          <div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> <span class="cv-exp-org">| ${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div>
+          <ul class="cv-ul">${(e.bullets || '').split('\n').filter(Boolean).slice(0, tightMode ? 2 : 4).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+        </div>`).join('');
+      const edu = (d.edu || []).slice(0, 3).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> — <span class="cv-exp-org">${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
+
+      if (tpl.style === 'sidebar') {
+        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${avatar}<div><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${certs ? `<div class="cv-sec">Certifications</div><ul class="cv-ul" style="color:#f1f5f9;">${certs}</ul>` : ''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div>`;
+        return;
+      }
+      el.innerHTML = `<div class="cv-head"><div class="cv-flex">${avatar}<div style="flex:1;"><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Executive Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Core Skills</div><div class="cv-pills">${skills}</div>${certs ? `<div class="cv-sec">Certifications</div><ul class="cv-ul">${certs}</ul>` : ''}`;
+    }
+
+    function renderAllPreviews() {
+      const tpl = TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
+      renderSheet(document.getElementById('revampPreview'), tpl);
+      renderSheet(document.getElementById('builderPreview'), tpl);
+      document.getElementById('revampPreviewLabel').innerHTML = `<i class="fa-regular fa-eye"></i> Revamped Preview — <strong>${esc(tpl.name)}</strong>${anonMode ? ' (Anonymized)' : ''}`;
+      document.getElementById('builderPreviewLabel').innerHTML = `<i class="fa-regular fa-eye"></i> Live A4 Preview — <strong>${esc(tpl.name)}</strong>`;
+    }
+
+    window.selectTemplate = (id) => {
+      const tpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
+      activeTplId = tpl.id; activeColor = tpl.color; activeSoft = tpl.soft;
+      document.documentElement.style.setProperty('--accent', activeColor);
+      document.documentElement.style.setProperty('--accent-soft', activeSoft);
+      document.getElementById('tplSelect').value = tpl.id;
+      renderAllPreviews();
+    };
+
     function bindBuilder() {
       ['name','role','email','phone','location','link','summary','skills','certs'].forEach(k => {
         const el = document.getElementById('f_' + k);
         el.value = state[k] || '';
-        el.oninput = () => { state[k] = el.value; save(); previewRevamp(activeTplId); };
+        el.oninput = () => { state[k] = el.value; save(); renderAllPreviews(); };
       });
       if (state.photo) document.getElementById('photoThumb').src = state.photo;
       document.getElementById('expBox').innerHTML = state.exp.map((e, i) => `
-        <div class="item-card"><button class="del-btn" onclick="state.exp.splice(${i},1);save();bindBuilder();previewRevamp(activeTplId)">&times;</button>
-          <input value="${esc(e.title)}" oninput="state.exp[${i}].title=this.value;save();previewRevamp(activeTplId)" placeholder="Role" />
-          <div class="row2"><input value="${esc(e.org)}" oninput="state.exp[${i}].org=this.value;save();previewRevamp(activeTplId)" placeholder="Company" /><input value="${esc(e.date)}" oninput="state.exp[${i}].date=this.value;save();previewRevamp(activeTplId)" placeholder="Dates" /></div>
-          <textarea oninput="state.exp[${i}].bullets=this.value;save();previewRevamp(activeTplId)">${esc(e.bullets)}</textarea>
+        <div class="item-card"><button class="del-btn" onclick="state.exp.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button>
+          <input value="${esc(e.title)}" oninput="state.exp[${i}].title=this.value;save();renderAllPreviews()" placeholder="Role Title" />
+          <div class="row2"><input value="${esc(e.org)}" oninput="state.exp[${i}].org=this.value;save();renderAllPreviews()" placeholder="Company" /><input value="${esc(e.date)}" oninput="state.exp[${i}].date=this.value;save();renderAllPreviews()" placeholder="Dates" /></div>
+          <div class="label-row"><label>Bullets (one per line)</label><div class="mini-actions"><button class="btn btn-outline btn-xs" onclick="pasteInto('expB_${i}', true)"><i class="fa-regular fa-paste"></i></button><button class="btn btn-outline btn-xs" onclick="copyFrom('expB_${i}')"><i class="fa-regular fa-copy"></i></button></div></div>
+          <textarea id="expB_${i}" oninput="state.exp[${i}].bullets=this.value;save();renderAllPreviews()">${esc(e.bullets)}</textarea>
         </div>`).join('');
       document.getElementById('eduBox').innerHTML = state.edu.map((e, i) => `
-        <div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();previewRevamp(activeTplId)">&times;</button>
-          <input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();previewRevamp(activeTplId)" placeholder="Degree" />
-          <div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();previewRevamp(activeTplId)" placeholder="Institute" /><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();previewRevamp(activeTplId)" placeholder="Year" /></div>
+        <div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button>
+          <input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();renderAllPreviews()" placeholder="Degree / Credential" />
+          <div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();renderAllPreviews()" placeholder="Institution" /><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();renderAllPreviews()" placeholder="Year" /></div>
         </div>`).join('');
     }
 
-    document.getElementById('addExp').onclick = () => { state.exp.push({ title:'Role', org:'Organization', date:'2025 – Present', bullets:'Delivered measurable operational impact.' }); save(); bindBuilder(); previewRevamp(activeTplId); };
-    document.getElementById('addEdu').onclick = () => { state.edu.push({ title:'Degree', org:'University', date:'2020' }); save(); bindBuilder(); previewRevamp(activeTplId); };
-    document.getElementById('photoFile').onchange = e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.photo = r.result; document.getElementById('photoThumb').src = r.result; save(); previewRevamp(activeTplId); }; r.readAsDataURL(f); };
-    document.getElementById('clearPhoto').onclick = () => { state.photo = ''; save(); previewRevamp(activeTplId); };
+    window.exportDocx = async (hex, filename) => {
+      try {
+        const d = getRenderData();
+        const { Document, Packer, Paragraph, TextRun, BorderStyle } = window.docx;
+        const accent = (hex || activeColor).replace('#', '');
+        const sec = t => new Paragraph({ spacing:{before:190,after:70}, border:{bottom:{color:accent,space:2,style:BorderStyle.SINGLE,size:8}}, children:[new TextRun({text:t.toUpperCase(),bold:true,size:21,color:accent})] });
+        const ch = [
+          new Paragraph({ children:[new TextRun({text:d.name||'CV',bold:true,size:38,color:accent})] }),
+          new Paragraph({ spacing:{after:50}, children:[new TextRun({text:d.role||'',bold:true,size:20,color:'475569'})] }),
+          new Paragraph({ spacing:{after:110}, children:[new TextRun({text:[d.email,d.phone,d.location,d.link].filter(Boolean).join(' • '),size:17,color:'334155'})] }),
+          sec('Summary'), new Paragraph({ children:[new TextRun({text:d.summary||'',size:18})] }),
+          sec('Experience')
+        ];
+        (d.exp||[]).forEach(e => {
+          ch.push(new Paragraph({ spacing:{before:80,after:30}, children:[new TextRun({text:e.title||'',bold:true,size:19}),new TextRun({text:` | ${e.org||''} (${e.date||''})`,italics:true,size:18,color:accent})] }));
+          (e.bullets||'').split('\n').filter(Boolean).forEach(b => ch.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({text:b,size:18})] })));
+        });
+        ch.push(sec('Education'));
+        (d.edu||[]).forEach(e => ch.push(new Paragraph({ children:[new TextRun({text:`${e.title||''} — ${e.org||''} (${e.date||''})`,size:18})] })));
+        ch.push(sec('Skills'), new Paragraph({ children:[new TextRun({text:d.skills||'',size:18})] }));
+        if ((d.certs||'').trim()) { ch.push(sec('Certifications')); d.certs.split('\n').filter(Boolean).forEach(c => ch.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({text:c,size:18})] }))); }
+        saveAs(await Packer.toBlob(new Document({ sections:[{ properties:{}, children:ch }] })), filename || 'CV.docx');
+        pushEvent('docx_exported', { template: activeTplId });
+        showToast('Word (.docx) downloaded!');
+      } catch { showToast('Could not generate .docx'); }
+    };
 
-    // Gallery
+    document.getElementById('copyAtsBtn').onclick = async () => {
+      const d = getRenderData();
+      const plain = `${d.name}\n${d.role}\n${[d.email,d.phone,d.location,d.link].filter(Boolean).join(' | ')}\n\nSUMMARY\n${d.summary}\n\nEXPERIENCE\n${(d.exp||[]).map(e => `${e.title} | ${e.org} (${e.date})\n${e.bullets}`).join('\n\n')}\n\nEDUCATION\n${(d.edu||[]).map(e => `${e.title} - ${e.org} (${e.date})`).join('\n')}\n\nSKILLS\n${d.skills}`;
+      try { await navigator.clipboard.writeText(plain); showToast('ATS plain text copied!'); }
+      catch { showToast('Clipboard blocked — use Download .docx'); }
+    };
+
+    document.getElementById('dockDocxBtn').onclick = () => exportDocx(activeColor, `${(getRenderData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
+    document.getElementById('tightenBtn').onclick = () => { tightMode = !tightMode; renderAllPreviews(); showToast(tightMode ? 'Tight 1-page mode ON' : 'Standard spacing ON'); };
+    document.getElementById('anonBtn').onclick = () => { anonMode = !anonMode; renderAllPreviews(); showToast(anonMode ? 'Anonymized preview ON' : 'Anonymized preview OFF'); };
+    document.getElementById('addExp').onclick = () => { state.exp.push({ title:'Role Title', org:'Organization', date:'2025 – Present', bullets:'Delivered measurable impact.' }); save(); bindBuilder(); renderAllPreviews(); };
+    document.getElementById('addEdu').onclick = () => { state.edu.push({ title:'Degree', org:'University', date:'2022' }); save(); bindBuilder(); renderAllPreviews(); };
+    document.getElementById('photoFile').onchange = e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.photo = r.result; document.getElementById('photoThumb').src = r.result; save(); renderAllPreviews(); }; r.readAsDataURL(f); };
+    document.getElementById('clearPhoto').onclick = () => { state.photo = ''; save(); renderAllPreviews(); };
+
     function renderGallery(filter = 'All') {
       const items = filter === 'All' ? TEMPLATES : filter === 'Photo' ? TEMPLATES.filter(t => t.photo) : TEMPLATES.filter(t => t.cat === filter);
       document.getElementById('galleryGrid').innerHTML = items.map(t => `
         <div class="tpl-card">
           <div style="display:flex;gap:6px;"><span class="tag">${t.cat}</span>${t.photo ? '<span class="tag photo">Photo</span>' : ''}</div>
-          <strong style="font-size:0.96rem;">${t.name}</strong>
-          <span style="font-size:0.8rem;color:var(--muted);">${t.desc}</span>
+          <strong style="font-size:0.95rem;">${t.name}</strong>
+          <span style="font-size:0.79rem;color:var(--muted);">${t.desc}</span>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;">
-            <button class="btn btn-outline btn-sm" onclick="switchMode('builder');previewRevamp('${t.id}')">Use</button>
-            <button class="btn btn-primary btn-sm" onclick="downloadDocx(state,'${t.color}','${t.id}_CV.docx')"><i class="fa-solid fa-file-word"></i> .docx</button>
+            <button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}');switchMode('builder')">Use</button>
+            <button class="btn btn-primary btn-xs" onclick="exportDocx('${t.color}','${t.id}_CV.docx')"><i class="fa-solid fa-file-word"></i> .docx</button>
           </div>
         </div>`).join('');
     }
 
-    // DOCX export
-    window.downloadDocx = async function(data, hex, filename) {
-      try {
-        const { Document, Packer, Paragraph, TextRun, BorderStyle } = window.docx;
-        const accent = (hex || '#0f3d66').replace('#', '');
-        const sec = t => new Paragraph({ spacing:{before:200,after:80}, border:{bottom:{color:accent,space:2,style:BorderStyle.SINGLE,size:8}}, children:[new TextRun({text:t.toUpperCase(),bold:true,size:21,color:accent})] });
-        const ch = [
-          new Paragraph({ children:[new TextRun({text:data.name||'CV',bold:true,size:40,color:accent})] }),
-          new Paragraph({ spacing:{after:60}, children:[new TextRun({text:data.role||'',bold:true,size:21,color:'475569'})] }),
-          new Paragraph({ spacing:{after:120}, children:[new TextRun({text:[data.email,data.phone,data.location,data.link].filter(Boolean).join(' • '),size:18,color:'334155'})] }),
-          sec('Executive Summary'), new Paragraph({ children:[new TextRun({text:data.summary||'',size:19})] }),
-          sec('Experience')
-        ];
-        (data.exp||[]).forEach(e => {
-          ch.push(new Paragraph({ spacing:{before:90,after:30}, children:[new TextRun({text:e.title||'',bold:true,size:20}),new TextRun({text:` | ${e.org||''} (${e.date||''})`,italics:true,size:18,color:accent})] }));
-          (e.bullets||'').split('\n').filter(Boolean).forEach(b => ch.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({text:b,size:18})] })));
-        });
-        ch.push(sec('Education'));
-        (data.edu||[]).forEach(e => ch.push(new Paragraph({ children:[new TextRun({text:`${e.title||''} — ${e.org||''} (${e.date||''})`,size:18})] })));
-        ch.push(sec('Core Skills'), new Paragraph({ children:[new TextRun({text:data.skills||'',size:18})] }));
-        if ((data.certs||'').trim()) {
-          ch.push(sec('Certifications'));
-          data.certs.split('\n').filter(Boolean).forEach(c => ch.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({text:c,size:18})] })));
-        }
-        saveAs(await Packer.toBlob(new Document({ sections:[{ properties:{}, children:ch }] })), filename);
-        toast('Word (.docx) downloaded!');
-      } catch { toast('Could not build .docx'); }
-    };
-
-    // Modes, filters, controls
-    window.switchMode = function(mode) {
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    window.switchMode = (mode) => {
+      document.querySelectorAll('.mode-card').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       document.getElementById('analyzerView').classList.toggle('hidden', mode !== 'analyzer');
       document.getElementById('builderView').classList.toggle('hidden', mode !== 'builder');
       document.getElementById('galleryView').classList.toggle('hidden', mode !== 'gallery');
     };
-    document.querySelectorAll('.mode-btn').forEach(b => b.onclick = () => switchMode(b.dataset.mode));
-    document.querySelectorAll('.filter-pill').forEach(p => p.onclick = () => { document.querySelectorAll('.filter-pill').forEach(x=>x.classList.remove('active')); p.classList.add('active'); renderGallery(p.dataset.f); });
-    document.querySelectorAll('.swatch').forEach(s => s.onclick = () => { document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active')); s.classList.add('active'); activeColor=s.dataset.c; activeSoft=s.dataset.s; document.documentElement.style.setProperty('--accent',activeColor); document.documentElement.style.setProperty('--accent-soft',activeSoft); previewRevamp(activeTplId); });
-    document.getElementById('fontSelect').onchange = e => { document.documentElement.style.setProperty('--font-cv', e.target.value); };
-    document.getElementById('tplSelect').onchange = e => previewRevamp(e.target.value);
-    document.getElementById('revampDocxBtn').onclick = () => downloadDocx(state, activeColor, `${(state.name||'CV').replace(/\W+/g,'_')}_Revamped.docx`);
-    document.getElementById('builderDocxBtn').onclick = () => downloadDocx(state, activeColor, `${(state.name||'CV').replace(/\W+/g,'_')}_CV.docx`);
+    document.querySelectorAll('.mode-card').forEach(b => b.onclick = () => switchMode(b.dataset.mode));
+    document.querySelectorAll('.filter-pill').forEach(p => p.onclick = () => { document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active')); p.classList.add('active'); renderGallery(p.dataset.f); });
+    document.querySelectorAll('.swatch').forEach(s => s.onclick = () => { document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); s.classList.add('active'); activeColor = s.dataset.c; activeSoft = s.dataset.s; document.documentElement.style.setProperty('--accent', activeColor); document.documentElement.style.setProperty('--accent-soft', activeSoft); renderAllPreviews(); });
+    document.getElementById('fontSelect').onchange = e => document.documentElement.style.setProperty('--font-cv', e.target.value);
+    document.getElementById('tplSelect').onchange = e => selectTemplate(e.target.value);
 
     const url = location.href;
-    document.getElementById('waBtn').href = `https://wa.me/?text=${encodeURIComponent('Analyze & revamp your CV free: ' + url)}`;
-    document.getElementById('copyBtn').onclick = () => { navigator.clipboard.writeText(url); toast('Link copied'); };
-    document.getElementById('shareBtn').onclick = () => navigator.share ? navigator.share({title:'CV Studio',url}) : toast('Link ready');
+    document.getElementById('waBtn').href = `https://wa.me/?text=${encodeURIComponent('Analyze, polish & download free CV templates: ' + url)}`;
+    document.getElementById('copyBtn').onclick = () => { navigator.clipboard.writeText(url); showToast('Page link copied'); };
+    document.getElementById('shareBtn').onclick = () => navigator.share ? navigator.share({ title: 'CV Studio', url }) : showToast('Link ready');
 
     // Boot
-    const sel = document.getElementById('tplSelect');
-    sel.innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}${t.photo?' (Photo)':''}</option>`).join('');
+    document.getElementById('tplSelect').innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}${t.photo ? ' (Photo)' : ''}</option>`).join('');
     bindBuilder();
     renderGallery('All');
-    previewRevamp(activeTplId);
+    selectTemplate(activeTplId);
   </script>
 </body>
 </html>
