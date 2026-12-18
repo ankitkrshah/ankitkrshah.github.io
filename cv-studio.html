@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Studio — Free Professional Resume Builder & Word Templates | CMA Ankit Shah</title>
-  <meta name="description" content="Create aesthetic, ATS-friendly resumes in your browser. Choose from 12 free editable Word (.docx) CV templates with live A4 preview, icons, and instant PDF export." />
-  <meta name="keywords" content="free cv builder, editable word cv template, docx resume download, ats friendly resume, finance cv template, cma ankit shah tools" />
+  <title>CV Studio — Free Professional Resume Builder, Upload Revamp &amp; Word Templates | CMA Ankit Shah</title>
+  <meta name="description" content="Upload, audit, and revamp your CV in the browser or build from scratch. 22 professional templates including profile photo CVs, live A4 preview, editable Word (.docx) downloads, and PDF export." />
+  <meta name="keywords" content="free cv builder, upload cv revamp, editable word cv template, docx resume download, profile photo resume, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
-  <meta property="og:title" content="CV Studio — Free Resume Builder & 12 Editable Word Templates" />
-  <meta property="og:description" content="100% private, browser-based CV builder. Download editable .docx templates or print-ready PDFs in seconds." />
+  <meta property="og:title" content="CV Studio — Upload Revamp, Live Builder &amp; 22 Word Templates" />
+  <meta property="og:description" content="100% client-side, ad-free CV studio. Analyze existing CVs, pick photo or ATS layouts, and export editable .docx or PDF." />
   <meta property="og:url" content="https://ankitkrshah.github.io/cv-studio.html" />
   <meta property="og:type" content="website" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TSL53LD9');</script>
+  <!-- End Google Tag Manager -->
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,10 +28,17 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- docx.js for genuine client-side .docx generation -->
+  <!-- Client-side DOCX, FileSaver & Mammoth (.docx parser) -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-  <!-- FileSaver.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
+
+  <!-- PDF.js for client-side PDF text extraction -->
+  <script type="module">
+    import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.269/build/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.269/build/pdf.worker.min.mjs';
+    window.pdfjsLib = pdfjsLib;
+  </script>
 
   <style>
     :root {
@@ -52,7 +67,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: grid;
@@ -60,492 +75,203 @@
       align-items: center;
       padding: 12px 20px;
     }
-    .header-left, .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
     .header-right { justify-content: flex-end; }
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; cursor: pointer; transition: all 0.2s ease;
     }
-    .icon-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .page-title { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 18px 20px 40px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 12px; }
+    .tab-btn {
+      border: none; background: transparent; padding: 9px 16px; border-radius: 8px;
+      font-weight: 600; font-size: 0.88rem; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; gap: 7px; transition: 0.2s;
     }
-    .page-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--accent);
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .privacy-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600;
+      color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 999px;
     }
 
-    /* Top Control Bar */
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 20px 40px;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    /* Upload & Audit Banner */
+    .upload-panel {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 16px 18px;
       margin-bottom: 18px;
+      display: grid;
+      gap: 12px;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .tabs {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 12px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-    .privacy-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #065f46;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      padding: 6px 12px;
-      border-radius: 999px;
+    .upload-panel.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .upload-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .audit-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .score-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .revamp-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .revamp-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
 
     /* Builder Split View */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 440px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 1080px) {
-      .builder-grid { grid-template-columns: 1fr; }
-    }
+    .builder-grid { display: grid; grid-template-columns: 440px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 1080px) { .builder-grid { grid-template-columns: 1fr; } }
 
-    /* Form Panel */
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     .customizer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .swatches {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-    .swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    .swatch:hover, .swatch.active {
-      transform: scale(1.15);
-      border-color: #0f172a;
-    }
+    .swatches { display: flex; gap: 7px; align-items: center; }
+    .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.15s; }
+    .swatch:hover, .swatch.active { transform: scale(1.15); border-color: #0f172a; }
 
-    details.form-section {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
+    details.form-section { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
     details.form-section summary {
-      padding: 11px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      background: #f8fafc;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 11px 14px; font-weight: 700; font-size: 0.9rem; background: #f8fafc;
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
     }
     details.form-section summary::-webkit-details-marker { display: none; }
-    .form-body {
-      padding: 12px 14px;
-      display: grid;
-      gap: 10px;
-      background: #fff;
-    }
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
+    .form-body { padding: 12px 14px; display: grid; gap: 10px; background: #fff; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     input, textarea, select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.85rem; color: var(--text); outline: none;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     textarea { resize: vertical; min-height: 68px; }
-    .hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-      background: #f8fafc;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border-left: 3px solid var(--accent);
+    .hint { font-size: 0.72rem; color: var(--muted); background: #f8fafc; padding: 6px 8px; border-radius: 6px; border-left: 3px solid var(--accent); }
+
+    .photo-row { display: flex; align-items: center; gap: 12px; }
+    .photo-thumb {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: #e2e8f0; flex-shrink: 0;
     }
 
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      background: #fcfdff;
-      position: relative;
-      display: grid;
-      gap: 8px;
-    }
+    .item-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fcfdff; position: relative; display: grid; gap: 8px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 13px; border-radius: 9px; border: 1px solid transparent;
+      font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: 0.2s;
     }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { filter: brightness(1.08); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .btn-danger-sm {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      border: none;
-      background: #fee2e2;
-      color: #b91c1c;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      cursor: pointer;
+      position: absolute; top: 6px; right: 6px; border: none; background: #fee2e2; color: #b91c1c;
+      width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
     }
 
-    /* Export Bar */
-    .preview-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .preview-wrapper {
-      background: #cbd5e1;
-      padding: 20px;
-      border-radius: var(--radius);
-      overflow-x: auto;
-      display: flex;
-      justify-content: center;
-    }
+    .preview-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .preview-wrapper { background: #cbd5e1; padding: 20px; border-radius: var(--radius); overflow-x: auto; display: flex; justify-content: center; }
 
     /* A4 Sheet Preview */
     .a4-sheet {
-      width: 210mm;
-      min-height: 297mm;
-      background: #fff;
-      color: #1e293b;
-      font-family: var(--font-cv);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
-      padding: 16mm 16mm;
-      position: relative;
+      width: 210mm; min-height: 297mm; background: #fff; color: #1e293b;
+      font-family: var(--font-cv); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      padding: 15mm 15mm; position: relative;
     }
-
-    /* CV Common Elements */
-    .cv-name { font-size: 24pt; font-weight: 800; line-height: 1.1; color: var(--accent); }
-    .cv-role { font-size: 11.5pt; font-weight: 600; color: #475569; margin-top: 3px; }
-    .cv-contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 8.8pt;
-      color: #334155;
-      margin-top: 8px;
-    }
+    .cv-avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); flex-shrink: 0; }
+    .cv-avatar.square { border-radius: 12px; }
+    .cv-head-flex { display: flex; align-items: center; gap: 16px; }
+    .cv-name { font-size: 22pt; font-weight: 800; line-height: 1.12; color: var(--accent); }
+    .cv-role { font-size: 11pt; font-weight: 600; color: #475569; margin-top: 3px; }
+    .cv-contact { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 8.6pt; color: #334155; margin-top: 8px; }
     .cv-contact span { display: inline-flex; align-items: center; gap: 5px; }
-    .cv-contact i { color: var(--accent); font-size: 8.5pt; }
+    .cv-contact i { color: var(--accent); font-size: 8.4pt; }
     .cv-sec-title {
-      font-size: 10.5pt;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      border-bottom: 1.8px solid var(--accent);
-      padding-bottom: 3px;
-      margin: 14px 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      font-size: 10pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); border-bottom: 1.6px solid var(--accent); padding-bottom: 3px;
+      margin: 13px 0 7px; display: flex; align-items: center; gap: 7px;
     }
-    .cv-summary { font-size: 9.2pt; color: #334155; text-align: justify; }
-    .cv-item { margin-bottom: 9px; }
-    .cv-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .cv-item-title { font-size: 9.8pt; font-weight: 700; color: #0f172a; }
-    .cv-item-sub { font-size: 8.8pt; font-weight: 600; color: var(--accent); }
-    .cv-item-date { font-size: 8.4pt; color: #64748b; white-space: nowrap; font-weight: 500; }
-    .cv-bullets { margin: 4px 0 0 16px; font-size: 8.8pt; color: #334155; }
+    .cv-summary { font-size: 9pt; color: #334155; text-align: justify; }
+    .cv-item { margin-bottom: 8px; }
+    .cv-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .cv-item-title { font-size: 9.6pt; font-weight: 700; color: #0f172a; }
+    .cv-item-sub { font-size: 8.7pt; font-weight: 600; color: var(--accent); }
+    .cv-item-date { font-size: 8.2pt; color: #64748b; white-space: nowrap; font-weight: 500; }
+    .cv-bullets { margin: 4px 0 0 16px; font-size: 8.7pt; color: #334155; }
     .cv-bullets li { margin-bottom: 2px; }
     .cv-skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .cv-pill {
-      font-size: 8.2pt;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(15, 61, 102, 0.14);
+      font-size: 8pt; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(15, 61, 102, 0.14);
     }
 
-    /* Template Variations */
-    .tpl-classic { }
-    .tpl-modern .cv-header-box {
-      background: var(--accent);
-      color: #fff;
-      margin: -16mm -16mm 14px;
-      padding: 15mm 16mm 12px;
-    }
+    /* Template Style Modifiers */
+    .tpl-modern .cv-header-box { background: var(--accent); color: #fff; margin: -15mm -15mm 13px; padding: 14mm 15mm 11px; }
     .tpl-modern .cv-name, .tpl-modern .cv-role, .tpl-modern .cv-contact, .tpl-modern .cv-contact i { color: #fff; }
+    .tpl-modern .cv-avatar { border-color: #fff; }
     .tpl-minimal .cv-header-box { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px; }
+    .tpl-minimal .cv-head-flex { justify-content: center; flex-direction: column; }
     .tpl-minimal .cv-contact { justify-content: center; }
-    .tpl-minimal .cv-sec-title { border-bottom: 1px solid #cbd5e1; letter-spacing: 0.1em; }
-    .tpl-sidebar {
-      padding: 0;
-      display: grid;
-      grid-template-columns: 34% 66%;
-    }
-    .tpl-sidebar .cv-side {
-      background: var(--accent);
-      color: #fff;
-      padding: 14mm 10mm;
-      min-height: 297mm;
-    }
-    .tpl-sidebar .cv-side .cv-name { color: #fff; font-size: 18pt; }
-    .tpl-sidebar .cv-side .cv-role { color: #e2e8f0; font-size: 10pt; }
-    .tpl-sidebar .cv-side .cv-contact { flex-direction: column; color: #f1f5f9; gap: 6px; margin-top: 12px; }
+    .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 34% 66%; }
+    .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 14mm 10mm; min-height: 297mm; }
+    .tpl-sidebar .cv-side .cv-name { color: #fff; font-size: 17pt; }
+    .tpl-sidebar .cv-side .cv-role { color: #e2e8f0; font-size: 9.5pt; }
+    .tpl-sidebar .cv-side .cv-contact { flex-direction: column; color: #f1f5f9; gap: 6px; margin-top: 10px; }
     .tpl-sidebar .cv-side .cv-contact i { color: #fff; }
-    .tpl-sidebar .cv-side .cv-sec-title { color: #fff; border-color: rgba(255,255,255,0.35); margin-top: 16px; }
+    .tpl-sidebar .cv-side .cv-sec-title { color: #fff; border-color: rgba(255,255,255,0.35); margin-top: 14px; }
     .tpl-sidebar .cv-side .cv-pill { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .tpl-sidebar .cv-side .cv-avatar { border-color: #fff; }
     .tpl-sidebar .cv-main { padding: 14mm 14mm; }
-    .tpl-charcoal .cv-header-box {
-      border-left: 8px solid var(--accent);
-      padding-left: 14px;
-      margin-bottom: 12px;
-    }
-    .tpl-creative .cv-sec-title {
-      background: var(--accent-soft);
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-    .tpl-compact { padding: 11mm 12mm; font-size: 8.5pt; }
-    .tpl-compact .cv-name { font-size: 20pt; }
-    .tpl-executive .cv-header-box {
-      border-top: 6px solid var(--accent);
-      border-bottom: 2px solid var(--accent);
-      padding: 10px 0;
-    }
-    .tpl-timeline .cv-exp-list {
-      border-left: 2px solid var(--accent);
-      padding-left: 14px;
-      margin-left: 4px;
-    }
+    .tpl-charcoal .cv-header-box { border-left: 8px solid var(--accent); padding-left: 14px; margin-bottom: 12px; }
+    .tpl-creative .cv-sec-title { background: var(--accent-soft); border: none; padding: 4px 10px; border-radius: 6px; }
+    .tpl-compact { padding: 11mm 12mm; font-size: 8.4pt; }
+    .tpl-compact .cv-name { font-size: 19pt; }
+    .tpl-executive .cv-header-box { border-top: 6px solid var(--accent); border-bottom: 2px solid var(--accent); padding: 10px 0; }
+    .tpl-timeline .cv-exp-list { border-left: 2px solid var(--accent); padding-left: 14px; margin-left: 4px; }
     .tpl-timeline .cv-exp-list .cv-item { position: relative; }
-    .tpl-timeline .cv-exp-list .cv-item::before {
-      content: '';
-      position: absolute;
-      left: -19px;
-      top: 5px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .tpl-editorial .cv-sec-grid {
-      display: grid;
-      grid-template-columns: 28% 72%;
-      gap: 12px;
-      margin-top: 12px;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 8px;
-    }
-    .tpl-editorial .cv-sec-grid .cv-sec-title { border: none; margin: 0; font-size: 9pt; }
+    .tpl-timeline .cv-exp-list .cv-item::before { content: ''; position: absolute; left: -19px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .tpl-editorial .cv-sec-grid { display: grid; grid-template-columns: 28% 72%; gap: 12px; margin-top: 11px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+    .tpl-editorial .cv-sec-grid .cv-sec-title { border: none; margin: 0; font-size: 8.8pt; }
+    .tpl-banner-split .cv-header-box { display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--accent); padding-bottom: 10px; }
+    .tpl-carded .cv-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent); padding: 8px 10px; border-radius: 6px; }
 
-    /* Template Gallery */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .filter-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    /* Gallery */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-pill { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
-    .tpl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s, box-shadow 0.18s;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+    .tpl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s, box-shadow 0.18s; }
     .tpl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
-    .tpl-thumb {
-      height: 155px;
-      padding: 14px;
-      background: #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-    .thumb-paper {
-      background: #fff;
-      height: 100%;
-      border-radius: 6px;
-      padding: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .thumb-bar { height: 14px; border-radius: 3px; width: 62%; }
+    .tpl-thumb { height: 145px; padding: 13px; background: #f1f5f9; border-bottom: 1px solid var(--border); }
+    .thumb-paper { background: #fff; height: 100%; border-radius: 6px; padding: 9px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 5px; }
+    .thumb-top { display: flex; align-items: center; gap: 8px; }
+    .thumb-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+    .thumb-bar { height: 11px; border-radius: 3px; width: 65%; }
     .thumb-line { height: 5px; background: #e2e8f0; border-radius: 3px; width: 100%; }
     .thumb-line.short { width: 45%; }
-    .tpl-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .tpl-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      align-self: flex-start;
-    }
+    .tpl-card-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .tpl-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tpl-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+    .tpl-tag.photo { background: #fef3c7; color: #92400e; }
     .tpl-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 
-    /* Toast & Footer */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: 0.25s;
-      z-index: 999;
-    }
+    .toast { position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transform: translateY(10px); transition: 0.25s; z-index: 999; }
     .toast.show { opacity: 1; transform: translateY(0); }
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    footer { text-align: center; padding: 20px; font-size: 0.82rem; color: var(--muted); }
     footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
     .hidden { display: none !important; }
 
-    /* Crisp Print-to-PDF */
     @media print {
       body { background: #fff; }
-      .sub-header, .toolbar, .builder-form-col, .preview-actions, #galleryView, footer, .toast { display: none !important; }
+      .sub-header, .toolbar, .upload-panel, .builder-form-col, .preview-actions, #galleryView, footer, .toast { display: none !important; }
       .container, .builder-grid, .preview-wrapper { display: block; padding: 0; margin: 0; background: #fff; }
       .a4-sheet { box-shadow: none; width: 100%; min-height: auto; margin: 0; }
       @page { size: A4; margin: 0; }
@@ -553,6 +279,11 @@
   </style>
 </head>
 <body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSL53LD9"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- Subpage Header -->
   <header class="sub-header">
@@ -574,24 +305,45 @@
     <!-- Top Toolbar -->
     <div class="toolbar">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="builder"><i class="fa-solid fa-pen-ruler"></i> Live CV Builder</button>
-        <button class="tab-btn" data-tab="gallery"><i class="fa-solid fa-layer-group"></i> 12 Word Templates (.docx)</button>
+        <button class="tab-btn active" data-tab="builder"><i class="fa-solid fa-pen-ruler"></i> Builder &amp; Revamp</button>
+        <button class="tab-btn" data-tab="gallery"><i class="fa-solid fa-layer-group"></i> 22 Templates (.docx)</button>
       </div>
-      <div class="privacy-badge"><i class="fa-solid fa-shield-halved"></i> 100% Private — Stays in your browser</div>
+      <div class="privacy-badge"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side • Zero Upload to Server</div>
     </div>
 
-    <!-- VIEW 1: LIVE BUILDER -->
+    <!-- Upload, Analyze & Revamp Panel -->
+    <section class="upload-panel" id="uploadDropzone">
+      <div class="upload-top">
+        <div>
+          <strong style="font-size:0.96rem;color:var(--accent);"><i class="fa-solid fa-wand-magic-sparkles"></i> Upload Existing CV to Analyze &amp; Revamp</strong>
+          <p style="font-size:0.82rem;color:var(--muted);">Drop a <strong>.docx</strong>, <strong>.pdf</strong>, or <strong>.txt</strong> CV to extract sections, run an ATS audit, and generate instant revamped download options.</p>
+        </div>
+        <label class="btn btn-primary" style="cursor:pointer;">
+          <i class="fa-solid fa-file-arrow-up"></i> Choose CV File
+          <input type="file" id="cvUploadInput" accept=".docx,.pdf,.txt" hidden />
+        </label>
+      </div>
+
+      <div id="auditSection" class="hidden">
+        <div class="audit-grid" id="auditCards"></div>
+        <div style="margin-top:12px;">
+          <strong style="font-size:0.86rem;color:var(--text);">Top Revamped Options Ready to Download:</strong>
+          <div class="revamp-strip" id="revampCards" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: BUILDER -->
     <section id="builderView" class="builder-grid">
-      <!-- Left: Form -->
       <div class="panel builder-form-col">
         <div class="customizer-row">
           <div>
-            <label>Template Style</label>
-            <select id="templateSelect" style="width: 175px;"></select>
+            <label>Template (22)</label>
+            <select id="templateSelect" style="width:185px;"></select>
           </div>
           <div>
             <label>Font</label>
-            <select id="fontSelect" style="width: 120px;">
+            <select id="fontSelect" style="width:118px;">
               <option value="'Inter', sans-serif">Inter</option>
               <option value="'Merriweather', serif">Merriweather</option>
               <option value="'Roboto', sans-serif">Roboto</option>
@@ -610,8 +362,18 @@
         </div>
 
         <details class="form-section" open>
-          <summary><span><i class="fa-regular fa-user"></i> Personal Details</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <summary><span><i class="fa-regular fa-user"></i> Personal Details &amp; Photo</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="form-body">
+            <div class="photo-row">
+              <img id="photoPreview" class="photo-thumb" alt="Profile Preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect fill='%23e2e8f0' width='80' height='80'/%3E%3Ccircle cx='40' cy='31' r='14' fill='%2394a3b8'/%3E%3Cpath d='M16 72c2-15 12-23 24-23s22 8 24 23' fill='%2394a3b8'/%3E%3C/svg%3E" />
+              <div style="flex:1;display:flex;gap:6px;flex-wrap:wrap;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  <i class="fa-solid fa-camera"></i> Upload Photo
+                  <input type="file" id="photoInput" accept="image/*" hidden />
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" id="removePhotoBtn">Remove</button>
+              </div>
+            </div>
             <div><label>Full Name</label><input id="f_name" /></div>
             <div><label>Headline / Role</label><input id="f_role" /></div>
             <div class="field-row">
@@ -629,15 +391,14 @@
           <summary><span><i class="fa-solid fa-bullseye"></i> Executive Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="form-body">
             <textarea id="f_summary"></textarea>
-            <div class="hint">Tip: Summarize your domain, years of experience, and 1–2 quantifiable achievements in 3–4 lines.</div>
+            <div class="hint">Tip: Use Google X-Y-Z impact — quantify results (%, ₹, time saved).</div>
           </div>
         </details>
 
         <details class="form-section">
           <summary><span><i class="fa-solid fa-briefcase"></i> Experience</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="form-body">
-            <div class="hint">Use Google X-Y-Z format: "Achieved [X] as measured by [Y] by doing [Z]".</div>
-            <div id="expList" style="display:grid; gap:8px;"></div>
+            <div id="expList" style="display:grid;gap:8px;"></div>
             <button type="button" class="btn btn-outline" id="addExpBtn"><i class="fa-solid fa-plus"></i> Add Experience</button>
           </div>
         </details>
@@ -645,44 +406,44 @@
         <details class="form-section">
           <summary><span><i class="fa-solid fa-graduation-cap"></i> Education</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="form-body">
-            <div id="eduList" style="display:grid; gap:8px;"></div>
+            <div id="eduList" style="display:grid;gap:8px;"></div>
             <button type="button" class="btn btn-outline" id="addEduBtn"><i class="fa-solid fa-plus"></i> Add Education</button>
           </div>
         </details>
 
         <details class="form-section">
-          <summary><span><i class="fa-solid fa-wand-magic-sparkles"></i> Skills & Certifications</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <summary><span><i class="fa-solid fa-award"></i> Skills &amp; Certifications</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="form-body">
-            <div><label>Key Skills (comma separated)</label><textarea id="f_skills" style="min-height:56px;"></textarea></div>
-            <div><label>Certifications / Awards (one per line)</label><textarea id="f_certs" style="min-height:60px;"></textarea></div>
+            <div><label>Skills (comma separated)</label><textarea id="f_skills" style="min-height:54px;"></textarea></div>
+            <div><label>Certifications (one per line)</label><textarea id="f_certs" style="min-height:58px;"></textarea></div>
           </div>
         </details>
 
-        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+        <div style="display:flex;justify-content:space-between;margin-top:12px;">
           <button class="btn btn-outline" id="resetDemoBtn"><i class="fa-solid fa-rotate-left"></i> Reset Demo</button>
           <button class="btn btn-outline" id="clearAllBtn"><i class="fa-regular fa-trash-can"></i> Clear</button>
         </div>
       </div>
 
-      <!-- Right: Live A4 Preview -->
       <div>
         <div class="preview-actions">
-          <strong style="font-size:0.9rem; color:var(--muted);"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.9rem;color:var(--muted);" id="activeTplLabel"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-outline" id="downloadPdfBtn"><i class="fa-solid fa-file-pdf" style="color:#dc2626;"></i> Download PDF</button>
             <button class="btn btn-primary" id="downloadDocxBtn"><i class="fa-solid fa-file-word"></i> Download Word (.docx)</button>
           </div>
         </div>
         <div class="preview-wrapper">
-          <div id="cvPreview" class="a4-sheet tpl-classic"></div>
+          <div id="cvPreview" class="a4-sheet"></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: 12 TEMPLATE GALLERY -->
+    <!-- VIEW 2: 22 TEMPLATE GALLERY -->
     <section id="galleryView" class="hidden">
       <div class="filter-bar" id="filterBar">
-        <button class="filter-pill active" data-cat="All">All (12)</button>
+        <button class="filter-pill active" data-cat="All">All (22)</button>
+        <button class="filter-pill" data-cat="Photo">With Photo</button>
         <button class="filter-pill" data-cat="Executive">Executive</button>
         <button class="filter-pill" data-cat="Modern">Modern</button>
         <button class="filter-pill" data-cat="ATS">ATS-Friendly</button>
@@ -700,18 +461,31 @@
 
   <script>
     const TEMPLATES = [
-      { id: 'classic',   name: 'Classic Executive',    cat: 'ATS',       color: '#0f3d66', soft: '#e8f0f7', desc: 'Single-column ATS gold standard with crisp rules.' },
-      { id: 'modern',    name: 'Modern Finance Pro',   cat: 'Modern',    color: '#0f3d66', soft: '#e8f0f7', desc: 'Bold colored header block tailored for finance roles.' },
-      { id: 'minimal',   name: 'Minimalist Slate',     cat: 'ATS',       color: '#334155', soft: '#f1f5f9', desc: 'Centered header with calm, breathable whitespace.' },
-      { id: 'sidebar',   name: 'Two-Column Sidebar',   cat: 'Modern',    color: '#065f46', soft: '#ecfdf5', desc: 'Accent left sidebar for contact info and skill pills.' },
-      { id: 'charcoal',  name: 'Corporate Charcoal',   cat: 'Executive', color: '#1e293b', soft: '#f1f5f9', desc: 'Left-bordered executive header with clean hierarchy.' },
-      { id: 'creative',  name: 'Creative Accent',      cat: 'Creative',  color: '#1d4ed8', soft: '#eff6ff', desc: 'Soft pill headers and modern visual rhythm.' },
-      { id: 'compact',   name: 'Compact One-Pager',    cat: 'ATS',       color: '#0f3d66', soft: '#e8f0f7', desc: 'Tightly balanced grid ideal for 0–4 years experience.' },
-      { id: 'executive', name: 'Senior Leadership',    cat: 'Executive', color: '#7f1d1d', soft: '#fef2f2', desc: 'Top-and-bottom framed header for leadership profiles.' },
-      { id: 'timeline',  name: 'Timeline Visual CV',   cat: 'Creative',  color: '#065f46', soft: '#ecfdf5', desc: 'Vertical timeline rail highlighting career progression.' },
-      { id: 'editorial', name: 'Clean Editorial',      cat: 'Creative',  color: '#334155', soft: '#f1f5f9', desc: 'Margin-aligned section labels for sharp readability.' },
-      { id: 'tech',      name: 'Tech & Product',       cat: 'Modern',    color: '#1d4ed8', soft: '#eff6ff', desc: 'Clean layout built for builders, analysts & PMs.' },
-      { id: 'academic',  name: 'Academic & Research',  cat: 'Executive', color: '#0f3d66', soft: '#e8f0f7', desc: 'Structured format for credentials and publications.' }
+      // Original 12
+      { id: 'classic',       name: 'Classic Executive',      cat: 'ATS',       photo: false, style: 'classic',      color: '#0f3d66', soft: '#e8f0f7', desc: 'Single-column ATS gold standard with crisp rules.' },
+      { id: 'modern',        name: 'Modern Finance Pro',     cat: 'Modern',    photo: false, style: 'modern',       color: '#0f3d66', soft: '#e8f0f7', desc: 'Bold colored header block for finance & analytics.' },
+      { id: 'minimal',       name: 'Minimalist Slate',       cat: 'ATS',       photo: false, style: 'minimal',      color: '#334155', soft: '#f1f5f9', desc: 'Centered header with calm, breathable spacing.' },
+      { id: 'sidebar',       name: 'Two-Column Sidebar',     cat: 'Modern',    photo: false, style: 'sidebar',      color: '#065f46', soft: '#ecfdf5', desc: 'Emerald sidebar with structured skill pills.' },
+      { id: 'charcoal',      name: 'Corporate Charcoal',     cat: 'Executive', photo: false, style: 'charcoal',     color: '#1e293b', soft: '#f1f5f9', desc: 'Left-bordered executive header with clean hierarchy.' },
+      { id: 'creative',      name: 'Creative Accent',        cat: 'Creative',  photo: false, style: 'creative',     color: '#1d4ed8', soft: '#eff6ff', desc: 'Soft pill headers and modern visual rhythm.' },
+      { id: 'compact',       name: 'Compact One-Pager',      cat: 'ATS',       photo: false, style: 'compact',      color: '#0f3d66', soft: '#e8f0f7', desc: 'Tightly balanced grid ideal for 0–4 years exp.' },
+      { id: 'executive',     name: 'Senior Leadership',      cat: 'Executive', photo: false, style: 'executive',    color: '#7f1d1d', soft: '#fef2f2', desc: 'Top-and-bottom framed leadership banner.' },
+      { id: 'timeline',      name: 'Timeline Visual CV',     cat: 'Creative',  photo: false, style: 'timeline',     color: '#065f46', soft: '#ecfdf5', desc: 'Vertical timeline rail showing career milestones.' },
+      { id: 'editorial',     name: 'Clean Editorial',        cat: 'Creative',  photo: false, style: 'editorial',    color: '#334155', soft: '#f1f5f9', desc: 'Margin-aligned labels for magazine-grade clarity.' },
+      { id: 'tech',          name: 'Tech & Product',         cat: 'Modern',    photo: false, style: 'modern',       color: '#1d4ed8', soft: '#eff6ff', desc: 'Built for product managers, analysts & builders.' },
+      { id: 'academic',      name: 'Academic & Research',    cat: 'Executive', photo: false, style: 'classic',      color: '#0f3d66', soft: '#e8f0f7', desc: 'Structured format for credentials & research.' },
+
+      // 10 New Premium Templates (including profile photo options)
+      { id: 'photo-exec',    name: 'Photo Executive',        cat: 'Photo',     photo: true,  style: 'banner-split', color: '#0f3d66', soft: '#e8f0f7', desc: 'Circular portrait paired with crisp navy rule.' },
+      { id: 'photo-sidebar', name: 'Photo Sidebar Pro',      cat: 'Photo',     photo: true,  style: 'sidebar',      color: '#0f3d66', soft: '#e8f0f7', desc: 'Portrait + contact & skills inside navy rail.' },
+      { id: 'photo-modern',  name: 'Photo Finance Banner',   cat: 'Photo',     photo: true,  style: 'modern',       color: '#065f46', soft: '#ecfdf5', desc: 'Full-width emerald header with crisp avatar.' },
+      { id: 'photo-minimal', name: 'Photo Minimalist',       cat: 'Photo',     photo: true,  style: 'minimal',      color: '#334155', soft: '#f1f5f9', desc: 'Centered portrait and airy editorial spacing.' },
+      { id: 'photo-carded',  name: 'Photo Carded Impact',    cat: 'Photo',     photo: true,  style: 'carded',       color: '#1d4ed8', soft: '#eff6ff', desc: 'Framed experience cards + circular headshot.' },
+      { id: 'photo-burgundy',name: 'Photo Director Suite',   cat: 'Photo',     photo: true,  style: 'executive',    color: '#7f1d1d', soft: '#fef2f2', desc: 'Distinguished burgundy accent for senior leaders.' },
+      { id: 'carded-ats',    name: 'Carded Matrix ATS',      cat: 'ATS',       photo: false, style: 'carded',       color: '#0f3d66', soft: '#e8f0f7', desc: 'Subtle left-accented role cards for fast scanning.' },
+      { id: 'split-slate',   name: 'Split Header Slate',     cat: 'Executive', photo: false, style: 'banner-split', color: '#334155', soft: '#f1f5f9', desc: 'Balanced two-zone header for consulting CVs.' },
+      { id: 'royal-timeline',name: 'Royal Timeline CV',      cat: 'Creative',  photo: false, style: 'timeline',     color: '#1d4ed8', soft: '#eff6ff', desc: 'Royal blue progression rail with pill sections.' },
+      { id: 'emerald-ed',    name: 'Emerald Editorial',      cat: 'Modern',    photo: false, style: 'editorial',    color: '#065f46', soft: '#ecfdf5', desc: 'Left-column labels with rich emerald hierarchy.' }
     ];
 
     const DEMO_DATA = {
@@ -721,20 +495,11 @@
       phone: '+91 98765 43210',
       location: 'Kolkata, India',
       link: 'linkedin.com/in/aaravmehta',
-      summary: 'Results-driven Cost & Management Accountant (CMA) with 6+ years of experience leading FP&A, budgeting, and automated MIS reporting. Reduced monthly close cycle by 35% and delivered actionable cost-optimization insights saving ₹1.8 Cr annually.',
+      photo: '',
+      summary: 'Results-driven Cost & Management Accountant (CMA) with 6+ years of experience leading FP&A, budgeting, and automated MIS reporting. Reduced monthly close cycle by 35% and delivered cost-optimization insights saving ₹1.8 Cr annually.',
       exp: [
-        {
-          title: 'Senior Financial Analyst',
-          org: 'Apex Manufacturing Ltd.',
-          date: '2022 – Present',
-          bullets: 'Automated rolling 12-month cash flow forecasts in Excel & Power BI, cutting manual prep time by 40%.\nIdentified raw material variance drivers, reducing COGS leakage by ₹1.8 Cr YoY.'
-        },
-        {
-          title: 'Finance Executive',
-          org: 'Vertex Corporate Advisory',
-          date: '2019 – 2022',
-          bullets: 'Prepared board-ready MIS decks, variance analysis, and GST/statutory compliance packs.\nSupported ₹45 Cr working capital restructuring with tier-1 lenders.'
-        }
+        { title: 'Senior Financial Analyst', org: 'Apex Manufacturing Ltd.', date: '2022 – Present', bullets: 'Automated rolling 12-month cash flow forecasts in Excel & Power BI, cutting prep time by 40%.\nIdentified raw material variance drivers, reducing COGS leakage by ₹1.8 Cr YoY.' },
+        { title: 'Finance Executive', org: 'Vertex Corporate Advisory', date: '2019 – 2022', bullets: 'Prepared board-ready MIS decks, variance analysis, and GST/statutory compliance packs.\nSupported ₹45 Cr working capital restructuring with tier-1 lenders.' }
       ],
       edu: [
         { title: 'CMA (Cost & Management Accountant)', org: 'ICMAI', date: '2019' },
@@ -744,40 +509,31 @@
       certs: 'ICMAI Certificate in Data Analytics\nNISM Series VIII – Equity Derivatives'
     };
 
-    const STORAGE_KEY = 'cv_studio_data_v1';
+    const STORAGE_KEY = 'cv_studio_v2_data';
     let state = loadState();
-    let currentTemplate = 'classic';
+    let currentTemplate = 'photo-exec';
     let currentColor = '#0f3d66';
     let currentSoft = '#e8f0f7';
+    let lastAudit = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : structuredClone(DEMO_DATA);
-      } catch {
-        return structuredClone(DEMO_DATA);
-      }
+        return raw ? { ...structuredClone(DEMO_DATA), ...JSON.parse(raw) } : structuredClone(DEMO_DATA);
+      } catch { return structuredClone(DEMO_DATA); }
     }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
     }
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
     function initSelectAndGallery() {
       const sel = document.getElementById('templateSelect');
-      sel.innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-      sel.value = currentTemplate;
-      sel.addEventListener('change', e => applyTemplate(e.target.value));
+      sel.innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}${t.photo ? ' (Photo)' : ''}</option>`).join('');
+      applyTemplate(currentTemplate);
       renderGallery('All');
     }
 
@@ -789,47 +545,51 @@
       document.documentElement.style.setProperty('--accent', currentColor);
       document.documentElement.style.setProperty('--accent-soft', currentSoft);
       document.getElementById('templateSelect').value = tpl.id;
+      document.getElementById('activeTplLabel').innerHTML = `<i class="fa-regular fa-eye"></i> Live A4 Preview — <strong>${esc(tpl.name)}</strong>`;
       renderPreview();
     }
 
     function renderGallery(cat) {
       const grid = document.getElementById('galleryGrid');
-      const list = cat === 'All' ? TEMPLATES : TEMPLATES.filter(t => t.cat === cat);
+      const list = cat === 'All' ? TEMPLATES : cat === 'Photo' ? TEMPLATES.filter(t => t.photo) : TEMPLATES.filter(t => t.cat === cat);
       grid.innerHTML = list.map(t => `
         <div class="tpl-card">
           <div class="tpl-thumb">
             <div class="thumb-paper">
-              <div class="thumb-bar" style="background:${t.color};"></div>
-              <div class="thumb-line short"></div>
-              <div class="thumb-line" style="margin-top:6px;"></div>
+              <div class="thumb-top">
+                ${t.photo ? `<div class="thumb-avatar" style="background:${t.color};opacity:0.85;"></div>` : ''}
+                <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+                  <div class="thumb-bar" style="background:${t.color};"></div>
+                  <div class="thumb-line short"></div>
+                </div>
+              </div>
+              <div class="thumb-line" style="margin-top:4px;"></div>
               <div class="thumb-line"></div>
               <div class="thumb-line short"></div>
               <div style="display:flex;gap:4px;margin-top:auto;">
-                <span style="height:10px;width:36px;border-radius:99px;background:${t.soft};"></span>
-                <span style="height:10px;width:44px;border-radius:99px;background:${t.soft};"></span>
+                <span style="height:9px;width:36px;border-radius:99px;background:${t.soft};"></span>
+                <span style="height:9px;width:44px;border-radius:99px;background:${t.soft};"></span>
               </div>
             </div>
           </div>
           <div class="tpl-card-body">
-            <span class="tpl-tag">${t.cat}</span>
-            <h3 style="font-size:1rem;">${t.name}</h3>
-            <p style="font-size:0.82rem;color:var(--muted);">${t.desc}</p>
+            <div class="tpl-badges">
+              <span class="tpl-tag">${t.cat}</span>
+              ${t.photo ? '<span class="tpl-tag photo"><i class="fa-solid fa-camera"></i> Photo</span>' : ''}
+            </div>
+            <h3 style="font-size:0.98rem;">${t.name}</h3>
+            <p style="font-size:0.8rem;color:var(--muted);">${t.desc}</p>
             <div class="tpl-card-actions">
-              <button class="btn btn-outline" onclick="useTemplateFromGallery('${t.id}')"><i class="fa-solid fa-pen"></i> Customize</button>
-              <button class="btn btn-primary" onclick="downloadTemplateDocx('${t.id}')"><i class="fa-solid fa-file-word"></i> .docx</button>
+              <button class="btn btn-outline btn-sm" onclick="useTemplateFromGallery('${t.id}')"><i class="fa-solid fa-pen"></i> Customize</button>
+              <button class="btn btn-primary btn-sm" onclick="downloadTemplateDocx('${t.id}')"><i class="fa-solid fa-file-word"></i> .docx</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    window.useTemplateFromGallery = function(id) {
-      applyTemplate(id);
-      switchTab('builder');
-      showToast('Template loaded in builder');
-    };
-
-    window.downloadTemplateDocx = function(id) {
+    window.useTemplateFromGallery = (id) => { applyTemplate(id); switchTab('builder'); showToast('Template loaded'); };
+    window.downloadTemplateDocx = (id) => {
       const tpl = TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
       generateDocx(state, tpl.color, tpl.name.replace(/\s+/g, '_') + '_CV.docx');
     };
@@ -838,31 +598,25 @@
       ['name', 'role', 'email', 'phone', 'location', 'link', 'summary', 'skills', 'certs'].forEach(k => {
         const el = document.getElementById('f_' + k);
         el.value = state[k] || '';
-        el.addEventListener('input', () => {
-          state[k] = el.value;
-          saveState();
-          renderPreview();
-        });
+        el.oninput = () => { state[k] = el.value; saveState(); renderPreview(); };
       });
+      if (state.photo) document.getElementById('photoPreview').src = state.photo;
       renderDynamicLists();
     }
 
     function renderDynamicLists() {
-      const expList = document.getElementById('expList');
-      expList.innerHTML = state.exp.map((item, i) => `
+      document.getElementById('expList').innerHTML = state.exp.map((item, i) => `
         <div class="item-card">
           <button class="btn-danger-sm" onclick="removeExp(${i})" title="Remove">&times;</button>
           <input placeholder="Job Title" value="${esc(item.title)}" oninput="updateExp(${i},'title',this.value)" />
           <div class="field-row">
             <input placeholder="Company" value="${esc(item.org)}" oninput="updateExp(${i},'org',this.value)" />
-            <input placeholder="Dates (e.g. 2022–Present)" value="${esc(item.date)}" oninput="updateExp(${i},'date',this.value)" />
+            <input placeholder="Dates" value="${esc(item.date)}" oninput="updateExp(${i},'date',this.value)" />
           </div>
           <textarea placeholder="One bullet per line..." oninput="updateExp(${i},'bullets',this.value)">${esc(item.bullets)}</textarea>
-        </div>
-      `).join('');
+        </div>`).join('');
 
-      const eduList = document.getElementById('eduList');
-      eduList.innerHTML = state.edu.map((item, i) => `
+      document.getElementById('eduList').innerHTML = state.edu.map((item, i) => `
         <div class="item-card">
           <button class="btn-danger-sm" onclick="removeEdu(${i})" title="Remove">&times;</button>
           <input placeholder="Degree / Credential" value="${esc(item.title)}" oninput="updateEdu(${i},'title',this.value)" />
@@ -870,8 +624,7 @@
             <input placeholder="Institution" value="${esc(item.org)}" oninput="updateEdu(${i},'org',this.value)" />
             <input placeholder="Year" value="${esc(item.date)}" oninput="updateEdu(${i},'date',this.value)" />
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     window.updateExp = (i, k, v) => { state.exp[i][k] = v; saveState(); renderPreview(); };
@@ -879,24 +632,24 @@
     window.updateEdu = (i, k, v) => { state.edu[i][k] = v; saveState(); renderPreview(); };
     window.removeEdu = (i) => { state.edu.splice(i, 1); saveState(); renderDynamicLists(); renderPreview(); };
 
-    document.getElementById('addExpBtn').onclick = () => {
-      state.exp.push({ title: 'Role Title', org: 'Company Name', date: '2024 – Present', bullets: 'Key achievement with measurable impact.' });
-      saveState(); renderDynamicLists(); renderPreview();
+    document.getElementById('addExpBtn').onclick = () => { state.exp.push({ title: 'Role Title', org: 'Company Name', date: '2024 – Present', bullets: 'Key achievement with measurable impact.' }); saveState(); renderDynamicLists(); renderPreview(); };
+    document.getElementById('addEduBtn').onclick = () => { state.edu.push({ title: 'Degree / Qualification', org: 'University / Institute', date: '2020' }); saveState(); renderDynamicLists(); renderPreview(); };
+
+    document.getElementById('photoInput').onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { state.photo = r.result; document.getElementById('photoPreview').src = r.result; saveState(); renderPreview(); showToast('Profile photo added'); };
+      r.readAsDataURL(f);
     };
-    document.getElementById('addEduBtn').onclick = () => {
-      state.edu.push({ title: 'Degree / Qualification', org: 'University / Institute', date: '2020' });
-      saveState(); renderDynamicLists(); renderPreview();
-    };
+    document.getElementById('removePhotoBtn').onclick = () => { state.photo = ''; saveState(); renderPreview(); showToast('Photo removed'); };
 
     function renderPreview() {
+      const tpl = TEMPLATES.find(t => t.id === currentTemplate) || TEMPLATES[0];
       const box = document.getElementById('cvPreview');
-      const clsMap = {
-        classic: 'tpl-classic', modern: 'tpl-modern', minimal: 'tpl-minimal',
-        sidebar: 'tpl-sidebar', charcoal: 'tpl-charcoal', creative: 'tpl-creative',
-        compact: 'tpl-compact', executive: 'tpl-executive', timeline: 'tpl-timeline',
-        editorial: 'tpl-editorial', tech: 'tpl-modern', academic: 'tpl-classic'
-      };
-      box.className = 'a4-sheet ' + (clsMap[currentTemplate] || 'tpl-classic');
+      box.className = 'a4-sheet tpl-' + tpl.style;
+
+      const showPhoto = tpl.photo && state.photo;
+      const avatarHtml = showPhoto ? `<img src="${state.photo}" class="cv-avatar" alt="Profile" />` : '';
 
       const contacts = `
         <div class="cv-contact">
@@ -906,36 +659,23 @@
           ${state.link ? `<span><i class="fa-solid fa-link"></i>${esc(state.link)}</span>` : ''}
         </div>`;
 
-      const skillsHtml = (state.skills || '').split(',').map(s => s.trim()).filter(Boolean)
-        .map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
-
-      const certsHtml = (state.certs || '').split('\n').map(s => s.trim()).filter(Boolean)
-        .map(s => `<li>${esc(s)}</li>`).join('');
-
+      const skillsHtml = (state.skills || '').split(',').map(s => s.trim()).filter(Boolean).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
+      const certsHtml = (state.certs || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
       const expHtml = state.exp.map(e => `
         <div class="cv-item">
           <div class="cv-item-head">
             <div><span class="cv-item-title">${esc(e.title)}</span> <span class="cv-item-sub">| ${esc(e.org)}</span></div>
             <div class="cv-item-date">${esc(e.date)}</div>
           </div>
-          <ul class="cv-bullets">
-            ${(e.bullets || '').split('\n').map(b => b.trim()).filter(Boolean).map(b => `<li>${esc(b)}</li>`).join('')}
-          </ul>
+          <ul class="cv-bullets">${(e.bullets || '').split('\n').map(b => b.trim()).filter(Boolean).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
         </div>`).join('');
-
       const eduHtml = state.edu.map(e => `
-        <div class="cv-item">
-          <div class="cv-item-head">
-            <div><span class="cv-item-title">${esc(e.title)}</span> — <span class="cv-item-sub">${esc(e.org)}</span></div>
-            <div class="cv-item-date">${esc(e.date)}</div>
-          </div>
-        </div>`).join('');
+        <div class="cv-item"><div class="cv-item-head"><div><span class="cv-item-title">${esc(e.title)}</span> — <span class="cv-item-sub">${esc(e.org)}</span></div><div class="cv-item-date">${esc(e.date)}</div></div></div>`).join('');
 
-      if (currentTemplate === 'sidebar') {
+      if (tpl.style === 'sidebar') {
         box.innerHTML = `
           <div class="cv-side">
-            <div class="cv-name">${esc(state.name)}</div>
-            <div class="cv-role">${esc(state.role)}</div>
+            <div class="cv-head-flex">${avatarHtml}<div><div class="cv-name">${esc(state.name)}</div><div class="cv-role">${esc(state.role)}</div></div></div>
             ${contacts}
             <div class="cv-sec-title"><i class="fa-solid fa-bolt"></i> Skills</div>
             <div class="cv-skills-wrap">${skillsHtml}</div>
@@ -944,21 +684,15 @@
           <div class="cv-main">
             <div class="cv-sec-title" style="margin-top:0;"><i class="fa-solid fa-user-tie"></i> Summary</div>
             <p class="cv-summary">${esc(state.summary)}</p>
-            <div class="cv-sec-title"><i class="fa-solid fa-briefcase"></i> Experience</div>
-            ${expHtml}
-            <div class="cv-sec-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
-            ${eduHtml}
+            <div class="cv-sec-title"><i class="fa-solid fa-briefcase"></i> Experience</div>${expHtml}
+            <div class="cv-sec-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>${eduHtml}
           </div>`;
         return;
       }
 
-      if (currentTemplate === 'editorial') {
+      if (tpl.style === 'editorial') {
         box.innerHTML = `
-          <div class="cv-header-box">
-            <div class="cv-name">${esc(state.name)}</div>
-            <div class="cv-role">${esc(state.role)}</div>
-            ${contacts}
-          </div>
+          <div class="cv-header-box"><div class="cv-head-flex">${avatarHtml}<div><div class="cv-name">${esc(state.name)}</div><div class="cv-role">${esc(state.role)}</div>${contacts}</div></div></div>
           <div class="cv-sec-grid"><div class="cv-sec-title">Profile</div><p class="cv-summary">${esc(state.summary)}</p></div>
           <div class="cv-sec-grid"><div class="cv-sec-title">Experience</div><div>${expHtml}</div></div>
           <div class="cv-sec-grid"><div class="cv-sec-title">Education</div><div>${eduHtml}</div></div>
@@ -969,155 +703,158 @@
 
       box.innerHTML = `
         <div class="cv-header-box">
-          <div class="cv-name">${esc(state.name)}</div>
-          <div class="cv-role">${esc(state.role)}</div>
-          ${contacts}
+          <div class="cv-head-flex">${avatarHtml}<div style="flex:1;"><div class="cv-name">${esc(state.name)}</div><div class="cv-role">${esc(state.role)}</div>${contacts}</div></div>
         </div>
         <div class="cv-sec-title"><i class="fa-solid fa-user-tie"></i> Executive Summary</div>
         <p class="cv-summary">${esc(state.summary)}</p>
         <div class="cv-sec-title"><i class="fa-solid fa-briefcase"></i> Professional Experience</div>
         <div class="cv-exp-list">${expHtml}</div>
-        <div class="cv-sec-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
-        ${eduHtml}
+        <div class="cv-sec-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>${eduHtml}
         <div class="cv-sec-title"><i class="fa-solid fa-bolt"></i> Core Competencies</div>
         <div class="cv-skills-wrap">${skillsHtml}</div>
-        ${certsHtml ? `<div class="cv-sec-title"><i class="fa-solid fa-award"></i> Certifications & Awards</div><ul class="cv-bullets">${certsHtml}</ul>` : ''}`;
+        ${certsHtml ? `<div class="cv-sec-title"><i class="fa-solid fa-award"></i> Certifications &amp; Awards</div><ul class="cv-bullets">${certsHtml}</ul>` : ''}`;
     }
+
+    // Upload, Audit & Revamp Engine
+    async function extractCvText(file) {
+      const n = file.name.toLowerCase();
+      if (n.endsWith('.txt')) return await file.text();
+      if (n.endsWith('.docx') && window.mammoth) return (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
+      if (n.endsWith('.pdf') && window.pdfjsLib) {
+        const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        let out = '';
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          out += tc.items.map(i => i.str).join(' ') + '\n';
+        }
+        return out;
+      }
+      throw new Error('Unsupported format');
+    }
+
+    function analyzeAndHydrate(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const email = (rawText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [])[0] || '';
+      const phone = (rawText.match(/(\+?\d[\d\s\-()]{7,}\d)/) || [])[0] || '';
+      const metricsCount = (rawText.match(/(\d+%|\$|₹|INR|crore|lakh|\d+x)/gi) || []).length;
+      const sections = ['experience', 'education', 'skills', 'summary', 'projects', 'certifications']
+        .filter(s => new RegExp(`\\b${s}\\b`, 'i').test(rawText));
+
+      state.name = lines[0] || state.name;
+      state.role = lines[1] || state.role;
+      if (email) state.email = email;
+      if (phone) state.phone = phone;
+      state.summary = lines.slice(2, 6).join(' ') || state.summary;
+      saveState(); bindForm(); renderPreview();
+
+      const score = Math.min(100, 30 + sections.length * 9 + (email ? 6 : 0) + Math.min(20, metricsCount * 4));
+      const gaps = [];
+      if (!email) gaps.push('Add email');
+      if (metricsCount < 2) gaps.push('Add quantifiable metrics (%, ₹)');
+      if (!sections.includes('skills')) gaps.push('Add Skills section');
+
+      lastAudit = { score, sections, metricsCount, gaps };
+      document.getElementById('auditSection').classList.remove('hidden');
+      document.getElementById('auditCards').innerHTML = `
+        <div class="audit-card"><div style="font-size:0.75rem;color:var(--muted);">ATS Readability Score</div><div class="score-num">${score} / 100</div></div>
+        <div class="audit-card"><div style="font-size:0.75rem;color:var(--muted);">Sections Detected</div><div style="font-weight:700;font-size:0.88rem;margin-top:4px;">${sections.join(', ') || 'Limited headings'}</div></div>
+        <div class="audit-card"><div style="font-size:0.75rem;color:var(--muted);">Impact &amp; Action Tips</div><div style="font-weight:600;font-size:0.84rem;margin-top:4px;">${gaps.length ? gaps.join(' • ') : 'Strong baseline — ready to export!'}</div></div>`;
+
+      const picks = ['classic', 'photo-exec', 'sidebar', 'modern'];
+      document.getElementById('revampCards').innerHTML = picks.map(id => {
+        const t = TEMPLATES.find(x => x.id === id);
+        return `
+          <div class="revamp-card">
+            <strong style="font-size:0.9rem;">${t.name}</strong>
+            <span style="font-size:0.78rem;color:var(--muted);">${t.desc}</span>
+            <div style="display:flex;gap:6px;margin-top:auto;">
+              <button class="btn btn-outline btn-sm" onclick="useTemplateFromGallery('${t.id}')">Preview</button>
+              <button class="btn btn-primary btn-sm" onclick="downloadTemplateDocx('${t.id}')">.docx</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function handleCvFile(file) {
+      if (!file) return;
+      try {
+        const text = await extractCvText(file);
+        analyzeAndHydrate(text);
+        showToast('CV analyzed — pick a revamped download below');
+      } catch { showToast('Could not read file (scanned PDFs need OCR)'); }
+    }
+
+    const dz = document.getElementById('uploadDropzone');
+    dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
+    dz.ondragleave = () => dz.classList.remove('dragover');
+    dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('dragover'); handleCvFile(e.dataTransfer.files?.[0]); };
+    document.getElementById('cvUploadInput').onchange = (e) => handleCvFile(e.target.files?.[0]);
 
     async function generateDocx(data, hexColor, filename) {
       try {
-        const { Document, Packer, Paragraph, TextRun, HeadingLevel, BorderStyle } = window.docx;
+        const { Document, Packer, Paragraph, TextRun, BorderStyle } = window.docx;
         const accent = (hexColor || '#0f3d66').replace('#', '');
-
-        const sectionHeader = (title) => new Paragraph({
+        const sec = (title) => new Paragraph({
           spacing: { before: 220, after: 100 },
           border: { bottom: { color: accent, space: 2, style: BorderStyle.SINGLE, size: 10 } },
           children: [new TextRun({ text: title.toUpperCase(), bold: true, size: 22, color: accent })]
         });
-
         const children = [
           new Paragraph({ children: [new TextRun({ text: data.name || 'Your Name', bold: true, size: 42, color: accent })] }),
           new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: data.role || '', bold: true, size: 22, color: '475569' })] }),
-          new Paragraph({
-            spacing: { after: 140 },
-            children: [new TextRun({
-              text: [data.email, data.phone, data.location, data.link].filter(Boolean).join('  •  '),
-              size: 18, color: '334155'
-            })]
-          }),
-          sectionHeader('Executive Summary'),
+          new Paragraph({ spacing: { after: 140 }, children: [new TextRun({ text: [data.email, data.phone, data.location, data.link].filter(Boolean).join('  •  '), size: 18, color: '334155' })] }),
+          sec('Executive Summary'),
           new Paragraph({ children: [new TextRun({ text: data.summary || '', size: 20, color: '1e293b' })] }),
-          sectionHeader('Professional Experience')
+          sec('Professional Experience')
         ];
-
         (data.exp || []).forEach(e => {
-          children.push(new Paragraph({
-            spacing: { before: 100, after: 40 },
-            children: [
-              new TextRun({ text: e.title || '', bold: true, size: 21 }),
-              new TextRun({ text: `  |  ${e.org || ''}  (${e.date || ''})`, italics: true, size: 19, color: accent })
-            ]
-          }));
-          (e.bullets || '').split('\n').map(b => b.trim()).filter(Boolean).forEach(b => {
-            children.push(new Paragraph({
-              bullet: { level: 0 },
-              children: [new TextRun({ text: b, size: 19, color: '334155' })]
-            }));
-          });
+          children.push(new Paragraph({ spacing: { before: 100, after: 40 }, children: [new TextRun({ text: e.title || '', bold: true, size: 21 }), new TextRun({ text: `  |  ${e.org || ''}  (${e.date || ''})`, italics: true, size: 19, color: accent })] }));
+          (e.bullets || '').split('\n').map(b => b.trim()).filter(Boolean).forEach(b => children.push(new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: b, size: 19, color: '334155' })] })));
         });
-
-        children.push(sectionHeader('Education'));
-        (data.edu || []).forEach(e => {
-          children.push(new Paragraph({
-            spacing: { before: 60 },
-            children: [
-              new TextRun({ text: e.title || '', bold: true, size: 20 }),
-              new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 19, color: '475569' })
-            ]
-          }));
-        });
-
-        children.push(sectionHeader('Core Competencies'));
-        children.push(new Paragraph({ children: [new TextRun({ text: data.skills || '', size: 19, color: '1e293b' })] }));
-
+        children.push(sec('Education'));
+        (data.edu || []).forEach(e => children.push(new Paragraph({ spacing: { before: 60 }, children: [new TextRun({ text: e.title || '', bold: true, size: 20 }), new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 19, color: '475569' })] })));
+        children.push(sec('Core Competencies'), new Paragraph({ children: [new TextRun({ text: data.skills || '', size: 19, color: '1e293b' })] }));
         if (data.certs && data.certs.trim()) {
-          children.push(sectionHeader('Certifications & Awards'));
-          data.certs.split('\n').map(c => c.trim()).filter(Boolean).forEach(c => {
-            children.push(new Paragraph({
-              bullet: { level: 0 },
-              children: [new TextRun({ text: c, size: 19, color: '334155' })]
-            }));
-          });
+          children.push(sec('Certifications & Awards'));
+          data.certs.split('\n').map(c => c.trim()).filter(Boolean).forEach(c => children.push(new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: c, size: 19, color: '334155' })] })));
         }
-
         const doc = new Document({ sections: [{ properties: {}, children }] });
-        const blob = await Packer.toBlob(doc);
-        saveAs(blob, filename || 'Professional_CV.docx');
+        saveAs(await Packer.toBlob(doc), filename || 'Professional_CV.docx');
         showToast('Word (.docx) downloaded!');
-      } catch (err) {
-        console.error(err);
-        showToast('Error generating .docx — check connection.');
-      }
+      } catch { showToast('Error generating .docx'); }
     }
 
-    // Tabs & Filters
     function switchTab(tab) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('builderView').classList.toggle('hidden', tab !== 'builder');
       document.getElementById('galleryView').classList.toggle('hidden', tab !== 'gallery');
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
-
     document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.onclick = () => {
-        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        renderGallery(pill.dataset.cat);
-      };
+      pill.onclick = () => { document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active')); pill.classList.add('active'); renderGallery(pill.dataset.cat); };
     });
-
-    // Swatches & Font
     document.querySelectorAll('.swatch').forEach(sw => {
       sw.onclick = () => {
-        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-        sw.classList.add('active');
-        currentColor = sw.dataset.color;
-        currentSoft = sw.dataset.soft;
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active')); sw.classList.add('active');
+        currentColor = sw.dataset.color; currentSoft = sw.dataset.soft;
         document.documentElement.style.setProperty('--accent', currentColor);
         document.documentElement.style.setProperty('--accent-soft', currentSoft);
+        renderPreview();
       };
     });
-    document.getElementById('fontSelect').onchange = (e) => {
-      document.documentElement.style.setProperty('--font-cv', e.target.value);
-    };
-
-    // Buttons
+    document.getElementById('fontSelect').onchange = (e) => document.documentElement.style.setProperty('--font-cv', e.target.value);
+    document.getElementById('templateSelect').onchange = (e) => applyTemplate(e.target.value);
     document.getElementById('downloadPdfBtn').onclick = () => window.print();
-    document.getElementById('downloadDocxBtn').onclick = () => {
-      const safeName = (state.name || 'My_CV').replace(/[^a-zA-Z0-9]+/g, '_');
-      generateDocx(state, currentColor, `${safeName}_CV.docx`);
-    };
-    document.getElementById('resetDemoBtn').onclick = () => {
-      state = structuredClone(DEMO_DATA); saveState(); bindForm(); renderPreview(); showToast('Demo data restored');
-    };
-    document.getElementById('clearAllBtn').onclick = () => {
-      state = { name:'', role:'', email:'', phone:'', location:'', link:'', summary:'', exp:[], edu:[], skills:'', certs:'' };
-      saveState(); bindForm(); renderPreview(); showToast('Cleared');
-    };
+    document.getElementById('downloadDocxBtn').onclick = () => generateDocx(state, currentColor, `${(state.name || 'My_CV').replace(/[^a-zA-Z0-9]+/g, '_')}_CV.docx`);
+    document.getElementById('resetDemoBtn').onclick = () => { state = structuredClone(DEMO_DATA); saveState(); bindForm(); renderPreview(); showToast('Demo data restored'); };
+    document.getElementById('clearAllBtn').onclick = () => { state = { name:'', role:'', email:'', phone:'', location:'', link:'', photo:'', summary:'', exp:[], edu:[], skills:'', certs:'' }; saveState(); bindForm(); renderPreview(); showToast('Cleared'); };
 
-    // Share Icons
     const pageUrl = window.location.href;
-    document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent('Build your free professional CV & download editable Word templates: ' + pageUrl)}`;
-    document.getElementById('copyLinkBtn').onclick = () => {
-      navigator.clipboard.writeText(pageUrl);
-      showToast('Link copied!');
-    };
-    document.getElementById('nativeShareBtn').onclick = () => {
-      if (navigator.share) navigator.share({ title: 'CV Studio — CMA Ankit Shah', url: pageUrl });
-      else { navigator.clipboard.writeText(pageUrl); showToast('Link copied!'); }
-    };
+    document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent('Analyze, revamp & download free CV templates: ' + pageUrl)}`;
+    document.getElementById('copyLinkBtn').onclick = () => { navigator.clipboard.writeText(pageUrl); showToast('Link copied!'); };
+    document.getElementById('nativeShareBtn').onclick = () => { if (navigator.share) navigator.share({ title: 'CV Studio — CMA Ankit Shah', url: pageUrl }); else { navigator.clipboard.writeText(pageUrl); showToast('Link copied!'); } };
 
-    // Boot
     initSelectAndGallery();
     bindForm();
     renderPreview();
