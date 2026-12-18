@@ -24,10 +24,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Client-side DOCX, FileSaver, Direct PDF (html2pdf), Mammoth & PDF.js -->
+  <!-- Client-side DOCX, FileSaver, html2canvas, jsPDF, Mammoth & PDF.js -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -52,7 +53,7 @@
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 96px;
     }
 
     /* Portfolio-Matched Header */
@@ -239,7 +240,7 @@
     .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 10px; }
     .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 12px; }
 
-    /* Quick Template Suggestions Strip: Bigger Visual Preview, Compact Title */
+    /* Quick Template Suggestions Strip */
     .quick-tpl-wrap {
       margin-top: 12px; background: #fff; border: 1px solid var(--border);
       border-radius: 12px; padding: 12px;
@@ -280,6 +281,17 @@
     .tag { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .tag.photo { background: #fef3c7; color: #92400e; }
 
+    /* Always-Visible Floating Toggle Bubble */
+    .toggle-bubble {
+      position: fixed; right: 16px; bottom: 84px; z-index: 130;
+      width: 48px; height: 48px; border-radius: 999px;
+      border: 2px solid #fff; background: var(--nav-bg); color: #fff;
+      box-shadow: 0 8px 22px rgba(11, 31, 51, 0.32);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.16s ease;
+    }
+    .toggle-bubble:hover { transform: scale(1.06); }
+
     /* Colorful Export Icon Boxes */
     .sticky-dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 110;
@@ -302,7 +314,7 @@
     .box-ats  { background: linear-gradient(135deg, #0f3d66, #0284c7); }
 
     .toast {
-      position: fixed; bottom: 78px; right: 14px; background: #0f172a; color: #fff;
+      position: fixed; bottom: 140px; right: 14px; background: #0f172a; color: #fff;
       padding: 8px 13px; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
       display: flex; align-items: center; gap: 8px; opacity: 0; pointer-events: none; z-index: 999;
     }
@@ -439,7 +451,7 @@
 
     <!-- MODE 2: BUILDER -->
     <section id="builderView" class="builder-grid hidden">
-      <div class="panel builder-col">
+      <div class="panel builder-col" id="builderFieldsAnchor">
         <div class="collapse-bar">
           <span style="font-size:0.75rem;font-weight:700;color:var(--accent);"><i class="fa-solid fa-mobile-screen"></i> Quick Mobile Preview</span>
           <button type="button" class="btn btn-primary btn-xs" id="toggleAllSectionsBtn">
@@ -586,6 +598,11 @@
     </section>
   </main>
 
+  <!-- Always-Visible Toggle Bubble (Edits <-> Preview) -->
+  <button type="button" class="toggle-bubble" id="floatingToggleBubble" title="Toggle Edit Fields & Preview">
+    <i class="fa-solid fa-eye"></i>
+  </button>
+
   <!-- Colorful Export Icon Boxes -->
   <div class="sticky-dock">
     <button class="export-box box-docx" id="dockDocxBtn" title="Download Full A4 Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
@@ -662,13 +679,13 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', curr_ctc:'₹10 LPA', exp_ctc:'₹13.5 LPA', marital:'Married', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v8') || 'null') || {}) };
+    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v9') || 'null') || {}) };
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, undoSnapshot = null;
     let showAllQuickTpls = false, sectionsCollapsed = false;
 
-    const save = () => localStorage.setItem('cv_studio_v8', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v9', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     function showToast(msg, allowUndo = false) {
@@ -689,6 +706,38 @@
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
+    function setBuilderCollapsed(collapse, scrollTarget) {
+      sectionsCollapsed = collapse;
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      document.querySelectorAll('#builderSections details.sec').forEach(d => d.open = !collapse);
+      const btn = document.getElementById('toggleAllSectionsBtn');
+      const bubbleIcon = document.querySelector('#floatingToggleBubble i');
+      if (collapse) {
+        btn.innerHTML = '<i class="fa-solid fa-expand-alt"></i> Expand Edit Fields';
+        if (bubbleIcon) bubbleIcon.className = 'fa-solid fa-pen';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-compress-alt"></i> Collapse & View CV';
+        if (bubbleIcon) bubbleIcon.className = 'fa-solid fa-eye';
+      }
+      if (scrollTarget) scrollBelowHeader(scrollTarget);
+    }
+
+    document.getElementById('toggleAllSectionsBtn').onclick = () => {
+      const next = !sectionsCollapsed;
+      setBuilderCollapsed(next, next ? document.getElementById('builderPreviewAnchor') : null);
+    };
+
+    document.getElementById('floatingToggleBubble').onclick = () => {
+      const isBuilder = !document.getElementById('builderView').classList.contains('hidden');
+      if (!isBuilder) {
+        switchMode('builder');
+        setBuilderCollapsed(true, document.getElementById('builderPreviewAnchor'));
+        return;
+      }
+      const next = !sectionsCollapsed;
+      setBuilderCollapsed(next, next ? document.getElementById('builderPreviewAnchor') : document.getElementById('builderFieldsAnchor'));
+    };
+
     function updateMobileScale() {
       document.querySelectorAll('.preview-stage').forEach(stage => {
         const usable = Math.max(260, stage.clientWidth - 24);
@@ -698,20 +747,7 @@
     }
     window.addEventListener('resize', updateMobileScale);
 
-    document.getElementById('toggleAllSectionsBtn').onclick = () => {
-      sectionsCollapsed = !sectionsCollapsed;
-      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
-      document.querySelectorAll('#builderSections details.sec').forEach(d => d.open = !sectionsCollapsed);
-      const btn = document.getElementById('toggleAllSectionsBtn');
-      if (sectionsCollapsed) {
-        btn.innerHTML = '<i class="fa-solid fa-expand-alt"></i> Expand Edit Fields';
-        scrollBelowHeader(document.getElementById('builderPreviewAnchor'));
-      } else {
-        btn.innerHTML = '<i class="fa-solid fa-compress-alt"></i> Collapse & View CV';
-      }
-    };
-
-    document.getElementById('cvStudioHomeBtn').onclick = () => { tightMode = false; anonMode = false; switchMode('analyzer'); selectTemplate('sidebar'); window.scrollTo({top:0,behavior:'smooth'}); };
+    document.getElementById('cvStudioHomeBtn').onclick = () => { tightMode = false; anonMode = false; setBuilderCollapsed(false); switchMode('analyzer'); selectTemplate('sidebar'); window.scrollTo({top:0,behavior:'smooth'}); };
     window.copyFrom = async (id) => { const el = document.getElementById(id); try { await navigator.clipboard.writeText(el?.value || ''); } catch {} showToast('Copied!'); };
     window.pasteInto = async (id, sync=false) => {
       const el = document.getElementById(id); if (!el) return;
@@ -861,135 +897,272 @@
       document.getElementById('eduBox').innerHTML=state.edu.map((e,i)=>`<div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button><input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();renderAllPreviews()" placeholder="Degree"/><div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();renderAllPreviews()" placeholder="Institute"/><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();renderAllPreviews()" placeholder="Year"/></div></div>`).join('');
     }
 
-    // Full A4 Word (.docx) using DXA & Fixed Table Layout
-    async function buildDocxBlob(tplOverride){
+    // All 52 Templates Word (.docx) Export
+    async function buildDocxBlob(tplOverride) {
       const d = getData();
-      const tpl = tplOverride || TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, TableLayoutType, ShadingType, BorderStyle } = window.docx;
-      const acc = (activeColor || tpl.color).replace('#','');
-      const soft = (activeSoft || tpl.soft).replace('#','');
+      const tpl = tplOverride || TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
+      const {
+        Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, TableLayoutType, ShadingType, BorderStyle, AlignmentType
+      } = window.docx;
+
+      const acc = (activeColor || tpl.color || '#0f3d66').replace('#', '');
+      const soft = (activeSoft || tpl.soft || '#e6eff8').replace('#', '');
       const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
       const cleanBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-      const pad = { top: 200, bottom: 200, left: 220, right: 220 };
-      const A4_WIDTH_DXA = 11906;
-      const MARGIN_DXA = 420;
-      const INNER_DXA = A4_WIDTH_DXA - MARGIN_DXA * 2;
+      const cellPad = { top: 180, bottom: 180, left: 200, right: 200 };
+      const A4_W = 11906, A4_H = 16838, MARGIN = 480, INNER_W = A4_W - MARGIN * 2;
 
-      const secHdr = (t, color=acc, borderColor=acc) => new Paragraph({
-        spacing: { before: 170, after: 65 },
-        border: { bottom: { color: borderColor, space: 2, style: BorderStyle.SINGLE, size: 8 } },
-        children: [new TextRun({ text: t.toUpperCase(), bold: true, size: 20, color })]
-      });
+      const secHdr = (title, opts = {}) => {
+        const { color = acc, fill = null, leftBar = false, bottomRule = true, align = AlignmentType.LEFT } = opts;
+        return new Paragraph({
+          alignment: align,
+          spacing: { before: 170, after: 70 },
+          shading: fill ? { type: ShadingType.CLEAR, fill } : undefined,
+          border: leftBar
+            ? { left: { color: acc, space: 8, style: BorderStyle.SINGLE, size: 24 } }
+            : bottomRule
+            ? { bottom: { color, space: 3, style: BorderStyle.SINGLE, size: 8 } }
+            : undefined,
+          children: [new TextRun({ text: ` ${title.toUpperCase()} `, bold: true, size: 20, color })]
+        });
+      };
 
-      const expParas = [];
-      (d.exp||[]).forEach(e => {
-        expParas.push(new Paragraph({ spacing:{before:85,after:30}, children:[
-          new TextRun({ text: `${e.title||''} `, bold: true, size: 19, color: '0F172A' }),
-          new TextRun({ text: `| ${e.org||''} (${e.date||''})`, italics: true, size: 17, color: acc })
-        ]}));
-        (e.bullets||'').split('\n').filter(Boolean).forEach(b => expParas.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({ text: b, size: 18, color: '334155' })] })));
-      });
-      const eduParas = (d.edu||[]).map(e => new Paragraph({ spacing:{after:45}, children:[
-        new TextRun({ text: e.title||'', bold: true, size: 18 }),
-        new TextRun({ text: ` — ${e.org||''} (${e.date||''})`, size: 18, color: '475569' })
-      ]}));
-      const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality,d.marital,d.sex,d.religion].filter(Boolean);
+      const contactLine = [d.email, d.phone, d.location, d.link].filter(Boolean).join('  •  ');
+      const meta = [
+        d.curr_ctc && `CTC: ${d.curr_ctc}`, d.exp_ctc && `Exp: ${d.exp_ctc}`,
+        d.languages && `Lang: ${d.languages}`, d.nationality, d.marital, d.sex, d.religion
+      ].filter(Boolean);
+
+      const eduParas = (d.edu || []).map(e => new Paragraph({
+        spacing: { after: 45 },
+        children: [
+          new TextRun({ text: e.title || '', bold: true, size: 18, color: '0F172A' }),
+          new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 18, color: '475569' })
+        ]
+      }));
+
+      const buildExpBlocks = (useCards) => {
+        const out = [];
+        (d.exp || []).forEach(e => {
+          const head = new Paragraph({
+            spacing: { before: useCards ? 0 : 85, after: 30 },
+            children: [
+              new TextRun({ text: `${e.title || ''} `, bold: true, size: 19, color: '0F172A' }),
+              new TextRun({ text: `| ${e.org || ''} (${e.date || ''})`, italics: true, size: 17, color: acc })
+            ]
+          });
+          const bullets = (e.bullets || '').split('\n').filter(Boolean).map(b =>
+            new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: b, size: 18, color: '334155' })] })
+          );
+          if (useCards) {
+            out.push(new Table({
+              width: { size: INNER_W, type: WidthType.DXA },
+              layout: TableLayoutType.AUTOFIT,
+              borders: { top: noBorder, bottom: noBorder, right: noBorder, left: { style: BorderStyle.SINGLE, size: 24, color: acc } },
+              rows: [new TableRow({
+                cantSplit: true,
+                children: [new TableCell({
+                  shading: { type: ShadingType.CLEAR, fill: 'F8FAFC' },
+                  margins: { top: 100, bottom: 100, left: 160, right: 140 },
+                  children: [head, ...bullets]
+                })]
+              })]
+            }));
+            out.push(new Paragraph({ spacing: { after: 80 } }));
+          } else {
+            out.push(head, ...bullets);
+          }
+        });
+        return out;
+      };
+
+      let sectionsChildren = [];
 
       if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft' || tpl.style === 'sidebar-right') {
         const isDark = tpl.style === 'sidebar';
         const sideBg = isDark ? acc : soft;
         const sideTxt = isDark ? 'FFFFFF' : '0F172A';
         const sideSub = isDark ? 'E2E8F0' : acc;
-        const sideW = Math.round(INNER_DXA * 0.34);
-        const mainW = INNER_DXA - sideW;
-        const sideChildren = [
-          new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 30, color: sideTxt })] }),
-          new Paragraph({ spacing:{after:100}, children:[new TextRun({ text: d.role||'', bold: true, size: 18, color: sideSub })] }),
-          new Paragraph({ spacing:{after:100}, children:[new TextRun({ text: [d.email,d.phone,d.location,d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }),
-          secHdr('Skills', sideTxt, isDark ? 'FFFFFF' : acc),
-          new Paragraph({ children:[new TextRun({ text: d.skills||'', size: 17, color: sideTxt })] }),
-          ...(meta.length ? [secHdr('Details', sideTxt, isDark ? 'FFFFFF' : acc), new Paragraph({ children:[new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })] : [])
-        ];
-        const mainChildren = [
-          secHdr('Summary', acc, acc),
-          new Paragraph({ children:[new TextRun({ text: d.summary||'', size: 18, color: '334155' })] }),
-          secHdr('Experience', acc, acc), ...expParas,
-          secHdr('Education', acc, acc), ...eduParas
-        ];
-        const sideCell = new TableCell({ width:{size:sideW,type:WidthType.DXA}, shading:{type:ShadingType.CLEAR,fill:sideBg}, borders:cleanBorders, margins:pad, children:sideChildren });
-        const mainCell = new TableCell({ width:{size:mainW,type:WidthType.DXA}, borders:cleanBorders, margins:pad, children:mainChildren });
-        const tbl = new Table({
-          width:{size:INNER_DXA,type:WidthType.DXA},
-          layout: TableLayoutType.FIXED,
-          columnWidths: tpl.style === 'sidebar-right' ? [mainW, sideW] : [sideW, mainW],
-          borders:cleanBorders,
-          rows:[new TableRow({ children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] })]
+        const sideW = Math.round(INNER_W * 0.34);
+        const mainW = INNER_W - sideW;
+
+        const sideCell = new TableCell({
+          width: { size: sideW, type: WidthType.DXA },
+          shading: { type: ShadingType.CLEAR, fill: sideBg },
+          borders: cleanBorders,
+          margins: cellPad,
+          children: [
+            new Paragraph({ children: [new TextRun({ text: d.name || 'CV', bold: true, size: 30, color: sideTxt })] }),
+            new Paragraph({ spacing: { after: 90 }, children: [new TextRun({ text: d.role || '', bold: true, size: 18, color: sideSub })] }),
+            new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: [d.email, d.phone, d.location, d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }),
+            secHdr('Skills', { color: sideTxt, bottomRule: true }),
+            new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 17, color: sideTxt })] }),
+            ...(meta.length ? [
+              secHdr('Details', { color: sideTxt, bottomRule: true }),
+              new Paragraph({ children: [new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })
+            ] : [])
+          ]
         });
-        return Packer.toBlob(new Document({ sections:[{ properties:{page:{size:{width:A4_WIDTH_DXA,height:16838},margin:{top:MARGIN_DXA,bottom:MARGIN_DXA,left:MARGIN_DXA,right:MARGIN_DXA}}}, children:[tbl] }] }));
+        const mainCell = new TableCell({
+          width: { size: mainW, type: WidthType.DXA },
+          borders: cleanBorders,
+          margins: cellPad,
+          children: [
+            secHdr('Summary', { color: acc }),
+            new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }),
+            secHdr('Experience', { color: acc }),
+            ...buildExpBlocks(false),
+            secHdr('Education', { color: acc }),
+            ...eduParas
+          ]
+        });
+        sectionsChildren = [new Table({
+          width: { size: INNER_W, type: WidthType.DXA },
+          layout: TableLayoutType.AUTOFIT,
+          borders: cleanBorders,
+          rows: [new TableRow({ cantSplit: true, children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] })]
+        })];
+      } else {
+        const isBanner = tpl.style === 'modern' || tpl.style === 'diagonal';
+        const isMinimal = tpl.style === 'minimal';
+        const hdrAlign = isMinimal ? AlignmentType.CENTER : AlignmentType.LEFT;
+        const hdrBorders = tpl.style === 'ribbon'
+          ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.DOUBLE, size: 18, color: acc } }
+          : tpl.style === 'executive'
+          ? { left: noBorder, right: noBorder, top: { style: BorderStyle.SINGLE, size: 24, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 12, color: acc } }
+          : tpl.style === 'diagonal'
+          ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.SINGLE, size: 24, color: soft } }
+          : cleanBorders;
+
+        const headerTbl = new Table({
+          width: { size: INNER_W, type: WidthType.DXA },
+          layout: TableLayoutType.AUTOFIT,
+          borders: hdrBorders,
+          rows: [new TableRow({
+            cantSplit: true,
+            children: [new TableCell({
+              shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' },
+              margins: cellPad,
+              children: [
+                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.name || 'CV', bold: true, size: 36, color: isBanner ? 'FFFFFF' : acc })] }),
+                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.role || '', bold: true, size: 19, color: isBanner ? 'E2E8F0' : '475569' })] }),
+                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: contactLine, size: 16, color: isBanner ? 'E2E8F0' : '334155' })] })
+              ]
+            })]
+          })]
+        });
+
+        const hdrOpts = tpl.style === 'bento'
+          ? { color: acc, fill: soft, bottomRule: false }
+          : tpl.style === 'ledger'
+          ? { color: acc, leftBar: true, bottomRule: false }
+          : { color: acc, align: hdrAlign };
+
+        const bodyContent = [
+          headerTbl,
+          secHdr('Summary', hdrOpts),
+          new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }),
+          secHdr('Experience', hdrOpts),
+          ...buildExpBlocks(tpl.style === 'carded'),
+          secHdr('Education', hdrOpts),
+          ...eduParas,
+          secHdr('Skills', hdrOpts),
+          new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 18, color: '334155' })] }),
+          ...(meta.length ? [secHdr('Details', hdrOpts), new Paragraph({ children: [new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])
+        ];
+
+        if (tpl.style === 'frame') {
+          sectionsChildren = [new Table({
+            width: { size: INNER_W, type: WidthType.DXA },
+            layout: TableLayoutType.AUTOFIT,
+            borders: {
+              top: { style: BorderStyle.SINGLE, size: 18, color: acc },
+              bottom: { style: BorderStyle.SINGLE, size: 18, color: acc },
+              left: { style: BorderStyle.SINGLE, size: 18, color: acc },
+              right: { style: BorderStyle.SINGLE, size: 18, color: acc }
+            },
+            rows: [new TableRow({ children: [new TableCell({ shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })]
+          })];
+        } else {
+          sectionsChildren = bodyContent;
+        }
       }
 
-      const headerBg = (tpl.style === 'modern' || tpl.style === 'diagonal') ? acc : 'FFFFFF';
-      const headerTxt = headerBg === acc ? 'FFFFFF' : acc;
-      const subTxt = headerBg === acc ? 'E2E8F0' : '475569';
-      const headerTbl = new Table({
-        width:{size:INNER_DXA,type:WidthType.DXA},
-        layout: TableLayoutType.FIXED,
-        columnWidths:[INNER_DXA],
-        borders:cleanBorders,
-        rows:[new TableRow({ children:[new TableCell({
-          width:{size:INNER_DXA,type:WidthType.DXA},
-          shading:{type:ShadingType.CLEAR,fill:headerBg}, borders:cleanBorders, margins:pad,
-          children:[
-            new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 36, color: headerTxt })] }),
-            new Paragraph({ children:[new TextRun({ text: d.role||'', bold: true, size: 19, color: subTxt })] }),
-            new Paragraph({ children:[new TextRun({ text: [d.email,d.phone,d.location,d.link].filter(Boolean).join('  •  '), size: 16, color: subTxt })] })
-          ]
-        })] })]
-      });
-      const bodyChildren = [
-        headerTbl,
-        secHdr('Summary', acc, acc), new Paragraph({ children:[new TextRun({ text: d.summary||'', size: 18, color: '334155' })] }),
-        secHdr('Experience', acc, acc), ...expParas,
-        secHdr('Education', acc, acc), ...eduParas,
-        secHdr('Skills', acc, acc), new Paragraph({ children:[new TextRun({ text: d.skills||'', size: 18, color: '334155' })] }),
-        ...(meta.length ? [secHdr('Details', acc, acc), new Paragraph({ children:[new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])
-      ];
-      return Packer.toBlob(new Document({ sections:[{ properties:{page:{size:{width:A4_WIDTH_DXA,height:16838},margin:{top:MARGIN_DXA,bottom:MARGIN_DXA,left:MARGIN_DXA,right:MARGIN_DXA}}}, children:bodyChildren }] }));
+      return Packer.toBlob(new Document({
+        sections: [{
+          properties: { page: { size: { width: A4_W, height: A4_H }, margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN } } },
+          children: sectionsChildren
+        }]
+      }));
     }
 
-    // Full-Width A4 Direct PDF Blob (prevents half-page clipping)
-    async function buildPdfBlob() {
-      const tpl = TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
+    // Full A4 Direct PDF Blob (prevents left-edge clipping)
+    async function buildPdfBlob(tplOverride) {
+      const tpl = tplOverride || TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
       const host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:0;top:0;width:794px;height:1123px;opacity:0.01;pointer-events:none;z-index:-1;background:#fff;';
+      host.style.cssText = 'position:fixed;left:0;top:0;width:794px;opacity:0;pointer-events:none;z-index:-1;background:#fff;';
       const clone = document.createElement('div');
       clone.className = `a4 tpl-${tpl.style}${tightMode?' tight':''}`;
       clone.style.cssText = 'width:794px;min-height:1123px;transform:none;box-shadow:none;margin:0;';
-      clone.style.setProperty('--accent', activeColor);
-      clone.style.setProperty('--accent-soft', activeSoft);
+      clone.style.setProperty('--accent', tpl.color || activeColor);
+      clone.style.setProperty('--accent-soft', tpl.soft || activeSoft);
       renderSheet(clone, tpl);
       host.appendChild(clone);
       document.body.appendChild(host);
+
       try {
-        const opt = {
-          margin: 0,
-          filename: `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, width: 794, windowWidth: 794, useCORS: true, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] }
-        };
-        return await window.html2pdf().set(opt).from(clone).outputPdf('blob');
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          width: 794,
+          windowWidth: 794,
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const pageW = 210, pageH = 297;
+        const sliceH = Math.round(canvas.width * (pageH / pageW));
+        let yOffset = 0, pageIdx = 0;
+
+        while (yOffset < canvas.height) {
+          const h = Math.min(sliceH, canvas.height - yOffset);
+          const pageCanvas = document.createElement('canvas');
+          pageCanvas.width = canvas.width;
+          pageCanvas.height = h;
+          const ctx = pageCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, h);
+          ctx.drawImage(canvas, 0, yOffset, canvas.width, h, 0, 0, canvas.width, h);
+          if (pageIdx > 0) pdf.addPage();
+          const imgH = (h / canvas.width) * pageW;
+          pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageW, imgH);
+          yOffset += sliceH;
+          pageIdx++;
+        }
+        return pdf.output('blob');
       } finally {
         host.remove();
       }
     }
 
-    window.exportDocx = async (hex, fname) => {
-      try { saveAs(await buildDocxBlob(), fname || `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`); showToast('Full A4 Word (.docx) saved!'); }
-      catch (e) { console.error(e); showToast('Export error'); }
+    window.exportDocx = async (tplId, fname) => {
+      try {
+        const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
+        saveAs(await buildDocxBlob(tpl), fname || `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
+        showToast('Full A4 Word (.docx) saved!');
+      } catch (e) { console.error(e); showToast('Export error'); }
     };
 
-    document.getElementById('dockDocxBtn').onclick = () => exportDocx(activeColor, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
+    document.getElementById('dockDocxBtn').onclick = () => exportDocx(activeTplId, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
 
     document.getElementById('dockPdfBtn').onclick = async () => {
       const btn = document.getElementById('dockPdfBtn');
@@ -1034,7 +1207,7 @@
 
     function renderGallery(filter='All'){
       const items=filter==='All'?TEMPLATES:filter==='Photo'?TEMPLATES.filter(t=>t.photo):TEMPLATES.filter(t=>t.cat===filter);
-      document.getElementById('galleryGrid').innerHTML=items.map(t=>`<div class="tpl-card"><div style="display:flex;gap:4px;"><span class="tag">${t.cat}</span>${t.photo?'<span class="tag photo">Photo</span>':''}</div><strong style="font-size:0.9rem;">${t.name}</strong><span style="font-size:0.74rem;color:var(--muted);">${t.desc}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto;"><button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}');switchMode('builder')">Use</button><button class="btn btn-primary btn-xs" onclick="exportDocx('${t.color}','${t.id}.docx')">.docx</button></div></div>`).join('');
+      document.getElementById('galleryGrid').innerHTML=items.map(t=>`<div class="tpl-card"><div style="display:flex;gap:4px;"><span class="tag">${t.cat}</span>${t.photo?'<span class="tag photo">Photo</span>':''}</div><strong style="font-size:0.9rem;">${t.name}</strong><span style="font-size:0.74rem;color:var(--muted);">${t.desc}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto;"><button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}');switchMode('builder')">Use</button><button class="btn btn-primary btn-xs" onclick="exportDocx('${t.id}','${t.id}.docx')">.docx</button></div></div>`).join('');
     }
     window.switchMode=m=>{document.querySelectorAll('.mode-card').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.getElementById('analyzerView').classList.toggle('hidden',m!=='analyzer');document.getElementById('builderView').classList.toggle('hidden',m!=='builder');document.getElementById('galleryView').classList.toggle('hidden',m!=='gallery');updateMobileScale();};
     document.querySelectorAll('.mode-card').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
