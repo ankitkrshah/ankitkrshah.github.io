@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV Studio — 52 CV Templates, Analyzer &amp; Builder | CMA Ankit Shah</title>
-  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 52 distinct templates with color-accurate Word (.docx) &amp; direct PDF downloads, WhatsApp PDF sharing, and mobile-first preview." />
+  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 52 distinct templates with full A4 Word (.docx) &amp; direct PDF downloads, WhatsApp PDF sharing, and mobile-first preview." />
   <meta name="keywords" content="free cv builder, cv analyzer, resume revamp, editable word cv template, docx resume download, pdf resume export, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
-  <meta property="og:title" content="CV Studio — 52 Templates, Direct PDF &amp; Word Exports" />
-  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Fix messy PDFs, polish bullets, and export color-accurate Word (.docx) or PDF directly." />
+  <meta property="og:title" content="CV Studio — 52 Templates, Full A4 PDF &amp; Word Exports" />
+  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Fix messy PDFs, polish bullets, and export full A4 Word (.docx) or PDF directly." />
   <meta property="og:url" content="https://ankitkrshah.github.io/cv-studio.html" />
   <meta property="og:type" content="website" />
 
@@ -129,7 +129,6 @@
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* One-click Collapse/Expand Bar for Mobile Speed */
     .collapse-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--accent-soft); border: 1px solid rgba(15,61,102,0.18);
@@ -177,102 +176,100 @@
       justify-content: center;
     }
     .scale-frame {
-      width: calc(210mm * var(--cv-scale));
-      height: calc(297mm * var(--cv-scale));
+      width: calc(794px * var(--cv-scale));
+      height: calc(1123px * var(--cv-scale));
       position: relative;
     }
     .a4 {
-      width: 210mm; min-height: 297mm;
-      background: #fff; color: #1e293b; font-family: var(--font-cv);
+      width: 794px;
+      min-height: 1123px;
+      background: #fff;
+      color: #1e293b;
+      font-family: var(--font-cv);
       box-shadow: 0 10px 26px rgba(0,0,0,0.16);
-      padding: 12mm 13mm;
+      padding: 44px 48px;
       transform: scale(var(--cv-scale));
       transform-origin: top left;
     }
-    .a4.tight { padding: 9mm 10mm; font-size: 0.92em; }
+    .a4.tight { padding: 32px 36px; font-size: 0.92em; }
     .cv-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; }
     .cv-flex { display: flex; align-items: center; gap: 11px; }
-    .cv-name { font-size: 18.5pt; font-weight: 800; line-height: 1.1; color: var(--accent); }
-    .cv-role { font-size: 9.5pt; font-weight: 600; color: #475569; margin-top: 2px; }
-    .cv-contact { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 7.8pt; color: #334155; margin-top: 5px; }
-    .cv-sec { font-size: 8.9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; margin: 9px 0 5px; }
-    .cv-summary { font-size: 8.3pt; color: #334155; }
-    .cv-exp { margin-bottom: 6px; }
-    .cv-exp-head { display: flex; justify-content: space-between; gap: 8px; }
-    .cv-exp-title { font-size: 8.8pt; font-weight: 700; color: #0f172a; }
-    .cv-exp-org { font-size: 8pt; font-weight: 600; color: var(--accent); }
-    .cv-exp-date { font-size: 7.6pt; color: #64748b; white-space: nowrap; }
-    .cv-ul { margin: 2px 0 0 14px; font-size: 8pt; color: #334155; }
-    .cv-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-    .cv-pill { font-size: 7.2pt; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-    .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 10px; font-size: 7.6pt; color: #334155; }
+    .cv-name { font-size: 24px; font-weight: 800; line-height: 1.12; color: var(--accent); }
+    .cv-role { font-size: 13px; font-weight: 600; color: #475569; margin-top: 2px; }
+    .cv-contact { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: #334155; margin-top: 6px; }
+    .cv-sec { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 3px; margin: 13px 0 7px; }
+    .cv-summary { font-size: 11.5px; color: #334155; }
+    .cv-exp { margin-bottom: 8px; }
+    .cv-exp-head { display: flex; justify-content: space-between; gap: 10px; }
+    .cv-exp-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+    .cv-exp-org { font-size: 11px; font-weight: 600; color: var(--accent); }
+    .cv-exp-date { font-size: 10.5px; color: #64748b; white-space: nowrap; }
+    .cv-ul { margin: 3px 0 0 18px; font-size: 11px; color: #334155; }
+    .cv-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .cv-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 12px; font-size: 10.5px; color: #334155; }
 
     /* Template Style Families */
-    .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 35% 65%; }
-    .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 11mm 8mm; min-height: 297mm; overflow-wrap: anywhere; }
+    .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 278px 516px; }
+    .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
     .tpl-sidebar .cv-side .cv-name, .tpl-sidebar .cv-side .cv-sec { color: #fff; border-color: rgba(255,255,255,0.35); }
     .tpl-sidebar .cv-side .cv-role, .tpl-sidebar .cv-side .cv-contact, .tpl-sidebar .cv-side .cv-meta-grid { color: #f1f5f9; }
     .tpl-sidebar .cv-side .cv-pill { background: rgba(255,255,255,0.18); color: #fff; }
-    .tpl-sidebar .cv-main { padding: 11mm 12mm; }
+    .tpl-sidebar .cv-main { padding: 40px 42px; }
 
-    .tpl-sidebar-right { padding: 0; display: grid; grid-template-columns: 65% 35%; }
-    .tpl-sidebar-right .cv-main { padding: 11mm 12mm; }
-    .tpl-sidebar-right .cv-side { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 11mm 8mm; min-height: 297mm; overflow-wrap: anywhere; }
+    .tpl-sidebar-right { padding: 0; display: grid; grid-template-columns: 516px 278px; }
+    .tpl-sidebar-right .cv-main { padding: 40px 42px; }
+    .tpl-sidebar-right .cv-side { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
 
-    .tpl-sidebar-soft { padding: 0; display: grid; grid-template-columns: 34% 66%; }
-    .tpl-sidebar-soft .cv-side { background: var(--accent-soft); border-right: 3px solid var(--accent); padding: 11mm 8mm; min-height: 297mm; overflow-wrap: anywhere; }
-    .tpl-sidebar-soft .cv-main { padding: 11mm 12mm; }
+    .tpl-sidebar-soft { padding: 0; display: grid; grid-template-columns: 270px 524px; }
+    .tpl-sidebar-soft .cv-side { background: var(--accent-soft); border-right: 4px solid var(--accent); padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
+    .tpl-sidebar-soft .cv-main { padding: 40px 42px; }
 
-    .tpl-modern .cv-head { background: var(--accent); color: #fff; margin: -12mm -13mm 10px; padding: 11mm 13mm 9px; }
+    .tpl-modern .cv-head { background: var(--accent); color: #fff; margin: -44px -48px 16px; padding: 38px 48px 30px; }
     .tpl-modern .cv-name, .tpl-modern .cv-role, .tpl-modern .cv-contact { color: #fff; }
-    .tpl-minimal .cv-head { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 9px; }
+    .tpl-minimal .cv-head { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 14px; }
     .tpl-minimal .cv-flex { flex-direction: column; justify-content: center; }
     .tpl-minimal .cv-contact { justify-content: center; }
-    .tpl-executive .cv-head { border-top: 5px solid var(--accent); border-bottom: 2px solid var(--accent); padding: 8px 0; }
-    .tpl-carded .cv-exp { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent); padding: 6px 8px; border-radius: 6px; }
-    .tpl-bento .cv-sec { background: var(--accent-soft); border: none; padding: 3px 8px; border-radius: 5px; }
-    .tpl-diagonal .cv-head { background: linear-gradient(120deg, var(--accent) 70%, var(--accent-soft) 70%); color: #fff; margin: -12mm -13mm 10px; padding: 11mm 13mm; }
+    .tpl-executive .cv-head { border-top: 6px solid var(--accent); border-bottom: 2px solid var(--accent); padding: 14px 0; }
+    .tpl-carded .cv-exp { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent); padding: 9px 12px; border-radius: 6px; }
+    .tpl-bento .cv-sec { background: var(--accent-soft); border: none; padding: 5px 10px; border-radius: 6px; }
+    .tpl-diagonal .cv-head { background: linear-gradient(120deg, var(--accent) 70%, var(--accent-soft) 70%); color: #fff; margin: -44px -48px 16px; padding: 38px 48px; }
     .tpl-diagonal .cv-name, .tpl-diagonal .cv-role, .tpl-diagonal .cv-contact { color: #fff; }
-    .tpl-frame { border: 3px solid var(--accent); outline: 3px solid var(--accent-soft); outline-offset: -7px; }
-    .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 8px; }
-    .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 8px; }
+    .tpl-frame { border: 3px solid var(--accent); outline: 3px solid var(--accent-soft); outline-offset: -8px; }
+    .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 10px; }
+    .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 12px; }
 
-    /* Quick Template Suggestions Strip Below Preview */
+    /* Quick Template Suggestions Strip: Bigger Visual Preview, Compact Title */
     .quick-tpl-wrap {
-      margin-top: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      margin-top: 12px; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
     }
     .quick-tpl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 11px; margin-top: 9px; align-items: center;
     }
     .qtpl-card {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      background: #f8fafc;
-      cursor: pointer;
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px;
+      background: #f8fafc; cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .qtpl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .qtpl-card.selected {
-      border-color: var(--accent);
-      background: #fff;
-      transform: scale(1.06);
-      box-shadow: 0 10px 22px rgba(15, 61, 102, 0.18);
-      z-index: 2;
+      border-color: var(--accent); background: #fff;
+      transform: scale(1.06); box-shadow: 0 10px 22px rgba(15, 61, 102, 0.2); z-index: 2;
     }
-    .qtpl-swatch {
-      height: 36px; border-radius: 6px; margin-bottom: 6px;
-      display: flex; overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
+    .qtpl-preview {
+      height: 82px; border-radius: 6px; margin-bottom: 5px;
+      display: flex; overflow: hidden; border: 1px solid #cbd5e1; background: #fff;
     }
-    .qtpl-name { font-size: 0.75rem; font-weight: 700; color: var(--text); }
-    .qtpl-cat { font-size: 0.65rem; color: var(--muted); }
+    .qtpl-mini-rail { width: 34%; padding: 6px 4px; display: flex; flex-direction: column; gap: 3px; }
+    .qtpl-mini-body { flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .qtpl-bar { height: 5px; border-radius: 2px; background: rgba(100,116,139,0.28); }
+    .qtpl-bar.short { width: 62%; }
+    .qtpl-name {
+      font-size: 0.71rem; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     /* Gallery */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -337,7 +334,7 @@
 
   <main class="container">
     <div class="guide-strip">
-      <div><strong>1. Upload</strong> → <strong>2. Edit Fields</strong> → <strong>3. Pick Template</strong> → Direct <strong>Word / PDF / WhatsApp</strong></div>
+      <div><strong>1. Upload</strong> → <strong>2. Edit Fields</strong> → <strong>3. Pick Template</strong> → Full A4 <strong>Word / PDF / WhatsApp</strong></div>
       <div class="privacy-pill"><i class="fa-solid fa-shield-halved"></i> Browser-only • Sample data</div>
     </div>
 
@@ -443,7 +440,6 @@
     <!-- MODE 2: BUILDER -->
     <section id="builderView" class="builder-grid hidden">
       <div class="panel builder-col">
-        <!-- One-Click Collapse/Expand All (dismisses mobile keyboard & reveals preview) -->
         <div class="collapse-bar">
           <span style="font-size:0.75rem;font-weight:700;color:var(--accent);"><i class="fa-solid fa-mobile-screen"></i> Quick Mobile Preview</span>
           <button type="button" class="btn btn-primary btn-xs" id="toggleAllSectionsBtn">
@@ -590,10 +586,10 @@
     </section>
   </main>
 
-  <!-- Colorful Direct Export Boxes -->
+  <!-- Colorful Export Icon Boxes -->
   <div class="sticky-dock">
-    <button class="export-box box-docx" id="dockDocxBtn" title="Download Color-Accurate Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
-    <button class="export-box box-pdf" id="dockPdfBtn" title="Direct Save PDF (Retains Colors)"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
+    <button class="export-box box-docx" id="dockDocxBtn" title="Download Full A4 Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
+    <button class="export-box box-pdf" id="dockPdfBtn" title="Direct Save Full A4 PDF"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
     <button class="export-box box-wa" id="waCvShareBtn" title="Share PDF Directly on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button>
     <button class="export-box box-ats" id="copyAtsBtn" title="Copy ATS Plain Text"><i class="fa-solid fa-align-left"></i><span>ATS Text</span></button>
   </div>
@@ -666,15 +662,15 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', curr_ctc:'₹10 LPA', exp_ctc:'₹13.5 LPA', marital:'Married', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v7') || 'null') || {}) };
+    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v8') || 'null') || {}) };
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, undoSnapshot = null;
-    let showAllQuickTpls = false;
-    let sectionsCollapsed = false;
+    let showAllQuickTpls = false, sectionsCollapsed = false;
 
-    const save = () => localStorage.setItem('cv_studio_v7', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v8', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
     function showToast(msg, allowUndo = false) {
       const t = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
@@ -685,26 +681,31 @@
     }
     document.getElementById('undoBtn').onclick = () => { if (!undoSnapshot) return; state = structuredClone(undoSnapshot); undoSnapshot = null; save(); bindBuilder(); renderAllPreviews(); showToast('Undone'); };
 
+    function scrollBelowHeader(el) {
+      if (!el) return;
+      const header = document.querySelector('.sub-header');
+      const headerH = header ? header.getBoundingClientRect().height : 56;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerH - 10;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
     function updateMobileScale() {
       document.querySelectorAll('.preview-stage').forEach(stage => {
         const usable = Math.max(260, stage.clientWidth - 24);
-        const scale = Math.min(1, usable / 793.7);
+        const scale = Math.min(1, usable / 794);
         stage.style.setProperty('--cv-scale', scale.toFixed(3));
       });
     }
     window.addEventListener('resize', updateMobileScale);
 
-    // One-click Collapse/Expand All Edit Fields (dismisses mobile keyboard & scrolls to preview)
     document.getElementById('toggleAllSectionsBtn').onclick = () => {
       sectionsCollapsed = !sectionsCollapsed;
-      if (document.activeElement && typeof document.activeElement.blur === 'function') {
-        document.activeElement.blur();
-      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
       document.querySelectorAll('#builderSections details.sec').forEach(d => d.open = !sectionsCollapsed);
       const btn = document.getElementById('toggleAllSectionsBtn');
       if (sectionsCollapsed) {
         btn.innerHTML = '<i class="fa-solid fa-expand-alt"></i> Expand Edit Fields';
-        document.getElementById('builderPreviewAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollBelowHeader(document.getElementById('builderPreviewAnchor'));
       } else {
         btn.innerHTML = '<i class="fa-solid fa-compress-alt"></i> Collapse & View CV';
       }
@@ -813,29 +814,31 @@
       el.innerHTML=`<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}`;
     }
 
-    // Quick Template Suggestions Strip (enlarges selected card)
     function renderQuickTemplates() {
       const list = showAllQuickTpls ? TEMPLATES : TEMPLATES.slice(0, 6);
       const html = list.map(t => {
         const isSel = t.id === activeTplId;
-        const swatch = t.style === 'sidebar'
-          ? `<div style="width:34%;background:${t.color};"></div><div style="flex:1;background:#fff;"></div>`
-          : t.style === 'sidebar-right'
-          ? `<div style="flex:1;background:#fff;"></div><div style="width:34%;background:${t.soft};border-left:2px solid ${t.color};"></div>`
-          : t.style === 'modern' || t.style === 'diagonal'
-          ? `<div style="width:100%;height:100%;background:linear-gradient(180deg,${t.color} 42%,#fff 42%);"></div>`
-          : `<div style="width:100%;height:100%;background:#fff;border-top:5px solid ${t.color};"></div>`;
-        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')">
-          <div class="qtpl-swatch">${swatch}</div>
+        const bodyBars = `<div class="qtpl-bar" style="background:${t.color};width:70%;"></div><div class="qtpl-bar"></div><div class="qtpl-bar short"></div><div class="qtpl-bar" style="margin-top:3px;"></div><div class="qtpl-bar short"></div>`;
+        let previewInner = '';
+        if (t.style === 'sidebar') {
+          previewInner = `<div class="qtpl-mini-rail" style="background:${t.color};"><div style="height:10px;border-radius:3px;background:rgba(255,255,255,0.75);"></div><div style="height:4px;background:rgba(255,255,255,0.45);"></div></div><div class="qtpl-mini-body">${bodyBars}</div>`;
+        } else if (t.style === 'sidebar-right') {
+          previewInner = `<div class="qtpl-mini-body">${bodyBars}</div><div class="qtpl-mini-rail" style="background:${t.soft};border-left:2px solid ${t.color};"><div style="height:5px;background:${t.color};"></div><div class="qtpl-bar"></div></div>`;
+        } else if (t.style === 'modern' || t.style === 'diagonal') {
+          previewInner = `<div style="width:100%;display:flex;flex-direction:column;"><div style="height:26px;background:${t.color};padding:5px;"><div style="height:6px;width:58%;background:#fff;border-radius:2px;"></div></div><div class="qtpl-mini-body">${bodyBars}</div></div>`;
+        } else {
+          previewInner = `<div style="width:100%;display:flex;flex-direction:column;border-top:4px solid ${t.color};"><div class="qtpl-mini-body">${bodyBars}</div></div>`;
+        }
+        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')" title="${esc(t.name)}">
+          <div class="qtpl-preview">${previewInner}</div>
           <div class="qtpl-name">${esc(t.name)}</div>
-          <div class="qtpl-cat">${esc(t.cat)}${isSel?' • Selected':''}</div>
         </div>`;
       }).join('');
       document.getElementById('quickTplAnalyzer').innerHTML = html;
       document.getElementById('quickTplBuilder').innerHTML = html;
-      const btnText = showAllQuickTpls ? 'Show Less' : '+ Show More';
-      document.getElementById('toggleMoreTplAnalyzer').textContent = btnText;
-      document.getElementById('toggleMoreTplBuilder').textContent = btnText;
+      const label = showAllQuickTpls ? 'Show Less' : '+ Show More';
+      document.getElementById('toggleMoreTplAnalyzer').textContent = label;
+      document.getElementById('toggleMoreTplBuilder').textContent = label;
     }
     document.getElementById('toggleMoreTplAnalyzer').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
     document.getElementById('toggleMoreTplBuilder').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
@@ -858,32 +861,35 @@
       document.getElementById('eduBox').innerHTML=state.edu.map((e,i)=>`<div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button><input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();renderAllPreviews()" placeholder="Degree"/><div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();renderAllPreviews()" placeholder="Institute"/><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();renderAllPreviews()" placeholder="Year"/></div></div>`).join('');
     }
 
-    // Color-Accurate Word (.docx) using real Table shading & layout
+    // Full A4 Word (.docx) using DXA & Fixed Table Layout
     async function buildDocxBlob(tplOverride){
       const d = getData();
       const tpl = tplOverride || TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle } = window.docx;
+      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, TableLayoutType, ShadingType, BorderStyle } = window.docx;
       const acc = (activeColor || tpl.color).replace('#','');
       const soft = (activeSoft || tpl.soft).replace('#','');
       const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
       const cleanBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-      const pad = { top: 140, bottom: 140, left: 180, right: 180 };
+      const pad = { top: 200, bottom: 200, left: 220, right: 220 };
+      const A4_WIDTH_DXA = 11906;
+      const MARGIN_DXA = 420;
+      const INNER_DXA = A4_WIDTH_DXA - MARGIN_DXA * 2;
 
       const secHdr = (t, color=acc, borderColor=acc) => new Paragraph({
-        spacing: { before: 160, after: 60 },
+        spacing: { before: 170, after: 65 },
         border: { bottom: { color: borderColor, space: 2, style: BorderStyle.SINGLE, size: 8 } },
         children: [new TextRun({ text: t.toUpperCase(), bold: true, size: 20, color })]
       });
 
       const expParas = [];
       (d.exp||[]).forEach(e => {
-        expParas.push(new Paragraph({ spacing:{before:80,after:30}, children:[
+        expParas.push(new Paragraph({ spacing:{before:85,after:30}, children:[
           new TextRun({ text: `${e.title||''} `, bold: true, size: 19, color: '0F172A' }),
           new TextRun({ text: `| ${e.org||''} (${e.date||''})`, italics: true, size: 17, color: acc })
         ]}));
         (e.bullets||'').split('\n').filter(Boolean).forEach(b => expParas.push(new Paragraph({ bullet:{level:0}, children:[new TextRun({ text: b, size: 18, color: '334155' })] })));
       });
-      const eduParas = (d.edu||[]).map(e => new Paragraph({ spacing:{after:40}, children:[
+      const eduParas = (d.edu||[]).map(e => new Paragraph({ spacing:{after:45}, children:[
         new TextRun({ text: e.title||'', bold: true, size: 18 }),
         new TextRun({ text: ` — ${e.org||''} (${e.date||''})`, size: 18, color: '475569' })
       ]}));
@@ -894,6 +900,8 @@
         const sideBg = isDark ? acc : soft;
         const sideTxt = isDark ? 'FFFFFF' : '0F172A';
         const sideSub = isDark ? 'E2E8F0' : acc;
+        const sideW = Math.round(INNER_DXA * 0.34);
+        const mainW = INNER_DXA - sideW;
         const sideChildren = [
           new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 30, color: sideTxt })] }),
           new Paragraph({ spacing:{after:100}, children:[new TextRun({ text: d.role||'', bold: true, size: 18, color: sideSub })] }),
@@ -908,19 +916,28 @@
           secHdr('Experience', acc, acc), ...expParas,
           secHdr('Education', acc, acc), ...eduParas
         ];
-        const sideCell = new TableCell({ width:{size:34,type:WidthType.PERCENTAGE}, shading:{type:ShadingType.CLEAR,fill:sideBg}, borders:cleanBorders, margins:pad, children:sideChildren });
-        const mainCell = new TableCell({ width:{size:66,type:WidthType.PERCENTAGE}, borders:cleanBorders, margins:pad, children:mainChildren });
-        const row = new TableRow({ children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] });
-        const tbl = new Table({ width:{size:100,type:WidthType.PERCENTAGE}, borders:cleanBorders, rows:[row] });
-        return Packer.toBlob(new Document({ sections:[{ properties:{page:{margin:{top:360,bottom:360,left:360,right:360}}}, children:[tbl] }] }));
+        const sideCell = new TableCell({ width:{size:sideW,type:WidthType.DXA}, shading:{type:ShadingType.CLEAR,fill:sideBg}, borders:cleanBorders, margins:pad, children:sideChildren });
+        const mainCell = new TableCell({ width:{size:mainW,type:WidthType.DXA}, borders:cleanBorders, margins:pad, children:mainChildren });
+        const tbl = new Table({
+          width:{size:INNER_DXA,type:WidthType.DXA},
+          layout: TableLayoutType.FIXED,
+          columnWidths: tpl.style === 'sidebar-right' ? [mainW, sideW] : [sideW, mainW],
+          borders:cleanBorders,
+          rows:[new TableRow({ children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] })]
+        });
+        return Packer.toBlob(new Document({ sections:[{ properties:{page:{size:{width:A4_WIDTH_DXA,height:16838},margin:{top:MARGIN_DXA,bottom:MARGIN_DXA,left:MARGIN_DXA,right:MARGIN_DXA}}}, children:[tbl] }] }));
       }
 
       const headerBg = (tpl.style === 'modern' || tpl.style === 'diagonal') ? acc : 'FFFFFF';
       const headerTxt = headerBg === acc ? 'FFFFFF' : acc;
       const subTxt = headerBg === acc ? 'E2E8F0' : '475569';
       const headerTbl = new Table({
-        width:{size:100,type:WidthType.PERCENTAGE}, borders:cleanBorders,
+        width:{size:INNER_DXA,type:WidthType.DXA},
+        layout: TableLayoutType.FIXED,
+        columnWidths:[INNER_DXA],
+        borders:cleanBorders,
         rows:[new TableRow({ children:[new TableCell({
+          width:{size:INNER_DXA,type:WidthType.DXA},
           shading:{type:ShadingType.CLEAR,fill:headerBg}, borders:cleanBorders, margins:pad,
           children:[
             new Paragraph({ children:[new TextRun({ text: d.name||'CV', bold: true, size: 36, color: headerTxt })] }),
@@ -937,20 +954,17 @@
         secHdr('Skills', acc, acc), new Paragraph({ children:[new TextRun({ text: d.skills||'', size: 18, color: '334155' })] }),
         ...(meta.length ? [secHdr('Details', acc, acc), new Paragraph({ children:[new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])
       ];
-      return Packer.toBlob(new Document({ sections:[{ properties:{page:{margin:{top:420,bottom:420,left:420,right:420}}}, children:bodyChildren }] }));
+      return Packer.toBlob(new Document({ sections:[{ properties:{page:{size:{width:A4_WIDTH_DXA,height:16838},margin:{top:MARGIN_DXA,bottom:MARGIN_DXA,left:MARGIN_DXA,right:MARGIN_DXA}}}, children:bodyChildren }] }));
     }
 
-    // Direct PDF Blob (retains background colors, no print dialog)
+    // Full-Width A4 Direct PDF Blob (prevents half-page clipping)
     async function buildPdfBlob() {
       const tpl = TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
       const host = document.createElement('div');
-      host.style.position = 'fixed';
-      host.style.left = '-9999px';
-      host.style.top = '0';
+      host.style.cssText = 'position:fixed;left:0;top:0;width:794px;height:1123px;opacity:0.01;pointer-events:none;z-index:-1;background:#fff;';
       const clone = document.createElement('div');
       clone.className = `a4 tpl-${tpl.style}${tightMode?' tight':''}`;
-      clone.style.transform = 'none';
-      clone.style.boxShadow = 'none';
+      clone.style.cssText = 'width:794px;min-height:1123px;transform:none;box-shadow:none;margin:0;';
       clone.style.setProperty('--accent', activeColor);
       clone.style.setProperty('--accent-soft', activeSoft);
       renderSheet(clone, tpl);
@@ -961,8 +975,8 @@
           margin: 0,
           filename: `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`,
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          html2canvas: { scale: 2, width: 794, windowWidth: 794, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] }
         };
         return await window.html2pdf().set(opt).from(clone).outputPdf('blob');
       } finally {
@@ -971,7 +985,7 @@
     }
 
     window.exportDocx = async (hex, fname) => {
-      try { saveAs(await buildDocxBlob(), fname || `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`); showToast('Color-accurate Word (.docx) saved!'); }
+      try { saveAs(await buildDocxBlob(), fname || `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`); showToast('Full A4 Word (.docx) saved!'); }
       catch (e) { console.error(e); showToast('Export error'); }
     };
 
@@ -979,11 +993,11 @@
 
     document.getElementById('dockPdfBtn').onclick = async () => {
       const btn = document.getElementById('dockPdfBtn');
-      btn.disabled = true; showToast('Generating direct PDF...');
+      btn.disabled = true; showToast('Generating full A4 PDF...');
       try {
         const blob = await buildPdfBlob();
         saveAs(blob, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`);
-        showToast('PDF saved directly!');
+        showToast('Full A4 PDF saved!');
       } catch (e) { console.error(e); showToast('PDF error'); }
       finally { btn.disabled = false; }
     };
@@ -1002,10 +1016,8 @@
         saveAs(blob, fname);
         window.open(`https://wa.me/?text=${encodeURIComponent(msg + ' — PDF saved, please attach.')}`, '_blank', 'noopener');
         showToast('PDF saved — attach in WhatsApp');
-      } catch (e) {
-        console.error(e);
-        showToast('Could not share PDF');
-      } finally { btn.disabled = false; }
+      } catch (e) { console.error(e); showToast('Could not share PDF'); }
+      finally { btn.disabled = false; }
     };
 
     document.getElementById('copyAtsBtn').onclick = async () => {
