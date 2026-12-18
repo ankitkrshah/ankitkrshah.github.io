@@ -53,7 +53,7 @@
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 92px;
     }
 
     /* Portfolio-Matched Header */
@@ -90,6 +90,29 @@
       font-size: 1.08rem; font-weight: 800; cursor: pointer; padding: 4px 10px; border-radius: 8px;
     }
     .page-title-btn:hover { background: rgba(255,255,255,0.14); }
+
+    /* Top-Mounted Quick Toggle Bubble (stays visible above mobile keyboard) */
+    .toggle-bubble {
+      position: fixed;
+      top: 64px;
+      right: 12px;
+      z-index: 140;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid #fff;
+      background: var(--nav-bg);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(11, 31, 51, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .toggle-bubble:hover { transform: scale(1.04); }
 
     .container { max-width: 1440px; margin: 0 auto; padding: 12px 14px 20px; }
 
@@ -281,17 +304,6 @@
     .tag { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .tag.photo { background: #fef3c7; color: #92400e; }
 
-    /* Always-Visible Floating Toggle Bubble */
-    .toggle-bubble {
-      position: fixed; right: 16px; bottom: 84px; z-index: 130;
-      width: 48px; height: 48px; border-radius: 999px;
-      border: 2px solid #fff; background: var(--nav-bg); color: #fff;
-      box-shadow: 0 8px 22px rgba(11, 31, 51, 0.32);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: transform 0.16s ease;
-    }
-    .toggle-bubble:hover { transform: scale(1.06); }
-
     /* Colorful Export Icon Boxes */
     .sticky-dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 110;
@@ -314,7 +326,7 @@
     .box-ats  { background: linear-gradient(135deg, #0f3d66, #0284c7); }
 
     .toast {
-      position: fixed; bottom: 140px; right: 14px; background: #0f172a; color: #fff;
+      position: fixed; bottom: 84px; right: 14px; background: #0f172a; color: #fff;
       padding: 8px 13px; border-radius: 9px; font-size: 0.8rem; font-weight: 600;
       display: flex; align-items: center; gap: 8px; opacity: 0; pointer-events: none; z-index: 999;
     }
@@ -343,6 +355,11 @@
       <button class="icon-btn" id="copyBtn" title="Copy Link"><i class="fa-regular fa-copy"></i></button>
     </div>
   </header>
+
+  <button type="button" class="toggle-bubble" id="floatingToggleBubble" title="Toggle Edit Fields & Preview">
+    <i class="fa-solid fa-eye"></i>
+    <span id="bubbleText">Preview</span>
+  </button>
 
   <main class="container">
     <div class="guide-strip">
@@ -598,11 +615,6 @@
     </section>
   </main>
 
-  <!-- Always-Visible Toggle Bubble (Edits <-> Preview) -->
-  <button type="button" class="toggle-bubble" id="floatingToggleBubble" title="Toggle Edit Fields & Preview">
-    <i class="fa-solid fa-eye"></i>
-  </button>
-
   <!-- Colorful Export Icon Boxes -->
   <div class="sticky-dock">
     <button class="export-box box-docx" id="dockDocxBtn" title="Download Full A4 Word (.docx)"><i class="fa-solid fa-file-word"></i><span>Word</span></button>
@@ -679,13 +691,13 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', curr_ctc:'₹10 LPA', exp_ctc:'₹13.5 LPA', marital:'Married', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v9') || 'null') || {}) };
+    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v10') || 'null') || {}) };
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, undoSnapshot = null;
     let showAllQuickTpls = false, sectionsCollapsed = false;
 
-    const save = () => localStorage.setItem('cv_studio_v9', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v10', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     function showToast(msg, allowUndo = false) {
@@ -702,7 +714,7 @@
       if (!el) return;
       const header = document.querySelector('.sub-header');
       const headerH = header ? header.getBoundingClientRect().height : 56;
-      const top = el.getBoundingClientRect().top + window.scrollY - headerH - 10;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerH - 46;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
@@ -712,12 +724,15 @@
       document.querySelectorAll('#builderSections details.sec').forEach(d => d.open = !collapse);
       const btn = document.getElementById('toggleAllSectionsBtn');
       const bubbleIcon = document.querySelector('#floatingToggleBubble i');
+      const bubbleText = document.getElementById('bubbleText');
       if (collapse) {
         btn.innerHTML = '<i class="fa-solid fa-expand-alt"></i> Expand Edit Fields';
         if (bubbleIcon) bubbleIcon.className = 'fa-solid fa-pen';
+        if (bubbleText) bubbleText.textContent = 'Edit';
       } else {
         btn.innerHTML = '<i class="fa-solid fa-compress-alt"></i> Collapse & View CV';
         if (bubbleIcon) bubbleIcon.className = 'fa-solid fa-eye';
+        if (bubbleText) bubbleText.textContent = 'Preview';
       }
       if (scrollTarget) scrollBelowHeader(scrollTarget);
     }
@@ -897,7 +912,7 @@
       document.getElementById('eduBox').innerHTML=state.edu.map((e,i)=>`<div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button><input value="${esc(e.title)}" oninput="state.edu[${i}].title=this.value;save();renderAllPreviews()" placeholder="Degree"/><div class="row2"><input value="${esc(e.org)}" oninput="state.edu[${i}].org=this.value;save();renderAllPreviews()" placeholder="Institute"/><input value="${esc(e.date)}" oninput="state.edu[${i}].date=this.value;save();renderAllPreviews()" placeholder="Year"/></div></div>`).join('');
     }
 
-    // All 52 Templates Word (.docx) Export
+    // All 52 Templates Word (.docx) Export with Fixed DXA Tables
     async function buildDocxBlob(tplOverride) {
       const d = getData();
       const tpl = tplOverride || TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
@@ -910,8 +925,9 @@
       const soft = (activeSoft || tpl.soft || '#e6eff8').replace('#', '');
       const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
       const cleanBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
-      const cellPad = { top: 180, bottom: 180, left: 200, right: 200 };
-      const A4_W = 11906, A4_H = 16838, MARGIN = 480, INNER_W = A4_W - MARGIN * 2;
+      const cellPad = { top: 200, bottom: 200, left: 220, right: 220 };
+      const A4_W = 11906, A4_H = 16838, MARGIN = 360;
+      const INNER_W = A4_W - MARGIN * 2;
 
       const secHdr = (title, opts = {}) => {
         const { color = acc, fill = null, leftBar = false, bottomRule = true, align = AlignmentType.LEFT } = opts;
@@ -924,7 +940,7 @@
             : bottomRule
             ? { bottom: { color, space: 3, style: BorderStyle.SINGLE, size: 8 } }
             : undefined,
-          children: [new TextRun({ text: ` ${title.toUpperCase()} `, bold: true, size: 20, color })]
+          children: [new TextRun({ text: title.toUpperCase(), bold: true, size: 20, color })]
         });
       };
 
@@ -958,11 +974,12 @@
           if (useCards) {
             out.push(new Table({
               width: { size: INNER_W, type: WidthType.DXA },
-              layout: TableLayoutType.AUTOFIT,
+              columnWidths: [INNER_W],
+              layout: TableLayoutType.FIXED,
               borders: { top: noBorder, bottom: noBorder, right: noBorder, left: { style: BorderStyle.SINGLE, size: 24, color: acc } },
               rows: [new TableRow({
-                cantSplit: true,
                 children: [new TableCell({
+                  width: { size: INNER_W, type: WidthType.DXA },
                   shading: { type: ShadingType.CLEAR, fill: 'F8FAFC' },
                   margins: { top: 100, bottom: 100, left: 160, right: 140 },
                   children: [head, ...bullets]
@@ -1017,11 +1034,14 @@
             ...eduParas
           ]
         });
+
+        const isRight = tpl.style === 'sidebar-right';
         sectionsChildren = [new Table({
           width: { size: INNER_W, type: WidthType.DXA },
-          layout: TableLayoutType.AUTOFIT,
+          columnWidths: isRight ? [mainW, sideW] : [sideW, mainW],
+          layout: TableLayoutType.FIXED,
           borders: cleanBorders,
-          rows: [new TableRow({ cantSplit: true, children: tpl.style === 'sidebar-right' ? [mainCell, sideCell] : [sideCell, mainCell] })]
+          rows: [new TableRow({ children: isRight ? [mainCell, sideCell] : [sideCell, mainCell] })]
         })];
       } else {
         const isBanner = tpl.style === 'modern' || tpl.style === 'diagonal';
@@ -1037,11 +1057,12 @@
 
         const headerTbl = new Table({
           width: { size: INNER_W, type: WidthType.DXA },
-          layout: TableLayoutType.AUTOFIT,
+          columnWidths: [INNER_W],
+          layout: TableLayoutType.FIXED,
           borders: hdrBorders,
           rows: [new TableRow({
-            cantSplit: true,
             children: [new TableCell({
+              width: { size: INNER_W, type: WidthType.DXA },
               shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' },
               margins: cellPad,
               children: [
@@ -1075,14 +1096,15 @@
         if (tpl.style === 'frame') {
           sectionsChildren = [new Table({
             width: { size: INNER_W, type: WidthType.DXA },
-            layout: TableLayoutType.AUTOFIT,
+            columnWidths: [INNER_W],
+            layout: TableLayoutType.FIXED,
             borders: {
               top: { style: BorderStyle.SINGLE, size: 18, color: acc },
               bottom: { style: BorderStyle.SINGLE, size: 18, color: acc },
               left: { style: BorderStyle.SINGLE, size: 18, color: acc },
               right: { style: BorderStyle.SINGLE, size: 18, color: acc }
             },
-            rows: [new TableRow({ children: [new TableCell({ shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })]
+            rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })]
           })];
         } else {
           sectionsChildren = bodyContent;
@@ -1097,7 +1119,7 @@
       }));
     }
 
-    // Full A4 Direct PDF Blob (prevents left-edge clipping)
+    // Full A4 Direct PDF Blob
     async function buildPdfBlob(tplOverride) {
       const tpl = tplOverride || TEMPLATES.find(t=>t.id===activeTplId) || TEMPLATES[0];
       const host = document.createElement('div');
