@@ -2,44 +2,6 @@
 <html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
-
-  <div class="install-modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="install-modal">
-      <div class="install-modal-head">
-        <div class="install-modal-brand">
-          <img src="icon-512.png" alt="CMA Ankit Shah App Icon" />
-          <div>
-            <h3 id="installModalTitle">Install CMA Ankit Shah</h3>
-            <p>Choose instant browser WebAPK or native Android APK</p>
-          </div>
-        </div>
-        <button type="button" class="install-close-btn" id="closeInstallModal" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="install-options-grid">
-        <div class="install-option-card featured">
-          <div>
-            <span class="install-pill">Available Now</span>
-            <h4>WebAPK Instant Install</h4>
-            <p>Runs locally with near-native speed, automatic updates, zero Play Store friction, and offline-ready caching for calculators &amp; studios.</p>
-          </div>
-          <button type="button" class="install-btn-primary" id="webApkInstallBtn">Install WebAPK Now</button>
-        </div>
-        <div class="install-option-card">
-          <div>
-            <span class="install-pill">Coming Soon</span>
-            <h4>Android APK Download</h4>
-            <p>Planned signed package suited for Android intent registration—such as setting a default PDF viewer or launching Doc Scanner directly.</p>
-          </div>
-          <button type="button" class="install-btn-secondary" id="apkComingSoonBtn">APK Coming Soon</button>
-        </div>
-      </div>
-      <div class="install-disclaimer">
-        <strong>Note &amp; Disclaimer:</strong> WebAPK installation depends on browser support (Chrome/Edge on Android &amp; desktop; Safari uses Share &rarr; Add to Home Screen). Native APK builds are currently under verification and not yet hosted for public download.
-      </div>
-      <div class="install-status-msg" id="installStatusMsg"></div>
-    </div>
-  </div>
-
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -255,7 +217,7 @@
     }
 
     .icon-action.install-btn {
-      display: none;
+      display: inline-flex;
       border-color: #34D399;
       background: rgba(52, 211, 153, 0.14);
       color: #6EE7B7;
@@ -1471,6 +1433,42 @@
     </div>
   </footer>
 
+<div class="install-modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="install-modal">
+      <div class="install-modal-head">
+        <div class="install-modal-brand">
+          <img src="icon-512.png" alt="CMA Ankit Shah App Icon" />
+          <div>
+            <h3 id="installModalTitle">Install CMA Ankit Shah</h3>
+            <p>Choose instant browser WebAPK or native Android APK</p>
+          </div>
+        </div>
+        <button type="button" class="install-close-btn" id="closeInstallModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="install-options-grid">
+        <div class="install-option-card featured">
+          <div>
+            <span class="install-pill">Available Now</span>
+            <h4>WebAPK Instant Install</h4>
+            <p>Runs locally with near-native speed, automatic updates, zero Play Store friction, and offline-ready caching for calculators &amp; studios.</p>
+          </div>
+          <button type="button" class="install-btn-primary" id="webApkInstallBtn">Install WebAPK Now</button>
+        </div>
+        <div class="install-option-card">
+          <div>
+            <span class="install-pill">Coming Soon</span>
+            <h4>Android APK Download</h4>
+            <p>Planned signed package suited for Android intent registration—such as setting a default PDF viewer or launching Doc Scanner directly.</p>
+          </div>
+          <button type="button" class="install-btn-secondary" id="apkComingSoonBtn">APK Coming Soon</button>
+        </div>
+      </div>
+      <div class="install-disclaimer">
+        <strong>Note &amp; Disclaimer:</strong> WebAPK installation depends on browser support (Chrome/Edge on Android &amp; desktop; Safari uses Share &rarr; Add to Home Screen). Native APK builds are currently under verification and not yet hosted for public download.
+      </div>
+      <div class="install-status-msg" id="installStatusMsg"></div>
+    </div>
+  </div>
   <script>
     const PORTAL_URL = "https://ankitkrshah.github.io";
 
