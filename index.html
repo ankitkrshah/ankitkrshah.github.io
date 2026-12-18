@@ -230,17 +230,21 @@
     }
 
     .nav-cta {
-      height: 32px;
-      padding: 0 12px;
+      height: 30px;
+      padding: 0 9px;
       border-radius: 8px;
-      background: #FFFFFF;
-      color: var(--navy);
-      font-size: 12.5px;
+      border: 1px solid rgba(142, 173, 213, 0.34);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 4px;
       white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .nav-cta:hover { opacity: 0.92; }
@@ -836,13 +840,21 @@
       .footer-inner { grid-template-columns: 1fr; gap: 20px; }
     }
 
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--navy); }
     @media (max-width: 560px) {
-      .hero { padding: 26px 16px 42px; }
-      .hero h1 { font-size: 24px; }
-      .hero-lead { font-size: 13.5px; }
+      .top-nav { padding: 9px 10px; }
+      .brand { font-size: 13.5px; gap: 6px; }
+      .brand-logo-img { width: 26px !important; height: 26px !important; }
+      .nav-actions { gap: 4px; }
+      .icon-action { height: 28px; padding: 0 7px; font-size: 11px; }
+      .nav-cta { height: 28px; padding: 0 7px; }
+      .nav-cta span.cta-lbl { display: none; }
+      .hero { padding: 22px 12px 38px; }
+      .hero h1 { font-size: 22px; }
+      .hero-lead { font-size: 13px; }
       .widget-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .mini-widget { padding: 9px; }
-      .container { padding: 0 12px 32px; }
+      .container { padding: 0 10px 28px; }
       .person-widget { padding: 14px; }
       .pw-go { display: none; }
       .icon-action span.lbl { display: none; }
@@ -855,27 +867,27 @@
     }
     .install-modal-backdrop.open { display: flex; }
     .install-modal {
-      width: 100%; max-width: 520px; background: #ffffff; color: #0f172a;
-      border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
-      border: 1px solid #e2e8f0;
+      width: 100%; max-width: 340px; background: #142942; color: #f8fafc;
+      border-radius: 14px; padding: 14px; box-shadow: 0 20px 44px rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(142, 173, 213, 0.28);
     }
-    .install-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .install-modal-brand { display: flex; align-items: center; gap: 10px; }
-    .install-modal-brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
-    .install-modal-brand h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; color: var(--navy); }
-    .install-modal-brand p { font-size: 12px; color: var(--muted); }
-    .install-close-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 18px; cursor: pointer; }
-    .install-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    .install-option-card { border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .install-option-card.featured { background: linear-gradient(180deg, #eff6ff 0%, #f0fdf4 100%); border-color: #3b82f6; }
-    .install-pill { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; width: fit-content; background: #dbeafe; color: #1d4ed8; }
-    .install-option-card:not(.featured) .install-pill { background: #fef3c7; color: #92400e; }
-    .install-option-card h4 { font-size: 14.5px; color: var(--navy); margin-top: 6px; }
-    .install-option-card p { font-size: 12px; color: #475569; line-height: 1.45; }
-    .install-btn-primary { width: 100%; border: none; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: var(--navy); color: #fff; }
-    .install-btn-secondary { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #fff; color: #475569; }
-    .install-disclaimer { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f1f5f9; font-size: 11.5px; color: #475569; line-height: 1.45; }
-    .install-status-msg { margin-top: 8px; font-size: 12px; font-weight: 600; color: #0f766e; min-height: 16px; }
+    .install-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .install-modal-brand { display: flex; align-items: center; gap: 8px; }
+    .install-modal-brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+    .install-modal-brand h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; color: #ffffff; }
+    .install-modal-brand p { font-size: 10.5px; color: #94a3b8; }
+    .install-close-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(142, 173, 213, 0.3); background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 16px; cursor: pointer; line-height: 1; }
+    .install-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .install-option-card { border: 1px solid rgba(142, 173, 213, 0.24); border-radius: 10px; padding: 10px; background: rgba(15, 23, 42, 0.55); display: flex; flex-direction: column; gap: 6px; }
+    .install-option-card.featured { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.45); }
+    .install-pill { display: inline-block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 999px; width: fit-content; background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+    .install-option-card:not(.featured) .install-pill { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
+    .install-option-card h4 { font-size: 12.5px; color: #ffffff; margin-top: 2px; }
+    .install-option-card p { font-size: 11px; color: #cbd5e1; line-height: 1.35; }
+    .install-btn-primary { width: 100%; border: none; border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: #34d399; color: #0f172a; }
+    .install-btn-secondary { width: 100%; border: 1px solid rgba(142, 173, 213, 0.3); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.08); color: #cbd5e1; }
+    .install-disclaimer { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.5); font-size: 10.5px; color: #94a3b8; line-height: 1.35; }
+    .install-status-msg { margin-top: 6px; font-size: 11px; font-weight: 600; color: #6ee7b7; min-height: 14px; }
     @media (max-width: 560px) { .install-options-grid { grid-template-columns: 1fr; } }
 
   </style>
@@ -890,7 +902,7 @@
       <div class="nav-actions">
         <button type="button" class="icon-action install-btn" id="installAppBtn" title="Install WebAPK or Android APK" aria-label="Install APK">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Install APK</span>
+          <span>Install App</span>
         </button>
         <a class="icon-action wa" href="https://wa.me/?text=Check%20out%20CMA%20Ankit%20Shah%27s%20superfast%20free%20Finance%20Calculators%2C%20PDF%2C%20Image%2C%20Audio%20%26%20QR%20Studios%3A%20https%3A%2F%2Fankitkrshah.github.io" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share on WhatsApp">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
@@ -900,7 +912,10 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span class="lbl" id="topCopyLabel">Copy Link</span>
         </button>
-        <a class="nav-cta" href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html" title="Contact" aria-label="Contact">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span class="cta-lbl">Contact</span>
+        </a>
       </div>
     </div>
   </nav>
@@ -1531,6 +1546,10 @@
     // Handle Android / Chrome Native Install Prompt
     let deferredInstallPrompt = null;
     const installAppBtn = document.getElementById("installAppBtn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone && installAppBtn) {
+      installAppBtn.style.display = "none";
+    }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
