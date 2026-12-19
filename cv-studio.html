@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Studio — 52 CV Templates, Analyzer &amp; Builder | CMA Ankit Shah</title>
-  <meta name="description" content="Upload, analyze, polish, and revamp your CV in your browser. 52 distinct templates with full A4 Word (.docx) &amp; direct PDF downloads, WhatsApp PDF sharing, and column-aware CV parsing." />
-  <meta name="keywords" content="free cv builder, cv analyzer, resume revamp, editable word cv template, docx resume download, pdf resume export, ats friendly resume, cma ankit shah" />
+  <title>CV Studio — Free CV Analyzer, Builder &amp; 52 Word Templates | CMA Ankit Shah</title>
+  <meta name="description" content="No sign-in, no ads, instant download. Upload, analyze, live-edit, and export full A4 Word (.docx) or PDF CVs directly in your browser with 52 templates." />
+  <meta name="keywords" content="free cv builder, no sign in resume maker, editable word cv template, docx resume download, pdf resume export, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
-  <meta property="og:title" content="CV Studio — 52 Templates, Full A4 PDF &amp; Word Exports" />
-  <meta property="og:description" content="100% browser-based, ad-free CV Studio. Column-aware PDF/DOCX extraction, bullet polishing, and full-A4 Word (.docx) or PDF exports." />
+  <meta property="og:title" content="CV Studio — No Sign-In, No Ads, Instant Download" />
+  <meta property="og:description" content="100% browser-based CV Studio. Import PDF/DOCX, live-edit directly on A4 preview, and export color-accurate Word (.docx) or PDF." />
   <meta property="og:url" content="https://ankitkrshah.github.io/cv-studio.html" />
   <meta property="og:type" content="website" />
 
@@ -94,49 +94,49 @@
     /* Top-Mounted Quick Toggle Bubble */
     .toggle-bubble {
       position: fixed;
-      top: 64px;
-      right: 12px;
-      z-index: 140;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1.5px solid #fff;
-      background: var(--nav-bg);
-      color: #fff;
+      top: 64px; right: 12px; z-index: 140;
+      height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1.5px solid #fff; background: var(--nav-bg); color: #fff;
       box-shadow: 0 6px 18px rgba(11, 31, 51, 0.28);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: transform 0.15s ease;
     }
     .toggle-bubble:hover { transform: scale(1.04); }
 
     .container { max-width: 1440px; margin: 0 auto; padding: 12px 14px 20px; }
 
-    .guide-strip {
+    /* Catchy Hero Strip & Trust Pills */
+    .hero-mini {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 7px 12px; margin-bottom: 10px; font-size: 0.74rem; color: var(--muted);
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 10px;
     }
-    .guide-strip strong { color: var(--accent); }
-    .privacy-pill {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 0.71rem; font-weight: 700;
-      color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px;
+    .hero-mini h1 { font-size: 0.98rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
+    .hero-mini p { font-size: 0.74rem; color: var(--muted); }
+    .trust-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .trust-pill {
+      font-size: 0.69rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
     }
+    .tp-green { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .tp-blue  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .tp-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 
-    .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (max-width: 700px) { .mode-switch { grid-template-columns: 1fr; } }
-    .mode-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 11px;
-      padding: 10px 12px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    /* Compact Colorful 3-Step Boxes */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 700px) { .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; } }
+    .step-box {
+      border: 2px solid transparent; border-radius: 11px; padding: 9px 10px;
+      text-align: left; cursor: pointer; transition: 0.16s; color: #fff;
+      display: flex; align-items: center; gap: 8px;
     }
-    .mode-card i { font-size: 1.05rem; color: var(--accent); }
-    .mode-card strong { display: block; font-size: 0.88rem; }
-    .mode-card small { display: block; font-size: 0.71rem; color: var(--muted); }
-    .mode-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .step-box i { font-size: 1rem; opacity: 0.95; }
+    .step-box strong { display: block; font-size: 0.82rem; line-height: 1.15; }
+    .step-box small { display: block; font-size: 0.67rem; opacity: 0.9; }
+    .step-1 { background: linear-gradient(135deg, #0f3d66, #1d4ed8); }
+    .step-2 { background: linear-gradient(135deg, #065f46, #059669); }
+    .step-3 { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
+    .step-box.active { border-color: #0f172a; box-shadow: 0 6px 16px rgba(15,23,42,0.22); transform: translateY(-1px); }
 
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; }
     .tip-inline { font-size: 0.71rem; color: var(--muted); margin-top: 4px; }
@@ -152,6 +152,7 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-outline.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
     .collapse-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -171,10 +172,14 @@
     }
     .chip.added { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
-    .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 0.78rem; }
-    .diff-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.77rem; }
-    @media (max-width: 700px) { .diff-row { grid-template-columns: 1fr; } }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
+    .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 0.77rem; }
+    .unmapped-box { margin-top: 10px; border: 1px solid #fde68a; background: #fffbeb; border-radius: 9px; padding: 10px; }
+    .unmapped-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 0; border-bottom: 1px dashed #fcd34d; font-size: 0.75rem;
+    }
+    .unmapped-row:last-child { border-bottom: none; }
 
     .builder-grid { display: grid; grid-template-columns: 410px 1fr; gap: 16px; align-items: start; }
     @media (max-width: 1060px) { .builder-grid { grid-template-columns: 1fr; } }
@@ -190,14 +195,10 @@
     .item-card { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: #fcfdff; position: relative; display: grid; gap: 5px; }
     .del-btn { position: absolute; top: 5px; right: 5px; border: none; background: #fee2e2; color: #b91c1c; width: 20px; height: 20px; border-radius: 5px; cursor: pointer; }
 
-    /* Mobile-Safe Scaled A4 Preview */
+    /* Mobile-Safe Scaled A4 Preview + Inline Live Edit */
     .preview-stage {
-      background: #cbd5e1;
-      padding: 12px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
+      background: #cbd5e1; padding: 12px; border-radius: var(--radius);
+      overflow: hidden; display: flex; justify-content: center;
     }
     .scale-frame {
       width: calc(794px * var(--cv-scale));
@@ -205,17 +206,12 @@
       position: relative;
     }
     .a4 {
-      width: 794px;
-      min-height: 1123px;
-      background: #fff;
-      color: #1e293b;
-      font-family: var(--font-cv);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.16);
-      padding: 44px 48px;
-      transform: scale(var(--cv-scale));
-      transform-origin: top left;
+      width: 794px; min-height: 1123px; background: #fff; color: #1e293b;
+      font-family: var(--font-cv); box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+      padding: 44px 48px; transform: scale(var(--cv-scale)); transform-origin: top left;
     }
     .a4.tight { padding: 32px 36px; font-size: 0.92em; }
+    .a4 [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 3px; background: rgba(254,243,199,0.22); }
     .cv-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; }
     .cv-flex { display: flex; align-items: center; gap: 11px; }
     .cv-name { font-size: 24px; font-weight: 800; line-height: 1.12; color: var(--accent); }
@@ -240,15 +236,12 @@
     .tpl-sidebar .cv-side .cv-role, .tpl-sidebar .cv-side .cv-contact, .tpl-sidebar .cv-side .cv-meta-grid { color: #f1f5f9; }
     .tpl-sidebar .cv-side .cv-pill { background: rgba(255,255,255,0.18); color: #fff; }
     .tpl-sidebar .cv-main { padding: 40px 42px; }
-
     .tpl-sidebar-right { padding: 0; display: grid; grid-template-columns: 516px 278px; }
     .tpl-sidebar-right .cv-main { padding: 40px 42px; }
     .tpl-sidebar-right .cv-side { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
-
     .tpl-sidebar-soft { padding: 0; display: grid; grid-template-columns: 270px 524px; }
     .tpl-sidebar-soft .cv-side { background: var(--accent-soft); border-right: 4px solid var(--accent); padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
     .tpl-sidebar-soft .cv-main { padding: 40px 42px; }
-
     .tpl-modern .cv-head { background: var(--accent); color: #fff; margin: -44px -48px 16px; padding: 38px 48px 30px; }
     .tpl-modern .cv-name, .tpl-modern .cv-role, .tpl-modern .cv-contact { color: #fff; }
     .tpl-minimal .cv-head { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 14px; }
@@ -263,37 +256,18 @@
     .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 10px; }
     .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 12px; }
 
-    /* Quick Template Suggestions Strip */
-    .quick-tpl-wrap {
-      margin-top: 12px; background: #fff; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-    }
-    .quick-tpl-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 11px; margin-top: 9px; align-items: center;
-    }
-    .qtpl-card {
-      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px;
-      background: #f8fafc; cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+    /* Quick Template Suggestions */
+    .quick-tpl-wrap { margin-top: 12px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .quick-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 11px; margin-top: 9px; align-items: center; }
+    .qtpl-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 7px; background: #f8fafc; cursor: pointer; transition: 0.2s; }
     .qtpl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .qtpl-card.selected {
-      border-color: var(--accent); background: #fff;
-      transform: scale(1.06); box-shadow: 0 10px 22px rgba(15, 61, 102, 0.2); z-index: 2;
-    }
-    .qtpl-preview {
-      height: 82px; border-radius: 6px; margin-bottom: 5px;
-      display: flex; overflow: hidden; border: 1px solid #cbd5e1; background: #fff;
-    }
+    .qtpl-card.selected { border-color: var(--accent); background: #fff; transform: scale(1.06); box-shadow: 0 10px 22px rgba(15,61,102,0.2); z-index: 2; }
+    .qtpl-preview { height: 82px; border-radius: 6px; margin-bottom: 5px; display: flex; overflow: hidden; border: 1px solid #cbd5e1; background: #fff; }
     .qtpl-mini-rail { width: 34%; padding: 6px 4px; display: flex; flex-direction: column; gap: 3px; }
     .qtpl-mini-body { flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
     .qtpl-bar { height: 5px; border-radius: 2px; background: rgba(100,116,139,0.28); }
     .qtpl-bar.short { width: 62%; }
-    .qtpl-name {
-      font-size: 0.71rem; font-weight: 700; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .qtpl-name { font-size: 0.71rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Gallery */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -362,23 +336,32 @@
   </button>
 
   <main class="container">
-    <div class="guide-strip">
-      <div><strong>1. Upload</strong> → <strong>2. Edit Fields</strong> → <strong>3. Pick Template</strong> → Full A4 <strong>Word / PDF / WhatsApp</strong></div>
-      <div class="privacy-pill"><i class="fa-solid fa-shield-halved"></i> Browser-only • Sample data</div>
+    <!-- Catchy Tagline & Trust Pills -->
+    <div class="hero-mini">
+      <div>
+        <h1>Build a job-ready CV in seconds.</h1>
+        <p>Import, live-edit directly on A4, and download crisp Word or PDF files — right in your browser.</p>
+      </div>
+      <div class="trust-pills">
+        <span class="trust-pill tp-green"><i class="fa-solid fa-user-slash"></i> No Sign-In</span>
+        <span class="trust-pill tp-blue"><i class="fa-solid fa-ban"></i> No Ads</span>
+        <span class="trust-pill tp-amber"><i class="fa-solid fa-bolt"></i> Instant Download</span>
+      </div>
     </div>
 
-    <div class="mode-switch">
-      <button class="mode-card active" data-mode="analyzer">
+    <!-- Compact Colorful 3-Step Boxes -->
+    <div class="steps-grid">
+      <button class="step-box step-1 active" data-mode="analyzer">
         <i class="fa-solid fa-wand-magic-sparkles"></i>
-        <div><strong>1. Analyze &amp; Revamp</strong><small>Column-aware PDF/DOCX parser</small></div>
+        <div><strong>1. Import CV</strong><small>PDF / DOCX / Paste</small></div>
       </button>
-      <button class="mode-card" data-mode="builder">
+      <button class="step-box step-2" data-mode="builder">
         <i class="fa-solid fa-pen-ruler"></i>
-        <div><strong>2. Edit Fields</strong><small>Details, CTC, skills &amp; live A4</small></div>
+        <div><strong>2. Edit &amp; Polish</strong><small>Live A4 + Details</small></div>
       </button>
-      <button class="mode-card" data-mode="gallery">
+      <button class="step-box step-3" data-mode="gallery">
         <i class="fa-solid fa-layer-group"></i>
-        <div><strong>3. 52 CV Templates</strong><small>Sidebars, bento, photo &amp; .docx</small></div>
+        <div><strong>3. 52 Templates</strong><small>Word &amp; PDF export</small></div>
       </button>
     </div>
 
@@ -388,7 +371,7 @@
         <div class="dropzone" id="dropzone">
           <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.7rem;color:var(--accent);margin-bottom:5px;"></i>
           <h2 style="font-size:1rem;">Upload CV (.pdf, .docx, .txt)</h2>
-          <p class="tip-inline"><i class="fa-solid fa-arrow-right"></i> Clusters 2-column PDFs &amp; splits roles by date; tap <strong>Edit Fields</strong> after to fine-tune.</p>
+          <p class="tip-inline"><i class="fa-solid fa-arrow-right"></i> Column-aware extraction with an <strong>Unmapped Lines</strong> tray so nothing gets lost.</p>
           <label class="btn btn-primary btn-sm" style="margin-top:8px;cursor:pointer;">
             <i class="fa-solid fa-folder-open"></i> Pick File
             <input type="file" id="cvFileInput" accept=".pdf,.docx,.txt" hidden />
@@ -408,7 +391,7 @@
           <summary><span><i class="fa-regular fa-paste"></i> Paste Text &amp; Polish</span><i class="fa-solid fa-chevron-down"></i></summary>
           <div class="sec-body">
             <div class="label-row">
-              <label>Raw CV text (fallback for scanned PDFs)</label>
+              <label>Raw CV text (best for scanned PDFs)</label>
               <div style="display:flex;gap:4px;">
                 <button class="btn btn-outline btn-xs" onclick="pasteInto('pasteCvText')"><i class="fa-regular fa-paste"></i></button>
                 <button class="btn btn-outline btn-xs" onclick="copyFrom('pasteCvText')"><i class="fa-regular fa-copy"></i></button>
@@ -416,7 +399,7 @@
             </div>
             <textarea id="pasteCvText" placeholder="Paste CV text..."></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button class="btn btn-primary btn-sm" id="analyzePastedBtn">Analyze &amp; Revamp</button>
+              <button class="btn btn-primary btn-sm" id="analyzePastedBtn">Analyze &amp; Import</button>
               <select id="toneSelect" style="width:auto;padding:5px 8px;font-size:0.75rem;">
                 <option value="impact">Impact (X-Y-Z)</option>
                 <option value="exec">Executive Concise</option>
@@ -426,20 +409,11 @@
           </div>
         </details>
 
-        <details class="sec">
-          <summary><span><i class="fa-solid fa-bullseye"></i> JD Keyword Check</span><i class="fa-solid fa-chevron-down"></i></summary>
-          <div class="sec-body">
-            <textarea id="jdText" placeholder="Paste job description..."></textarea>
-            <button class="btn btn-outline btn-xs" id="matchJdBtn" style="justify-self:start;">Check Missing Skills</button>
-            <div id="jdResult" style="font-size:0.78rem;"></div>
-          </div>
-        </details>
-
         <div id="auditBox" class="hidden">
           <div class="audit-grid" id="auditCards"></div>
-          <div class="panel" style="margin-top:10px;padding:10px;">
-            <strong style="font-size:0.82rem;">Before → Polished Bullets</strong>
-            <div id="diffList"></div>
+          <div class="unmapped-box hidden" id="unmappedBox">
+            <strong style="font-size:0.8rem;color:#92400e;"><i class="fa-solid fa-inbox"></i> Unmapped Lines (1-Tap Assign)</strong>
+            <div id="unmappedList" style="margin-top:6px;"></div>
           </div>
         </div>
       </div>
@@ -448,9 +422,9 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
           <strong id="revampPreviewLabel" style="font-size:0.84rem;"><i class="fa-regular fa-eye"></i> Preview</strong>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-xs" id="liveEditToggleA"><i class="fa-solid fa-i-cursor"></i> Live Edit: OFF</button>
             <button class="btn btn-outline btn-xs" id="tightenBtn">1-Page Fit</button>
             <button class="btn btn-outline btn-xs" id="anonBtn">Anonymize</button>
-            <button class="btn btn-outline btn-xs" onclick="switchMode('builder')">Edit Fields →</button>
           </div>
         </div>
         <div class="preview-stage">
@@ -466,7 +440,7 @@
       </div>
     </section>
 
-    <!-- MODE 2: BUILDER -->
+    <!-- MODE 2: SMARTLY ORGANIZED BUILDER -->
     <section id="builderView" class="builder-grid hidden">
       <div class="panel builder-col" id="builderFieldsAnchor">
         <div class="collapse-bar">
@@ -496,16 +470,17 @@
         </div>
 
         <div id="builderSections">
+          <!-- Group 1: Essentials -->
           <details class="sec" open>
-            <summary><span><i class="fa-regular fa-user"></i> Identity &amp; Photo</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <summary><span><i class="fa-regular fa-user"></i> Essentials (Contact, Photo &amp; Summary)</span><i class="fa-solid fa-chevron-down"></i></summary>
             <div class="sec-body">
               <div style="display:flex;align-items:center;gap:8px;">
                 <img id="photoThumb" class="cv-avatar" style="width:44px;height:44px;" alt="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect fill='%23e2e8f0' width='64' height='64'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%2394a3b8'/%3E%3Cpath d='M12 58c2-12 10-18 20-18s18 6 20 18' fill='%2394a3b8'/%3E%3C/svg%3E" />
                 <label class="btn btn-outline btn-xs" style="cursor:pointer;">Photo <input type="file" id="photoFile" accept="image/*" hidden /></label>
                 <button class="btn btn-outline btn-xs" id="clearPhoto">Clear</button>
               </div>
-              <div><label>Name</label><input id="f_name" /></div>
-              <div><label>Role</label><input id="f_role" /></div>
+              <div><label>Full Name</label><input id="f_name" /></div>
+              <div><label>Headline / Role</label><input id="f_role" /></div>
               <div class="row2">
                 <div><label>Email</label><input id="f_email" /></div>
                 <div><label>Phone</label><input id="f_phone" /></div>
@@ -514,33 +489,8 @@
                 <div><label>Location</label><input id="f_location" /></div>
                 <div><label>LinkedIn / Link</label><input id="f_link" /></div>
               </div>
-            </div>
-          </details>
-
-          <details class="sec">
-            <summary><span><i class="fa-solid fa-id-card"></i> Optional CTC &amp; Info</span><i class="fa-solid fa-chevron-down"></i></summary>
-            <div class="sec-body">
-              <div class="row2">
-                <div><label>Current CTC</label><input id="f_curr_ctc" /></div>
-                <div><label>Expected CTC</label><input id="f_exp_ctc" /></div>
-              </div>
-              <div class="row2">
-                <div><label>Marital Status</label><input id="f_marital" /></div>
-                <div><label>Sex</label><input id="f_sex" /></div>
-              </div>
-              <div class="row2">
-                <div><label>Nationality</label><input id="f_nationality" /></div>
-                <div><label>Religion</label><input id="f_religion" /></div>
-              </div>
-              <div><label>Languages Known</label><input id="f_languages" /></div>
-            </div>
-          </details>
-
-          <details class="sec" open>
-            <summary><span><i class="fa-solid fa-bullseye"></i> Summary</span><i class="fa-solid fa-chevron-down"></i></summary>
-            <div class="sec-body">
               <div class="label-row">
-                <label>2–3 lines + metric</label>
+                <label>Summary (2–3 lines)</label>
                 <div style="display:flex;gap:4px;">
                   <button class="btn btn-outline btn-xs" onclick="pasteInto('f_summary',true)"><i class="fa-regular fa-paste"></i></button>
                   <button class="btn btn-outline btn-xs" onclick="copyFrom('f_summary')"><i class="fa-regular fa-copy"></i></button>
@@ -551,24 +501,29 @@
             </div>
           </details>
 
-          <details class="sec">
-            <summary><span><i class="fa-solid fa-briefcase"></i> Experience</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <!-- Group 2: Experience -->
+          <details class="sec" open>
+            <summary><span><i class="fa-solid fa-briefcase"></i> Experience &amp; Impact</span><i class="fa-solid fa-chevron-down"></i></summary>
             <div class="sec-body">
               <div id="expBox" style="display:grid;gap:6px;"></div>
               <button class="btn btn-outline btn-sm" id="addExp">+ Add Role</button>
             </div>
           </details>
 
+          <!-- Group 3: Education & Certs -->
           <details class="sec">
-            <summary><span><i class="fa-solid fa-graduation-cap"></i> Education</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <summary><span><i class="fa-solid fa-graduation-cap"></i> Education &amp; Certifications</span><i class="fa-solid fa-chevron-down"></i></summary>
             <div class="sec-body">
               <div id="eduBox" style="display:grid;gap:6px;"></div>
               <button class="btn btn-outline btn-sm" id="addEdu">+ Add Education</button>
+              <label>Certifications (one per line)</label>
+              <textarea id="f_certs" style="min-height:48px;"></textarea>
             </div>
           </details>
 
-          <details class="sec" open>
-            <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Certs</span><i class="fa-solid fa-chevron-down"></i></summary>
+          <!-- Group 4: Skills & Optional Info (blank by default) -->
+          <details class="sec">
+            <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Optional Info</span><i class="fa-solid fa-chevron-down"></i></summary>
             <div class="sec-body">
               <div class="label-row">
                 <label>Skills (comma separated)</label>
@@ -579,14 +534,30 @@
               </div>
               <textarea id="f_skills" style="min-height:48px;"></textarea>
               <div class="chips" id="skillSuggestions"></div>
-              <label>Certifications (one per line)</label>
-              <textarea id="f_certs" style="min-height:48px;"></textarea>
+              <span class="tip-inline"><i class="fa-solid fa-circle-info"></i> Optional fields below stay blank and hidden unless filled in:</span>
+              <div class="row2">
+                <div><label>Current CTC</label><input id="f_curr_ctc" placeholder="Optional" /></div>
+                <div><label>Expected CTC</label><input id="f_exp_ctc" placeholder="Optional" /></div>
+              </div>
+              <div class="row2">
+                <div><label>Marital Status</label><input id="f_marital" placeholder="Optional" /></div>
+                <div><label>Sex</label><input id="f_sex" placeholder="Optional" /></div>
+              </div>
+              <div class="row2">
+                <div><label>Nationality</label><input id="f_nationality" placeholder="Optional" /></div>
+                <div><label>Religion</label><input id="f_religion" placeholder="Optional" /></div>
+              </div>
+              <div><label>Languages Known</label><input id="f_languages" placeholder="Optional" /></div>
             </div>
           </details>
         </div>
       </div>
 
       <div id="builderPreviewAnchor">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+          <strong style="font-size:0.84rem;"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
+          <button class="btn btn-outline btn-xs" id="liveEditToggleB"><i class="fa-solid fa-i-cursor"></i> Live Edit: OFF</button>
+        </div>
         <div class="preview-stage">
           <div class="scale-frame"><div id="builderPreview" class="a4"></div></div>
         </div>
@@ -623,7 +594,7 @@
     <button class="export-box box-ats" id="copyAtsBtn" title="Copy ATS Plain Text"><i class="fa-solid fa-align-left"></i><span>ATS Text</span></button>
   </div>
 
-  <footer>Built by <a href="https://ankitkrshah.github.io/">CMA Ankit Shah</a> • Free &amp; Client-Side</footer>
+  <footer>Built by <a href="https://ankitkrshah.github.io/">CMA Ankit Shah</a> • No Sign-In, No Ads, Client-Side</footer>
   <div class="toast" id="toast"><span id="toastText"></span><button id="undoBtn" class="hidden">Undo</button></div>
 
   <script>
@@ -677,27 +648,30 @@
       })
     ];
 
+    // Optional details strictly BLANK by default
+    const EMPTY_OPTIONALS = { curr_ctc:'', exp_ctc:'', marital:'', sex:'', nationality:'', religion:'', languages:'' };
+
     const PRESETS = {
       finance: {
         name:'Rohan Kulkarni', role:'Senior Financial Analyst • FP&A', email:'rohan.kulkarni@example.com', phone:'+91 90000 12345',
-        location:'Mumbai, India', link:'linkedin.com/in/rohan-sample', photo:'', curr_ctc:'₹12 LPA', exp_ctc:'₹16 LPA',
-        marital:'Married', sex:'Male', nationality:'Indian', religion:'', languages:'English, Hindi, Marathi',
+        location:'Mumbai, India', link:'linkedin.com/in/rohan-sample', photo:'', ...EMPTY_OPTIONALS,
         summary:'Finance analyst with 6+ years in budgeting, variance analysis, and automated MIS reporting.',
         exp:[{ title:'Senior Financial Analyst', org:'Example Corp Pvt. Ltd.', date:'2022 – Present', bullets:'Automated rolling forecasts, cutting prep time ~35%.\nFlagged margin leakage across 4 business units.' }],
         edu:[{ title:'CMA (Sample)', org:'Professional Institute', date:'2019' }], skills:'FP&A, Advanced Excel, SQL, Power BI', certs:'Data Analytics Certificate'
       },
-      fresher:{ name:'Ananya Verma', role:'Graduate Analyst', email:'ananya.verma@example.com', phone:'+91 90000 54321', location:'Pune, India', link:'', photo:'', curr_ctc:'Fresher', exp_ctc:'₹5–6 LPA', marital:'Single', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Detail-oriented graduate with internship exposure in reconciliation and reporting.', exp:[{ title:'Operations Intern', org:'Sample Co.', date:'2025–2026', bullets:'Built Excel tracker improving reorder visibility.' }], edu:[{ title:'B.Com (Hons)', org:'City University', date:'2026' }], skills:'Excel, Communication, Reporting', certs:'' },
-      tech:{ name:'Karthik Nair', role:'Data Analyst', email:'karthik.nair@example.com', phone:'+91 90000 67890', location:'Bengaluru, India', link:'', photo:'', curr_ctc:'₹15 LPA', exp_ctc:'₹20 LPA', marital:'Single', sex:'Male', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Analyst translating SQL and dashboards into measurable funnel lifts.', exp:[{ title:'Data Analyst', org:'Sample SaaS', date:'2022–Present', bullets:'Built KPI dashboards for 30+ stakeholders.' }], edu:[{ title:'B.Tech IT', org:'National Institute', date:'2021' }], skills:'SQL, Python, Power BI, Analytical Thinking', certs:'' },
-      ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', curr_ctc:'₹10 LPA', exp_ctc:'₹13.5 LPA', marital:'Married', sex:'Female', nationality:'Indian', religion:'', languages:'English, Hindi', summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
+      fresher:{ name:'Ananya Verma', role:'Graduate Analyst', email:'ananya.verma@example.com', phone:'+91 90000 54321', location:'Pune, India', link:'', photo:'', ...EMPTY_OPTIONALS, summary:'Detail-oriented graduate with internship exposure in reconciliation and reporting.', exp:[{ title:'Operations Intern', org:'Sample Co.', date:'2025–2026', bullets:'Built Excel tracker improving reorder visibility.' }], edu:[{ title:'B.Com (Hons)', org:'City University', date:'2026' }], skills:'Excel, Communication, Reporting', certs:'' },
+      tech:{ name:'Karthik Nair', role:'Data Analyst', email:'karthik.nair@example.com', phone:'+91 90000 67890', location:'Bengaluru, India', link:'', photo:'', ...EMPTY_OPTIONALS, summary:'Analyst translating SQL and dashboards into measurable funnel lifts.', exp:[{ title:'Data Analyst', org:'Sample SaaS', date:'2022–Present', bullets:'Built KPI dashboards for 30+ stakeholders.' }], edu:[{ title:'B.Tech IT', org:'National Institute', date:'2021' }], skills:'SQL, Python, Power BI, Analytical Thinking', certs:'' },
+      ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', ...EMPTY_OPTIONALS, summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v11') || 'null') || {}) };
+    let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v12') || 'null') || {}) };
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
-    let tightMode = false, anonMode = false, undoSnapshot = null;
+    let tightMode = false, anonMode = false, liveEditMode = false, undoSnapshot = null;
     let showAllQuickTpls = false, sectionsCollapsed = false;
+    let unmappedLines = [];
 
-    const save = () => localStorage.setItem('cv_studio_v11', JSON.stringify(state));
+    const save = () => localStorage.setItem('cv_studio_v12', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     function showToast(msg, allowUndo = false) {
@@ -741,14 +715,9 @@
       const next = !sectionsCollapsed;
       setBuilderCollapsed(next, next ? document.getElementById('builderPreviewAnchor') : null);
     };
-
     document.getElementById('floatingToggleBubble').onclick = () => {
       const isBuilder = !document.getElementById('builderView').classList.contains('hidden');
-      if (!isBuilder) {
-        switchMode('builder');
-        setBuilderCollapsed(true, document.getElementById('builderPreviewAnchor'));
-        return;
-      }
+      if (!isBuilder) { switchMode('builder'); setBuilderCollapsed(true, document.getElementById('builderPreviewAnchor')); return; }
       const next = !sectionsCollapsed;
       setBuilderCollapsed(next, next ? document.getElementById('builderPreviewAnchor') : document.getElementById('builderFieldsAnchor'));
     };
@@ -756,11 +725,25 @@
     function updateMobileScale() {
       document.querySelectorAll('.preview-stage').forEach(stage => {
         const usable = Math.max(260, stage.clientWidth - 24);
-        const scale = Math.min(1, usable / 794);
-        stage.style.setProperty('--cv-scale', scale.toFixed(3));
+        stage.style.setProperty('--cv-scale', Math.min(1, usable / 794).toFixed(3));
       });
     }
     window.addEventListener('resize', updateMobileScale);
+
+    // Live Edit on Preview toggle
+    function toggleLiveEdit() {
+      liveEditMode = !liveEditMode;
+      const lbl = `<i class="fa-solid fa-i-cursor"></i> Live Edit: ${liveEditMode ? 'ON' : 'OFF'}`;
+      ['liveEditToggleA', 'liveEditToggleB'].forEach(id => {
+        const el = document.getElementById(id);
+        el.innerHTML = lbl;
+        el.classList.toggle('on', liveEditMode);
+      });
+      renderAllPreviews();
+      showToast(liveEditMode ? 'Click highlighted text on CV to edit directly' : 'Live edit locked');
+    }
+    document.getElementById('liveEditToggleA').onclick = toggleLiveEdit;
+    document.getElementById('liveEditToggleB').onclick = toggleLiveEdit;
 
     document.getElementById('cvStudioHomeBtn').onclick = () => { tightMode = false; anonMode = false; setBuilderCollapsed(false); switchMode('analyzer'); selectTemplate('sidebar'); window.scrollTo({top:0,behavior:'smooth'}); };
     window.copyFrom = async (id) => { const el = document.getElementById(id); try { await navigator.clipboard.writeText(el?.value || ''); } catch {} showToast('Copied!'); };
@@ -790,7 +773,6 @@
         .replace(/(linkedin\.com\/in\/[a-z0-9-]+)\s*\n?\s*([a-z0-9-]+)\b/gi,'$1$2')
         .replace(/[ \t]+/g,' ').trim();
     }
-
     function polishLine(b, tone='impact') {
       let s = b.replace(/^[•●▪✓■\-–—|]+\s*/,'').trim(); if (!s) return s;
       const weak = /^(responsible for|worked on|handled|helped with|assisted in|tasked with)\s+/i;
@@ -800,7 +782,7 @@
     }
     window.polishSummaryField = () => { undoSnapshot=structuredClone(state); state.summary=polishLine(state.summary||'',document.getElementById('toneSelect').value); save(); bindBuilder(); renderAllPreviews(); showToast('Polished',true); };
 
-    // Column-aware PDF extraction (clusters X columns first, then sorts Y rows)
+    // Column-aware PDF extraction
     async function extractPdfLines(file) {
       const pdfjs = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
       if (pdfjs?.GlobalWorkerOptions) pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -811,39 +793,28 @@
         const page = await doc.getPage(p);
         const vp = page.getViewport({ scale: 1 });
         const tc = await page.getTextContent();
-        const items = tc.items.filter(it => it.str && it.str.trim()).map(it => ({
-          x: it.transform[4],
-          y: it.transform[5],
-          str: it.str.trim()
-        }));
-
-        // Detect 2-column layout if items span both left (<38% width) and right (>46% width)
+        const items = tc.items.filter(it => it.str && it.str.trim()).map(it => ({ x: it.transform[4], y: it.transform[5], str: it.str.trim() }));
         const midX = vp.width * 0.42;
         const leftItems = items.filter(i => i.x < midX);
         const rightItems = items.filter(i => i.x >= midX);
         const isTwoCol = leftItems.length >= 6 && rightItems.length >= 6;
-
-        const clusterToText = (arr) => {
+        const cluster = (arr) => {
           const rows = new Map();
           for (const it of arr) {
             const yKey = Math.round(it.y / 5) * 5;
             if (!rows.has(yKey)) rows.set(yKey, []);
             rows.get(yKey).push(it);
           }
-          return [...rows.keys()]
-            .sort((a, b) => b - a)
-            .map(y => rows.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' '))
-            .join('\n');
+          return [...rows.keys()].sort((a, b) => b - a).map(y => rows.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).join('\n');
         };
-
-        pages.push(isTwoCol ? `${clusterToText(leftItems)}\n${clusterToText(rightItems)}` : clusterToText(items));
+        pages.push(isTwoCol ? `${cluster(leftItems)}\n${cluster(rightItems)}` : cluster(items));
       }
       const out = cleanText(pages.join('\n'));
       if (out.length < 40) throw new Error('Scanned PDF');
       return out;
     }
 
-    // Section-alias + date-anchored CV parser
+    // Section-alias + date-anchored parser + Unmapped Lines tray
     function parseCv(raw) {
       const text = cleanText(raw);
       const tone = document.getElementById('toneSelect').value;
@@ -869,96 +840,87 @@
       let current = 'header';
       for (const l of lines) {
         let matched = null;
-        for (const [k, re] of Object.entries(headingAliases)) {
-          if (re.test(l)) { matched = k; break; }
-        }
+        for (const [k, re] of Object.entries(headingAliases)) { if (re.test(l)) { matched = k; break; } }
         if (matched) { current = matched; continue; }
         buckets[current].push(l);
       }
 
-      // Date-anchored experience grouping
       const dateRe = /\b((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*['\s-]?\d{2,4}|\d{1,2}\/\d{4}|\d{4})\s*(?:–|-|to)\s*(present|till\s*date|current|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*['\s-]?\d{2,4}|\d{1,2}\/\d{4}|\d{4})\b/i;
       const parsedExp = [];
       let curRole = null;
+      const leftover = [];
+
       for (const line of buckets.exp) {
         const dm = line.match(dateRe);
         if (dm) {
           if (curRole) parsedExp.push(curRole);
           const beforeDate = line.replace(dateRe, '').replace(/[|•\-–]+$/, '').trim();
           const parts = beforeDate.split(/\s*[|–-]\s*/);
-          curRole = {
-            title: parts[0] || role || 'Role',
-            org: parts[1] || 'Organization',
-            date: dm[0],
-            bullets: ''
-          };
+          curRole = { title: parts[0] || role || 'Role', org: parts[1] || 'Organization', date: dm[0], bullets: '' };
         } else if (curRole) {
-          const polished = polishLine(line, tone);
-          curRole.bullets = curRole.bullets ? `${curRole.bullets}\n${polished}` : polished;
+          const p = polishLine(line, tone);
+          curRole.bullets = curRole.bullets ? `${curRole.bullets}\n${p}` : p;
+        } else if (line.length > 18) {
+          leftover.push(line);
         }
       }
       if (curRole) parsedExp.push(curRole);
 
-      const rawBullets = buckets.exp.filter(l => l.length > 22 && !dateRe.test(l)).slice(0, 5);
-      const diffPairs = rawBullets.map(b => ({ before: b, after: polishLine(b, tone) }));
-
-      const expFinal = parsedExp.length
-        ? parsedExp.slice(0, 4).map(e => ({ ...e, bullets: e.bullets || diffPairs.map(d => d.after).slice(0, 2).join('\n') }))
-        : (diffPairs.length ? [{ title: role, org: 'Uploaded Experience', date: 'Recent', bullets: diffPairs.map(d => d.after).join('\n') }] : state.exp);
-
-      const eduFinal = buckets.edu.length
-        ? buckets.edu.slice(0, 3).map(l => ({
-            title: l.slice(0, 90),
-            org: 'Institution',
-            date: (l.match(/\b(19|20)\d{2}\b/) || [''])[0]
-          }))
-        : state.edu;
-
-      const skillsFinal = buckets.skills.length
-        ? buckets.skills.join(', ').replace(/\s*,\s*,+/g, ', ').slice(0, 260)
-        : state.skills;
-
-      const certsFinal = buckets.certs.length ? buckets.certs.slice(0, 4).join('\n') : state.certs;
-      const sumRaw = (buckets.summary.join(' ') || buckets.header.slice(2, 6).join(' ')).slice(0, 340);
-
-      const langMatch = text.match(/languages?\s*[:\-]?\s*([A-Za-z,\s]+)/i);
-      const natMatch = text.match(/\b(Indian|American|British|Canadian|Australian)\b/i);
-      const marMatch = text.match(/\b(Married|Single|Unmarried)\b/i);
+      // Add unmapped header overflow lines
+      buckets.header.slice(6).forEach(l => { if (l.length > 18 && !l.includes('@')) leftover.push(l); });
 
       const next = {
         ...state,
+        ...EMPTY_OPTIONALS,
         name, role, email, phone, link,
         location: loc ? `${loc}, India` : state.location,
-        languages: langMatch ? langMatch[1].trim().slice(0, 60) : state.languages,
-        nationality: natMatch ? natMatch[1] : state.nationality,
-        marital: marMatch ? marMatch[1] : state.marital,
-        summary: sumRaw ? polishLine(sumRaw, tone) : state.summary,
-        exp: expFinal,
-        edu: eduFinal,
-        skills: skillsFinal,
-        certs: certsFinal
+        summary: buckets.summary.length ? polishLine(buckets.summary.join(' ').slice(0, 340), tone) : state.summary,
+        exp: parsedExp.length ? parsedExp.slice(0, 4) : state.exp,
+        edu: buckets.edu.length ? buckets.edu.slice(0, 3).map(l => ({ title: l.slice(0, 90), org: 'Institution', date: (l.match(/\b(19|20)\d{2}\b/) || [''])[0] })) : state.edu,
+        skills: buckets.skills.length ? buckets.skills.join(', ').replace(/\s*,\s*,+/g, ', ').slice(0, 260) : state.skills,
+        certs: buckets.certs.length ? buckets.certs.slice(0, 4).join('\n') : state.certs
       };
 
+      unmappedLines = leftover.slice(0, 10);
       const detectedCount = [buckets.summary.length, buckets.exp.length, buckets.edu.length, buckets.skills.length].filter(n => n > 0).length;
-      return { next, diffPairs, detectedCount, cleaned: text };
+      return { next, detectedCount, cleaned: text };
     }
+
+    function renderUnmapped() {
+      const box = document.getElementById('unmappedBox');
+      const list = document.getElementById('unmappedList');
+      if (!unmappedLines.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      list.innerHTML = unmappedLines.map((line, i) => `
+        <div class="unmapped-row">
+          <span style="flex:1;min-width:160px;">${esc(line)}</span>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'summary')">+ Summary</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'exp')">+ Role Bullet</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'skills')">+ Skill</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'certs')">+ Cert</button>
+          </div>
+        </div>`).join('');
+    }
+    window.assignUnmapped = (idx, target) => {
+      const line = unmappedLines.splice(idx, 1)[0];
+      if (!line) return;
+      if (target === 'summary') state.summary = (state.summary ? state.summary + ' ' : '') + line;
+      else if (target === 'exp') { if (!state.exp.length) state.exp.push({ title: state.role || 'Role', org: 'Company', date: '', bullets: '' }); state.exp[0].bullets = (state.exp[0].bullets ? state.exp[0].bullets + '\n' : '') + line; }
+      else if (target === 'skills') state.skills = (state.skills ? state.skills + ', ' : '') + line;
+      else if (target === 'certs') state.certs = (state.certs ? state.certs + '\n' : '') + line;
+      save(); bindBuilder(); renderAllPreviews(); renderUnmapped();
+      showToast(`Moved to ${target}`);
+    };
 
     function renderAudit(meta) {
       document.getElementById('auditBox').classList.remove('hidden');
       document.getElementById('auditCards').innerHTML = `
         <div class="audit-card"><strong>Sections Mapped</strong><div>${meta.detectedCount} / 4 core blocks</div></div>
         <div class="audit-card"><strong>Roles Detected</strong><div>${state.exp.length} entries</div></div>
-        <div class="audit-card"><strong>Next Step</strong><div>Tap Edit Fields to verify</div></div>`;
-      document.getElementById('diffList').innerHTML = meta.diffPairs.length
-        ? meta.diffPairs.map((d, i) => `<div class="diff-row"><div>${esc(d.before)}</div><div style="color:#065f46;font-weight:600;">${esc(d.after)}</div><button class="btn btn-outline btn-xs" onclick="acceptDiff(${i},${JSON.stringify(d.after).replace(/"/g,'&quot;')})">Accept</button></div>`).join('')
-        : '<div style="font-size:0.76rem;color:var(--muted);">No raw bullet diffs to display.</div>';
+        <div class="audit-card"><strong>Unmapped Lines</strong><div>${unmappedLines.length} to review</div></div>`;
+      renderUnmapped();
     }
-    window.acceptDiff = (i, txt) => {
-      if (!state.exp.length) return;
-      const a = (state.exp[0].bullets || '').split('\n').filter(Boolean);
-      a[i] = txt; state.exp[0].bullets = a.join('\n');
-      save(); bindBuilder(); renderAllPreviews();
-    };
 
     async function handleFile(file) {
       if (!file) return;
@@ -973,7 +935,7 @@
         const meta = parseCv(txt);
         state = meta.next; save(); bindBuilder(); renderAllPreviews();
         document.getElementById('pasteCvText').value = meta.cleaned.slice(0, 6000);
-        st.textContent = `Extracted ${state.exp.length} roles (${meta.detectedCount}/4 sections) — review in Edit Fields.`;
+        st.textContent = `Extracted ${state.exp.length} roles — check Unmapped Lines or Edit Fields.`;
         renderAudit(meta); showToast('CV extracted!', true);
       } catch (e) {
         st.textContent = `${e.message} — paste text below.`;
@@ -993,41 +955,52 @@
       undoSnapshot = structuredClone(state);
       const m = parseCv(t);
       state = m.next; save(); bindBuilder(); renderAllPreviews(); renderAudit(m);
-      showToast('Polished!', true);
-    };
-    document.getElementById('matchJdBtn').onclick = () => {
-      const jd = document.getElementById('jdText').value.toLowerCase();
-      const cv = JSON.stringify(state).toLowerCase();
-      const ks = [...new Set((jd.match(/\b(sql|python|excel|power bi|sap|fp&a|audit|gst|agile|crm)\b/gi) || []).map(x => x.toLowerCase()))];
-      const miss = ks.filter(k => !cv.includes(k));
-      document.getElementById('jdResult').innerHTML = miss.length ? `Missing: ${miss.join(', ')}` : 'Core keywords covered.';
+      showToast('Imported!', true);
     };
 
     function getData() {
       return anonMode
-        ? { ...state, name:'Candidate', email:'candidate@example.com', phone:'+91 90000 00000', link:'', curr_ctc:'', exp_ctc:'', marital:'', sex:'', religion:'' }
+        ? { ...state, name:'Candidate', email:'candidate@example.com', phone:'+91 90000 00000', link:'', ...EMPTY_OPTIONALS }
         : state;
     }
 
     function renderSheet(el, tpl) {
       const d = getData();
+      const ce = liveEditMode ? ' contenteditable="true"' : '';
       el.className = `a4 tpl-${tpl.style}${tightMode ? ' tight' : ''}`;
       const av = (tpl.photo && d.photo) ? `<img src="${d.photo}" class="cv-avatar" alt="Avatar"/>` : '';
       const contact = `<div class="cv-contact">${d.email?`<span>${esc(d.email)}</span>`:''}${d.phone?`<span>${esc(d.phone)}</span>`:''}${d.location?`<span>${esc(d.location)}</span>`:''}${d.link?`<span>${esc(d.link)}</span>`:''}</div>`;
       const skills = (d.skills||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,16).map(s=>`<span class="cv-pill">${esc(s)}</span>`).join('');
       const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality&&d.nationality,d.marital&&d.marital,d.sex&&d.sex,d.religion&&d.religion].filter(Boolean);
-      const exp = (d.exp||[]).slice(0,tightMode?3:5).map(e=>`<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> <span class="cv-exp-org">| ${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div><ul class="cv-ul">${(e.bullets||'').split('\n').filter(Boolean).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
+      const exp = (d.exp||[]).slice(0,tightMode?3:5).map((e,i)=>`<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span> <span class="cv-exp-org">| ${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div><ul class="cv-ul">${(e.bullets||'').split('\n').filter(Boolean).map((b,bi)=>`<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('')}</ul></div>`).join('');
       const edu = (d.edu||[]).map(e=>`<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> — <span class="cv-exp-org">${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
 
       if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft') {
-        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${av}<div><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div>`;
-        return;
+        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div>`;
+      } else if (tpl.style === 'sidebar-right') {
+        el.innerHTML = `<div class="cv-main"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div><div class="cv-side"><div class="cv-sec" style="margin-top:0;">Contact</div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div>`;
+      } else {
+        el.innerHTML = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}`;
       }
-      if (tpl.style === 'sidebar-right') {
-        el.innerHTML = `<div class="cv-main"><div class="cv-flex">${av}<div><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div><div class="cv-side"><div class="cv-sec" style="margin-top:0;">Contact</div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div>`;
-        return;
+
+      if (liveEditMode) {
+        el.querySelectorAll('[contenteditable="true"]').forEach(node => {
+          node.onblur = () => {
+            const k = node.dataset.key;
+            if (k) state[k] = node.innerText.trim();
+            else if (node.dataset.exp !== undefined) {
+              const i = Number(node.dataset.exp);
+              if (node.dataset.field) state.exp[i][node.dataset.field] = node.innerText.trim();
+              else if (node.dataset.bullet !== undefined) {
+                const arr = (state.exp[i].bullets || '').split('\n').filter(Boolean);
+                arr[Number(node.dataset.bullet)] = node.innerText.trim();
+                state.exp[i].bullets = arr.join('\n');
+              }
+            }
+            save(); bindBuilder();
+          };
+        });
       }
-      el.innerHTML = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name">${esc(d.name)}</div><div class="cv-role">${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary">${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}`;
     }
 
     function renderQuickTemplates() {
@@ -1036,19 +1009,11 @@
         const isSel = t.id === activeTplId;
         const bodyBars = `<div class="qtpl-bar" style="background:${t.color};width:70%;"></div><div class="qtpl-bar"></div><div class="qtpl-bar short"></div><div class="qtpl-bar" style="margin-top:3px;"></div><div class="qtpl-bar short"></div>`;
         let previewInner = '';
-        if (t.style === 'sidebar') {
-          previewInner = `<div class="qtpl-mini-rail" style="background:${t.color};"><div style="height:10px;border-radius:3px;background:rgba(255,255,255,0.75);"></div><div style="height:4px;background:rgba(255,255,255,0.45);"></div></div><div class="qtpl-mini-body">${bodyBars}</div>`;
-        } else if (t.style === 'sidebar-right') {
-          previewInner = `<div class="qtpl-mini-body">${bodyBars}</div><div class="qtpl-mini-rail" style="background:${t.soft};border-left:2px solid ${t.color};"><div style="height:5px;background:${t.color};"></div><div class="qtpl-bar"></div></div>`;
-        } else if (t.style === 'modern' || t.style === 'diagonal') {
-          previewInner = `<div style="width:100%;display:flex;flex-direction:column;"><div style="height:26px;background:${t.color};padding:5px;"><div style="height:6px;width:58%;background:#fff;border-radius:2px;"></div></div><div class="qtpl-mini-body">${bodyBars}</div></div>`;
-        } else {
-          previewInner = `<div style="width:100%;display:flex;flex-direction:column;border-top:4px solid ${t.color};"><div class="qtpl-mini-body">${bodyBars}</div></div>`;
-        }
-        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')" title="${esc(t.name)}">
-          <div class="qtpl-preview">${previewInner}</div>
-          <div class="qtpl-name">${esc(t.name)}</div>
-        </div>`;
+        if (t.style === 'sidebar') previewInner = `<div class="qtpl-mini-rail" style="background:${t.color};"><div style="height:10px;border-radius:3px;background:rgba(255,255,255,0.75);"></div><div style="height:4px;background:rgba(255,255,255,0.45);"></div></div><div class="qtpl-mini-body">${bodyBars}</div>`;
+        else if (t.style === 'sidebar-right') previewInner = `<div class="qtpl-mini-body">${bodyBars}</div><div class="qtpl-mini-rail" style="background:${t.soft};border-left:2px solid ${t.color};"><div style="height:5px;background:${t.color};"></div><div class="qtpl-bar"></div></div>`;
+        else if (t.style === 'modern' || t.style === 'diagonal') previewInner = `<div style="width:100%;display:flex;flex-direction:column;"><div style="height:26px;background:${t.color};padding:5px;"><div style="height:6px;width:58%;background:#fff;border-radius:2px;"></div></div><div class="qtpl-mini-body">${bodyBars}</div></div>`;
+        else previewInner = `<div style="width:100%;display:flex;flex-direction:column;border-top:4px solid ${t.color};"><div class="qtpl-mini-body">${bodyBars}</div></div>`;
+        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')" title="${esc(t.name)}"><div class="qtpl-preview">${previewInner}</div><div class="qtpl-name">${esc(t.name)}</div></div>`;
       }).join('');
       document.getElementById('quickTplAnalyzer').innerHTML = html;
       document.getElementById('quickTplBuilder').innerHTML = html;
@@ -1098,7 +1063,6 @@
         </div>`).join('');
     }
 
-    // All 52 Templates Word (.docx) Export with Fixed DXA Tables
     async function buildDocxBlob(tplOverride) {
       const d = getData();
       const tpl = tplOverride || TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
@@ -1112,8 +1076,7 @@
       const noBorder = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
       const cleanBorders = { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder };
       const cellPad = { top: 200, bottom: 200, left: 220, right: 220 };
-      const A4_W = 11906, A4_H = 16838, MARGIN = 360;
-      const INNER_W = A4_W - MARGIN * 2;
+      const A4_W = 11906, A4_H = 16838, MARGIN = 360, INNER_W = A4_W - MARGIN * 2;
 
       const secHdr = (title, opts = {}) => {
         const { color = acc, fill = null, leftBar = false, bottomRule = true, align = AlignmentType.LEFT } = opts;
@@ -1121,191 +1084,52 @@
           alignment: align,
           spacing: { before: 170, after: 70 },
           shading: fill ? { type: ShadingType.CLEAR, fill } : undefined,
-          border: leftBar
-            ? { left: { color: acc, space: 8, style: BorderStyle.SINGLE, size: 24 } }
-            : bottomRule
-            ? { bottom: { color, space: 3, style: BorderStyle.SINGLE, size: 8 } }
-            : undefined,
+          border: leftBar ? { left: { color: acc, space: 8, style: BorderStyle.SINGLE, size: 24 } } : bottomRule ? { bottom: { color, space: 3, style: BorderStyle.SINGLE, size: 8 } } : undefined,
           children: [new TextRun({ text: title.toUpperCase(), bold: true, size: 20, color })]
         });
       };
 
       const contactLine = [d.email, d.phone, d.location, d.link].filter(Boolean).join('  •  ');
-      const meta = [
-        d.curr_ctc && `CTC: ${d.curr_ctc}`, d.exp_ctc && `Exp: ${d.exp_ctc}`,
-        d.languages && `Lang: ${d.languages}`, d.nationality, d.marital, d.sex, d.religion
-      ].filter(Boolean);
-
-      const eduParas = (d.edu || []).map(e => new Paragraph({
-        spacing: { after: 45 },
-        children: [
-          new TextRun({ text: e.title || '', bold: true, size: 18, color: '0F172A' }),
-          new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 18, color: '475569' })
-        ]
-      }));
+      const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality,d.marital,d.sex,d.religion].filter(Boolean);
+      const eduParas = (d.edu || []).map(e => new Paragraph({ spacing: { after: 45 }, children: [new TextRun({ text: e.title || '', bold: true, size: 18, color: '0F172A' }), new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 18, color: '475569' })] }));
 
       const buildExpBlocks = (useCards) => {
         const out = [];
         (d.exp || []).forEach(e => {
-          const head = new Paragraph({
-            spacing: { before: useCards ? 0 : 85, after: 30 },
-            children: [
-              new TextRun({ text: `${e.title || ''} `, bold: true, size: 19, color: '0F172A' }),
-              new TextRun({ text: `| ${e.org || ''} (${e.date || ''})`, italics: true, size: 17, color: acc })
-            ]
-          });
-          const bullets = (e.bullets || '').split('\n').filter(Boolean).map(b =>
-            new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: b, size: 18, color: '334155' })] })
-          );
+          const head = new Paragraph({ spacing: { before: useCards ? 0 : 85, after: 30 }, children: [new TextRun({ text: `${e.title || ''} `, bold: true, size: 19, color: '0F172A' }), new TextRun({ text: `| ${e.org || ''} (${e.date || ''})`, italics: true, size: 17, color: acc })] });
+          const bullets = (e.bullets || '').split('\n').filter(Boolean).map(b => new Paragraph({ bullet: { level: 0 }, children: [new TextRun({ text: b, size: 18, color: '334155' })] }));
           if (useCards) {
-            out.push(new Table({
-              width: { size: INNER_W, type: WidthType.DXA },
-              columnWidths: [INNER_W],
-              layout: TableLayoutType.FIXED,
-              borders: { top: noBorder, bottom: noBorder, right: noBorder, left: { style: BorderStyle.SINGLE, size: 24, color: acc } },
-              rows: [new TableRow({
-                children: [new TableCell({
-                  width: { size: INNER_W, type: WidthType.DXA },
-                  shading: { type: ShadingType.CLEAR, fill: 'F8FAFC' },
-                  margins: { top: 100, bottom: 100, left: 160, right: 140 },
-                  children: [head, ...bullets]
-                })]
-              })]
-            }));
+            out.push(new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: { top: noBorder, bottom: noBorder, right: noBorder, left: { style: BorderStyle.SINGLE, size: 24, color: acc } }, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'F8FAFC' }, margins: { top: 100, bottom: 100, left: 160, right: 140 }, children: [head, ...bullets] })] })] }));
             out.push(new Paragraph({ spacing: { after: 80 } }));
-          } else {
-            out.push(head, ...bullets);
-          }
+          } else out.push(head, ...bullets);
         });
         return out;
       };
 
       let sectionsChildren = [];
-
       if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft' || tpl.style === 'sidebar-right') {
         const isDark = tpl.style === 'sidebar';
         const sideBg = isDark ? acc : soft;
         const sideTxt = isDark ? 'FFFFFF' : '0F172A';
         const sideSub = isDark ? 'E2E8F0' : acc;
-        const sideW = Math.round(INNER_W * 0.34);
-        const mainW = INNER_W - sideW;
-
-        const sideCell = new TableCell({
-          width: { size: sideW, type: WidthType.DXA },
-          shading: { type: ShadingType.CLEAR, fill: sideBg },
-          borders: cleanBorders,
-          margins: cellPad,
-          children: [
-            new Paragraph({ children: [new TextRun({ text: d.name || 'CV', bold: true, size: 30, color: sideTxt })] }),
-            new Paragraph({ spacing: { after: 90 }, children: [new TextRun({ text: d.role || '', bold: true, size: 18, color: sideSub })] }),
-            new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: [d.email, d.phone, d.location, d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }),
-            secHdr('Skills', { color: sideTxt, bottomRule: true }),
-            new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 17, color: sideTxt })] }),
-            ...(meta.length ? [
-              secHdr('Details', { color: sideTxt, bottomRule: true }),
-              new Paragraph({ children: [new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })
-            ] : [])
-          ]
-        });
-        const mainCell = new TableCell({
-          width: { size: mainW, type: WidthType.DXA },
-          borders: cleanBorders,
-          margins: cellPad,
-          children: [
-            secHdr('Summary', { color: acc }),
-            new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }),
-            secHdr('Experience', { color: acc }),
-            ...buildExpBlocks(false),
-            secHdr('Education', { color: acc }),
-            ...eduParas
-          ]
-        });
-
+        const sideW = Math.round(INNER_W * 0.34), mainW = INNER_W - sideW;
+        const sideCell = new TableCell({ width: { size: sideW, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: sideBg }, borders: cleanBorders, margins: cellPad, children: [new Paragraph({ children: [new TextRun({ text: d.name || 'CV', bold: true, size: 30, color: sideTxt })] }), new Paragraph({ spacing: { after: 90 }, children: [new TextRun({ text: d.role || '', bold: true, size: 18, color: sideSub })] }), new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: [d.email, d.phone, d.location, d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }), secHdr('Skills', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 17, color: sideTxt })] }), ...(meta.length ? [secHdr('Details', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })] : [])] });
+        const mainCell = new TableCell({ width: { size: mainW, type: WidthType.DXA }, borders: cleanBorders, margins: cellPad, children: [secHdr('Summary', { color: acc }), new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', { color: acc }), ...buildExpBlocks(false), secHdr('Education', { color: acc }), ...eduParas] });
         const isRight = tpl.style === 'sidebar-right';
-        sectionsChildren = [new Table({
-          width: { size: INNER_W, type: WidthType.DXA },
-          columnWidths: isRight ? [mainW, sideW] : [sideW, mainW],
-          layout: TableLayoutType.FIXED,
-          borders: cleanBorders,
-          rows: [new TableRow({ children: isRight ? [mainCell, sideCell] : [sideCell, mainCell] })]
-        })];
+        sectionsChildren = [new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: isRight ? [mainW, sideW] : [sideW, mainW], layout: TableLayoutType.FIXED, borders: cleanBorders, rows: [new TableRow({ children: isRight ? [mainCell, sideCell] : [sideCell, mainCell] })] })];
       } else {
         const isBanner = tpl.style === 'modern' || tpl.style === 'diagonal';
-        const isMinimal = tpl.style === 'minimal';
-        const hdrAlign = isMinimal ? AlignmentType.CENTER : AlignmentType.LEFT;
-        const hdrBorders = tpl.style === 'ribbon'
-          ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.DOUBLE, size: 18, color: acc } }
-          : tpl.style === 'executive'
-          ? { left: noBorder, right: noBorder, top: { style: BorderStyle.SINGLE, size: 24, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 12, color: acc } }
-          : tpl.style === 'diagonal'
-          ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.SINGLE, size: 24, color: soft } }
-          : cleanBorders;
-
-        const headerTbl = new Table({
-          width: { size: INNER_W, type: WidthType.DXA },
-          columnWidths: [INNER_W],
-          layout: TableLayoutType.FIXED,
-          borders: hdrBorders,
-          rows: [new TableRow({
-            children: [new TableCell({
-              width: { size: INNER_W, type: WidthType.DXA },
-              shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' },
-              margins: cellPad,
-              children: [
-                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.name || 'CV', bold: true, size: 36, color: isBanner ? 'FFFFFF' : acc })] }),
-                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.role || '', bold: true, size: 19, color: isBanner ? 'E2E8F0' : '475569' })] }),
-                new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: contactLine, size: 16, color: isBanner ? 'E2E8F0' : '334155' })] })
-              ]
-            })]
-          })]
-        });
-
-        const hdrOpts = tpl.style === 'bento'
-          ? { color: acc, fill: soft, bottomRule: false }
-          : tpl.style === 'ledger'
-          ? { color: acc, leftBar: true, bottomRule: false }
-          : { color: acc, align: hdrAlign };
-
-        const bodyContent = [
-          headerTbl,
-          secHdr('Summary', hdrOpts),
-          new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }),
-          secHdr('Experience', hdrOpts),
-          ...buildExpBlocks(tpl.style === 'carded'),
-          secHdr('Education', hdrOpts),
-          ...eduParas,
-          secHdr('Skills', hdrOpts),
-          new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 18, color: '334155' })] }),
-          ...(meta.length ? [secHdr('Details', hdrOpts), new Paragraph({ children: [new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])
-        ];
-
-        if (tpl.style === 'frame') {
-          sectionsChildren = [new Table({
-            width: { size: INNER_W, type: WidthType.DXA },
-            columnWidths: [INNER_W],
-            layout: TableLayoutType.FIXED,
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 18, color: acc },
-              bottom: { style: BorderStyle.SINGLE, size: 18, color: acc },
-              left: { style: BorderStyle.SINGLE, size: 18, color: acc },
-              right: { style: BorderStyle.SINGLE, size: 18, color: acc }
-            },
-            rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })]
-          })];
-        } else {
-          sectionsChildren = bodyContent;
-        }
+        const hdrAlign = tpl.style === 'minimal' ? AlignmentType.CENTER : AlignmentType.LEFT;
+        const hdrBorders = tpl.style === 'ribbon' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.DOUBLE, size: 18, color: acc } } : tpl.style === 'executive' ? { left: noBorder, right: noBorder, top: { style: BorderStyle.SINGLE, size: 24, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 12, color: acc } } : tpl.style === 'diagonal' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.SINGLE, size: 24, color: soft } } : cleanBorders;
+        const headerTbl = new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: hdrBorders, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' }, margins: cellPad, children: [new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.name || 'CV', bold: true, size: 36, color: isBanner ? 'FFFFFF' : acc })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.role || '', bold: true, size: 19, color: isBanner ? 'E2E8F0' : '475569' })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: contactLine, size: 16, color: isBanner ? 'E2E8F0' : '334155' })] })] })] })] });
+        const hdrOpts = tpl.style === 'bento' ? { color: acc, fill: soft, bottomRule: false } : tpl.style === 'ledger' ? { color: acc, leftBar: true, bottomRule: false } : { color: acc, align: hdrAlign };
+        const bodyContent = [headerTbl, secHdr('Summary', hdrOpts), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', hdrOpts), ...buildExpBlocks(tpl.style === 'carded'), secHdr('Education', hdrOpts), ...eduParas, secHdr('Skills', hdrOpts), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 18, color: '334155' })] }), ...(meta.length ? [secHdr('Details', hdrOpts), new Paragraph({ children: [new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])];
+        sectionsChildren = tpl.style === 'frame' ? [new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: { top: { style: BorderStyle.SINGLE, size: 18, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 18, color: acc }, left: { style: BorderStyle.SINGLE, size: 18, color: acc }, right: { style: BorderStyle.SINGLE, size: 18, color: acc } }, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })] })] : bodyContent;
       }
 
-      return Packer.toBlob(new Document({
-        sections: [{
-          properties: { page: { size: { width: A4_W, height: A4_H }, margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN } } },
-          children: sectionsChildren
-        }]
-      }));
+      return Packer.toBlob(new Document({ sections: [{ properties: { page: { size: { width: A4_W, height: A4_H }, margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN } } }, children: sectionsChildren }] }));
     }
 
-    // Full A4 Direct PDF Blob
     async function buildPdfBlob(tplOverride) {
       const tpl = tplOverride || TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
       const host = document.createElement('div');
@@ -1318,48 +1142,25 @@
       renderSheet(clone, tpl);
       host.appendChild(clone);
       document.body.appendChild(host);
-
       try {
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        if (document.fonts?.ready) await document.fonts.ready;
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-        const canvas = await window.html2canvas(clone, {
-          scale: 2,
-          width: 794,
-          windowWidth: 794,
-          x: 0,
-          y: 0,
-          scrollX: 0,
-          scrollY: 0,
-          useCORS: true,
-          backgroundColor: '#ffffff'
-        });
-
+        const canvas = await window.html2canvas(clone, { scale: 2, width: 794, windowWidth: 794, x: 0, y: 0, scrollX: 0, scrollY: 0, useCORS: true, backgroundColor: '#ffffff' });
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-        const pageW = 210, pageH = 297;
-        const sliceH = Math.round(canvas.width * (pageH / pageW));
+        const pageW = 210, pageH = 297, sliceH = Math.round(canvas.width * (pageH / pageW));
         let yOffset = 0, pageIdx = 0;
-
         while (yOffset < canvas.height) {
           const h = Math.min(sliceH, canvas.height - yOffset);
-          const pageCanvas = document.createElement('canvas');
-          pageCanvas.width = canvas.width;
-          pageCanvas.height = h;
-          const ctx = pageCanvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, pageCanvas.width, h);
+          const pc = document.createElement('canvas'); pc.width = canvas.width; pc.height = h;
+          const ctx = pc.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, pc.width, h);
           ctx.drawImage(canvas, 0, yOffset, canvas.width, h, 0, 0, canvas.width, h);
           if (pageIdx > 0) pdf.addPage();
-          const imgH = (h / canvas.width) * pageW;
-          pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageW, imgH);
-          yOffset += sliceH;
-          pageIdx++;
+          pdf.addImage(pc.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, pageW, (h / canvas.width) * pageW);
+          yOffset += sliceH; pageIdx++;
         }
         return pdf.output('blob');
-      } finally {
-        host.remove();
-      }
+      } finally { host.remove(); }
     }
 
     window.exportDocx = async (tplId, fname) => {
@@ -1369,38 +1170,24 @@
         showToast('Full A4 Word (.docx) saved!');
       } catch (e) { console.error(e); showToast('Export error'); }
     };
-
     document.getElementById('dockDocxBtn').onclick = () => exportDocx(activeTplId, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.docx`);
-
     document.getElementById('dockPdfBtn').onclick = async () => {
-      const btn = document.getElementById('dockPdfBtn');
-      btn.disabled = true; showToast('Generating full A4 PDF...');
-      try {
-        const blob = await buildPdfBlob();
-        saveAs(blob, `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`);
-        showToast('Full A4 PDF saved!');
-      } catch (e) { console.error(e); showToast('PDF error'); }
-      finally { btn.disabled = false; }
+      const btn = document.getElementById('dockPdfBtn'); btn.disabled = true; showToast('Generating full A4 PDF...');
+      try { saveAs(await buildPdfBlob(), `${(getData().name||'CV').replace(/\W+/g,'_')}_CV.pdf`); showToast('Full A4 PDF saved!'); }
+      catch (e) { console.error(e); showToast('PDF error'); } finally { btn.disabled = false; }
     };
-
     document.getElementById('waCvShareBtn').onclick = async () => {
-      const btn = document.getElementById('waCvShareBtn');
-      btn.disabled = true; showToast('Preparing PDF for WhatsApp...');
+      const btn = document.getElementById('waCvShareBtn'); btn.disabled = true; showToast('Preparing PDF for WhatsApp...');
       const d = getData(), fname = `${(d.name||'CV').replace(/\W+/g,'_')}_CV.pdf`, msg = `CV: ${d.name} (${d.role})`;
       try {
         const blob = await buildPdfBlob();
         const file = new File([blob], fname, { type: 'application/pdf' });
-        if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ title: d.name, text: msg, files: [file] });
-          return;
-        }
+        if (navigator.canShare?.({ files: [file] })) { await navigator.share({ title: d.name, text: msg, files: [file] }); return; }
         saveAs(blob, fname);
         window.open(`https://wa.me/?text=${encodeURIComponent(msg + ' — PDF saved, please attach.')}`, '_blank', 'noopener');
         showToast('PDF saved — attach in WhatsApp');
-      } catch (e) { console.error(e); showToast('Could not share PDF'); }
-      finally { btn.disabled = false; }
+      } catch (e) { console.error(e); showToast('Could not share PDF'); } finally { btn.disabled = false; }
     };
-
     document.getElementById('copyAtsBtn').onclick = async () => {
       const d = getData();
       try { await navigator.clipboard.writeText(`${d.name}\n${d.role}\n\n${d.summary}\n\n${d.skills}`); showToast('ATS text copied!'); } catch {}
@@ -1427,13 +1214,13 @@
         </div>`).join('');
     }
     window.switchMode = m => {
-      document.querySelectorAll('.mode-card').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      document.querySelectorAll('.step-box').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
       document.getElementById('analyzerView').classList.toggle('hidden', m !== 'analyzer');
       document.getElementById('builderView').classList.toggle('hidden', m !== 'builder');
       document.getElementById('galleryView').classList.toggle('hidden', m !== 'gallery');
       updateMobileScale();
     };
-    document.querySelectorAll('.mode-card').forEach(b => b.onclick = () => switchMode(b.dataset.mode));
+    document.querySelectorAll('.step-box').forEach(b => b.onclick = () => switchMode(b.dataset.mode));
     document.querySelectorAll('.filter-pill').forEach(p => p.onclick = () => { document.querySelectorAll('.filter-pill').forEach(x=>x.classList.remove('active')); p.classList.add('active'); renderGallery(p.dataset.f); });
     document.querySelectorAll('#swatches .chip').forEach(s => s.onclick = () => { document.querySelectorAll('#swatches .chip').forEach(x=>x.classList.remove('active')); s.classList.add('active'); activeColor=s.dataset.c; activeSoft=s.dataset.s; document.documentElement.style.setProperty('--accent',activeColor); document.documentElement.style.setProperty('--accent-soft',activeSoft); renderAllPreviews(); });
     document.getElementById('fontSelect').onchange = e => document.documentElement.style.setProperty('--font-cv', e.target.value);
