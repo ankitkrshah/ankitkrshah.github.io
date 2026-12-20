@@ -12,7 +12,7 @@
   <title>India OTT &amp; Theatre Radar | CMA Ankit Shah</title>
 
   <meta name="description" content="Weekly Friday-to-Thursday Indian OTT movies, web series, and theatre releases on Netflix, Prime Video, JioHotstar, ZEE5, and SonyLIV with IMDb ratings and community picks." />
-  <meta name="keywords" content="new OTT releases this week India, Udta Teer Netflix, best Indian web series recommendations, Bollywood movies on OTT, Prime Video India, JioHotstar, weekend watchlist" />
+  <meta name="keywords" content="new OTT releases India, best Indian web series, Netflix India, Prime Video India, JioHotstar, ZEE5, SonyLIV, community watchlist, CMA Ankit Shah" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://ankitkrshah.github.io/watchlist.html" />
 
@@ -166,6 +166,7 @@
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .radar-updated { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #CBD5E1; margin-right: 4px; }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #34D399; }
+    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: #FBBF24; }
 
     .mini-pill {
       display: inline-flex;
@@ -203,6 +204,11 @@
       background: #F5F7FA;
       border-bottom: 1px solid #E2E8F0;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radar-filter-top {
+      display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
@@ -224,11 +230,37 @@
       border: none; background: #E2E8F0; color: #475569; width: 17px; height: 17px;
       border-radius: 50%; font-size: 10px; cursor: pointer; display: none;
     }
-    .radar-filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .radar-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .format-toggle { display: inline-flex; background: #E2E8F0; padding: 2px; border-radius: 7px; gap: 2px; }
     .fmt-btn { border: none; background: transparent; color: #475569; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 5px; cursor: pointer; }
     .fmt-btn.active { background: #FFFFFF; color: #142942; }
     .radar-count { font-size: 11.5px; font-weight: 600; color: #475569; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip-divider {
+      width: 1px;
+      height: 16px;
+      background: #CBD5E1;
+      margin: 0 3px;
+    }
+    .q-chip {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: #142942; }
+    .q-chip.active { background: #142942; color: #FFFFFF; border-color: #142942; }
+    .q-chip.saved.active { background: #D97706; border-color: #D97706; color: #FFFFFF; }
 
     .radar-grid { padding: 16px 18px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .r-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
@@ -239,6 +271,13 @@
     .badge-type.ott { background: #059669; color: #FFFFFF; }
     .badge-type.theatre { background: #F59E0B; color: #142942; }
     .badge-imdb { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.9); color: #FDE68A; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px; text-decoration: none; }
+    .save-btn {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(15, 23, 42, 0.82); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; font-size: 10.5px; font-weight: 700; padding: 3px 8px; cursor: pointer;
+    }
+    .save-btn.saved { background: #F59E0B; color: #0F172A; border-color: #F59E0B; }
+
     .r-body { padding: 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 5px; }
     .r-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #142942; }
     .r-date-plat { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; font-weight: 600; color: #475569; }
@@ -246,9 +285,13 @@
     .r-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .r-tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #F1F5F9; color: #334155; }
     .r-synopsis { font-size: 11.5px; color: #64748B; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .r-card-footer { margin-top: auto; padding: 8px 12px; border-top: 1px solid #F1F5F9; background: #FAFCFF; }
-    .r-share-btn { width: 100%; background: #FFFFFF; color: #142942; border: 1px solid #CBD5E1; font-size: 11.5px; font-weight: 600; padding: 5px 8px; border-radius: 7px; cursor: pointer; }
-    .r-share-btn:hover { background: #142942; color: #FFFFFF; }
+    .r-card-footer { margin-top: auto; padding: 8px 12px; border-top: 1px solid #F1F5F9; background: #FAFCFF; display: flex; gap: 6px; }
+    .r-share-btn, .r-link-btn {
+      flex: 1; text-align: center; text-decoration: none;
+      background: #FFFFFF; color: #142942; border: 1px solid #CBD5E1;
+      font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 7px; cursor: pointer;
+    }
+    .r-share-btn:hover, .r-link-btn:hover { background: #142942; color: #FFFFFF; border-color: #142942; }
     .radar-footer { padding: 9px 18px; background: #F5F7FA; border-top: 1px solid #E2E8F0; font-size: 10.5px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
     /* Middle Form + Community Explorer */
@@ -340,7 +383,7 @@
   <main class="page-wrap">
     <div class="sr-seo-context">
       <h2>Best New Indian OTT Movies and Web Series Recommendations This Week</h2>
-      <p>Fri–Thu Indian OTT and theatre calendar including Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV, Udta Teer, Nayyi Navelli, and community watchlist picks.</p>
+      <p>Fri–Thu Indian OTT and theatre calendar including Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV, and community watchlist picks.</p>
     </div>
 
     <section class="radar-shell" id="radar">
@@ -351,7 +394,7 @@
           <p class="radar-sub">Fresh OTT drops &amp; cinema picks—zero doomscrolling.</p>
         </div>
         <div class="hero-actions">
-          <span class="radar-updated"><span class="dot-live"></span><span id="radar-updated-text">Syncing...</span></span>
+          <span class="radar-updated"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing...</span></span>
           <a class="mini-pill pick" href="#explorer">★ User's Pick</a>
           <a class="mini-pill submit" href="#submit-form">+ Recommend</a>
           <button class="mini-pill share" onclick="shareCurrentWindow()">↗ Share</button>
@@ -365,24 +408,34 @@
       </div>
 
       <div class="radar-filters">
-        <div class="radar-search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="radar-search-input" class="radar-search-input" placeholder="Search title, OTT, language..." oninput="handleRadarSearch()" />
-          <button type="button" id="radar-clear-btn" class="clear-search-btn" onclick="clearRadarSearch()">✕</button>
-        </div>
-        <div class="radar-filter-group">
-          <div class="format-toggle" id="radar-type-toggle">
-            <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
-            <button class="fmt-btn" onclick="setRadarType('OTT', this)">OTT</button>
-            <button class="fmt-btn" onclick="setRadarType('Theatre', this)">Theatre</button>
+        <div class="radar-filter-top">
+          <div class="radar-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="radar-search-input" class="radar-search-input" placeholder="Search title, OTT, language..." oninput="handleRadarSearch()" />
+            <button type="button" id="radar-clear-btn" class="clear-search-btn" onclick="clearRadarSearch()">✕</button>
           </div>
-          <div class="format-toggle" id="radar-fmt-toggle">
-            <button class="fmt-btn active" onclick="setRadarFormat('all', this)">All</button>
-            <button class="fmt-btn" onclick="setRadarFormat('Movie', this)">Movies</button>
-            <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Series</button>
+          <div class="radar-filter-group">
+            <div class="format-toggle" id="radar-type-toggle">
+              <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
+              <button class="fmt-btn" onclick="setRadarType('OTT', this)">OTT</button>
+              <button class="fmt-btn" onclick="setRadarType('Theatre', this)">Theatre</button>
+            </div>
+            <div class="format-toggle" id="radar-fmt-toggle">
+              <button class="fmt-btn active" onclick="setRadarFormat('all', this)">All</button>
+              <button class="fmt-btn" onclick="setRadarFormat('Movie', this)">Movies</button>
+              <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Series</button>
+            </div>
           </div>
+          <span class="radar-count" id="radar-count">Syncing...</span>
         </div>
-        <span class="radar-count" id="radar-count">Syncing...</span>
+
+        <div class="chip-row" id="chip-row">
+          <button class="q-chip saved" id="saved-chip" onclick="toggleSavedOnly()">★ Saved (<span id="saved-count">0</span>)</button>
+          <span class="chip-divider"></span>
+          <span id="platform-chips" class="chip-row"></span>
+          <span class="chip-divider"></span>
+          <span id="language-chips" class="chip-row"></span>
+        </div>
       </div>
 
       <div class="radar-grid" id="radar-grid">
@@ -390,8 +443,8 @@
       </div>
 
       <div class="radar-footer">
-        <span>Fri–Thu IST cycle • GitHub Actions + TMDB + OMDb</span>
-        <span>Zero-cost static radar</span>
+        <span id="radar-diag-text">Fri–Thu IST cycle • GitHub Actions + TMDB + OMDb</span>
+        <span>Bookmarks stored locally in browser</span>
       </div>
     </section>
 
@@ -447,8 +500,16 @@
 
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
+    const SAVED_KEY = "ankit_watchlist_saved_v1";
 
-    let radarData = null, activeRadarWin = "current_week", activeRadarType = "all", activeRadarFmt = "all";
+    let radarData = null;
+    let activeRadarWin = "current_week";
+    let activeRadarType = "all";
+    let activeRadarFmt = "all";
+    let activePlatform = "all";
+    let activeLanguage = "all";
+    let savedOnly = false;
+    let savedSet = new Set();
     let allItems = [], activeGenre = "all", activeFormat = "all";
     const radarIndexMap = new Map();
 
@@ -456,6 +517,30 @@
     const normalizeKey = (t) => String(t || "").trim().toLowerCase().replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ");
     const showToast = (msg) => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); };
     const cleanUrl = () => window.location.href.split("#")[0];
+
+    function loadSavedBookmarks() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+        if (Array.isArray(arr)) savedSet = new Set(arr);
+      } catch {}
+      updateSavedCount();
+    }
+    function updateSavedCount() {
+      const el = document.getElementById("saved-count");
+      if (el) el.textContent = String(savedSet.size);
+    }
+    function toggleSavedItem(key) {
+      if (savedSet.has(key)) { savedSet.delete(key); showToast("Removed from Saved"); }
+      else { savedSet.add(key); showToast("Saved to your watchlist"); }
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet])); } catch {}
+      updateSavedCount();
+      renderRadar();
+    }
+    function toggleSavedOnly() {
+      savedOnly = !savedOnly;
+      document.getElementById("saved-chip").classList.toggle("active", savedOnly);
+      renderRadar();
+    }
 
     async function copyPageLink() { try { await navigator.clipboard.writeText(cleanUrl()); showToast("Link copied!"); } catch { showToast("Copy failed"); } }
     function sharePageWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent("🎬 India OTT & Theatre Radar:\n" + cleanUrl())}`, "_blank", "noopener"); }
@@ -490,6 +575,24 @@
     function handleRadarSearch() { document.getElementById("radar-clear-btn").style.display = document.getElementById("radar-search-input").value.trim() ? "block" : "none"; renderRadar(); }
     function clearRadarSearch() { const i = document.getElementById("radar-search-input"); i.value = ""; document.getElementById("radar-clear-btn").style.display = "none"; renderRadar(); }
 
+    function buildFacetChips(flat) {
+      const topPlatforms = ["Netflix", "Prime Video", "JioHotstar", "ZEE5", "SonyLIV"];
+      const presentPlats = new Set(flat.map(i => (i.platform || "").trim()).filter(Boolean));
+      const platList = topPlatforms.filter(p => [...presentPlats].some(x => x.toLowerCase().includes(p.toLowerCase())));
+      document.getElementById("platform-chips").innerHTML =
+        `<button class="q-chip ${activePlatform==='all'?'active':''}" onclick="setPlatformChip('all')">All OTT</button>` +
+        platList.map(p => `<button class="q-chip ${activePlatform===p?'active':''}" onclick="setPlatformChip('${escapeHTML(p)}')">${escapeHTML(p)}</button>`).join("");
+
+      const topLangs = ["Hindi", "Bengali", "Tamil", "Telugu", "Malayalam"];
+      const presentLangs = new Set(flat.map(i => (i.language || "").trim()).filter(Boolean));
+      const langList = topLangs.filter(l => presentLangs.has(l));
+      document.getElementById("language-chips").innerHTML =
+        `<button class="q-chip ${activeLanguage==='all'?'active':''}" onclick="setLanguageChip('all')">All Lang</button>` +
+        langList.map(l => `<button class="q-chip ${activeLanguage===l?'active':''}" onclick="setLanguageChip('${escapeHTML(l)}')">${escapeHTML(l)}</button>`).join("");
+    }
+    function setPlatformChip(p) { activePlatform = p; renderRadar(); }
+    function setLanguageChip(l) { activeLanguage = l; renderRadar(); }
+
     function getFilteredRadarList() {
       if (!radarData?.windows) return [];
       radarIndexMap.clear();
@@ -497,24 +600,29 @@
       const { bounds } = getFridayWindowsIST();
       const [winStart, winEnd] = bounds[activeRadarWin];
       const flat = [...(radarData.windows.previous_week||[]), ...(radarData.windows.current_week||[]), ...(radarData.windows.next_two_weeks||[])];
-      const pool = [], seen = new Set();
+      buildFacetChips(flat);
 
+      const pool = [], seen = new Set();
       flat.forEach(item => {
         const key = normalizeKey(item.title) + "_" + (item.release_type || "");
         if (seen.has(key)) return;
         const matchSearch = q.length >= 2 && `${item.title} ${item.platform} ${item.language} ${item.genre} ${item.synopsis}`.toLowerCase().includes(q);
         const d = item.release_date ? new Date(item.release_date + "T00:00:00") : null;
         const inBucket = d && !isNaN(d.getTime()) ? (d >= winStart && d <= winEnd) : (radarData.windows[activeRadarWin] || []).includes(item);
-        if (matchSearch || (q.length < 2 && inBucket)) {
+        const isSaved = savedSet.has(key);
+        if (matchSearch || (q.length < 2 && (inBucket || (savedOnly && isSaved)))) {
           seen.add(key);
           radarIndexMap.set(key, item);
-          pool.push(item);
+          pool.push({ ...item, _key: key });
         }
       });
 
       return pool.filter(i =>
+        (!savedOnly || savedSet.has(i._key)) &&
         (activeRadarType === "all" || (i.release_type||"").toLowerCase() === activeRadarType.toLowerCase()) &&
-        (activeRadarFmt === "all" || (i.format||"").toLowerCase().includes(activeRadarFmt.toLowerCase()))
+        (activeRadarFmt === "all" || (i.format||"").toLowerCase().includes(activeRadarFmt.toLowerCase())) &&
+        (activePlatform === "all" || (i.platform||"").toLowerCase().includes(activePlatform.toLowerCase())) &&
+        (activeLanguage === "all" || (i.language||"").toLowerCase() === activeLanguage.toLowerCase())
       ).sort((a,b) => activeRadarWin === "next_two_weeks"
         ? (a.release_date||"9999").localeCompare(b.release_date||"9999")
         : ((parseFloat(b.imdb_rating)||-1) - (parseFloat(a.imdb_rating)||-1)) || (b.release_date||"").localeCompare(a.release_date||""));
@@ -537,15 +645,23 @@
       const grid = document.getElementById("radar-grid");
       const list = getFilteredRadarList();
       document.getElementById("radar-count").textContent = `${list.length} titles`;
-      if (!list.length) { grid.innerHTML = `<div class="status">No matching titles.</div>`; return; }
+      if (!list.length) { grid.innerHTML = `<div class="status">No matching titles. Try resetting filters or search.</div>`; return; }
+
       grid.innerHTML = list.map(item => {
-        const key = normalizeKey(item.title) + "_" + (item.release_type || "");
+        const key = item._key;
+        const isSaved = savedSet.has(key);
         const isTheatre = (item.release_type||"").toLowerCase() === "theatre";
-        const imdb = item.imdb_rating ? (item.imdb_url ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener">★ ${escapeHTML(item.imdb_rating)}</a>` : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`) : "";
+        const imdb = item.imdb_rating
+          ? (item.imdb_url ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener">★ ${escapeHTML(item.imdb_rating)}</a>` : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`)
+          : "";
         const poster = item.poster_url
           ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">🎬<strong>${escapeHTML(item.title)}</strong></div>`
           : `<div class="poster-fallback">🎬<strong>${escapeHTML(item.title)}</strong></div>`;
-        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}</div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-date-plat"><span>📅 ${formatReleaseDate(item.release_date)}</span><span class="r-plat">${escapeHTML(item.platform||'TBA')}</span></div><div class="r-tags">${item.format?`<span class="r-tag">${escapeHTML(item.format)}</span>`:''}${item.language?`<span class="r-tag">${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-synopsis">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-card-footer"><button class="r-share-btn" onclick="shareByKey('${escapeHTML(key)}')">↗ Share</button></div></article>`;
+        const fallbackSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
+        const infoHref = item.imdb_url || fallbackSearchUrl;
+        const infoLabel = item.imdb_url ? "IMDb ↗" : "Check ↗";
+
+        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(key)}')">${isSaved?'★ Saved':'☆ Save'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-date-plat"><span>📅 ${formatReleaseDate(item.release_date)}</span><span class="r-plat">${escapeHTML(item.platform||'TBA')}</span></div><div class="r-tags">${item.format?`<span class="r-tag">${escapeHTML(item.format)}</span>`:''}${item.language?`<span class="r-tag">${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-synopsis">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-card-footer"><a class="r-link-btn" href="${escapeHTML(infoHref)}" target="_blank" rel="noopener">${infoLabel}</a><button class="r-share-btn" onclick="shareByKey('${escapeHTML(key)}')">↗ Share</button></div></article>`;
       }).join("");
     }
 
@@ -556,6 +672,15 @@
         const res = await fetch("releases.json?t=" + Date.now());
         radarData = await res.json();
         if (radarData.updated_at_ist) document.getElementById("radar-updated-text").textContent = radarData.updated_at_ist;
+        const diag = radarData.diagnostics || {};
+        const dot = document.getElementById("status-dot");
+        if (diag.gemini === 0) {
+          dot.className = "dot-warn";
+          document.getElementById("radar-diag-text").textContent = `TMDB + OTT feed active (${diag.ott_provider || 0} provider hits • AI enrichment skipped/cached)`;
+        } else {
+          dot.className = "dot-live";
+          document.getElementById("radar-diag-text").textContent = `Multi-source sync (${diag.tmdb || 0} TMDB • ${diag.ott_provider || 0} OTT • ${diag.gemini || 0} AI)`;
+        }
         renderRadar();
       } catch {
         document.getElementById("radar-grid").innerHTML = `<div class="status">Could not load releases.json.</div>`;
@@ -607,7 +732,9 @@
       } catch { document.getElementById("cards-grid").innerHTML = `<div class="status">Sheet sync unavailable.</div>`; }
     }
 
-    loadRadar(); loadData();
+    loadSavedBookmarks();
+    loadRadar();
+    loadData();
   </script>
 </body>
 </html>
