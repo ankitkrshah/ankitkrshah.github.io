@@ -1,18 +1,19 @@
 {
-  "updated_at_ist": "21 Dec 2026, 09:37 PM IST",
+  "updated_at_ist": "21 Dec 2026, 09:55 PM IST",
   "date_ranges": {
     "previous_week": "11 Dec–17 Dec",
     "current_week": "18 Dec–24 Dec",
     "next_two_weeks": "25 Dec–07 Jan"
   },
   "diagnostics": {
-    "tmdb": 56,
-    "ott_provider": 63,
-    "rss": 4,
+    "tmdb": 54,
+    "ott_provider": 53,
+    "rss": 95,
+    "wiki": 2,
     "gemini": 0,
     "dropped_legacy": 18,
     "missing_poster": 1,
-    "missing_rating": 52
+    "missing_rating": 50
   },
   "windows": {
     "previous_week": [
@@ -122,21 +123,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Another Disaster Holiday",
-        "release_date": "2026-12-11",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "When his ex's new beau wins over his kids, jinxed dad Joseph hatches a chaotic plan to crash their vacation using his wife's babymoon as perfect cover.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/y0kQOCIydocmtlJTNns83zEKPjv.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt45862036/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Madam Police",
         "release_date": "2026-12-14",
         "release_type": "OTT",
@@ -149,6 +135,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Ganesh: Dust to Stardust",
+        "release_date": "2026-12-11",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Choreographer Ganesh Acharya rose from humble roots to become a leading name in Hindi cinema. His journey reflects struggle, sacrifice, and determination, showing how hard work turned challenges into success.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/ns5iE3mnLaDlPYqGARn8zQezJw9.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt48767385/",
         "is_fresh_ott": true
       },
       {
@@ -209,21 +210,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt49452211/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Ganesh: Dust to Stardust",
-        "release_date": "2026-12-11",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Choreographer Ganesh Acharya rose from humble roots to become a leading name in Hindi cinema. His journey reflects struggle, sacrifice, and determination, showing how hard work turned challenges into success.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/ns5iE3mnLaDlPYqGARn8zQezJw9.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt48767385/",
         "is_fresh_ott": true
       },
       {
@@ -439,18 +425,18 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Gary Gulman: Grandiloquent",
-        "release_date": "2026-12-18",
+        "title": "Anushka",
+        "release_date": "1942-03-24",
         "release_type": "OTT",
-        "platform": "JioHotstar",
+        "platform": "OTT",
         "format": "Movie",
-        "language": "English",
+        "language": "Hindi",
         "genre": "Drama",
-        "synopsis": "In his third HBO comedy special, Gary Gulman explores why he feels most comfortable in a room with thousands of strangers laughing at him.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/4TWZGrwEQJggoeIPMOpBG70TniD.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51325377/",
+        "synopsis": "Vienna during the fin de siecle. Farmer's daughter Anuschka has to sell the farm after her father's death to the rich but mean farmer's wife Nowarek and her friendly son Jaro. Anuschka goes to Vienna and starts to work as a housemaid until she is wrongly accused of theft.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/6SSGWONqgBqwTElL5BBIHryIIWt.jpg",
+        "imdb_rating": "7.0",
+        "imdb_votes": "55",
+        "imdb_url": "https://www.imdb.com/title/tt0158468/",
         "is_fresh_ott": true
       },
       {
@@ -604,21 +590,6 @@
         "is_fresh_ott": false
       },
       {
-        "title": "Only Murders in the Building",
-        "release_date": "2021-08-31",
-        "release_type": "OTT",
-        "platform": "JioHotstar",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/tvdmO28R440JQVdThrNPrOl5vBm.jpg",
-        "imdb_rating": "8.0",
-        "imdb_votes": "208,715",
-        "imdb_url": "https://www.imdb.com/title/tt11691774/",
-        "is_fresh_ott": false
-      },
-      {
         "title": "Ray Gunn",
         "release_date": "2026-12-02",
         "release_type": "OTT",
@@ -631,21 +602,6 @@
         "imdb_rating": "7.5",
         "imdb_votes": "3,300",
         "imdb_url": "https://www.imdb.com/title/tt18270542/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "FROM",
-        "release_date": "2022-02-20",
-        "release_type": "OTT",
-        "platform": "Prime Video",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest – including the terrifying creatures that come out when the sun goes down.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
-        "imdb_rating": "7.7",
-        "imdb_votes": "215,480",
-        "imdb_url": "https://www.imdb.com/title/tt9813792/",
         "is_fresh_ott": false
       },
       {
@@ -787,7 +743,7 @@
         "title": "Interstellar",
         "release_date": "2014-11-04",
         "release_type": "OTT",
-        "platform": "Netflix",
+        "platform": "Prime Video",
         "format": "Movie",
         "language": "English",
         "genre": "Drama",
@@ -832,7 +788,7 @@
         "title": "Oppenheimer",
         "release_date": "2023-07-19",
         "release_type": "OTT",
-        "platform": "JioHotstar",
+        "platform": "ZEE5",
         "format": "Movie",
         "language": "English",
         "genre": "Drama",
@@ -904,21 +860,6 @@
         "is_fresh_ott": false
       },
       {
-        "title": "The Man with the Bag",
-        "release_date": "2026-12-02",
-        "release_type": "OTT",
-        "platform": "Prime Video",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "When Santa's iconic red bag is stolen by a rogue elf with a grudge, Christmas is suddenly at risk. With his biggest night of the year fast-approaching, Santa recruits a thief from his 'Naughty List' who quickly assembles a crew of criminally skilled misfits - with a little help from elves and reindeer - to pull off the most unexpected heist of their lives.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
-        "imdb_rating": "5.8",
-        "imdb_votes": "449",
-        "imdb_url": "https://www.imdb.com/title/tt16995302/",
-        "is_fresh_ott": false
-      },
-      {
         "title": "Obsession",
         "release_date": "2026-05-13",
         "release_type": "OTT",
@@ -931,36 +872,6 @@
         "imdb_rating": "7.8",
         "imdb_votes": "392,842",
         "imdb_url": "https://www.imdb.com/title/tt37287335/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "Heart of the Beast",
-        "release_date": "2026-09-23",
-        "release_type": "OTT",
-        "platform": "ZEE5",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
-        "imdb_rating": "7.1",
-        "imdb_votes": "44,562",
-        "imdb_url": "https://www.imdb.com/title/tt7526136/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "Severance",
-        "release_date": "2022-02-17",
-        "release_type": "OTT",
-        "platform": "Apple TV+",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
-        "imdb_rating": "8.6",
-        "imdb_votes": "410,618",
-        "imdb_url": "https://www.imdb.com/title/tt11280740/",
         "is_fresh_ott": false
       },
       {
@@ -1039,21 +950,6 @@
         "is_fresh_ott": false
       },
       {
-        "title": "Minority Report",
-        "release_date": "2002-06-20",
-        "release_type": "OTT",
-        "platform": "Apple TV+",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "John Anderton is a top 'Precrime' cop in the late-21st century, when technology can predict crimes before they're committed. But Anderton becomes the quarry when another investigator targets him for a murder charge.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/qtgFcnwh9dAFLocsDk2ySDVS8UF.jpg",
-        "imdb_rating": "7.6",
-        "imdb_votes": "628,233",
-        "imdb_url": "https://www.imdb.com/title/tt0181689/",
-        "is_fresh_ott": false
-      },
-      {
         "title": "Maaya",
         "release_date": "1972-03-09",
         "release_type": "OTT",
@@ -1101,6 +997,21 @@
     ],
     "next_two_weeks": [
       {
+        "title": "King",
+        "release_date": "2026-12-25",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt28228084/",
+        "is_fresh_ott": true
+      },
+      {
         "title": "The 12 Dates of Christmas",
         "release_date": "2026-12-31",
         "release_type": "OTT",
@@ -1113,21 +1024,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt39219651/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "King",
-        "release_date": "2026-12-25",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt28228084/",
         "is_fresh_ott": true
       },
       {
