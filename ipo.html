@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IPO Pulse</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TSL53LD9');</script>
+  <!-- End Google Tag Manager -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,16 +18,16 @@
     :root {
       --bg: #f6f8fc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
       --accent: #4f46e5; --grad: linear-gradient(135deg, #2563eb, #7c3aed);
-      --closing-bg: #fff1f2; --closing-bd: #fb7185; --closing-tx: #be123c;
-      --opening-bg: #ecfdf5; --opening-bd: #34d399; --opening-tx: #047857;
+      --closing-bg: #fff1f2; --closing-bd: #fb7185;
+      --opening-bg: #ecfdf5; --opening-bd: #34d399;
       --live-bg: #eff6ff; --live-tx: #1d4ed8;
       --up-bg: #fefce8; --up-tx: #a16207;
       --closed-bg: #f1f5f9; --closed-tx: #475569;
     }
     [data-theme="dark"] {
       --bg: #090d16; --card: #111827; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b;
-      --closing-bg: rgba(244,63,94,.16); --closing-bd: #fb7185; --closing-tx: #fda4af;
-      --opening-bg: rgba(16,185,129,.16); --opening-bd: #34d399; --opening-tx: #6ee7b7;
+      --closing-bg: rgba(244,63,94,.16); --closing-bd: #fb7185;
+      --opening-bg: rgba(16,185,129,.16); --opening-bd: #34d399;
       --live-bg: rgba(59,130,246,.18); --live-tx: #93c5fd;
       --up-bg: rgba(234,179,8,.16); --up-tx: #fde047;
       --closed-bg: rgba(148,163,184,.14); --closed-tx: #cbd5e1;
@@ -28,36 +35,52 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 48px; }
-    /* Drop-style centered header */
+    /* Header: Left (Home + Mode) | Center (IPO Pulse) | Right (Share + WhatsApp + Copy) */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      padding: 12px 18px; background: var(--card); border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px); gap: 8px;
     }
-    .nav-left { display: flex; gap: 8px; justify-self: start; }
+    .nav-left { display: flex; gap: 6px; justify-self: start; align-items: center; }
     .brand-center {
       justify-self: center; text-decoration: none; font-weight: 800; font-size: 1.05rem;
       background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.02em; white-space: nowrap;
     }
-    .nav-right { display: flex; gap: 8px; justify-self: end; align-items: center; }
+    .nav-right { display: flex; gap: 6px; justify-self: end; align-items: center; }
+    .icon-btn {
+      width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 10px; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     .btn {
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
       padding: 6px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
-      cursor: pointer; text-decoration: none;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
     }
     .disc-link {
       font-size: 0.68rem; font-weight: 700; text-decoration: none; padding: 4px 9px;
       border-radius: 999px; background: linear-gradient(90deg, #fef3c7, #fce7f3);
       color: #9d174d; border: 1px solid #f9a8d4; white-space: nowrap;
     }
-    .wrap { max-width: 1360px; margin: 16px auto 0; padding: 0 14px; }
+    .live-link {
+      font-size: 0.7rem; font-weight: 600; text-decoration: none; padding: 3px 8px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--accent);
+    }
+    .live-link:hover { border-color: var(--accent); }
+    .wrap { max-width: 1360px; margin: 14px auto 0; padding: 0 14px; }
     .meta-bar {
       display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 12px; font-size: 0.76rem; color: var(--muted);
     }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .live-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      margin-bottom: 12px; font-size: 0.72rem; color: var(--muted);
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
     .kpi small { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .kpi div { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
@@ -103,24 +126,39 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSL53LD9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <header class="topbar">
     <div class="nav-left">
-      <a class="btn" href="./index.html">← Hub</a>
+      <a class="icon-btn" href="./index.html" title="Home" aria-label="Home">🏠</a>
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌓</button>
     </div>
     <a class="brand-center" href="./ipo.html" aria-current="page">IPO Pulse</a>
     <div class="nav-right">
-      <a class="disc-link" href="#disclaimers" id="jumpDisc">⚠️ Disclaimers ↓</a>
-      <button class="btn" id="themeToggle" aria-label="Toggle theme">🌓</button>
+      <button class="icon-btn" id="shareBtn" title="Share" aria-label="Share">📤</button>
+      <a class="icon-btn" id="waBtn" target="_blank" rel="noopener" title="Share on WhatsApp" aria-label="WhatsApp">💬</a>
+      <button class="icon-btn" id="copyBtn" title="Copy Link" aria-label="Copy link">🔗</button>
     </div>
   </header>
 
   <div class="wrap">
     <div class="meta-bar">
       <span id="updatedText">Syncing IPO feed…</span>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <a class="disc-link" href="#disclaimers" id="jumpDisc">⚠️ Disclaimers ↓</a>
         <button class="btn" id="csvBtn">⬇ CSV</button>
-        <button class="btn" id="savedOnlyBtn">★ Saved (0)</button>
+        <button class="btn" id="savedOnlyBtn">☆ Saved (0)</button>
       </div>
+    </div>
+
+    <div class="live-bar">
+      <span>Check live official data:</span>
+      <a class="live-link" href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE Live IPOs ↗</a>
+      <a class="live-link" href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener">BSE Public Issues ↗</a>
+      <a class="live-link" href="https://www.chittorgarh.com/report/ipo-subscription-status-live-bidding-data-bse-nse/21/" target="_blank" rel="noopener">Live Subscription ↗</a>
+      <a class="live-link" href="https://www.investorgain.com/report/live-ipo-gmp/331/" target="_blank" rel="noopener">Unofficial GMP ↗</a>
     </div>
 
     <section class="kpis">
@@ -167,7 +205,7 @@
     </div>
 
     <footer id="disclaimers" class="disclaimer-box" tabindex="-1">
-      <strong>Disclaimers &amp; Regulatory Notice:</strong> Informational/educational tracker only; not SEBI-registered investment advice, solicitation, or offer to buy/sell securities. Automated calendar/feed merges can lag or omit RHP revisions; verify all dates, lot sizes, financials, and allotment rules on NSE/BSE/SEBI and registrar portals. Grey Market Premium (GMP) quotes are unofficial, unregulated third-party indications and do not guarantee listing performance. Mainboard &amp; SME IPOs carry capital loss and illiquidity risk.
+      <strong>Disclaimers &amp; Regulatory Notice:</strong> Informational/educational tracker only; not SEBI-registered investment advice, solicitation, or offer to buy/sell securities. Automated calendar/feed merges can lag or omit RHP revisions; verify all dates, lot sizes, financials, and allotment rules directly on <a href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE</a>, <a href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener">BSE</a>, <a href="https://www.sebi.gov.in" target="_blank" rel="noopener">SEBI</a>, and registrar portals. Grey Market Premium (GMP) quotes are unofficial, unregulated third-party indications and do not guarantee listing performance. Mainboard &amp; SME IPOs carry capital loss and illiquidity risk.
     </footer>
   </div>
 
@@ -188,6 +226,27 @@
   </div>
 
   <script>
+    const pageUrl = window.location.href;
+    const shareMsg = `Check live & upcoming Indian IPOs, verdicts, and financials on IPO Pulse: ${pageUrl}`;
+    document.getElementById('waBtn').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+    document.getElementById('shareBtn').onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: 'IPO Pulse', text: 'Live & upcoming Indian IPO tracker', url: pageUrl }); } catch (_) {}
+      } else {
+        await navigator.clipboard.writeText(pageUrl);
+        alert('Link copied!');
+      }
+    };
+    document.getElementById('copyBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        const btn = document.getElementById('copyBtn');
+        const old = btn.textContent;
+        btn.textContent = '✅';
+        setTimeout(() => btn.textContent = old, 1400);
+      } catch (_) {}
+    };
+
     let rows = [], filter = 'ALL', onlySaved = false, sortK = 'status', sortAsc = true;
     let saved = new Set(JSON.parse(localStorage.getItem('ipo_saved') || '[]'));
     let cmp = new Set();
