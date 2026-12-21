@@ -14,11 +14,19 @@
   <link rel="canonical" href="https://ankitkrshah.github.io/watchlist.html" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f4f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --grad:linear-gradient(135deg,#2563eb,#7c3aed); }
-    [data-theme="dark"] { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b; }
+    :root {
+      --bg:#f4f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+      --grad:linear-gradient(135deg,#2563eb,#7c3aed);
+      --head-releases:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 100%);
+      --head-picks:linear-gradient(135deg,#0f766e 0%,#0369a1 100%);
+      --head-rec:linear-gradient(135deg,#be185d 0%,#9333ea 100%);
+    }
+    [data-theme="dark"] {
+      --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 44px; }
 
     /* IPO-parity Topbar */
     .topbar { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); gap: 6px; }
@@ -29,83 +37,95 @@
     .ibtn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; text-decoration: none; cursor: pointer; transition: .12s; }
     .ibtn:hover { border-color: #6366f1; transform: translateY(-1px); }
 
-    .wrap { max-width: 1240px; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
+    .wrap { max-width: 1240px; margin: 12px auto 0; padding: 0 10px; display: flex; flex-direction: column; gap: 12px; }
 
-    /* Compact Section Shells */
-    .sec-shell { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); }
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--card); }
-    .sec-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .sec-title { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; }
-    .upd-badge { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
-    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
-    .sec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .collapse-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 9px; cursor: pointer; }
-    .collapse-btn:hover { border-color: #6366f1; }
+    /* Colorful Premium Section Shells */
+    .sec-shell { background: var(--card); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; color: #fff; cursor: pointer; user-select: none; }
+    .sec-head.releases { background: var(--head-releases); }
+    .sec-head.picks { background: var(--head-picks); }
+    .sec-head.rec { background: var(--head-rec); }
+    .sec-head-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .sec-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .sec-title { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; color: #fff; }
+    .upd-box { font-size: 0.61rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.28); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+    .dot-warn { width: 6px; height: 6px; border-radius: 50%; background: #fde047; }
+    .sec-hint { font-size: 0.67rem; color: rgba(255,255,255,0.88); font-weight: 500; }
+
+    .chev-btn { width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.34); background: rgba(255,255,255,0.16); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .18s ease, background .15s; }
+    .chev-btn:hover { background: rgba(255,255,255,0.28); }
+    .chev-btn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+    .chev-btn svg { transition: transform .18s ease; }
 
     /* Tabs & Filters */
-    .radar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
-    .r-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 8px; border-radius: 10px; cursor: pointer; text-align: center; }
-    .r-tab strong { display: block; font-size: 0.78rem; }
-    .r-tab small { display: block; font-size: 0.66rem; color: var(--muted); }
+    .radar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 7px 10px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .r-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 6px; border-radius: 9px; cursor: pointer; text-align: center; }
+    .r-tab strong { display: block; font-size: 0.75rem; }
+    .r-tab small { display: block; font-size: 0.62rem; color: var(--muted); }
     .r-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
-    .r-tab.active small { color: rgba(255,255,255,0.88); }
+    .r-tab.active small { color: rgba(255,255,255,0.9); }
 
-    .filters { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); background: var(--bg); }
-    .filter-top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; }
-    .search { flex: 1 1 200px; min-width: 160px; padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.8rem; outline: none; }
-    .fmt-group { display: inline-flex; gap: 3px; background: var(--card); border: 1px solid var(--border); padding: 2px; border-radius: 9px; }
-    .fmt-btn { border: none; background: transparent; color: var(--muted); font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer; }
+    .filters { padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .filter-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .search { flex: 1 1 160px; min-width: 140px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.76rem; outline: none; }
+    .fmt-group { display: inline-flex; gap: 2px; background: var(--card); border: 1px solid var(--border); padding: 2px; border-radius: 8px; }
+    .fmt-btn { border: none; background: transparent; color: var(--muted); font-size: 0.67rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
     .fmt-btn.active { background: var(--grad); color: #fff; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .chip { border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.69rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .chip { border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
     .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     [data-theme="dark"] .chip.active { background: #f8fafc; color: #0f172a; }
 
-    /* Releases Grid */
-    .radar-grid { padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .r-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; transition: .14s; }
-    .r-card:hover { transform: translateY(-2px); border-color: #6366f1; }
+    /* Releases Grid: 2 posters per row on mobile */
+    .radar-grid { padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .r-card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; display: flex; flex-direction: column; }
     .poster-box { position: relative; aspect-ratio: 2 / 3; background: #0f172a; overflow: hidden; }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .poster-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .badge-type { position: absolute; top: 8px; left: 8px; font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+    .poster-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; color: #fff; font-weight: 700; font-size: 0.78rem; }
+    .badge-type { position: absolute; top: 6px; left: 6px; font-size: 0.56rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase; }
     .badge-type.ott { background: #059669; color: #fff; }
     .badge-type.theatre { background: #f59e0b; color: #0f172a; }
-    .badge-imdb { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.88); color: #fde68a; font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-decoration: none; }
-    .save-btn { position: absolute; bottom: 8px; right: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(15,23,42,0.82); color: #fff; font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .badge-imdb { position: absolute; top: 6px; right: 6px; background: rgba(15,23,42,0.88); color: #fde68a; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-decoration: none; }
+    .save-btn { position: absolute; bottom: 6px; right: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(15,23,42,0.82); color: #fff; font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; cursor: pointer; }
     .save-btn.saved { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
-    .r-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .r-title { font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
-    .r-meta { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
-    .plat-pill { background: rgba(37,99,235,0.12); color: #2563eb; padding: 1px 6px; border-radius: 5px; }
+    .r-body { padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .r-title { font-size: 0.78rem; font-weight: 800; line-height: 1.25; }
+    .r-meta { display: flex; flex-wrap: wrap; gap: 3px; font-size: 0.62rem; color: var(--muted); font-weight: 600; }
+    .plat-pill { background: rgba(37,99,235,0.12); color: #2563eb; padding: 1px 5px; border-radius: 4px; }
     [data-theme="dark"] .plat-pill { background: rgba(96,165,250,0.16); color: #93c5fd; }
-    .r-syn { font-size: 0.72rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .r-foot { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--bg); }
-    .r-btn { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.7rem; font-weight: 700; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
-    .r-btn:hover { border-color: #6366f1; }
+    .r-syn { font-size: 0.66rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .r-foot { display: flex; gap: 5px; padding: 6px 9px; border-top: 1px solid var(--border); background: var(--bg); }
+    .r-btn { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.64rem; font-weight: 700; padding: 4px 6px; border-radius: 7px; cursor: pointer; }
 
-    /* Organized User's Pick & Recommendation Layout */
-    .picks-grid { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-    .m-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
-    .m-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-    .m-title { font-size: 0.86rem; font-weight: 800; }
-    .rating-badge { background: #0f172a; color: #fde68a; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
-    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag { font-size: 0.66rem; font-weight: 600; padding: 2px 6px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
-    .review { font-size: 0.74rem; color: var(--muted); font-style: italic; }
-    .by { font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 6px; margin-top: auto; }
+    /* User's Pick Grid */
+    .picks-grid { padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .m-card { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .m-top { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+    .m-title { font-size: 0.8rem; font-weight: 800; }
+    .rating-badge { background: #0f172a; color: #fde68a; font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    .tags { display: flex; flex-wrap: wrap; gap: 3px; }
+    .tag { font-size: 0.62rem; font-weight: 600; padding: 2px 5px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+    .review { font-size: 0.7rem; color: var(--muted); font-style: italic; }
+    .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; }
 
-    .rec-panel { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .rec-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
-    .iframe-wrap iframe { width: 100%; height: 470px; border: 1px solid var(--border); border-radius: 12px; display: block; background: #fff; }
-    .status { grid-column: 1 / -1; text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.82rem; }
-    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(60px); background: #0f172a; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; opacity: 0; transition: .2s; z-index: 90; }
+    /* Recommend Form Panel */
+    .rec-panel { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .rec-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--muted); padding: 7px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border); }
+    .rec-link { text-decoration: none; font-size: 0.68rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--grad); color: #fff; white-space: nowrap; }
+    .iframe-wrap iframe { width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 10px; display: block; background: #fff; }
+    .status { grid-column: 1 / -1; text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.78rem; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(60px); background: #0f172a; color: #fff; font-size: 0.76rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; opacity: 0; transition: .2s; z-index: 90; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    @media (max-width: 1000px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 760px) { .radar-grid, .picks-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .radar-grid, .picks-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px) {
+      .radar-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px; }
+      .picks-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px; }
+    }
+    @media (max-width: 480px) {
+      .picks-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -133,29 +153,31 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. Collapsible Releases Radar -->
+    <!-- 1. OTT & Theatre Releases (DEFAULT COLLAPSED) -->
     <section class="sec-shell" id="radar">
-      <div class="sec-head">
-        <div class="sec-title-wrap">
-          <h1 class="sec-title">OTT &amp; Theatre Releases (India)</h1>
-          <span class="upd-badge"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing...</span></span>
-          <span class="upd-badge" id="radar-count">0 titles</span>
+      <div class="sec-head releases" data-toggle-head="body-radar">
+        <div class="sec-head-left">
+          <div class="sec-title-row">
+            <h1 class="sec-title">OTT Releases</h1>
+            <span class="upd-box"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing…</span></span>
+          </div>
+          <span class="sec-hint">Tap to browse weekly India OTT, English streams &amp; theatre drops.</span>
         </div>
-        <div class="sec-controls">
-          <button type="button" class="collapse-btn" data-collapse="body-radar" aria-expanded="true">Collapse</button>
-        </div>
+        <button type="button" class="chev-btn" id="btn-body-radar" data-collapse="body-radar" aria-expanded="false" aria-label="Toggle OTT Releases">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
       </div>
 
-      <div id="body-radar">
+      <div id="body-radar" hidden>
         <div class="radar-tabs">
           <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Prev Week</strong><small id="range-previous_week">Fri–Thu</small></button>
           <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
-          <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Weeks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
+          <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Wks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
         </div>
 
         <div class="filters">
           <div class="filter-top">
-            <input type="search" id="radar-search-input" class="search" placeholder="Search title, platform, language..." oninput="renderRadar()" />
+            <input type="search" id="radar-search-input" class="search" placeholder="Search title, OTT, language…" oninput="renderRadar()" />
             <div class="fmt-group" id="radar-type-toggle">
               <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
               <button class="fmt-btn" onclick="setRadarType('OTT', this)">OTT</button>
@@ -174,36 +196,39 @@
           </div>
         </div>
 
-        <div class="radar-grid" id="radar-grid"><div class="status">Loading releases...</div></div>
+        <div class="radar-grid" id="radar-grid"><div class="status">Loading releases…</div></div>
       </div>
     </section>
 
-    <!-- 2. Collapsible User's Pick -->
+    <!-- 2. User's Pick (DEFAULT COLLAPSED) -->
     <section class="sec-shell" id="explorer">
-      <div class="sec-head">
-        <div class="sec-title-wrap">
-          <h2 class="sec-title">User's Pick • Community Watchlist</h2>
-          <span class="upd-badge" id="count-subtitle">Syncing...</span>
+      <div class="sec-head picks" data-toggle-head="body-picks">
+        <div class="sec-head-left">
+          <div class="sec-title-row">
+            <h2 class="sec-title">User's Pick</h2>
+            <span class="upd-box" id="count-subtitle">Syncing…</span>
+          </div>
+          <span class="sec-hint">Tap to view top community-rated movies &amp; web series.</span>
         </div>
-        <div class="sec-controls">
-          <button type="button" class="collapse-btn" data-collapse="body-picks" aria-expanded="true">Collapse</button>
-        </div>
+        <button type="button" class="chev-btn" id="btn-body-picks" data-collapse="body-picks" aria-expanded="false" aria-label="Toggle User's Pick">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
       </div>
 
-      <div id="body-picks">
+      <div id="body-picks" hidden>
         <div class="filters">
           <div class="filter-top">
-            <input type="search" id="search-input" class="search" placeholder="Search community picks..." oninput="renderCards()" />
+            <input type="search" id="search-input" class="search" placeholder="Search community picks…" oninput="renderCards()" />
             <select id="sort-select" class="chip" onchange="renderCards()">
-              <option value="rating">Highest Rated</option>
-              <option value="votes">Most Recommended</option>
-              <option value="recent">Recently Added</option>
-              <option value="az">A – Z</option>
+              <option value="rating">Top Rated</option>
+              <option value="votes">Most Votes</option>
+              <option value="recent">Recent</option>
+              <option value="az">A–Z</option>
             </select>
-            <button type="button" class="chip" onclick="loadData()">↻ Sync</button>
+            <button type="button" class="chip" onclick="loadData()">↻</button>
           </div>
           <div class="chip-row">
-            <div id="genre-pills" class="chip-row"><button class="chip active" onclick="setGenre('all', this)">All Genres</button></div>
+            <div id="genre-pills" class="chip-row"><button class="chip active" onclick="setGenre('all', this)">All</button></div>
             <div class="fmt-group">
               <button class="fmt-btn active" onclick="setFormat('all', this)">All</button>
               <button class="fmt-btn" onclick="setFormat('Movie', this)">Movies</button>
@@ -211,27 +236,30 @@
             </div>
           </div>
         </div>
-        <div class="picks-grid" id="cards-grid"><div class="status">Loading community picks...</div></div>
+        <div class="picks-grid" id="cards-grid"><div class="status">Loading community picks…</div></div>
       </div>
     </section>
 
-    <!-- 3. Collapsible Recommendations -->
+    <!-- 3. Recommendations Form (DEFAULT OPEN) -->
     <section class="sec-shell" id="submit-form">
-      <div class="sec-head">
-        <div class="sec-title-wrap">
-          <h2 class="sec-title">Recommend a Movie or Series</h2>
-          <span class="upd-badge">Auto-merges into User's Pick</span>
+      <div class="sec-head rec" data-toggle-head="body-rec">
+        <div class="sec-head-left">
+          <div class="sec-title-row">
+            <h2 class="sec-title">Recommend a Title</h2>
+            <span class="upd-box">~30 sec</span>
+          </div>
+          <span class="sec-hint">Share a must-watch—auto-adds to User's Pick above.</span>
         </div>
-        <div class="sec-controls">
-          <button type="button" class="collapse-btn" data-collapse="body-rec" aria-expanded="false">Expand</button>
-        </div>
+        <button type="button" class="chev-btn" id="btn-body-rec" data-collapse="body-rec" aria-expanded="true" aria-label="Toggle Recommendations">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
       </div>
 
-      <div id="body-rec" hidden>
+      <div id="body-rec">
         <div class="rec-panel">
-          <div class="rec-banner">
-            <span>Drop a weekend watch that actually delivered.</span>
-            <a class="collapse-btn" style="text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">Open Form ↗</a>
+          <div class="rec-bar">
+            <span>Quick form—no login required.</span>
+            <a class="rec-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">Open Form ↗</a>
           </div>
           <div class="iframe-wrap">
             <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform?embedded=true" loading="lazy" title="Recommend a Movie or Web Series"></iframe>
@@ -247,7 +275,6 @@
     const PAGE_URL = "https://ankitkrshah.github.io/watchlist.html";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
     const SAVED_KEY = "ankit_watchlist_saved_v1";
-    const COLLAPSE_KEY = "ankit_watchlist_collapse_v1";
 
     let radarData = null, activeRadarWin = "current_week", activeRadarType = "all", activeRadarFmt = "all";
     let activePlatform = "all", activeLanguage = "all", savedOnly = false, savedSet = new Set();
@@ -256,14 +283,12 @@
 
     const escapeHTML = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const normalizeKey = (t) => String(t || "").trim().toLowerCase().replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ");
-    const showToast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+    const showToast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2000); };
 
-    // Theme & IPO-parity header actions
     if (localStorage.ipoTheme === "dark") document.documentElement.dataset.theme = "dark";
     themeBtn.onclick = () => {
       const d = document.documentElement.dataset.theme === "dark" ? "" : "dark";
-      document.documentElement.dataset.theme = d;
-      localStorage.ipoTheme = d;
+      document.documentElement.dataset.theme = d; localStorage.ipoTheme = d;
     };
     waBtn.href = `https://wa.me/?text=${encodeURIComponent("Watchlist Radar — India OTT, English Streams & Community Picks: " + PAGE_URL)}`;
     shareBtn.onclick = async () => {
@@ -272,42 +297,40 @@
     };
     copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(PAGE_URL); showToast("Link copied"); } catch {} };
 
-    // Persisted collapse state for Releases, User's Pick, Recommendations
-    function initCollapsibles() {
-      let state = {};
-      try { state = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "{}"); } catch {}
-      document.querySelectorAll("[data-collapse]").forEach((btn) => {
-        const target = document.getElementById(btn.dataset.collapse);
-        if (!target) return;
-        const isHidden = state[btn.dataset.collapse] !== undefined ? Boolean(state[btn.dataset.collapse]) : target.hasAttribute("hidden");
-        const apply = (hidden) => {
-          target.hidden = hidden;
-          btn.setAttribute("aria-expanded", String(!hidden));
-          btn.textContent = hidden ? "Expand" : "Collapse";
-        };
-        apply(isHidden);
-        btn.addEventListener("click", () => {
-          const next = !target.hidden;
-          state[btn.dataset.collapse] = next;
-          try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(state)); } catch {}
-          apply(next);
-        });
-      });
+    function toggleSection(id) {
+      const body = document.getElementById(id);
+      const btn = document.getElementById("btn-" + id);
+      if (!body || !btn) return;
+      const nextHidden = !body.hidden;
+      body.hidden = nextHidden;
+      btn.setAttribute("aria-expanded", String(!nextHidden));
     }
+
+    document.querySelectorAll("[data-toggle-head]").forEach((head) => {
+      head.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        toggleSection(head.dataset.toggleHead);
+      });
+    });
+    document.querySelectorAll("[data-collapse]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSection(btn.dataset.collapse);
+      });
+    });
 
     function loadSaved() {
       try { savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]")); } catch {}
       document.getElementById("saved-count").textContent = String(savedSet.size);
     }
     function toggleSavedItem(key) {
-      if (savedSet.has(key)) { savedSet.delete(key); showToast("Removed from Saved"); }
+      if (savedSet.has(key)) { savedSet.delete(key); showToast("Removed"); }
       else { savedSet.add(key); showToast("Saved"); }
       try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet])); } catch {}
       document.getElementById("saved-count").textContent = String(savedSet.size);
       renderRadar();
     }
-    function toggleSavedOnly() { savedOnly = !savedOnly; savedChipToggle(); renderRadar(); }
-    function savedChipToggle() { document.getElementById("saved-chip").classList.toggle("active", savedOnly); }
+    function toggleSavedOnly() { savedOnly = !savedOnly; document.getElementById("saved-chip").classList.toggle("active", savedOnly); renderRadar(); }
 
     function getFridayWindowsIST() {
       const now = new Date();
@@ -329,7 +352,7 @@
     function fmtDate(ds) {
       if (!ds) return "TBA";
       const d = new Date(ds + "T00:00:00");
-      return isNaN(d.getTime()) ? ds : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      return isNaN(d.getTime()) ? ds : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" });
     }
 
     function setRadarWindow(win, btn) { activeRadarWin = win; document.querySelectorAll(".r-tab").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
@@ -371,9 +394,7 @@
         const inBucket = d && !isNaN(d.getTime()) ? (d >= winStart && d <= winEnd) : (radarData.windows[activeRadarWin] || []).includes(item);
         const isSaved = savedSet.has(key);
         if (matchSearch || (q.length < 2 && (inBucket || (savedOnly && isSaved)))) {
-          seen.add(key);
-          radarIndexMap.set(key, item);
-          pool.push({ ...item, _key: key });
+          seen.add(key); radarIndexMap.set(key, item); pool.push({ ...item, _key: key });
         }
       });
 
@@ -389,7 +410,6 @@
         (b.release_date||"").localeCompare(a.release_date||"")
       );
 
-      document.getElementById("radar-count").textContent = `${list.length} titles`;
       if (!list.length) { grid.innerHTML = `<div class="status">No matching titles.</div>`; return; }
 
       grid.innerHTML = list.map((item) => {
@@ -402,7 +422,7 @@
           ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">${escapeHTML(item.title)}</div>`
           : `<div class="poster-fallback">${escapeHTML(item.title)}</div>`;
         const link = item.imdb_url || `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
-        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★ Saved':'☆ Save'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span>${item.language?`<span>${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
+        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★':'☆'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span></div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
       }).join("");
     }
 
@@ -420,9 +440,10 @@
         radarData = await (await fetch("releases.json?t=" + Date.now())).json();
         document.getElementById("radar-updated-text").textContent = radarData.updated_at_ist || "Synced";
         const diag = radarData.diagnostics || {};
-        document.getElementById("status-dot").className = diag.gemini > 0 ? "dot-live" : "dot-warn";
+        document.getElementById("status-dot").className = (diag.rss || 0) > 0 ? "dot-live" : "dot-warn";
         renderRadar();
       } catch {
+        document.getElementById("radar-updated-text").textContent = "Offline";
         document.getElementById("radar-grid").innerHTML = `<div class="status">Could not load releases.json.</div>`;
       }
     }
@@ -473,12 +494,14 @@
         });
         allItems = Array.from(map.values()).map((g) => ({ ...g, rating: g.ratingCount?g.ratingSum/g.ratingCount:0, by: g.votes>1 ? `${g.by} + ${g.votes-1}` : g.by }));
         const genres = [...new Set(allItems.map(i=>i.genre).filter(Boolean))].sort();
-        document.getElementById("genre-pills").innerHTML = `<button class="chip ${activeGenre==='all'?'active':''}" onclick="setGenre('all',this)">All Genres</button>` + genres.map(g=>`<button class="chip ${activeGenre.toLowerCase()===g.toLowerCase()?'active':''}" onclick="setGenre('${escapeHTML(g)}',this)">${escapeHTML(g)}</button>`).join("");
+        document.getElementById("genre-pills").innerHTML = `<button class="chip ${activeGenre==='all'?'active':''}" onclick="setGenre('all',this)">All</button>` + genres.map(g=>`<button class="chip ${activeGenre.toLowerCase()===g.toLowerCase()?'active':''}" onclick="setGenre('${escapeHTML(g)}',this)">${escapeHTML(g)}</button>`).join("");
         renderCards();
-      } catch { document.getElementById("cards-grid").innerHTML = `<div class="status">Sheet sync unavailable.</div>`; }
+      } catch {
+        document.getElementById("count-subtitle").textContent = "Offline";
+        document.getElementById("cards-grid").innerHTML = `<div class="status">Sheet sync unavailable.</div>`;
+      }
     }
 
-    initCollapsibles();
     loadSaved();
     loadRadar();
     loadData();
