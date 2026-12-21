@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Pulse & Verdict Tracker | CMA Ankit Shah</title>
+  <meta name="description" content="Live & upcoming Indian Mainboard and SME IPO tracker with financials, promoter holding, subscription, GMP, and verdict analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+      --yes-bg: #dcfce7;
+      --yes-text: #166534;
+      --no-bg: #fee2e2;
+      --no-text: #991b1b;
+      --watch-bg: #fef3c7;
+      --watch-text: #92400e;
+      --live-bg: #dbeafe;
+      --live-text: #1d4ed8;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --yes-bg: rgba(22, 163, 74, 0.2);
+      --yes-text: #4ade80;
+      --no-bg: rgba(220, 38, 38, 0.2);
+      --no-text: #f87171;
+      --watch-bg: rgba(217, 119, 6, 0.2);
+      --watch-text: #fbbf24;
+      --live-bg: rgba(37, 99, 235, 0.22);
+      --live-text: #60a5fa;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; }
+    /* Top Navbar */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.05rem;
+    }
+    .brand-badge {
+      background: var(--primary-grad); color: #fff;
+      padding: 6px 10px; border-radius: 10px; font-size: 0.8rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    /* Hero */
+    .hero {
+      background: var(--primary-grad); color: #fff;
+      border-radius: 18px; padding: 20px 24px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .hero h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 0.85rem; opacity: 0.92; margin-top: 2px; }
+    .updated-pill {
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    }
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    /* Controls */
+    .controls {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .search-input {
+      flex: 1; min-width: 210px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.86rem;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    /* Table */
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow-x: auto; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 1060px; }
+    th, td {
+      padding: 12px 13px; text-align: left; border-bottom: 1px solid var(--border);
+      font-size: 0.82rem; vertical-align: top;
+    }
+    th {
+      background: rgba(37, 99, 235, 0.05); font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    th:hover { color: var(--primary); }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: rgba(37, 99, 235, 0.04); }
+    .ipo-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+    .sub-text { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+    }
+    .b-yes { background: var(--yes-bg); color: var(--yes-text); }
+    .b-no { background: var(--no-bg); color: var(--no-text); }
+    .b-watch { background: var(--watch-bg); color: var(--watch-text); }
+    .b-live { background: var(--live-bg); color: var(--live-text); }
+    .b-type { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 620px; width: 100%; padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+    }
+    .m-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; font-size: 0.8rem;
+    }
+    .m-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 18px; padding: 12px 14px; border-radius: 12px;
+      border: 1px dashed var(--border); background: var(--card);
+      font-size: 0.66rem; color: var(--muted); line-height: 1.45;
+    }
+    @media (max-width: 600px) {
+      .modal-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">CMA</span>
+        <span>Ankit Shah · IPO Pulse</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn" href="./index.html">← Home</a>
+        <a class="btn" href="./calculators.html">Calculators</a>
+        <button class="btn" id="themeBtn" aria-label="Toggle dark mode">🌙 Theme</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Indian IPO Tracker &amp; Verdict Desk</h1>
+        <p>Live Mainboard &amp; SME offerings + upcoming 2-week pipeline · Click any row for full financials &amp; lot calculator</p>
+      </div>
+      <div class="updated-pill" id="lastUpdated">Loading data…</div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Summary metrics">
+      <div class="kpi"><div class="kpi-label">Live IPOs</div><div class="kpi-val" id="kpiLive">-</div></div>
+      <div class="kpi"><div class="kpi-label">Upcoming (2 Weeks)</div><div class="kpi-val" id="kpiUpcoming">-</div></div>
+      <div class="kpi"><div class="kpi-label">YES (APPLY) Picks</div><div class="kpi-val" id="kpiYes" style="color:#16a34a;">-</div></div>
+      <div class="kpi"><div class="kpi-label">Top Indicative GMP</div><div class="kpi-val" id="kpiGmp">-</div></div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search IPO name, sector, or note (e.g., Carlsberg, SME, Pharma)…" aria-label="Search IPOs" />
+      <div class="filter-group" id="filters">
+        <button class="pill active" data-filter="ALL">All</button>
+        <button class="pill" data-filter="Live">Live</button>
+        <button class="pill" data-filter="Upcoming">Upcoming</button>
+        <button class="pill" data-filter="Mainboard">Mainboard</button>
+        <button class="pill" data-filter="SME">SME</button>
+        <button class="pill" data-filter="YES">YES (APPLY)</button>
+      </div>
+    </section>
+
+    <main class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="name">IPO Name ↕</th>
+            <th data-sort="status">Status &amp; Dates ↕</th>
+            <th data-sort="issue_size_cr">Issue Size ↕</th>
+            <th>Price &amp; Lot</th>
+            <th>Financials (FY25→26)</th>
+            <th>Key Indicators</th>
+            <th>Promoter Hold.</th>
+            <th data-sort="subscription">Sub (×) ↕</th>
+            <th data-sort="gmp_pct">GMP % ↕</th>
+            <th data-sort="verdict">Verdict ↕</th>
+          </tr>
+        </thead>
+        <tbody id="ipoBody">
+          <tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">Loading IPO data…</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="disclaimer">
+      <strong>Disclaimer &amp; Data Notice:</strong> This page is strictly for educational and informational tracking purposes only and does <strong>not</strong> constitute investment advice, solicitation, or a SEBI-registered research report. All verdicts, financials, valuations, and notes are compiled from publicly available RHP/DRHP filings and automated updates, and may contain delays, rounding differences, or errors. Grey Market Premium (GMP) figures are purely unofficial, unregulated third-party market indicators and do not guarantee listing prices or gains. Please verify all figures independently with official NSE/BSE/SEBI filings and consult a SEBI-registered investment advisor before applying for any IPO. Investing in equity markets and SME IPOs carries significant capital risk.
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <h2 id="modalTitle" style="font-size:1.2rem;font-weight:800;"></h2>
+          <div id="modalSubtitle" class="sub-text"></div>
+        </div>
+        <button class="btn" id="closeModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-grid" id="modalGrid"></div>
+      <div class="m-box" style="margin-bottom:12px;">
+        <span>Key Analyst Notes</span>
+        <p id="modalNotes" style="margin-top:4px;font-size:0.84rem;"></p>
+      </div>
+      <div class="m-box">
+        <span>Quick Retail Lot Calculator</span>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;">
+          <label style="font-size:0.8rem;">Lots:
+            <input type="number" id="lotInput" value="1" min="1" max="15" style="width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);" />
+          </label>
+          <div id="lotCalcResult" style="font-size:0.82rem;font-weight:600;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allIpos = [];
+    let currentFilter = 'ALL';
+    let sortKey = 'subscription';
+    let sortAsc = false;
+    let activeIpo = null;
+
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('ipo-theme');
+    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('ipo-theme', isDark ? 'light' : 'dark');
+    });
+
+    function verdictBadge(v) {
+      if (v.includes('YES')) return `<span class="badge b-yes">${v}</span>`;
+      if (v.includes('NO')) return `<span class="badge b-no">${v}</span>`;
+      return `<span class="badge b-watch">${v}</span>`;
+    }
+
+    function fmtMoney(n) {
+      return n ? `₹${Number(n).toLocaleString('en-IN')}` : 'TBD';
+    }
+
+    function updateKPIs(list) {
+      document.getElementById('kpiLive').textContent = list.filter(x => x.status === 'Live').length;
+      document.getElementById('kpiUpcoming').textContent = list.filter(x => x.status === 'Upcoming').length;
+      document.getElementById('kpiYes').textContent = list.filter(x => (x.verdict || '').includes('YES')).length;
+      const top = [...list].sort((a, b) => (b.gmp_pct || 0) - (a.gmp_pct || 0))[0];
+      document.getElementById('kpiGmp').textContent = top && top.gmp_pct > 0 ? `+${top.gmp_pct}%` : '—';
+    }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let filtered = allIpos.filter(item => {
+        const matchText = `${item.name} ${item.type} ${item.notes} ${item.verdict}`.toLowerCase().includes(q);
+        if (!matchText) return false;
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'YES') return (item.verdict || '').includes('YES');
+        return item.status === currentFilter || item.type === currentFilter;
+      });
+
+      filtered.sort((a, b) => {
+        let va = a[sortKey] ?? '';
+        let vb = b[sortKey] ?? '';
+        if (typeof va === 'number' && typeof vb === 'number') return sortAsc ? va - vb : vb - va;
+        return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+      });
+
+      const tbody = document.getElementById('ipoBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">No matching IPOs found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const priceTxt = item.price_max ? `₹${item.price_min}–₹${item.price_max}` : 'Price TBD';
+        const lotTxt = item.lot_size ? `${item.lot_size} sh · ${fmtMoney(item.lot_size * item.price_max)}` : 'Lot TBD';
+        const sizeTxt = item.issue_size_cr ? `₹${item.issue_size_cr} Cr` : 'TBD';
+        const gmpTxt = item.gmp_pct > 0 ? `₹${item.gmp_rs} (+${item.gmp_pct}%)` : (item.status === 'Upcoming' ? 'TBD' : '₹0 (0%)');
+        return `
+          <tr data-name="${item.name}">
+            <td>
+              <div class="ipo-name">${item.name}</div>
+              <div class="sub-text"><span class="badge b-type">${item.type}</span></div>
+            </td>
+            <td>
+              <span class="badge ${item.status === 'Live' ? 'b-live' : 'b-watch'}">${item.status}</span>
+              <div class="sub-text">${item.open_date} → ${item.close_date}</div>
+            </td>
+            <td><strong>${sizeTxt}</strong><div class="sub-text">F: ₹${item.fresh_cr || 0} / O: ₹${item.ofs_cr || 0}</div></td>
+            <td>${priceTxt}<div class="sub-text">${lotTxt}</div></td>
+            <td><div class="sub-text"><strong>Rev:</strong> ${item.rev_fy25} → ${item.rev_fy26}</div><div class="sub-text"><strong>PAT:</strong> ${item.pat_fy25} → ${item.pat_fy26}</div></td>
+            <td><div class="sub-text">P/E: <strong>${item.pe}</strong></div><div class="sub-text">RoE: ${item.roe} · D/E: ${item.de}</div></td>
+            <td><div class="sub-text">${item.promoter_pre} → <strong>${item.promoter_post}</strong></div></td>
+            <td><strong>${item.subscription ? item.subscription.toFixed(2) + '×' : '—'}</strong></td>
+            <td style="color:${item.gmp_pct > 0 ? '#16a34a' : 'var(--muted)'};font-weight:700;">${gmpTxt}</td>
+            <td>${verdictBadge(item.verdict)}<div class="sub-text">Conf: ${item.confidence || 'N/A'}</div></td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr').forEach(row => {
+        row.addEventListener('click', () => {
+          const found = allIpos.find(x => x.name === row.dataset.name);
+          if (found) openModal(found);
+        });
+      });
+    }
+
+    function openModal(item) {
+      activeIpo = item;
+      document.getElementById('modalTitle').textContent = `${item.name} (${item.type})`;
+      document.getElementById('modalSubtitle').textContent = `${item.status} · Window: ${item.open_date} to ${item.close_date} · Listing: ${item.listing_date}`;
+      document.getElementById('modalNotes').textContent = item.notes || 'No notes available.';
+      document.getElementById('modalGrid').innerHTML = `
+        <div class="m-box"><span>Verdict &amp; Confidence</span>${verdictBadge(item.verdict)} · ${item.confidence || 'N/A'}</div>
+        <div class="m-box"><span>Issue Size (Fresh / OFS)</span>₹${item.issue_size_cr || 'TBD'} Cr (F: ${item.fresh_cr || 0} / O: ${item.ofs_cr || 0})</div>
+        <div class="m-box"><span>Financials (FY25 → FY26)</span>Rev: ${item.rev_fy25} → ${item.rev_fy26}<br>PAT: ${item.pat_fy25} → ${item.pat_fy26}</div>
+        <div class="m-box"><span>Key Indicators</span>P/E: ${item.pe} · RoE: ${item.roe} · RoCE: ${item.roce} · D/E: ${item.de}</div>
+        <div class="m-box"><span>Promoter Holding</span>${item.promoter_pre} → ${item.promoter_post}</div>
+        <div class="m-box"><span>Live Demand</span>Sub: ${item.subscription ? item.subscription.toFixed(2) + '×' : 'N/A'} · GMP: ₹${item.gmp_rs || 0} (+${item.gmp_pct || 0}%)</div>
+      `;
+      updateLotCalc();
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function updateLotCalc() {
+      if (!activeIpo || !activeIpo.lot_size || !activeIpo.price_max) {
+        document.getElementById('lotCalcResult').textContent = 'Price / lot size TBD.';
+        return;
+      }
+      const lots = Math.max(1, parseInt(document.getElementById('lotInput').value || '1', 10));
+      const shares = lots * activeIpo.lot_size;
+      const amt = shares * activeIpo.price_max;
+      const estGain = shares * (activeIpo.gmp_rs || 0);
+      document.getElementById('lotCalcResult').textContent = `${shares} shares · Capital: ${fmtMoney(amt)} · Indicative GMP P/L: ${fmtMoney(estGain)}`;
+    }
+
+    document.getElementById('lotInput').addEventListener('input', updateLotCalc);
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('modalBackdrop').classList.remove('open'));
+    document.getElementById('modalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'modalBackdrop') e.target.classList.remove('open');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.querySelectorAll('#filters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortAsc = !sortAsc;
+        else { sortKey = key; sortAsc = key === 'name'; }
+        render();
+      });
+    });
+
+    fetch('./data/ipos.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allIpos = data.ipos || [];
+        document.getElementById('lastUpdated').textContent = `Updated: ${data.last_updated}`;
+        updateKPIs(allIpos);
+        render();
+      })
+      .catch(() => {
+        document.getElementById('lastUpdated').textContent = 'Offline / Retry later';
+        document.getElementById('ipoBody').innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">Unable to load data/ipos.json. Make sure the file exists in your repository.</td></tr>`;
+      });
+  </script>
+</body>
+</html>
