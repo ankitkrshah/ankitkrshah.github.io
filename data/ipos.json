@@ -1,5 +1,5 @@
 {
-  "last_updated": "21-Dec-26 · 04:04 PM IST",
+  "last_updated": "21-Dec-26 · 04:21 PM IST",
   "ipos": [
     {
       "name": "Carlsberg India",
@@ -26,12 +26,13 @@
       "de": "0.01×",
       "promoter_pre": "~100%",
       "promoter_post": "~85.0%",
-      "subscription": 8.3,
-      "gmp_rs": 87,
-      "gmp_pct": 20.5,
+      "subscription": 63.5,
+      "gmp_rs": 92.0,
+      "gmp_pct": 21.6,
       "verdict": "YES (APPLY)",
       "confidence": "7/10",
-      "notes": "Strong alcobev moat & RoCE; 100% OFS so no fresh growth funds."
+      "notes": "Strong alcobev moat & RoCE; 100% OFS so no fresh growth funds.",
+      "score": "7.8/10"
     },
     {
       "name": "APPL Containers",
@@ -63,7 +64,8 @@
       "gmp_pct": 3.5,
       "verdict": "NO (AVOID)",
       "confidence": "8/10",
-      "notes": "Sharp FY26 revenue & PAT drop; steep P/E."
+      "notes": "Sharp FY26 revenue & PAT drop; steep P/E.",
+      "score": "3.9/10"
     },
     {
       "name": "Ujin Pharma",
@@ -95,7 +97,8 @@
       "gmp_pct": 4.6,
       "verdict": "NO (AVOID)",
       "confidence": "7/10",
-      "notes": "Thin PAT margin & 1.63× debt/equity."
+      "notes": "Thin PAT margin & 1.63× debt/equity.",
+      "score": "5.2/10"
     },
     {
       "name": "Harit Industries",
@@ -125,7 +128,8 @@
       "gmp_pct": 2.1,
       "verdict": "NO (AVOID)",
       "confidence": "7/10",
-      "notes": "Flat GMP & high SME ticket."
+      "notes": "Flat GMP & high SME ticket.",
+      "score": "4.7/10"
     },
     {
       "name": "Hotel Polo Towers",
@@ -157,7 +161,8 @@
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
       "confidence": "9/10",
-      "notes": "Rich P/E (~91.5×) with weak subscription."
+      "notes": "Rich P/E (~91.5×) with weak subscription.",
+      "score": "1.9/10"
     },
     {
       "name": "Anjali Labtech",
@@ -184,12 +189,13 @@
       "de": "0.27×",
       "promoter_pre": "99.53%",
       "promoter_post": "87.37%",
-      "subscription": 10.22,
-      "gmp_rs": 258,
-      "gmp_pct": 47.9,
+      "subscription": 14.59,
+      "gmp_rs": 256.0,
+      "gmp_pct": 47.5,
       "verdict": "YES (APPLY)",
       "confidence": "8/10",
-      "notes": "Integrated lab-grown diamond player; watch US tariff & China component risk."
+      "notes": "Integrated lab-grown diamond player; watch US tariff & China component risk.",
+      "score": "8.4/10"
     },
     {
       "name": "Apar Advertisers",
@@ -219,7 +225,8 @@
       "gmp_pct": 1.3,
       "verdict": "NO (AVOID)",
       "confidence": "7/10",
-      "notes": "Trademark suit & client concentration."
+      "notes": "Trademark suit & client concentration.",
+      "score": "6.3/10"
     },
     {
       "name": "NDR InvIT Trust",
@@ -251,7 +258,8 @@
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
       "confidence": "7/10",
-      "notes": "Yield InvIT; low near-term listing pop."
+      "notes": "Yield InvIT; low near-term listing pop.",
+      "score": "1.7/10"
     },
     {
       "name": "Eco Fuel Systems",
@@ -281,7 +289,8 @@
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
       "confidence": "6/10",
-      "notes": "Flat PAT & supplier lock-in."
+      "notes": "Flat PAT & supplier lock-in.",
+      "score": "3.6/10"
     },
     {
       "name": "Neptune Holidays",
@@ -311,7 +320,8 @@
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
       "confidence": "8/10",
-      "notes": "PAT fell 84% in FY26; debt rose."
+      "notes": "PAT fell 84% in FY26; debt rose.",
+      "score": "1.3/10"
     },
     {
       "name": "Sagar Defence Engineering",
@@ -341,7 +351,8 @@
       "gmp_pct": 0,
       "verdict": "WATCH",
       "confidence": "N/A",
-      "notes": "Opens 22-Dec-26; track QIB day 1-2."
+      "notes": "Opens 22-Dec-26; track QIB day 1-2.",
+      "score": "TBD"
     },
     {
       "name": "Supreet Chemicals",
@@ -371,7 +382,8 @@
       "gmp_pct": 0,
       "verdict": "WATCH",
       "confidence": "N/A",
-      "notes": "Specialty chemicals; opens 22-Dec-26."
+      "notes": "Specialty chemicals; opens 22-Dec-26.",
+      "score": "TBD"
     },
     {
       "name": "Krishna Buildspace",
@@ -401,7 +413,8 @@
       "gmp_pct": 0.0,
       "verdict": "WATCH",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "TBD"
     },
     {
       "name": "Transline Technologies",
@@ -431,7 +444,8 @@
       "gmp_pct": 0.0,
       "verdict": "WATCH",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "TBD"
     },
     {
       "name": "Atomberg Technologies",
@@ -463,7 +477,8 @@
       "gmp_pct": 30.7,
       "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Listed at ₹166 vs ₹127 issue price (132.3× sub)."
+      "notes": "Listed at ₹166 vs ₹127 issue price (132.3× sub).",
+      "score": "—"
     },
     {
       "name": "Lalbaba Engineering",
@@ -495,7 +510,8 @@
       "gmp_pct": 25.6,
       "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Listed ₹530.05 vs ₹422 issue price (62.48× sub)."
+      "notes": "Listed ₹530.05 vs ₹422 issue price (62.48× sub).",
+      "score": "—"
     },
     {
       "name": "Veritas Finance",
@@ -527,7 +543,8 @@
       "gmp_pct": -7.4,
       "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Listed ₹325 vs ₹351 issue price (1.06× sub)."
+      "notes": "Listed ₹325 vs ₹351 issue price (1.06× sub).",
+      "score": "—"
     },
     {
       "name": "Integris Medtech",
@@ -555,9 +572,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Travelstack Tech",
@@ -585,9 +603,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "TMC Transformers (India)",
@@ -615,9 +634,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Gujarat Victory Forging",
@@ -645,9 +665,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Milestone Gears",
@@ -675,9 +696,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Mehta Hitech Industries",
@@ -705,9 +727,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "InCred Holdings",
@@ -735,9 +758,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Social Worth Technologies",
@@ -765,9 +789,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Svatantra Microfin",
@@ -795,9 +820,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Sillverton Industries",
@@ -825,9 +851,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "—"
     },
     {
       "name": "Thursday Friday Saturday 1 Matangi Rubber",
@@ -855,9 +882,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info Lalbaba Engineering",
@@ -885,9 +913,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info Carlsberg India",
@@ -915,9 +944,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Christmas 26 27 28 Transline Technologies",
@@ -945,9 +975,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Mon Transline Technologies",
@@ -975,9 +1006,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Tue Sagar Defence Engineering",
@@ -1005,9 +1037,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Thu Hotel Polo Towers",
@@ -1035,9 +1068,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info 11 Fri Atomberg Technologies",
@@ -1065,9 +1099,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Wed InCred Holdings",
@@ -1095,9 +1130,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Wed Monomark Engineering (India)",
@@ -1125,9 +1161,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Tue Matangi Rubber",
@@ -1155,9 +1192,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info Matangi Rubber",
@@ -1185,9 +1223,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Matangi Rubber",
@@ -1215,9 +1254,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Monomark Engineering (India)",
@@ -1245,9 +1285,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Swara Baby Products",
@@ -1275,9 +1316,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Mon Encube Ethicals",
@@ -1305,9 +1347,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info Gujarat Victory Forging",
@@ -1335,9 +1378,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info 10 Thu Milestone Gears",
@@ -1365,9 +1409,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Info 12 13 14 Lalbaba Engineering",
@@ -1395,9 +1440,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Mon Lalbaba Engineering",
@@ -1425,9 +1471,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Christmas 24 Thu Sagar Defence Engineering",
@@ -1455,9 +1502,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     },
     {
       "name": "Wed Transline Technologies",
@@ -1485,9 +1533,10 @@
       "subscription": 0.0,
       "gmp_rs": 0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding."
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": "1.7/10"
     }
   ],
   "auto_fetch_hits": 270
