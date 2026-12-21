@@ -13,12 +13,12 @@ OMDB_API_KEY = os.environ.get("OMDB_API_KEY", "").strip()
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# TMDB watch_providers IDs for India (verified dynamically when /watch/providers/movie is reachable)
 DEFAULT_IN_PROVIDERS = {
     "8": "Netflix",
-    "119": "Amazon Prime Video",
+    "119": "Prime Video",
+    "350": "Apple TV+",
     "2336": "JioHotstar",
-    "232": "Zee5",
+    "232": "ZEE5",
     "122": "SonyLIV",
 }
 
@@ -50,8 +50,8 @@ PLATFORM_ALIASES = {
     "zee5": "ZEE5",
     "sonyliv": "SonyLIV",
     "sonyliv amazon channel": "SonyLIV",
-    "vi movies and tv": "Vi Movies & TV",
     "apple tv+": "Apple TV+",
+    "apple tv": "Apple TV+",
     "hoichoi": "Hoichoi",
     "sun nxt": "Sun NXT",
     "aha": "Aha",
@@ -59,7 +59,6 @@ PLATFORM_ALIASES = {
 
 
 def get_friday_windows():
-    """Return Friday-to-Thursday IST bounds for prev, current, and next two weeks."""
     now_ist = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
     cur_fri = now_ist - timedelta(days=(now_ist.weekday() - 4) % 7)
     return {
@@ -103,13 +102,10 @@ def normalize_platform(raw_platform: str) -> str:
 
 
 def is_legacy_rerun(item: dict, imdb_id: str) -> bool:
-    """Guard against old catalog films mislabeled as fresh OTT series."""
     if (item.get("format") or "").lower() != "web series":
         return False
-    year_match = re.search(r"\b(19\d{2}|20[01]\d)\b", item.get("release_date") or "")
-    if year_match:
+    if re.search(r"\b(19\d{2}|20[01]\d)\b", item.get("release_date") or ""):
         return True
-    # Very old IMDb IDs without explicit OTT-premiere tag are usually archive re-uploads
     if imdb_id and not item.get("from_ott_feed"):
         digits = re.sub(r"\D", "", imdb_id)
         if digits.isdigit() and int(digits) < 3000000:
@@ -118,7 +114,6 @@ def is_legacy_rerun(item: dict, imdb_id: str) -> bool:
 
 
 def resolve_india_provider_ids() -> dict:
-    """Dynamically fetch India streaming provider IDs from TMDB, falling back to defaults."""
     providers = dict(DEFAULT_IN_PROVIDERS)
     if not TMDB_API_KEY:
         return providers
@@ -132,25 +127,51 @@ def resolve_india_provider_ids() -> dict:
             for row in res.json().get("results") or []:
                 pid = str(row.get("provider_id") or "")
                 name = normalize_platform(row.get("provider_name") or "")
-                if name in ("Netflix", "Prime Video", "JioHotstar", "ZEE5", "SonyLIV"):
+                if name in ("Netflix", "Prime Video", "Apple TV+", "JioHotstar", "ZEE5", "SonyLIV"):
                     providers[pid] = name
     except Exception as exc:
         print(f"[DIAG] provider lookup fallback: {exc}")
     return providers
 
 
-def fetch_tmdb_theatrical_and_tv(windows: dict, stats: dict) -> dict:
+def fetch_tmdb_windowed_releases(windows: dict, providers: dict, stats: dict) -> dict:
     buckets = {"previous_week": [], "current_week": [], "next_two_weeks": []}
     if not TMDB_API_KEY:
         return buckets
-    start_all = windows["previous_week"][0].strftime("%Y-%m-%d")
+
+    start_all = (windows["previous_week"][0] - timedelta(days=3)).strftime("%Y-%m-%d")
     end_all = windows["next_two_weeks"][1].strftime("%Y-%m-%d")
+    provider_pipe = "|".join(providers.keys())
 
     queries = [
-        ("movie", "discover/movie", "release_date", {"region": "IN", "with_original_language": "hi|ta|te|ml|kn|bn|mr|pa"}),
-        ("movie", "discover/movie", "release_date", {"region": "IN", "with_origin_country": "IN"}),
-        ("tv", "discover/tv", "first_air_date", {"with_origin_country": "IN"}),
+        # Indian theatrical & digital
+        ("movie", "discover/movie", "release_date", {
+            "region": "IN",
+            "with_original_language": "hi|ta|te|ml|kn|bn|mr|pa",
+        }),
+        # Indian OTT / digital premieres
+        ("movie", "discover/movie", "release_date", {
+            "watch_region": "IN",
+            "with_watch_providers": provider_pipe,
+            "with_release_type": "4|6",
+        }),
+        # Popular English OTT movies in India
+        ("movie", "discover/movie", "release_date", {
+            "watch_region": "IN",
+            "with_original_language": "en",
+            "with_watch_providers": "8|119|350|2336",
+        }),
+        # Indian TV / Web Series
+        ("tv", "discover/tv", "first_air_date", {
+            "with_origin_country": "IN",
+        }),
+        # English & Indian OTT TV premieres / new episodes in window
+        ("tv", "discover/tv", "air_date", {
+            "watch_region": "IN",
+            "with_watch_providers": provider_pipe,
+        }),
     ]
+
     for media, endpoint, date_field, extra in queries:
         for page in (1, 2, 3):
             try:
@@ -170,27 +191,30 @@ def fetch_tmdb_theatrical_and_tv(windows: dict, stats: dict) -> dict:
                 if not rows:
                     break
                 for m in rows:
-                    rd = (m.get(date_field) or "")[:10]
+                    rd = (m.get("release_date") or m.get("first_air_date") or m.get(date_field) or "")[:10]
                     win = classify_window(rd, windows)
                     if not win:
                         continue
                     title = (m.get("title") or m.get("name") or "").strip()
                     if len(title) < 2:
                         continue
+                    lang_code = m.get("original_language", "")
+                    is_ott_query = "with_watch_providers" in extra or media == "tv"
                     buckets[win].append({
                         "title": title,
                         "release_date": rd,
-                        "release_type": "OTT" if media == "tv" else "Theatre",
-                        "platform": "OTT" if media == "tv" else "Theatres",
+                        "release_type": "OTT" if is_ott_query else "Theatre",
+                        "platform": "OTT" if is_ott_query else "Theatres",
                         "format": "Web Series" if media == "tv" else "Movie",
-                        "language": LANG_MAP.get(m.get("original_language", ""), "Hindi"),
+                        "language": LANG_MAP.get(lang_code, "English" if lang_code == "en" else "Hindi"),
                         "genre": "Drama",
                         "synopsis": (m.get("overview") or "").strip(),
                         "poster_url": f"https://image.tmdb.org/t/p/w500{m['poster_path']}" if m.get("poster_path") else "",
                         "tmdb_id": m.get("id"),
                         "tmdb_media": media,
-                        "popularity": m.get("popularity", 0),
-                        "from_ott_feed": media == "tv",
+                        "popularity": float(m.get("popularity") or 0) + (15.0 if is_ott_query else 0.0),
+                        "from_ott_feed": is_ott_query,
+                        "is_fresh_ott": True,
                     })
                     stats["tmdb"] += 1
             except Exception as exc:
@@ -199,15 +223,13 @@ def fetch_tmdb_theatrical_and_tv(windows: dict, stats: dict) -> dict:
     return buckets
 
 
-def fetch_tmdb_ott_providers(windows: dict, providers: dict, stats: dict) -> dict:
-    """Dynamically pull Indian OTT catalog drops by provider (catches theatrical films now streaming)."""
+def fetch_tmdb_english_and_india_ott_catalog(windows: dict, providers: dict, stats: dict) -> dict:
+    """Pull popular English + Indian OTT catalog items tagged distinctly from fresh window drops."""
     buckets = {"previous_week": [], "current_week": [], "next_two_weeks": []}
     if not TMDB_API_KEY:
         return buckets
 
-    cur_win_key = "current_week"
-    default_date = windows[cur_win_key][0].strftime("%Y-%m-%d")
-
+    cur_start = windows["current_week"][0].strftime("%Y-%m-%d")
     for pid, pname in providers.items():
         for media, endpoint, title_field, date_field in [
             ("movie", "discover/movie", "title", "release_date"),
@@ -220,6 +242,7 @@ def fetch_tmdb_ott_providers(windows: dict, providers: dict, stats: dict) -> dic
                         "api_key": TMDB_API_KEY,
                         "watch_region": "IN",
                         "with_watch_providers": pid,
+                        "with_original_language": "en|hi|ta|te|ml|kn|bn",
                         "sort_by": "popularity.desc",
                         "include_adult": "false",
                         "page": 1,
@@ -228,29 +251,30 @@ def fetch_tmdb_ott_providers(windows: dict, providers: dict, stats: dict) -> dic
                 )
                 if not res.ok:
                     continue
-                for m in (res.json().get("results") or [])[:8]:
+                for m in (res.json().get("results") or [])[:6]:
                     lang_code = m.get("original_language", "")
                     if lang_code not in LANG_MAP:
                         continue
                     title = (m.get(title_field) or "").strip()
                     if len(title) < 2:
                         continue
-                    rd = (m.get(date_field) or default_date)[:10]
-                    win = classify_window(rd, windows) or cur_win_key
+                    rd = (m.get(date_field) or cur_start)[:10]
+                    win = classify_window(rd, windows) or "current_week"
                     buckets[win].append({
                         "title": title,
                         "release_date": rd,
                         "release_type": "OTT",
                         "platform": pname,
                         "format": "Web Series" if media == "tv" else "Movie",
-                        "language": LANG_MAP.get(lang_code, "Hindi"),
+                        "language": LANG_MAP.get(lang_code, "English"),
                         "genre": "Drama",
                         "synopsis": (m.get("overview") or "").strip(),
                         "poster_url": f"https://image.tmdb.org/t/p/w500{m['poster_path']}" if m.get("poster_path") else "",
                         "tmdb_id": m.get("id"),
                         "tmdb_media": media,
-                        "popularity": float(m.get("popularity") or 0) + 25.0,
+                        "popularity": float(m.get("popularity") or 0),
                         "from_ott_feed": True,
+                        "is_fresh_ott": False,
                     })
                     stats["ott_provider"] += 1
             except Exception:
@@ -258,21 +282,71 @@ def fetch_tmdb_ott_providers(windows: dict, providers: dict, stats: dict) -> dic
     return buckets
 
 
-def fetch_rss_headlines(stats: dict) -> list:
+def fetch_rss_candidates(windows: dict, stats: dict) -> dict:
+    """Extract candidate titles from Indian entertainment RSS and resolve via TMDB search."""
+    buckets = {"previous_week": [], "current_week": [], "next_two_weeks": []}
     headlines = []
     for feed_url in OTT_RSS_FEEDS:
         try:
             r = requests.get(feed_url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
             if not r.ok:
                 continue
-            for item in ET.fromstring(r.content).findall(".//item")[:30]:
+            for item in ET.fromstring(r.content).findall(".//item")[:35]:
                 title = (item.findtext("title") or "").strip()
-                if any(k in title.lower() for k in ("ott", "netflix", "prime", "hotstar", "zee5", "sonyliv", "release", "streaming")):
+                if any(k in title.lower() for k in ("ott", "netflix", "prime", "apple tv", "hotstar", "zee5", "sonyliv", "release", "streaming")):
                     headlines.append(title)
                     stats["rss"] += 1
         except Exception:
             continue
-    return headlines[:25]
+
+    if not TMDB_API_KEY:
+        return {"headlines": headlines[:25], "buckets": buckets}
+
+    # Extract quoted/capitalized candidate phrases for late-indexed titles
+    candidates = []
+    for h in headlines[:20]:
+        cleaned = re.split(r"\s+[-|:]\s+", h)[0]
+        cleaned = re.sub(r"\b(OTT|Review|Release Date|Trailer|Explained|Streaming)\b", "", cleaned, flags=re.I).strip()
+        if 3 <= len(cleaned) <= 55:
+            candidates.append(cleaned)
+
+    default_date = windows["current_week"][0].strftime("%Y-%m-%d")
+    for cand in candidates[:12]:
+        try:
+            sr = requests.get(
+                "https://api.themoviedb.org/3/search/multi",
+                params={"api_key": TMDB_API_KEY, "query": cand, "include_adult": "false"},
+                timeout=8,
+            )
+            results = (sr.json().get("results") or []) if sr.ok else []
+            top = next((x for x in results if x.get("media_type") in ("movie", "tv")), None)
+            if not top:
+                continue
+            media = top.get("media_type")
+            title = (top.get("title") or top.get("name") or "").strip()
+            rd = (top.get("release_date") or top.get("first_air_date") or default_date)[:10]
+            win = classify_window(rd, windows) or "current_week"
+            lang_code = top.get("original_language", "hi")
+            buckets[win].append({
+                "title": title,
+                "release_date": rd,
+                "release_type": "OTT",
+                "platform": "OTT",
+                "format": "Web Series" if media == "tv" else "Movie",
+                "language": LANG_MAP.get(lang_code, "Hindi"),
+                "genre": "Drama",
+                "synopsis": (top.get("overview") or "").strip(),
+                "poster_url": f"https://image.tmdb.org/t/p/w500{top['poster_path']}" if top.get("poster_path") else "",
+                "tmdb_id": top.get("id"),
+                "tmdb_media": media,
+                "popularity": float(top.get("popularity") or 0) + 40.0,
+                "from_ott_feed": True,
+                "is_fresh_ott": True,
+            })
+        except Exception:
+            continue
+
+    return {"headlines": headlines[:25], "buckets": buckets}
 
 
 def fetch_gemini_releases(windows: dict, headlines: list, stats: dict) -> dict:
@@ -283,16 +357,41 @@ def fetch_gemini_releases(windows: dict, headlines: list, stats: dict) -> dict:
     c_s, c_e = windows["current_week"]
     n_s, n_e = windows["next_two_weeks"]
     prompt = (
-        f"Search and list notable Indian OTT & theatre Movies and Web Series for India across Friday-to-Thursday windows: "
+        f"List notable Indian OTT & theatre Movies/Web Series AND popular English OTT releases streaming in India "
+        f"(Netflix, Prime Video, Apple TV+, JioHotstar, ZEE5, SonyLIV) across Friday-to-Thursday windows: "
         f"previous_week ({p_s:%Y-%m-%d} to {p_e:%Y-%m-%d}), current_week ({c_s:%Y-%m-%d} to {c_e:%Y-%m-%d}), "
         f"next_two_weeks ({n_s:%Y-%m-%d} to {n_e:%Y-%m-%d}). "
-        f"Include theatrical films that debuted on OTT in those dates using their OTT date. "
         f"Headlines: {' | '.join(headlines[:14])}. "
         f'Return ONLY JSON {{"previous_week":[],"current_week":[],"next_two_weeks":[]}} with items '
         f'{{"title":"","release_date":"YYYY-MM-DD","release_type":"OTT|Theatre","platform":"","format":"Movie|Web Series","language":"","genre":"","synopsis":""}}.'
     )
-    time.sleep(3)
-    for model in ("gemini-3.5-flash-lite", "gemini-3.8-flash"):
+
+    # Try google-genai SDK first if installed, then REST fallback
+    try:
+        from google import genai
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+            try:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config={"temperature": 0.15, "tools": [{"google_search": {}}]},
+                )
+                txt = (resp.text or "").strip()
+                txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I)
+                start, end = txt.find("{"), txt.rfind("}")
+                if start != -1 and end > start:
+                    parsed = json.loads(txt[start : end + 1])
+                    out = {k: parsed.get(k) or [] for k in empty}
+                    stats["gemini"] = sum(len(v) for v in out.values())
+                    return out
+            except Exception as exc:
+                print(f"[DIAG] genai SDK {model} error: {exc}")
+    except Exception:
+        pass
+
+    time.sleep(2)
+    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
         try:
             resp = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}",
@@ -304,7 +403,7 @@ def fetch_gemini_releases(windows: dict, headlines: list, stats: dict) -> dict:
                 timeout=80,
             )
             if resp.status_code == 429:
-                time.sleep(8)
+                time.sleep(6)
                 continue
             if not resp.ok:
                 continue
@@ -318,7 +417,7 @@ def fetch_gemini_releases(windows: dict, headlines: list, stats: dict) -> dict:
                 stats["gemini"] = sum(len(v) for v in out.values())
                 return out
         except Exception as exc:
-            print(f"[DIAG] Gemini {model} error: {exc}")
+            print(f"[DIAG] Gemini REST {model} error: {exc}")
     return empty
 
 
@@ -402,6 +501,7 @@ def enrich_item(item: dict, stats: dict) -> dict:
         "imdb_rating": rating,
         "imdb_votes": votes,
         "imdb_url": imdb_url,
+        "is_fresh_ott": bool(item.get("is_fresh_ott", True)),
     }
 
 
@@ -418,17 +518,19 @@ def main():
     windows = get_friday_windows()
     providers = resolve_india_provider_ids()
 
-    tmdb_buckets = fetch_tmdb_theatrical_and_tv(windows, stats)
-    ott_buckets = fetch_tmdb_ott_providers(windows, providers, stats)
-    headlines = fetch_rss_headlines(stats)
-    gemini_buckets = fetch_gemini_releases(windows, headlines, stats)
+    windowed_buckets = fetch_tmdb_windowed_releases(windows, providers, stats)
+    rss_pack = fetch_rss_candidates(windows, stats)
+    rss_buckets = rss_pack["buckets"]
+    catalog_buckets = fetch_tmdb_english_and_india_ott_catalog(windows, providers, stats)
+    gemini_buckets = fetch_gemini_releases(windows, rss_pack["headlines"], stats)
 
     seen_global = set()
     final_windows = {}
 
     for win in ("previous_week", "current_week", "next_two_weeks"):
         merged = {}
-        for src in (ott_buckets, tmdb_buckets):
+        # Prioritize fresh windowed items & RSS matches before catalog fallback
+        for src in (rss_buckets, windowed_buckets, catalog_buckets):
             for entry in src.get(win, []):
                 key = norm_key(entry.get("title"))
                 if key and key not in merged:
@@ -441,6 +543,7 @@ def main():
             if not key:
                 continue
             entry["from_ott_feed"] = True
+            entry["is_fresh_ott"] = True
             if key in merged:
                 if entry.get("platform"):
                     merged[key]["platform"] = normalize_platform(entry["platform"])
@@ -448,13 +551,19 @@ def main():
                     merged[key]["release_type"] = entry["release_type"]
                 if valid_date(entry.get("release_date")):
                     merged[key]["release_date"] = entry["release_date"][:10]
+                merged[key]["is_fresh_ott"] = True
                 if entry.get("synopsis") and len(entry["synopsis"]) > len(merged[key].get("synopsis", "")):
                     merged[key]["synopsis"] = entry["synopsis"]
             else:
                 merged[key] = entry
 
         rows = []
-        for entry in sorted(merged.values(), key=lambda z: float(z.get("popularity") or 0), reverse=True):
+        ordered = sorted(
+            merged.values(),
+            key=lambda z: (1 if z.get("is_fresh_ott") else 0, float(z.get("popularity") or 0)),
+            reverse=True,
+        )
+        for entry in ordered:
             key = norm_key(entry.get("title"))
             if not key or key in seen_global:
                 continue
