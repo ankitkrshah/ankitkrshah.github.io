@@ -11,22 +11,13 @@
   })(window,document,'script','dataLayer','GTM-TSL53LD9');</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg:#f4f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
-      --grad:linear-gradient(135deg,#2563eb,#7c3aed);
-    }
-    [data-theme="dark"] {
-      --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b;
-    }
+    :root { --bg:#f4f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --grad:linear-gradient(135deg,#2563eb,#7c3aed); }
+    [data-theme="dark"] { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b; }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);padding-bottom:44px}
-    .topbar{
-      position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-      padding:10px 12px;background:var(--card);border-bottom:1px solid var(--border);gap:6px
-    }
-    .nav-l,.nav-r{display:flex;gap:5px;align-items:center}
-    .nav-l{justify-self:start}.nav-r{justify-self:end}
+    .topbar{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--border);gap:6px}
+    .nav-l,.nav-r{display:flex;gap:5px;align-items:center}.nav-l{justify-self:start}.nav-r{justify-self:end}
     .brand{justify-self:center;text-decoration:none;font-weight:800;font-size:1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .ibtn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;font-size:.9rem;text-decoration:none;cursor:pointer}
     .wrap{max-width:1280px;margin:12px auto 0;padding:0 10px}
@@ -40,31 +31,30 @@
     .pill.active{background:var(--grad);color:#fff;border-color:transparent}
     .card-list{display:grid;grid-template-columns:1fr;gap:8px}
     @media(min-width:760px){.card-list{grid-template-columns:repeat(2,1fr)}}
-    .ipo-card{
-      background:var(--card);border:1px solid var(--border);border-radius:13px;padding:11px 12px;
-      display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .12s
-    }
-    .ipo-card:hover{transform:translateY(-1px)}
+    .ipo-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
     .row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
     .name-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .badge-ct{background:#ffedd5;color:#7c2d12;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid #fdba74}
     .badge-o{background:#dbeafe;color:#1e40af;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:6px}
+    .badge-score{background:#ede9fe;color:#5b21b6;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:999px}
     .badge-v{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px}
     .v-yes{background:#dcfce7;color:#166534}.v-no{background:#fee2e2;color:#991b1b}.v-watch{background:#fef3c7;color:#92400e}.v-closed{background:#e2e8f0;color:#334155}
-    .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.71rem;color:var(--muted)}
+    .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 8px;font-size:.7rem;color:var(--muted)}
     .meta-grid strong{color:var(--text)}
     .ext-links{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-    .ext-ico{font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--border);color:#2563eb;text-decoration:none}
+    .ext-ico{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--border);color:#2563eb;text-decoration:none}
     details.closed-sec{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:10px 12px}
     details.closed-sec summary{cursor:pointer;font-weight:800;font-size:.86rem}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
     .modal-bg.open{display:flex}
-    .modal{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);color:#0f172a;border-radius:18px;max-width:460px;width:100%;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-    [data-theme="dark"] .modal{background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);color:#f8fafc}
+    .modal{background:linear-gradient(160deg,#eff6ff 0%,#faf5ff 55%,#fff1f2 100%);color:#0f172a;border-radius:18px;max-width:470px;width:100%;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.38);max-height:88vh;overflow-y:auto}
+    [data-theme="dark"] .modal{background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#1f1224 100%);color:#f8fafc}
     .m-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
-    .m-tile{padding:8px;border-radius:10px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.22);font-size:.74rem}
-    .m-tile small{display:block;font-size:.62rem;text-transform:uppercase;opacity:.75;font-weight:700}
-    .disc-box{margin-top:18px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:.6rem;color:var(--muted);line-height:1.4}
+    .m-tile{padding:8px;border-radius:10px;background:rgba(255,255,255,.72);border:1px solid rgba(99,102,241,.25);font-size:.73rem}
+    [data-theme="dark"] .m-tile{background:rgba(15,23,42,.65)}
+    .m-tile small{display:block;font-size:.6rem;text-transform:uppercase;opacity:.75;font-weight:800}
+    .m-note{font-size:.77rem;line-height:1.45;padding:9px;border-radius:11px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.3);margin-bottom:9px}
+    .disc-box{margin-top:18px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:.58rem;color:var(--muted);line-height:1.45}
   </style>
 </head>
 <body>
@@ -86,15 +76,12 @@
   <div class="wrap">
     <div class="subbar">
       <span class="upd-box" id="updBox">Updated: —</span>
-      <div style="display:flex;gap:6px;align-items:center">
-        <a class="disc-link" href="#disc">⚠️ Disclaimers ↓</a>
-        <button class="pill" id="csvBtn">⬇ CSV</button>
-      </div>
+      <a class="disc-link" href="#disc">⚠️ Disclaimers ↓</a>
     </div>
 
     <div class="filters">
       <input id="q" class="search" type="search" placeholder="Search IPO…" />
-      <button class="pill" data-market="ALL">All Markets</button>
+      <button class="pill" data-market="ALL">All</button>
       <button class="pill active" data-market="Mainboard">Mainboard</button>
       <button class="pill" data-market="SME">SME</button>
       <button class="pill active" data-stage="LIVE">Live</button>
@@ -105,16 +92,12 @@
     <div class="card-list" id="activeList"></div>
 
     <details class="closed-sec" id="closedDetails">
-      <summary id="closedSummary">Closed IPOs (Past 2 Weeks) — Tap to expand</summary>
+      <summary id="closedSummary">Closed IPOs (Past 2 Weeks)</summary>
       <div class="card-list" id="closedList" style="margin-top:10px"></div>
     </details>
 
     <footer id="disc" class="disc-box">
-      <strong>Disclaimer:</strong> Educational tracking only; not SEBI-registered advice. Verify live data on
-      <a href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener">NSE</a>,
-      <a href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener">BSE</a>, and
-      <a href="https://www.chittorgarh.com/report/ipo-subscription-status-live-bidding-data-bse-nse/21/" target="_blank" rel="noopener">Chittorgarh</a>.
-      GMP is unofficial and non-guaranteed.
+      <strong>Strong Risk &amp; Regulatory Disclaimer:</strong> This tracker is strictly for educational and informational analysis. It does <strong>not</strong> constitute SEBI-registered investment advice, equity research, or a buy/sell recommendation. Automated scripts cannot guarantee real-time exchange bidding or live Grey Market Premium (GMP) accuracy—GMP is an unofficial, unregulated, non-binding third-party indicator that can swing to zero or negative before listing. Always verify RHP/DRHP filings, lot sizes, cut-off timings, and live subscription directly on NSE and BSE, and consult a SEBI-registered advisor before committing capital. Mainboard and SME IPOs carry substantial risk of loss and liquidity constraints.
     </footer>
   </div>
 
@@ -122,132 +105,118 @@
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <strong id="mTitle" style="font-size:1rem"></strong>
-          <div id="mSub" style="font-size:.72rem;opacity:.75"></div>
+          <strong id="mTitle" style="font-size:1.05rem"></strong>
+          <div id="mSub" style="font-size:.72rem;opacity:.78"></div>
         </div>
         <button class="ibtn" id="mClose">✕</button>
       </div>
       <div class="m-grid" id="mGrid"></div>
-      <div style="font-size:.76rem;padding:8px;border-radius:10px;background:rgba(16,185,129,.1);margin-bottom:8px" id="mLot"></div>
-      <p id="mNotes" style="font-size:.78rem;line-height:1.4;margin-bottom:8px"></p>
+      <div class="m-note" id="mNotes"></div>
       <div class="ext-links" id="mLinks"></div>
     </div>
   </div>
 
   <script>
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    function fmtDate(d){
-      if(!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return 'TBD';
+    const fmtDate = d => {
+      if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return 'TBD';
       const [y,m,day] = d.split('-');
       return `${day}-${MONTHS[Number(m)-1]}-${y.slice(2)}`;
-    }
+    };
+    const lotAmt = r => (r.lot_size && r.price_max) ? `₹${(r.lot_size * r.price_max).toLocaleString('en-IN')}` : 'TBD';
+    const scoreOf = r => r.score || r.confidence || 'N/A';
+
     let all = [], market = 'Mainboard', stage = 'LIVE';
     const url = location.href;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent('IPO Pulse: ' + url)}`;
     copyBtn.onclick = () => navigator.clipboard?.writeText(url);
     shareBtn.onclick = () => navigator.share ? navigator.share({title:'IPO Pulse',url}).catch(()=>{}) : navigator.clipboard?.writeText(url);
-    if(localStorage.ipoTheme==='dark') document.documentElement.dataset.theme='dark';
+    if (localStorage.ipoTheme === 'dark') document.documentElement.dataset.theme = 'dark';
     themeBtn.onclick = () => {
-      const d = document.documentElement.dataset.theme==='dark'?'':'dark';
-      document.documentElement.dataset.theme=d; localStorage.ipoTheme=d;
+      const d = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+      document.documentElement.dataset.theme = d; localStorage.ipoTheme = d;
     };
 
-    function extLinks(name){
-      const q = encodeURIComponent(name + ' IPO');
-      return `
-        <a class="ext-ico" href="https://www.chittorgarh.com/ipo/${q.replace(/%20/g,'-')}/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Chittorgarh ↗</a>
-        <a class="ext-ico" href="https://groww.in/ipo" target="_blank" rel="noopener" onclick="event.stopPropagation()">Groww ↗</a>
-        <a class="ext-ico" href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener" onclick="event.stopPropagation()">NSE ↗</a>
-        <a class="ext-ico" href="https://www.bseindia.com/publicissue.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">BSE ↗</a>
-      `;
-    }
+    const extLinks = () => `
+      <a class="ext-ico" href="https://www.chittorgarh.com/report/ipo-subscription-status-live-bidding-data-bse-nse/21/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Chittorgarh Sub ↗</a>
+      <a class="ext-ico" href="https://www.investorgain.com/report/live-ipo-gmp/331/" target="_blank" rel="noopener" onclick="event.stopPropagation()">InvestorGain GMP ↗</a>
+      <a class="ext-ico" href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noopener" onclick="event.stopPropagation()">NSE Live ↗</a>
+    `;
 
-    function cardHTML(r){
-      const ind = r.status==='Closing Today'
-        ? '<span class="badge-ct">CT</span>'
-        : (r.status==='Live' ? '<span class="badge-o">O</span>' : '');
+    function cardHTML(r) {
+      const ind = r.status === 'Closing Today' ? '<span class="badge-ct">CT</span>' : (r.status === 'Live' ? '<span class="badge-o">O</span>' : '');
       const vcls = (r.verdict||'').includes('YES')?'v-yes':(r.verdict||'').includes('NO')?'v-no':(r.verdict==='CLOSED'?'v-closed':'v-watch');
-      const priceOrList = r.listing_price
-        ? `List: <strong>₹${r.listing_price}</strong> (${r.listing_gain})`
-        : `Band: <strong>${r.price_max?`₹${r.price_min}–₹${r.price_max}`:'TBD'}</strong>`;
       return `
         <div class="ipo-card" data-n="${encodeURIComponent(r.name)}">
           <div class="row-top">
-            <div class="name-wrap">${ind}<strong>${r.name}</strong><span style="font-size:.66rem;color:var(--muted)">${r.type}</span></div>
+            <div class="name-wrap">${ind}<strong>${r.name}</strong><span class="badge-score">Score ${scoreOf(r)}</span></div>
             <span class="badge-v ${vcls}">${r.verdict}</span>
           </div>
           <div class="meta-grid">
-            <div>${priceOrList}</div>
-            <div>Sub: <strong>${r.subscription?r.subscription+'×':'—'}</strong></div>
-            <div>GMP: <strong>${r.gmp_pct?`+${r.gmp_pct}%`:'—'}</strong></div>
-            <div>Open: <strong>${fmtDate(r.open_date)}</strong></div>
+            <div>Issue: <strong>${r.issue_size_cr ? '₹'+r.issue_size_cr+' Cr' : 'TBD'}</strong></div>
+            <div>Lot: <strong>${r.lot_size || 'TBD'}</strong></div>
+            <div>1 Lot: <strong>${lotAmt(r)}</strong></div>
+            <div>Sub: <strong>${r.subscription ? r.subscription+'×' : '—'}</strong></div>
+            <div>GMP: <strong>${r.gmp_pct ? '+'+r.gmp_pct+'%' : '—'}</strong></div>
             <div>Close: <strong>${fmtDate(r.close_date)}</strong></div>
-            <div>P/E: <strong>${r.pe}</strong></div>
           </div>
-          <div class="ext-links">${extLinks(r.name)}</div>
+          <div class="ext-links">${extLinks()}</div>
         </div>
       `;
     }
 
-    function openModal(r){
+    function openModal(r) {
       mTitle.textContent = r.name;
-      mSub.textContent = `${r.type} · ${r.status} · Close ${fmtDate(r.close_date)}`;
+      mSub.textContent = `${r.type} · ${r.status} · Open ${fmtDate(r.open_date)} → Close ${fmtDate(r.close_date)} · Score ${scoreOf(r)}`;
       mGrid.innerHTML = `
-        <div class="m-tile"><small>Issue / Listing</small>${r.issue_size_cr?'₹'+r.issue_size_cr+' Cr':'TBD'} ${r.listing_price?'· List ₹'+r.listing_price:''}</div>
-        <div class="m-tile"><small>Verdict</small>${r.verdict} (${r.confidence||'N/A'})</div>
-        <div class="m-tile"><small>Rev FY25→26</small>${r.rev_fy25} → ${r.rev_fy26}</div>
-        <div class="m-tile"><small>PAT FY25→26</small>${r.pat_fy25} → ${r.pat_fy26}</div>
-        <div class="m-tile"><small>P/E · RoE · D/E</small>${r.pe} · ${r.roe} · ${r.de}</div>
-        <div class="m-tile"><small>Promoter</small>${r.promoter_pre} → ${r.promoter_post}</div>
+        <div class="m-tile"><small>Issue Size (F / OFS)</small>₹${r.issue_size_cr||'TBD'} Cr (${r.fresh_cr||0} / ${r.ofs_cr||0})</div>
+        <div class="m-tile"><small>Band / 1-Lot Cost</small>${r.price_max?`₹${r.price_min}–₹${r.price_max}`:'TBD'} · ${lotAmt(r)}</div>
+        <div class="m-tile"><small>Rev FY25 → FY26</small>${r.rev_fy25} → ${r.rev_fy26}</div>
+        <div class="m-tile"><small>PAT FY25 → FY26</small>${r.pat_fy25} → ${r.pat_fy26}</div>
+        <div class="m-tile"><small>P/E · RoE · RoCE · D/E</small>${r.pe} · ${r.roe} · ${r.roce||'N/A'} · ${r.de}</div>
+        <div class="m-tile"><small>Promoter Hold</small>${r.promoter_pre} → ${r.promoter_post}</div>
       `;
-      const lotCost = r.lot_size && r.price_max ? `1 Lot (${r.lot_size} sh) ≈ ₹${(r.lot_size*r.price_max).toLocaleString('en-IN')}` : 'Lot details TBD';
-      mLot.textContent = `${lotCost} · Indicative GMP: ₹${r.gmp_rs||0} (${r.gmp_pct||0}%)`;
-      mNotes.textContent = r.notes || '';
-      mLinks.innerHTML = extLinks(r.name);
+      mNotes.textContent = `Key Notes: ${r.notes || 'Verify RHP before applying.'}`;
+      mLinks.innerHTML = extLinks();
       modalBg.classList.add('open');
     }
     mClose.onclick = () => modalBg.classList.remove('open');
-    modalBg.onclick = e => { if(e.target===modalBg) modalBg.classList.remove('open'); };
+    modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove('open'); };
 
-    function render(){
+    function render() {
       const term = q.value.trim().toLowerCase();
       const match = r => !term || `${r.name} ${r.type} ${r.notes}`.toLowerCase().includes(term);
-      const closed = all.filter(r => r.status==='Closed' && match(r));
-      const active = all.filter(r => r.status!=='Closed' && match(r) &&
-        (market==='ALL' || r.type===market) &&
-        (stage==='LIVE' ? ['Live','Closing Today'].includes(r.status) : (stage==='YES' ? (r.verdict||'').includes('YES') : r.status===stage))
+      const closed = all.filter(r => r.status === 'Closed' && match(r));
+      const active = all.filter(r => r.status !== 'Closed' && match(r) &&
+        (market === 'ALL' || r.type === market) &&
+        (stage === 'LIVE' ? ['Live','Closing Today'].includes(r.status) : (stage === 'YES' ? (r.verdict||'').includes('YES') : r.status === stage))
       );
-      activeList.innerHTML = active.map(cardHTML).join('') || '<div style="padding:16px;color:var(--muted)">No matching active IPOs.</div>';
-      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length}) — Tap to expand`;
+      activeList.innerHTML = active.map(cardHTML).join('') || '<div style="padding:14px;color:var(--muted)">No matching IPOs.</div>';
+      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length})`;
       closedList.innerHTML = closed.map(cardHTML).join('');
       document.querySelectorAll('.ipo-card').forEach(el => {
         el.onclick = () => {
-          const item = all.find(x => encodeURIComponent(x.name)===el.dataset.n);
-          if(item) openModal(item);
+          const item = all.find(x => encodeURIComponent(x.name) === el.dataset.n);
+          if (item) openModal(item);
         };
       });
     }
 
-    document.querySelectorAll('[data-market]').forEach(b=>b.onclick=()=>{
-      document.querySelectorAll('[data-market]').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active'); market=b.dataset.market; render();
+    document.querySelectorAll('[data-market]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-market]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); market = b.dataset.market; render();
     });
-    document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{
-      document.querySelectorAll('[data-stage]').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active'); stage=b.dataset.stage; render();
+    document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-stage]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); stage = b.dataset.stage; render();
     });
     q.oninput = render;
-    csvBtn.onclick = () => {
-      const cols = ['name','type','status','open_date','close_date','listing_price','listing_gain','subscription','gmp_pct','verdict'];
-      const csv = [cols.join(','), ...all.map(r=>cols.map(c=>`"${r[c]??''}"`).join(','))].join('\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ipo-pulse.csv'; a.click();
-    };
 
-    fetch('./data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
-      all = d.ipos || [];
+    fetch('./data/ipos.json?v=' + Date.now()).then(r => r.json()).then(d => {
+      all = (d.ipos || []).filter(x => !/(allotment|status|mon ujin|oyo\))/i.test(x.name || ''));
       updBox.textContent = `Updated: ${d.last_updated || 'N/A'}`;
       render();
-    }).catch(()=>{ updBox.textContent = 'Updated: Cached fallback'; });
+    }).catch(() => { updBox.textContent = 'Updated: Cached fallback'; });
   </script>
 </body>
 </html>
