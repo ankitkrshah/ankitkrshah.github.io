@@ -9,548 +9,311 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India OTT &amp; Theatre Radar | CMA Ankit Shah</title>
-
-  <meta name="description" content="Weekly Friday-to-Thursday Indian OTT movies, web series, and theatre releases on Netflix, Prime Video, JioHotstar, ZEE5, and SonyLIV with IMDb ratings and community picks." />
-  <meta name="keywords" content="new OTT releases India, best Indian web series, Netflix India, Prime Video India, JioHotstar, ZEE5, SonyLIV, community watchlist, CMA Ankit Shah" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>Watchlist Radar — India OTT, English Streams &amp; Community Picks</title>
+  <meta name="description" content="Dynamic Friday-to-Thursday Indian OTT, English streaming in India (Netflix, Prime Video, Apple TV+, JioHotstar), theatre releases, and community watchlist picks." />
   <link rel="canonical" href="https://ankitkrshah.github.io/watchlist.html" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "India OTT & Theatre Release Radar & Community Watchlist",
-    "url": "https://ankitkrshah.github.io/watchlist.html",
-    "inLanguage": "en-IN",
-    "author": { "@type": "Person", "name": "CMA Ankit Shah", "url": "https://ankitkrshah.github.io/" }
-  }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root { --bg:#f4f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --grad:linear-gradient(135deg,#2563eb,#7c3aed); }
+    [data-theme="dark"] { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #F5F7FA;
-      color: #1E293B;
-      line-height: 1.45;
-      -webkit-text-size-adjust: 100%;
-    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 48px; }
 
-    /* Frozen Compact Header */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(20, 41, 66, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(142, 173, 213, 0.22);
-      padding: 8px 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
-    }
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: #F8FAFC;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nav-icon-bar { display: flex; align-items: center; gap: 5px; }
-    .nav-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 30px;
-      padding: 0 9px;
-      border-radius: 7px;
-      border: 1px solid rgba(142, 173, 213, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .nav-icon-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .nav-icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
-    .nav-icon-btn.whatsapp:hover { background: #16A34A; border-color: #16A34A; }
-    .nav-icon-btn.pick { background: #F59E0B; color: #0F172A; border-color: #F59E0B; font-weight: 700; }
+    /* IPO-parity Topbar */
+    .topbar { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); gap: 6px; }
+    .nav-l, .nav-r { display: flex; gap: 5px; align-items: center; }
+    .nav-l { justify-self: start; }
+    .nav-r { justify-self: end; }
+    .brand { justify-self: center; text-decoration: none; font-weight: 800; font-size: 1rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
+    .ibtn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; text-decoration: none; cursor: pointer; transition: .12s; }
+    .ibtn:hover { border-color: #6366f1; transform: translateY(-1px); }
 
-    /* Floating Scroll Dock */
-    .quick-scroll-dock {
-      position: fixed;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: rgba(20, 41, 66, 0.9);
-      padding: 4px;
-      border-radius: 999px;
-      border: 1px solid rgba(142, 173, 213, 0.3);
-    }
-    .scroll-pill-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .scroll-pill-btn:hover { background: #FDE68A; color: #142942; }
-    .scroll-pill-btn svg { width: 15px; height: 15px; }
+    .wrap { max-width: 1240px; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 14px; }
 
-    .page-wrap {
-      max-width: 1120px;
-      margin: 16px auto 44px;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
+    /* Compact Section Shells */
+    .sec-shell { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--card); }
+    .sec-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .sec-title { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.01em; }
+    .upd-badge { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
+    .sec-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .collapse-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 9px; cursor: pointer; }
+    .collapse-btn:hover { border-color: #6366f1; }
 
-    /* Compact Radar Box */
-    .radar-shell {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(20, 41, 66, 0.07);
-      overflow: hidden;
-    }
-    .radar-hero {
-      background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 72%);
-      color: #FFFFFF;
-      padding: 15px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .radar-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #FDE68A;
-      background: rgba(253, 230, 138, 0.14);
-      border: 1px solid rgba(253, 230, 138, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-    .radar-hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.15; }
-    .radar-sub { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .radar-updated { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #CBD5E1; margin-right: 4px; }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #34D399; }
-    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: #FBBF24; }
+    /* Tabs & Filters */
+    .radar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .r-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 8px; border-radius: 10px; cursor: pointer; text-align: center; }
+    .r-tab strong { display: block; font-size: 0.78rem; }
+    .r-tab small { display: block; font-size: 0.66rem; color: var(--muted); }
+    .r-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
+    .r-tab.active small { color: rgba(255,255,255,0.88); }
 
-    .mini-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-    .mini-pill.pick { background: #38BDF8; color: #0F172A; }
-    .mini-pill.submit { background: #34D399; color: #064E3B; }
-    .mini-pill.share { background: #FDE68A; color: #142942; }
+    .filters { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .filter-top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; }
+    .search { flex: 1 1 200px; min-width: 160px; padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.8rem; outline: none; }
+    .fmt-group { display: inline-flex; gap: 3px; background: var(--card); border: 1px solid var(--border); padding: 2px; border-radius: 9px; }
+    .fmt-btn { border: none; background: transparent; color: var(--muted); font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; cursor: pointer; }
+    .fmt-btn.active { background: var(--grad); color: #fff; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .chip { border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.69rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    [data-theme="dark"] .chip.active { background: #f8fafc; color: #0f172a; }
 
-    .radar-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #0F2035; padding: 4px; gap: 4px; }
-    .r-tab {
-      border: none;
-      background: transparent;
-      color: #CBD5E1;
-      padding: 7px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .r-tab strong { display: block; font-size: 12.5px; }
-    .r-tab small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; color: #94A3B8; }
-    .r-tab.active { background: #FFFFFF; color: #142942; }
-    .r-tab.active small { color: #475569; font-weight: 600; }
-
-    .radar-filters {
-      padding: 10px 18px;
-      background: #F5F7FA;
-      border-bottom: 1px solid #E2E8F0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .radar-filter-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .radar-search-wrap { position: relative; flex: 1 1 240px; max-width: 340px; }
-    .radar-search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: #64748B; }
-    .radar-search-input {
-      width: 100%;
-      padding: 7px 28px 7px 31px;
-      border-radius: 8px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      font-size: 12.5px;
-      outline: none;
-    }
-    .clear-search-btn {
-      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
-      border: none; background: #E2E8F0; color: #475569; width: 17px; height: 17px;
-      border-radius: 50%; font-size: 10px; cursor: pointer; display: none;
-    }
-    .radar-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .format-toggle { display: inline-flex; background: #E2E8F0; padding: 2px; border-radius: 7px; gap: 2px; }
-    .fmt-btn { border: none; background: transparent; color: #475569; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 5px; cursor: pointer; }
-    .fmt-btn.active { background: #FFFFFF; color: #142942; }
-    .radar-count { font-size: 11.5px; font-weight: 600; color: #475569; }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-    .chip-divider {
-      width: 1px;
-      height: 16px;
-      background: #CBD5E1;
-      margin: 0 3px;
-    }
-    .q-chip {
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #334155;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .q-chip:hover { border-color: #142942; }
-    .q-chip.active { background: #142942; color: #FFFFFF; border-color: #142942; }
-    .q-chip.saved.active { background: #D97706; border-color: #D97706; color: #FFFFFF; }
-
-    .radar-grid { padding: 16px 18px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .r-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .poster-box { position: relative; width: 100%; aspect-ratio: 2 / 3; background: #0F1E33; overflow: hidden; }
+    /* Releases Grid */
+    .radar-grid { padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .r-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; transition: .14s; }
+    .r-card:hover { transform: translateY(-2px); border-color: #6366f1; }
+    .poster-box { position: relative; aspect-ratio: 2 / 3; background: #0f172a; overflow: hidden; }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .poster-fallback { width: 100%; height: 100%; padding: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #FFFFFF; gap: 6px; }
-    .badge-type { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; }
-    .badge-type.ott { background: #059669; color: #FFFFFF; }
-    .badge-type.theatre { background: #F59E0B; color: #142942; }
-    .badge-imdb { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.9); color: #FDE68A; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px; text-decoration: none; }
-    .save-btn {
-      position: absolute; bottom: 8px; right: 8px;
-      background: rgba(15, 23, 42, 0.82); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px; font-size: 10.5px; font-weight: 700; padding: 3px 8px; cursor: pointer;
-    }
-    .save-btn.saved { background: #F59E0B; color: #0F172A; border-color: #F59E0B; }
+    .poster-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; color: #fff; font-weight: 700; font-size: 0.85rem; }
+    .badge-type { position: absolute; top: 8px; left: 8px; font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+    .badge-type.ott { background: #059669; color: #fff; }
+    .badge-type.theatre { background: #f59e0b; color: #0f172a; }
+    .badge-imdb { position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,0.88); color: #fde68a; font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; text-decoration: none; }
+    .save-btn { position: absolute; bottom: 8px; right: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(15,23,42,0.82); color: #fff; font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .save-btn.saved { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .r-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .r-title { font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
+    .r-meta { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .plat-pill { background: rgba(37,99,235,0.12); color: #2563eb; padding: 1px 6px; border-radius: 5px; }
+    [data-theme="dark"] .plat-pill { background: rgba(96,165,250,0.16); color: #93c5fd; }
+    .r-syn { font-size: 0.72rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .r-foot { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--bg); }
+    .r-btn { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.7rem; font-weight: 700; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+    .r-btn:hover { border-color: #6366f1; }
 
-    .r-body { padding: 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 5px; }
-    .r-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #142942; }
-    .r-date-plat { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; font-weight: 600; color: #475569; }
-    .r-plat { background: #EFF6FF; color: #1D4ED8; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
-    .r-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .r-tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #F1F5F9; color: #334155; }
-    .r-synopsis { font-size: 11.5px; color: #64748B; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .r-card-footer { margin-top: auto; padding: 8px 12px; border-top: 1px solid #F1F5F9; background: #FAFCFF; display: flex; gap: 6px; }
-    .r-share-btn, .r-link-btn {
-      flex: 1; text-align: center; text-decoration: none;
-      background: #FFFFFF; color: #142942; border: 1px solid #CBD5E1;
-      font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 7px; cursor: pointer;
-    }
-    .r-share-btn:hover, .r-link-btn:hover { background: #142942; color: #FFFFFF; border-color: #142942; }
-    .radar-footer { padding: 9px 18px; background: #F5F7FA; border-top: 1px solid #E2E8F0; font-size: 10.5px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    /* Organized User's Pick & Recommendation Layout */
+    .picks-grid { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .m-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .m-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .m-title { font-size: 0.86rem; font-weight: 800; }
+    .rating-badge { background: #0f172a; color: #fde68a; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { font-size: 0.66rem; font-weight: 600; padding: 2px 6px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+    .review { font-size: 0.74rem; color: var(--muted); font-style: italic; }
+    .by { font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 6px; margin-top: auto; }
 
-    /* Middle Form + Community Explorer */
-    .split-shell { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 0.9fr 1.1fr; scroll-margin-top: 56px; }
-    .left-panel { background: radial-gradient(circle at 12% 10%, #21426A 0%, #142942 70%); color: #FFFFFF; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .left-panel h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 800; margin: 8px 0; }
-    .lead { font-size: 13px; color: #CBD5E1; }
-    .form-topbar { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 12px 18px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #142942; }
-    .iframe-wrap iframe { width: 100%; height: 490px; border: none; display: block; }
-
-    .hub-shell { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; scroll-margin-top: 56px; }
-    .sticky-pane { position: sticky; top: 46px; z-index: 20; border-radius: 16px 16px 0 0; overflow: hidden; }
-    .hub-header { background: #142942; color: #FFFFFF; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .hub-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; }
-    .controls-right { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .search-input, .sort-select, .refresh-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(142, 173, 213, 0.4); background: rgba(255, 255, 255, 0.12); color: #FFFFFF; font-size: 12px; }
-    .sort-select option { color: #142942; background: #FFFFFF; }
-    .filter-bar { padding: 9px 18px; background: #F5F7FA; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-    .genre-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .f-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
-    .f-btn.active { background: #142942; color: #FFFFFF; border-color: #142942; }
-    .grid { padding: 16px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .m-card { background: #F5F7FA; border: 1px solid #E2E8F0; border-radius: 11px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
-    .m-top { display: flex; justify-content: space-between; gap: 8px; }
-    .m-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #142942; }
-    .rating-badge { background: #142942; color: #FDE68A; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: #FFFFFF; border: 1px solid #E2E8F0; }
-    .review { font-size: 12px; color: #475569; font-style: italic; }
-    .rec-by { font-size: 10.5px; color: #64748B; border-top: 1px dashed #CBD5E1; padding-top: 6px; }
-    .status { grid-column: 1 / -1; text-align: center; padding: 28px 12px; color: #64748B; font-size: 13px; }
-    .sr-seo-context { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(70px);
-      background: #142942; color: #FFFFFF; font-size: 12.5px; font-weight: 600;
-      padding: 9px 16px; border-radius: 999px; z-index: 999; opacity: 0; transition: all 0.22s ease;
-    }
+    .rec-panel { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .rec-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .iframe-wrap iframe { width: 100%; height: 470px; border: 1px solid var(--border); border-radius: 12px; display: block; background: #fff; }
+    .status { grid-column: 1 / -1; text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.82rem; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(60px); background: #0f172a; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; opacity: 0; transition: .2s; z-index: 90; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    @media (max-width: 960px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 820px) { .split-shell { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } .nav-brand { display: none; } }
-    @media (max-width: 640px) {
-      .radar-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
-      .grid { grid-template-columns: 1fr; }
-      .nav-icon-btn .btn-lbl { display: none; }
-      .nav-icon-btn.pick .btn-lbl { display: inline; }
-    }
+    @media (max-width: 1000px) { .radar-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px) { .radar-grid, .picks-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .radar-grid, .picks-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body id="top">
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="nav-inner">
-      <span class="nav-brand">CMA Ankit Shah • Watchlist Radar</span>
-      <div class="nav-icon-bar">
-        <a class="nav-icon-btn" href="index.html" title="Home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span class="btn-lbl">Home</span>
-        </a>
-        <button class="nav-icon-btn" onclick="sharePageNative()" title="Share">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span class="btn-lbl">Share</span>
-        </button>
-        <button class="nav-icon-btn whatsapp" onclick="sharePageWhatsApp()" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span class="btn-lbl">WhatsApp</span>
-        </button>
-        <button class="nav-icon-btn" onclick="copyPageLink()" title="Copy Link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span class="btn-lbl">Copy</span>
-        </button>
-        <a class="nav-icon-btn pick" href="#explorer" title="User's Pick">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="btn-lbl">User's Pick</span>
-        </a>
-      </div>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSL53LD9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="topbar">
+    <div class="nav-l">
+      <a class="ibtn" href="./index.html" title="Home" aria-label="Home">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      </a>
+      <button class="ibtn" id="themeBtn" title="Dark / Light Mode" aria-label="Toggle theme">🌓</button>
     </div>
-  </nav>
-
-  <div class="quick-scroll-dock" aria-label="Quick Scroll">
-    <button class="scroll-pill-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-    <button class="scroll-pill-btn" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})" title="Bottom">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-  </div>
-
-  <main class="page-wrap">
-    <div class="sr-seo-context">
-      <h2>Best New Indian OTT Movies and Web Series Recommendations This Week</h2>
-      <p>Fri–Thu Indian OTT and theatre calendar including Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV, and community watchlist picks.</p>
+    <a class="brand" href="./watchlist.html">Watchlist Radar</a>
+    <div class="nav-r">
+      <button class="ibtn" id="shareBtn" title="Share Page" aria-label="Share page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      </button>
+      <a class="ibtn" id="waBtn" target="_blank" rel="noopener" title="Share on WhatsApp" aria-label="Share on WhatsApp" style="color:#16a34a;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11a16.5 16.5 0 01-1.65-.61c-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.05 1.29 2.34 1.44.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.68.79 1.97.94.29.14.48.21.55.34.07.12.07.7-.17 1.38z"/></svg>
+      </a>
+      <button class="ibtn" id="copyBtn" title="Copy Link" aria-label="Copy link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      </button>
     </div>
+  </header>
 
-    <section class="radar-shell" id="radar">
-      <div class="radar-hero">
-        <div>
-          <span class="radar-eyebrow">🇮🇳 Fri–Thu Radar</span>
-          <h1>India OTT &amp; Theatre Releases</h1>
-          <p class="radar-sub">Fresh OTT drops &amp; cinema picks—zero doomscrolling.</p>
+  <main class="wrap">
+    <!-- 1. Collapsible Releases Radar -->
+    <section class="sec-shell" id="radar">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <h1 class="sec-title">OTT &amp; Theatre Releases (India)</h1>
+          <span class="upd-badge"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing...</span></span>
+          <span class="upd-badge" id="radar-count">0 titles</span>
         </div>
-        <div class="hero-actions">
-          <span class="radar-updated"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing...</span></span>
-          <a class="mini-pill pick" href="#explorer">★ User's Pick</a>
-          <a class="mini-pill submit" href="#submit-form">+ Recommend</a>
-          <button class="mini-pill share" onclick="shareCurrentWindow()">↗ Share</button>
+        <div class="sec-controls">
+          <button type="button" class="collapse-btn" data-collapse="body-radar" aria-expanded="true">Collapse</button>
         </div>
       </div>
 
-      <div class="radar-tabs">
-        <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Prev Week</strong><small id="range-previous_week">Fri–Thu</small></button>
-        <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
-        <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Weeks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
-      </div>
+      <div id="body-radar">
+        <div class="radar-tabs">
+          <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Prev Week</strong><small id="range-previous_week">Fri–Thu</small></button>
+          <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
+          <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Weeks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
+        </div>
 
-      <div class="radar-filters">
-        <div class="radar-filter-top">
-          <div class="radar-search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="radar-search-input" class="radar-search-input" placeholder="Search title, OTT, language..." oninput="handleRadarSearch()" />
-            <button type="button" id="radar-clear-btn" class="clear-search-btn" onclick="clearRadarSearch()">✕</button>
-          </div>
-          <div class="radar-filter-group">
-            <div class="format-toggle" id="radar-type-toggle">
+        <div class="filters">
+          <div class="filter-top">
+            <input type="search" id="radar-search-input" class="search" placeholder="Search title, platform, language..." oninput="renderRadar()" />
+            <div class="fmt-group" id="radar-type-toggle">
               <button class="fmt-btn active" onclick="setRadarType('all', this)">All</button>
               <button class="fmt-btn" onclick="setRadarType('OTT', this)">OTT</button>
               <button class="fmt-btn" onclick="setRadarType('Theatre', this)">Theatre</button>
             </div>
-            <div class="format-toggle" id="radar-fmt-toggle">
+            <div class="fmt-group" id="radar-fmt-toggle">
               <button class="fmt-btn active" onclick="setRadarFormat('all', this)">All</button>
               <button class="fmt-btn" onclick="setRadarFormat('Movie', this)">Movies</button>
               <button class="fmt-btn" onclick="setRadarFormat('Web Series', this)">Series</button>
             </div>
           </div>
-          <span class="radar-count" id="radar-count">Syncing...</span>
-        </div>
-
-        <div class="chip-row" id="chip-row">
-          <button class="q-chip saved" id="saved-chip" onclick="toggleSavedOnly()">★ Saved (<span id="saved-count">0</span>)</button>
-          <span class="chip-divider"></span>
-          <span id="platform-chips" class="chip-row"></span>
-          <span class="chip-divider"></span>
-          <span id="language-chips" class="chip-row"></span>
-        </div>
-      </div>
-
-      <div class="radar-grid" id="radar-grid">
-        <div class="status">Loading releases...</div>
-      </div>
-
-      <div class="radar-footer">
-        <span id="radar-diag-text">Fri–Thu IST cycle • GitHub Actions + TMDB + OMDb</span>
-        <span>Bookmarks stored locally in browser</span>
-      </div>
-    </section>
-
-    <section class="split-shell" id="submit-form">
-      <div class="left-panel">
-        <div>
-          <span class="radar-eyebrow">🎬 Community Input</span>
-          <h2>Skip the 40-Minute Scroll.</h2>
-          <p class="lead">Drop a movie or series that actually earned your weekend—auto-merges into User's Pick below.</p>
-        </div>
-        <a class="mini-pill share" style="align-self:flex-start;" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">Open Full Form ↗</a>
-      </div>
-      <div>
-        <div class="form-topbar"><span>Submit Your Recommendation</span><small>~30 sec</small></div>
-        <div class="iframe-wrap">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform?embedded=true" loading="lazy" title="Recommend a Movie or Web Series"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub-shell" id="explorer">
-      <div class="sticky-pane">
-        <div class="hub-header">
-          <div>
-            <h2>User's Pick • Community Watchlist</h2>
-            <p id="count-subtitle" style="font-size:11.5px;color:#8EADD5;">Syncing...</p>
+          <div class="chip-row">
+            <button class="chip" id="saved-chip" onclick="toggleSavedOnly()">★ Saved (<span id="saved-count">0</span>)</button>
+            <span id="platform-chips" class="chip-row"></span>
+            <span id="language-chips" class="chip-row"></span>
           </div>
-          <div class="controls-right">
-            <input type="text" id="search-input" class="search-input" placeholder="Search picks..." oninput="renderCards()" />
-            <select id="sort-select" class="sort-select" onchange="renderCards()">
+        </div>
+
+        <div class="radar-grid" id="radar-grid"><div class="status">Loading releases...</div></div>
+      </div>
+    </section>
+
+    <!-- 2. Collapsible User's Pick -->
+    <section class="sec-shell" id="explorer">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">User's Pick • Community Watchlist</h2>
+          <span class="upd-badge" id="count-subtitle">Syncing...</span>
+        </div>
+        <div class="sec-controls">
+          <button type="button" class="collapse-btn" data-collapse="body-picks" aria-expanded="true">Collapse</button>
+        </div>
+      </div>
+
+      <div id="body-picks">
+        <div class="filters">
+          <div class="filter-top">
+            <input type="search" id="search-input" class="search" placeholder="Search community picks..." oninput="renderCards()" />
+            <select id="sort-select" class="chip" onchange="renderCards()">
               <option value="rating">Highest Rated</option>
               <option value="votes">Most Recommended</option>
               <option value="recent">Recently Added</option>
               <option value="az">A – Z</option>
             </select>
-            <button class="refresh-btn" onclick="loadData()">↻</button>
+            <button type="button" class="chip" onclick="loadData()">↻ Sync</button>
+          </div>
+          <div class="chip-row">
+            <div id="genre-pills" class="chip-row"><button class="chip active" onclick="setGenre('all', this)">All Genres</button></div>
+            <div class="fmt-group">
+              <button class="fmt-btn active" onclick="setFormat('all', this)">All</button>
+              <button class="fmt-btn" onclick="setFormat('Movie', this)">Movies</button>
+              <button class="fmt-btn" onclick="setFormat('Web Series', this)">Series</button>
+            </div>
           </div>
         </div>
-        <div class="filter-bar">
-          <div class="genre-pills" id="genre-pills"><button class="f-btn active" onclick="setGenre('all', this)">All Genres</button></div>
-          <div class="format-toggle">
-            <button class="fmt-btn active" onclick="setFormat('all', this)">All</button>
-            <button class="fmt-btn" onclick="setFormat('Movie', this)">Movies</button>
-            <button class="fmt-btn" onclick="setFormat('Web Series', this)">Series</button>
+        <div class="picks-grid" id="cards-grid"><div class="status">Loading community picks...</div></div>
+      </div>
+    </section>
+
+    <!-- 3. Collapsible Recommendations -->
+    <section class="sec-shell" id="submit-form">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Recommend a Movie or Series</h2>
+          <span class="upd-badge">Auto-merges into User's Pick</span>
+        </div>
+        <div class="sec-controls">
+          <button type="button" class="collapse-btn" data-collapse="body-rec" aria-expanded="false">Expand</button>
+        </div>
+      </div>
+
+      <div id="body-rec" hidden>
+        <div class="rec-panel">
+          <div class="rec-banner">
+            <span>Drop a weekend watch that actually delivered.</span>
+            <a class="collapse-btn" style="text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">Open Form ↗</a>
+          </div>
+          <div class="iframe-wrap">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform?embedded=true" loading="lazy" title="Recommend a Movie or Web Series"></iframe>
           </div>
         </div>
       </div>
-      <div class="grid" id="cards-grid"><div class="status">Loading community picks...</div></div>
     </section>
   </main>
 
   <div class="toast" id="toast">Copied!</div>
 
   <script>
+    const PAGE_URL = "https://ankitkrshah.github.io/watchlist.html";
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
     const SAVED_KEY = "ankit_watchlist_saved_v1";
+    const COLLAPSE_KEY = "ankit_watchlist_collapse_v1";
 
-    let radarData = null;
-    let activeRadarWin = "current_week";
-    let activeRadarType = "all";
-    let activeRadarFmt = "all";
-    let activePlatform = "all";
-    let activeLanguage = "all";
-    let savedOnly = false;
-    let savedSet = new Set();
+    let radarData = null, activeRadarWin = "current_week", activeRadarType = "all", activeRadarFmt = "all";
+    let activePlatform = "all", activeLanguage = "all", savedOnly = false, savedSet = new Set();
     let allItems = [], activeGenre = "all", activeFormat = "all";
     const radarIndexMap = new Map();
 
     const escapeHTML = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const normalizeKey = (t) => String(t || "").trim().toLowerCase().replace(/[^a-z0-9\s]/g,"").replace(/\s+/g," ");
-    const showToast = (msg) => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); };
-    const cleanUrl = () => window.location.href.split("#")[0];
+    const showToast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
 
-    function loadSavedBookmarks() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
-        if (Array.isArray(arr)) savedSet = new Set(arr);
-      } catch {}
-      updateSavedCount();
+    // Theme & IPO-parity header actions
+    if (localStorage.ipoTheme === "dark") document.documentElement.dataset.theme = "dark";
+    themeBtn.onclick = () => {
+      const d = document.documentElement.dataset.theme === "dark" ? "" : "dark";
+      document.documentElement.dataset.theme = d;
+      localStorage.ipoTheme = d;
+    };
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent("Watchlist Radar — India OTT, English Streams & Community Picks: " + PAGE_URL)}`;
+    shareBtn.onclick = async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, url: PAGE_URL }); return; } catch {} }
+      window.open(waBtn.href, "_blank", "noopener");
+    };
+    copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(PAGE_URL); showToast("Link copied"); } catch {} };
+
+    // Persisted collapse state for Releases, User's Pick, Recommendations
+    function initCollapsibles() {
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "{}"); } catch {}
+      document.querySelectorAll("[data-collapse]").forEach((btn) => {
+        const target = document.getElementById(btn.dataset.collapse);
+        if (!target) return;
+        const isHidden = state[btn.dataset.collapse] !== undefined ? Boolean(state[btn.dataset.collapse]) : target.hasAttribute("hidden");
+        const apply = (hidden) => {
+          target.hidden = hidden;
+          btn.setAttribute("aria-expanded", String(!hidden));
+          btn.textContent = hidden ? "Expand" : "Collapse";
+        };
+        apply(isHidden);
+        btn.addEventListener("click", () => {
+          const next = !target.hidden;
+          state[btn.dataset.collapse] = next;
+          try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify(state)); } catch {}
+          apply(next);
+        });
+      });
     }
-    function updateSavedCount() {
-      const el = document.getElementById("saved-count");
-      if (el) el.textContent = String(savedSet.size);
+
+    function loadSaved() {
+      try { savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]")); } catch {}
+      document.getElementById("saved-count").textContent = String(savedSet.size);
     }
     function toggleSavedItem(key) {
       if (savedSet.has(key)) { savedSet.delete(key); showToast("Removed from Saved"); }
-      else { savedSet.add(key); showToast("Saved to your watchlist"); }
+      else { savedSet.add(key); showToast("Saved"); }
       try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet])); } catch {}
-      updateSavedCount();
+      document.getElementById("saved-count").textContent = String(savedSet.size);
       renderRadar();
     }
-    function toggleSavedOnly() {
-      savedOnly = !savedOnly;
-      document.getElementById("saved-chip").classList.toggle("active", savedOnly);
-      renderRadar();
-    }
-
-    async function copyPageLink() { try { await navigator.clipboard.writeText(cleanUrl()); showToast("Link copied!"); } catch { showToast("Copy failed"); } }
-    function sharePageWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent("🎬 India OTT & Theatre Radar:\n" + cleanUrl())}`, "_blank", "noopener"); }
-    async function sharePageNative() { if (navigator.share) { try { await navigator.share({ title: document.title, url: cleanUrl() }); return; } catch {} } copyPageLink(); }
+    function toggleSavedOnly() { savedOnly = !savedOnly; savedChipToggle(); renderRadar(); }
+    function savedChipToggle() { document.getElementById("saved-chip").classList.toggle("active", savedOnly); }
 
     function getFridayWindowsIST() {
       const now = new Date();
-      const istNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
-      istNow.setHours(0,0,0,0);
-      const curFri = new Date(istNow); curFri.setDate(istNow.getDate() - ((istNow.getDay() + 2) % 7));
+      const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + 5.5 * 3600000);
+      ist.setHours(0,0,0,0);
+      const curFri = new Date(ist); curFri.setDate(ist.getDate() - ((ist.getDay() + 2) % 7));
       const curThu = new Date(curFri); curThu.setDate(curFri.getDate() + 6);
       const prevFri = new Date(curFri); prevFri.setDate(curFri.getDate() - 7);
       const prevThu = new Date(curFri); prevThu.setDate(curFri.getDate() - 1);
@@ -563,7 +326,7 @@
       };
     }
 
-    function formatReleaseDate(ds) {
+    function fmtDate(ds) {
       if (!ds) return "TBA";
       const d = new Date(ds + "T00:00:00");
       return isNaN(d.getTime()) ? ds : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -572,41 +335,38 @@
     function setRadarWindow(win, btn) { activeRadarWin = win; document.querySelectorAll(".r-tab").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
     function setRadarType(t, btn) { activeRadarType = t; document.querySelectorAll("#radar-type-toggle .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
     function setRadarFormat(f, btn) { activeRadarFmt = f; document.querySelectorAll("#radar-fmt-toggle .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
-    function handleRadarSearch() { document.getElementById("radar-clear-btn").style.display = document.getElementById("radar-search-input").value.trim() ? "block" : "none"; renderRadar(); }
-    function clearRadarSearch() { const i = document.getElementById("radar-search-input"); i.value = ""; document.getElementById("radar-clear-btn").style.display = "none"; renderRadar(); }
 
-    function buildFacetChips(flat) {
-      const topPlatforms = ["Netflix", "Prime Video", "JioHotstar", "ZEE5", "SonyLIV"];
+    function buildChips(flat) {
+      const plats = ["Netflix", "Prime Video", "Apple TV+", "JioHotstar", "ZEE5", "SonyLIV"];
       const presentPlats = new Set(flat.map(i => (i.platform || "").trim()).filter(Boolean));
-      const platList = topPlatforms.filter(p => [...presentPlats].some(x => x.toLowerCase().includes(p.toLowerCase())));
+      const pList = plats.filter(p => [...presentPlats].some(x => x.toLowerCase().includes(p.toLowerCase())));
       document.getElementById("platform-chips").innerHTML =
-        `<button class="q-chip ${activePlatform==='all'?'active':''}" onclick="setPlatformChip('all')">All OTT</button>` +
-        platList.map(p => `<button class="q-chip ${activePlatform===p?'active':''}" onclick="setPlatformChip('${escapeHTML(p)}')">${escapeHTML(p)}</button>`).join("");
+        `<button class="chip ${activePlatform==='all'?'active':''}" onclick="activePlatform='all';renderRadar()">All OTT</button>` +
+        pList.map(p => `<button class="chip ${activePlatform===p?'active':''}" onclick="activePlatform='${escapeHTML(p)}';renderRadar()">${escapeHTML(p)}</button>`).join("");
 
-      const topLangs = ["Hindi", "Bengali", "Tamil", "Telugu", "Malayalam"];
+      const langs = ["Hindi", "English", "Bengali", "Tamil", "Telugu", "Malayalam"];
       const presentLangs = new Set(flat.map(i => (i.language || "").trim()).filter(Boolean));
-      const langList = topLangs.filter(l => presentLangs.has(l));
+      const lList = langs.filter(l => presentLangs.has(l));
       document.getElementById("language-chips").innerHTML =
-        `<button class="q-chip ${activeLanguage==='all'?'active':''}" onclick="setLanguageChip('all')">All Lang</button>` +
-        langList.map(l => `<button class="q-chip ${activeLanguage===l?'active':''}" onclick="setLanguageChip('${escapeHTML(l)}')">${escapeHTML(l)}</button>`).join("");
+        `<button class="chip ${activeLanguage==='all'?'active':''}" onclick="activeLanguage='all';renderRadar()">All Lang</button>` +
+        lList.map(l => `<button class="chip ${activeLanguage===l?'active':''}" onclick="activeLanguage='${escapeHTML(l)}';renderRadar()">${escapeHTML(l)}</button>`).join("");
     }
-    function setPlatformChip(p) { activePlatform = p; renderRadar(); }
-    function setLanguageChip(l) { activeLanguage = l; renderRadar(); }
 
-    function getFilteredRadarList() {
-      if (!radarData?.windows) return [];
+    function renderRadar() {
+      const grid = document.getElementById("radar-grid");
+      if (!radarData?.windows) return;
       radarIndexMap.clear();
       const q = (document.getElementById("radar-search-input")?.value || "").trim().toLowerCase();
       const { bounds } = getFridayWindowsIST();
       const [winStart, winEnd] = bounds[activeRadarWin];
       const flat = [...(radarData.windows.previous_week||[]), ...(radarData.windows.current_week||[]), ...(radarData.windows.next_two_weeks||[])];
-      buildFacetChips(flat);
+      buildChips(flat);
 
       const pool = [], seen = new Set();
-      flat.forEach(item => {
+      flat.forEach((item) => {
         const key = normalizeKey(item.title) + "_" + (item.release_type || "");
         if (seen.has(key)) return;
-        const matchSearch = q.length >= 2 && `${item.title} ${item.platform} ${item.language} ${item.genre} ${item.synopsis}`.toLowerCase().includes(q);
+        const matchSearch = q.length >= 2 && `${item.title} ${item.platform} ${item.language} ${item.synopsis}`.toLowerCase().includes(q);
         const d = item.release_date ? new Date(item.release_date + "T00:00:00") : null;
         const inBucket = d && !isNaN(d.getTime()) ? (d >= winStart && d <= winEnd) : (radarData.windows[activeRadarWin] || []).includes(item);
         const isSaved = savedSet.has(key);
@@ -617,70 +377,50 @@
         }
       });
 
-      return pool.filter(i =>
+      const list = pool.filter((i) =>
         (!savedOnly || savedSet.has(i._key)) &&
         (activeRadarType === "all" || (i.release_type||"").toLowerCase() === activeRadarType.toLowerCase()) &&
         (activeRadarFmt === "all" || (i.format||"").toLowerCase().includes(activeRadarFmt.toLowerCase())) &&
         (activePlatform === "all" || (i.platform||"").toLowerCase().includes(activePlatform.toLowerCase())) &&
         (activeLanguage === "all" || (i.language||"").toLowerCase() === activeLanguage.toLowerCase())
-      ).sort((a,b) => activeRadarWin === "next_two_weeks"
-        ? (a.release_date||"9999").localeCompare(b.release_date||"9999")
-        : ((parseFloat(b.imdb_rating)||-1) - (parseFloat(a.imdb_rating)||-1)) || (b.release_date||"").localeCompare(a.release_date||""));
-    }
+      ).sort((a,b) =>
+        (Number(Boolean(b.is_fresh_ott)) - Number(Boolean(a.is_fresh_ott))) ||
+        ((parseFloat(b.imdb_rating)||-1) - (parseFloat(a.imdb_rating)||-1)) ||
+        (b.release_date||"").localeCompare(a.release_date||"")
+      );
 
-    function shareByKey(key) {
-      const item = radarIndexMap.get(key);
-      if (!item) return;
-      const msg = `🎬 *${item.title}* (${item.platform}, ${formatReleaseDate(item.release_date)})${item.imdb_rating ? ` ★ ${item.imdb_rating}` : ""}\n${cleanUrl()}#radar`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    }
-
-    function shareCurrentWindow() {
-      const list = getFilteredRadarList().slice(0, 6);
-      const msg = `🇮🇳 *India OTT & Theatre Radar*\n` + list.map(i => `• ${i.title} (${i.platform}, ${formatReleaseDate(i.release_date)})`).join("\n") + `\n${cleanUrl()}#radar`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    }
-
-    function renderRadar() {
-      const grid = document.getElementById("radar-grid");
-      const list = getFilteredRadarList();
       document.getElementById("radar-count").textContent = `${list.length} titles`;
-      if (!list.length) { grid.innerHTML = `<div class="status">No matching titles. Try resetting filters or search.</div>`; return; }
+      if (!list.length) { grid.innerHTML = `<div class="status">No matching titles.</div>`; return; }
 
-      grid.innerHTML = list.map(item => {
-        const key = item._key;
-        const isSaved = savedSet.has(key);
+      grid.innerHTML = list.map((item) => {
+        const isSaved = savedSet.has(item._key);
         const isTheatre = (item.release_type||"").toLowerCase() === "theatre";
         const imdb = item.imdb_rating
           ? (item.imdb_url ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener">★ ${escapeHTML(item.imdb_rating)}</a>` : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`)
           : "";
         const poster = item.poster_url
-          ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">🎬<strong>${escapeHTML(item.title)}</strong></div>`
-          : `<div class="poster-fallback">🎬<strong>${escapeHTML(item.title)}</strong></div>`;
-        const fallbackSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
-        const infoHref = item.imdb_url || fallbackSearchUrl;
-        const infoLabel = item.imdb_url ? "IMDb ↗" : "Check ↗";
-
-        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(key)}')">${isSaved?'★ Saved':'☆ Save'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-date-plat"><span>📅 ${formatReleaseDate(item.release_date)}</span><span class="r-plat">${escapeHTML(item.platform||'TBA')}</span></div><div class="r-tags">${item.format?`<span class="r-tag">${escapeHTML(item.format)}</span>`:''}${item.language?`<span class="r-tag">${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-synopsis">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-card-footer"><a class="r-link-btn" href="${escapeHTML(infoHref)}" target="_blank" rel="noopener">${infoLabel}</a><button class="r-share-btn" onclick="shareByKey('${escapeHTML(key)}')">↗ Share</button></div></article>`;
+          ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">${escapeHTML(item.title)}</div>`
+          : `<div class="poster-fallback">${escapeHTML(item.title)}</div>`;
+        const link = item.imdb_url || `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
+        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★ Saved':'☆ Save'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span>${item.language?`<span>${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
       }).join("");
+    }
+
+    function shareTitle(key) {
+      const item = radarIndexMap.get(key);
+      if (!item) return;
+      const msg = `${item.title} (${item.platform}, ${fmtDate(item.release_date)})${item.imdb_rating ? ` ★ ${item.imdb_rating}` : ""} — ${PAGE_URL}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
     async function loadRadar() {
       const { ranges } = getFridayWindowsIST();
-      ["previous_week","current_week","next_two_weeks"].forEach(k => { const el = document.getElementById("range-"+k); if (el) el.textContent = ranges[k]; });
+      ["previous_week","current_week","next_two_weeks"].forEach((k) => { const el = document.getElementById("range-"+k); if (el) el.textContent = ranges[k]; });
       try {
-        const res = await fetch("releases.json?t=" + Date.now());
-        radarData = await res.json();
-        if (radarData.updated_at_ist) document.getElementById("radar-updated-text").textContent = radarData.updated_at_ist;
+        radarData = await (await fetch("releases.json?t=" + Date.now())).json();
+        document.getElementById("radar-updated-text").textContent = radarData.updated_at_ist || "Synced";
         const diag = radarData.diagnostics || {};
-        const dot = document.getElementById("status-dot");
-        if (diag.gemini === 0) {
-          dot.className = "dot-warn";
-          document.getElementById("radar-diag-text").textContent = `TMDB + OTT feed active (${diag.ott_provider || 0} provider hits • AI enrichment skipped/cached)`;
-        } else {
-          dot.className = "dot-live";
-          document.getElementById("radar-diag-text").textContent = `Multi-source sync (${diag.tmdb || 0} TMDB • ${diag.ott_provider || 0} OTT • ${diag.gemini || 0} AI)`;
-        }
+        document.getElementById("status-dot").className = diag.gemini > 0 ? "dot-live" : "dot-warn";
         renderRadar();
       } catch {
         document.getElementById("radar-grid").innerHTML = `<div class="status">Could not load releases.json.</div>`;
@@ -700,19 +440,25 @@
       return rows;
     }
 
-    function setGenre(g, btn) { activeGenre = g; document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
-    function setFormat(f, btn) { activeFormat = f; document.querySelectorAll("#explorer .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
+    function setGenre(g, btn) { activeGenre = g; document.querySelectorAll("#genre-pills .chip").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
+    function setFormat(f, btn) { activeFormat = f; document.querySelectorAll("#body-picks .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
 
     function renderCards() {
       const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
       const sort = document.getElementById("sort-select").value;
-      let list = allItems.filter(i => (activeGenre==="all"||i.genre.toLowerCase()===activeGenre.toLowerCase()) && (activeFormat==="all"||i.format.toLowerCase().includes(activeFormat.toLowerCase())) && (!q||`${i.title} ${i.genre} ${i.ott} ${i.review}`.toLowerCase().includes(q)));
-      if (sort==="rating") list.sort((a,b)=>b.rating-a.rating||b.votes-a.votes);
-      else if (sort==="votes") list.sort((a,b)=>b.votes-a.votes);
-      else if (sort==="recent") list.sort((a,b)=>b.idx-a.idx);
-      else list.sort((a,b)=>a.title.localeCompare(b.title));
+      let list = allItems.filter((i) =>
+        (activeGenre === "all" || i.genre.toLowerCase() === activeGenre.toLowerCase()) &&
+        (activeFormat === "all" || i.format.toLowerCase().includes(activeFormat.toLowerCase())) &&
+        (!q || `${i.title} ${i.genre} ${i.ott} ${i.review}`.toLowerCase().includes(q))
+      );
+      if (sort === "rating") list.sort((a,b) => b.rating - a.rating || b.votes - a.votes);
+      else if (sort === "votes") list.sort((a,b) => b.votes - a.votes);
+      else if (sort === "recent") list.sort((a,b) => b.idx - a.idx);
+      else list.sort((a,b) => a.title.localeCompare(b.title));
       document.getElementById("count-subtitle").textContent = `${list.length} picks`;
-      document.getElementById("cards-grid").innerHTML = list.length ? list.map(i => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="meta-tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="rec-by">By <strong>${escapeHTML(i.by)}</strong></div></div>`).join("") : `<div class="status">No matching picks.</div>`;
+      document.getElementById("cards-grid").innerHTML = list.length
+        ? list.map((i) => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by">By <strong>${escapeHTML(i.by)}</strong></div></div>`).join("")
+        : `<div class="status">No matching picks.</div>`;
     }
 
     async function loadData() {
@@ -725,14 +471,15 @@
           if (!map.has(k)) map.set(k, { title, format:r[2]||"", genre:r[3]||"Other", ratingSum:rating>0?rating:0, ratingCount:rating>0?1:0, votes:1, ott:r[5]||"", review:r[6]||"", by:r[7]||"Anonymous", idx });
           else { const e = map.get(k); e.votes++; if (rating>0){e.ratingSum+=rating;e.ratingCount++;} if (r[5]) e.ott=r[5]; if (r[6]) e.review=r[6]; e.idx=Math.max(e.idx,idx); }
         });
-        allItems = Array.from(map.values()).map(g => ({ ...g, rating: g.ratingCount?g.ratingSum/g.ratingCount:0, by: g.votes>1 ? `${g.by} + ${g.votes-1}` : g.by }));
+        allItems = Array.from(map.values()).map((g) => ({ ...g, rating: g.ratingCount?g.ratingSum/g.ratingCount:0, by: g.votes>1 ? `${g.by} + ${g.votes-1}` : g.by }));
         const genres = [...new Set(allItems.map(i=>i.genre).filter(Boolean))].sort();
-        document.getElementById("genre-pills").innerHTML = `<button class="f-btn ${activeGenre==='all'?'active':''}" onclick="setGenre('all',this)">All Genres</button>` + genres.map(g=>`<button class="f-btn ${activeGenre.toLowerCase()===g.toLowerCase()?'active':''}" onclick="setGenre('${escapeHTML(g)}',this)">${escapeHTML(g)}</button>`).join("");
+        document.getElementById("genre-pills").innerHTML = `<button class="chip ${activeGenre==='all'?'active':''}" onclick="setGenre('all',this)">All Genres</button>` + genres.map(g=>`<button class="chip ${activeGenre.toLowerCase()===g.toLowerCase()?'active':''}" onclick="setGenre('${escapeHTML(g)}',this)">${escapeHTML(g)}</button>`).join("");
         renderCards();
       } catch { document.getElementById("cards-grid").innerHTML = `<div class="status">Sheet sync unavailable.</div>`; }
     }
 
-    loadSavedBookmarks();
+    initCollapsibles();
+    loadSaved();
     loadRadar();
     loadData();
   </script>
