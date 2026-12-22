@@ -15,8 +15,8 @@
 
   <!-- Primary SEO & High-Visibility Search Tags -->
   <title>QR Studio — Free Online QR Code Scanner &amp; Generator | CMA Ankit</title>
-  <meta name="description" content="Free, ad-free, 100% private mobile QR Code Scanner and Generator by CMA Ankit. Scan QR codes from camera or gallery images, verify UPI payments &amp; Wi-Fi passwords safely, and generate custom branded HD QR codes instantly." />
-  <meta name="keywords" content="QR code scanner online, QR code generator free, scan QR code from image, UPI QR code scanner, UPI QR generator, WiFi QR code maker, vCard QR generator, safe QR scanner, phishing link checker QR, private QR reader no ads, mobile QR scanner app, scan QR screenshot, custom logo QR code, CMA Ankit tools, ankitkrshah" />
+  <meta name="description" content="Free, ad-free, 100% private mobile QR Code &amp; Barcode Scanner and Generator by CMA Ankit. Scan QR codes from camera or gallery images with live edge detection &amp; sound, verify UPI payments &amp; Wi-Fi passwords safely, and generate custom branded HD QR codes instantly." />
+  <meta name="keywords" content="QR code scanner online, QR code generator free, barcode scanner online, scan QR code from image, UPI QR code scanner, UPI QR generator, WiFi QR code maker, vCard QR generator, safe QR scanner, phishing link checker QR, private QR reader no ads, mobile QR scanner app, scan QR screenshot, custom logo QR code, CMA Ankit tools, ankitkrshah" />
   <meta name="author" content="CMA Ankit" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://ankitkrshah.github.io/qr-studio.html" />
@@ -24,7 +24,7 @@
   <!-- Open Graph / Social Discovery -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="QR Studio — Instant Mobile QR Scanner &amp; Custom Generator" />
-  <meta property="og:description" content="Scan any QR code via camera or gallery image with instant smart action popups, UPI safety verification, and HD custom QR creation. 100% browser-based &amp; ad-free." />
+  <meta property="og:description" content="Scan any QR or barcode via camera or gallery image with live edge preview, sound alert, UPI safety verification, and HD custom QR creation. 100% browser-based &amp; ad-free." />
   <meta property="og:url" content="https://ankitkrshah.github.io/qr-studio.html" />
   <meta property="og:site_name" content="CMA Ankit" />
 
@@ -49,12 +49,13 @@
       "url": "https://ankitkrshah.github.io/"
     },
     "featureList": [
-      "Live Mobile Camera QR Code Scanner with Pinch-to-Zoom, Continuous Focus & Torch",
-      "Scan QR Codes from Screenshots and Gallery Photos",
-      "UPI Payment ID and Payee Verification",
-      "Phishing and Shortened URL Security Warnings",
-      "Custom Branded QR Code Generator with Logo Support",
-      "Offline Local Scan History with CSV Export"
+      "Fast Live Camera QR & Barcode Scanner with Auto-Detect Edge Preview & Sound Toggle",
+      "Pinch-to-Zoom, Continuous Autofocus & Torch Controls",
+      "Scan QR Codes from Screenshots and Gallery Photos with Contrast Enhancement",
+      "UPI Payment ID, Amount & Payee Verification",
+      "Phishing, Intent Redirect and Shortened URL Security Warnings",
+      "Custom Branded QR Code Generator with Logo Support & Contrast Guardrail",
+      "Offline Duplicate-Smart Local Scan History with CSV Export"
     ]
   }
   </script>
@@ -267,12 +268,23 @@
       touch-action: none;
     }
 
+    /* Real-time Edge Preview Overlay Canvas */
+    #edge-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
     /* Viewfinder Corner Brackets */
     .viewfinder-frame {
       position: absolute;
       inset: 14%;
       pointer-events: none;
       z-index: 5;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
     .viewfinder-frame::before,
     .viewfinder-frame::after,
@@ -285,13 +297,22 @@
       border-color: #38bdf8;
       border-style: solid;
       border-radius: 4px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .viewfinder-frame::before { top: 0; left: 0; border-width: 3px 0 0 3px; }
     .viewfinder-frame::after { top: 0; right: 0; border-width: 3px 3px 0 0; }
     .vf-bottom::before { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
     .vf-bottom::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
 
-    /* Zoom Badge during Pinch/Slider */
+    .viewfinder-frame.detected::before,
+    .viewfinder-frame.detected::after,
+    .viewfinder-frame.detected .vf-bottom::before,
+    .viewfinder-frame.detected .vf-bottom::after {
+      border-color: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Zoom & Engine Badge */
     .zoom-badge {
       position: absolute;
       top: 12px;
@@ -306,6 +327,22 @@
       border-radius: 999px;
       display: none;
       pointer-events: none;
+    }
+    .engine-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 15;
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      display: none;
+      pointer-events: none;
+      letter-spacing: 0.02em;
     }
 
     #reader {
@@ -377,9 +414,22 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin-top: 0.85rem;
       align-items: center;
+    }
+    .sound-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+    }
+    .sound-toggle-btn.muted {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
     }
     .zoom-wrap {
       display: none;
@@ -472,6 +522,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 0.8rem;
+      gap: 0.5rem;
     }
     .popup-badge {
       display: inline-flex;
@@ -498,6 +549,29 @@
       align-items: center;
       justify-content: center;
       font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Multi-code picker */
+    .multi-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+    .multi-pick-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .multi-pick-item:hover {
+      border-color: var(--primary);
+      background: var(--surface-2);
     }
 
     /* Colorful Graphic Action Grid inside Popup */
@@ -505,7 +579,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.6rem;
-      margin: 0.85rem 0;
+      margin: 0.85rem 0 0.4rem;
     }
     .g-action-tile {
       display: flex;
@@ -548,17 +622,22 @@
       display: flex;
       flex-direction: column;
       line-height: 1.2;
+      min-width: 0;
     }
     .g-action-sub {
       font-size: 0.68rem;
       font-weight: 500;
       opacity: 0.86;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Vibrant Action Gradients */
     .grad-blue { background: linear-gradient(135deg, #2563eb, #0284c7); }
     .grad-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .grad-whatsapp { background: linear-gradient(135deg, #16a34a, #22c55e); }
     .grad-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
     .grad-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
     .grad-pink { background: linear-gradient(135deg, #db2777, #f43f5e); }
@@ -630,13 +709,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.6rem 0.95rem;
+      gap: 0.35rem;
+      padding: 0.6rem 0.9rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -653,13 +732,34 @@
       border-color: rgba(239, 68, 68, 0.4);
       color: #fca5a5;
     }
-    .btn-sm { padding: 0.42rem 0.72rem; font-size: 0.78rem; }
+    .btn-sm { padding: 0.42rem 0.7rem; font-size: 0.78rem; }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin-top: 0.75rem;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+    }
+    .preset-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #93c5fd;
+      cursor: pointer;
+    }
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: #fff;
     }
 
     input, select, textarea {
@@ -735,6 +835,14 @@
       background: rgba(59, 130, 246, 0.2);
       color: #93c5fd;
     }
+    .count-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
     .star-btn {
       background: none;
       border: none;
@@ -807,7 +915,7 @@
       font-size: 0.76rem;
     }
 
-    /* Visually Hidden SEO Semantic Context (Accessible to Crawlers & Screen Readers) */
+    /* Visually Hidden SEO Semantic Context */
     .sr-seo-context {
       position: absolute;
       width: 1px;
@@ -904,7 +1012,7 @@
 <section class="hero-header">
   <div class="hero-pill">⚡ Instant • Ad-Free • 100% On-Device</div>
   <h1 class="hero-title">Smart QR Scanner &amp; Studio</h1>
-  <p class="hero-sub">Point, scan &amp; act in one tap — verify UPI IDs, Wi-Fi &amp; links safely.</p>
+  <p class="hero-sub">Live edge preview &amp; sound alert — verify UPI IDs, Wi-Fi, barcodes &amp; links safely.</p>
 </section>
 
 <main>
@@ -929,8 +1037,10 @@
     <div class="scanner-stage">
       <div class="card">
         <div id="reader-container">
+          <div class="engine-badge" id="engine-badge">AUTO-DETECT</div>
           <div class="zoom-badge" id="zoom-badge">1.0x</div>
-          <div class="viewfinder-frame"><div class="vf-bottom"></div></div>
+          <div class="viewfinder-frame" id="vf-frame"><div class="vf-bottom"></div></div>
+          <canvas id="edge-overlay"></canvas>
           <div id="reader"></div>
 
           <!-- Perfectly Centered Open Camera Button -->
@@ -942,16 +1052,20 @@
               </svg>
             </button>
             <div class="cam-cta-label">Tap to Open Camera Scan</div>
-            <div class="cam-cta-hint">Auto-detects UPI, Links, Wi-Fi &amp; Contacts</div>
+            <div class="cam-cta-hint">Auto-detects edges with sound • QR, UPI, Barcodes &amp; Wi-Fi</div>
           </div>
         </div>
 
-        <!-- Hardware Controls (Pinch-to-Zoom + Slider + Continuous Focus + Torch) -->
+        <!-- Hardware Controls (Stop, Flip, Focus, Sound Icon Toggle, Torch, Zoom) -->
         <div class="cam-controls" id="cam-controls" style="display:none;">
           <button id="btn-stop-cam" class="btn btn-danger btn-sm">⏹ Stop</button>
-          <button id="btn-switch-cam" class="btn btn-sm">🔄 Flip Camera</button>
+          <button id="btn-switch-cam" class="btn btn-sm">🔄 Flip</button>
           <button id="btn-refocus" class="btn btn-sm">🎯 Focus</button>
-          <button id="btn-torch" class="btn btn-sm" style="display:none;">🔦 Flash: Off</button>
+          <button id="btn-sound" class="btn btn-sm sound-toggle-btn" aria-label="Toggle Scan Sound" title="Toggle Scan Sound">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Sound</span>
+          </button>
+          <button id="btn-torch" class="btn btn-sm" style="display:none;">🔦 Flash</button>
           <div class="zoom-wrap" id="zoom-wrap">
             <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">🔍 Zoom</span>
             <input type="range" id="zoom-slider" min="1" max="5" step="0.1" value="1" />
@@ -967,7 +1081,7 @@
           </svg>
           <div style="text-align:left;">
             <div style="font-size:0.86rem; font-weight:600; color:var(--text);">Scan from Gallery or Screenshot</div>
-            <div style="font-size:0.74rem; color:var(--muted);">Tap to upload or paste image (Ctrl+V)</div>
+            <div style="font-size:0.74rem; color:var(--muted);">Auto-enhances contrast • Paste image (Ctrl+V)</div>
           </div>
         </div>
 
@@ -1015,6 +1129,10 @@
           </div>
         </div>
 
+        <div id="contrast-warn" class="alert-box alert-warn" style="display:none; margin-top:0.75rem; margin-bottom:0;">
+          ⚠️ <span>Low contrast between QR color and background — cameras may struggle to scan it.</span>
+        </div>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
           <div>
             <label for="qr-dots">Style</label>
@@ -1026,7 +1144,7 @@
             </select>
           </div>
           <div>
-            <label for="qr-logo">Center Logo</label>
+            <label for="qr-logo">Center Logo (auto EC-H)</label>
             <input type="file" id="qr-logo" accept="image/*" style="padding:0.4rem;" />
           </div>
         </div>
@@ -1055,7 +1173,7 @@
     <div class="card">
       <h2 style="font-size:1.05rem; margin-bottom:0.75rem;">Local Scan History</h2>
       <div class="history-toolbar">
-        <input type="search" id="hist-search" placeholder="Search URL, UPI ID, text..." />
+        <input type="search" id="hist-search" placeholder="Search URL, UPI ID, barcode, text..." />
         <button class="btn btn-sm" id="btn-filter-fav">★ Favorites</button>
         <button class="btn btn-sm" onclick="exportHistory('csv')">⬇ CSV</button>
         <button class="btn btn-danger btn-sm" id="btn-clear-hist">🗑 Clear</button>
@@ -1077,14 +1195,11 @@
   </div>
 </div>
 
-<!-- Hidden SEO Search & Discovery Layer for Google Console Indexing -->
+<!-- Hidden SEO Semantic Context -->
 <section class="sr-seo-context" aria-hidden="true">
-  <h2>Free Online QR Code Scanner, Reader &amp; Custom QR Generator by CMA Ankit</h2>
+  <h2>Free Online QR Code &amp; Barcode Scanner, Reader &amp; Custom QR Generator by CMA Ankit</h2>
   <p>
-    QR Studio is a fast, lightweight, ad-free Progressive Web App (PWA) style browser utility built for Android, iOS, and desktop users. Scan QR codes instantly using your phone camera with pinch to zoom, continuous autofocus, flashlight torch, and optical zoom, or decode QR codes from gallery photos, screenshots, and clipboard images.
-  </p>
-  <p>
-    Popular supported formats and search tools: Bharat QR and UPI payment QR scanner (GPay, PhonePe, Paytm, BHIM UPI ID &amp; payee verification), Wi-Fi auto-connect password reader, digital vCard business card saver, WhatsApp chat links, Google Maps geo coordinates, calendar ICS events, phishing URL safety inspector, shortened link warning detector, high-resolution PNG and SVG QR code maker with custom center logo.
+    QR Studio is a fast, lightweight, ad-free browser utility built for Android, iOS, and desktop users. Scan QR codes and barcodes (EAN-13, UPC, Code-128, DataMatrix) instantly with auto-detect green edge preview, optional sound alert with mute toggle, pinch-to-zoom, continuous autofocus, and flashlight torch, or decode QR codes from gallery photos, screenshots, and clipboard images.
   </p>
 </section>
 
@@ -1136,11 +1251,17 @@
 <div id="toast">Copied!</div>
 
 <script>
-  /* ================= STATE & HELPERS ================= */
+  /* ================= STATE & SOUND PREFERENCE ================= */
   const PAGE_URL = 'https://ankitkrshah.github.io/qr-studio.html';
-  const GENERATED_BY_FOOTER = `\n\nGenerated by QR Studio: ${PAGE_URL}`;
+  const GENERATED_BY_FOOTER = `\n\nScanned with QR Studio: ${PAGE_URL}`;
   const STORAGE_KEY = 'ankit_qr_studio_history_v1';
+  const SOUND_KEY = 'ankit_qr_studio_sound_on';
+  const SUPPORTED_FORMATS = ['qr_code', 'ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'data_matrix', 'itf'];
+
   let scanHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'false';
+  let audioCtx = null;
+
   let favFilterOnly = false;
   let html5QrCode = null;
   let cameras = [];
@@ -1148,14 +1269,20 @@
   let torchOn = false;
   let lastScannedText = '';
   let lastScanTime = 0;
+  let popupOpen = false;
 
-  // Camera hardware track & pinch-to-zoom state
+  // Hardware & Fast Native Detector state
   let activeVideoTrack = null;
+  let activeNativeStream = null;
+  let nativeDetector = null;
+  let detectRafId = null;
+  let usingNativeFastScan = false;
   let zoomCaps = null;
   let currentZoom = 1;
   let pinchStartDist = 0;
   let pinchStartZoom = 1;
   let zoomBadgeTimer = null;
+  let edgeClearTimer = null;
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1172,14 +1299,16 @@
     const payloadWithCredit = `${text}${GENERATED_BY_FOOTER}`;
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: 'Scanned QR Result',
-          text: payloadWithCredit
-        });
+        await navigator.share({ title: 'Scanned QR Result', text: payloadWithCredit });
       } catch (e) {}
     } else {
       copyText(payloadWithCredit, 'Copied with QR Studio link!');
     }
+  }
+
+  function shareOnWhatsApp(text) {
+    const payload = `${text}${GENERATED_BY_FOOTER}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(payload)}`, '_blank', 'noopener,noreferrer');
   }
 
   async function sharePage() {
@@ -1187,7 +1316,7 @@
       try {
         await navigator.share({
           title: 'Smart QR Scanner & Studio — CMA Ankit',
-          text: 'Fast, ad-free QR scanner & generator right in your browser:',
+          text: 'Fast, ad-free QR & barcode scanner with live edge preview:',
           url: PAGE_URL
         });
       } catch (e) {}
@@ -1204,7 +1333,62 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* ================= SVG ICONS FOR GRAPHIC ACTION TILES ================= */
+  /* ================= ZERO-DEPENDENCY WEB AUDIO CHIME + MUTE TOGGLE ================= */
+  function updateSoundUI() {
+    const btn = document.getElementById('btn-sound');
+    const icon = document.getElementById('sound-icon');
+    const label = document.getElementById('sound-label');
+    if (!btn) return;
+    btn.classList.toggle('muted', !soundEnabled);
+    icon.textContent = soundEnabled ? '🔊' : '🔇';
+    label.textContent = soundEnabled ? 'Sound' : 'Muted';
+  }
+
+  function ensureAudioCtx() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playScanChime() {
+    if (!soundEnabled) return;
+    try {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(1320, now + 0.065);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } catch (e) {}
+  }
+
+  document.getElementById('btn-sound').onclick = () => {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem(SOUND_KEY, String(soundEnabled));
+    updateSoundUI();
+    if (soundEnabled) {
+      ensureAudioCtx();
+      playScanChime();
+      showToast('Scan sound ON');
+    } else {
+      showToast('Scan sound OFF');
+    }
+  };
+  updateSoundUI();
+
+  /* ================= SVG ICONS ================= */
   const ICONS = {
     external: `<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
     upi: `<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
@@ -1228,24 +1412,18 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
-      if (btn.dataset.tab !== 'scan-tab' && html5QrCode && html5QrCode.isScanning) {
+      if (btn.dataset.tab !== 'scan-tab') {
         stopCamera();
       }
     });
   });
 
-  /* ================= SMART QR PARSER & COLORFUL ACTION SUGGESTIONS ================= */
+  /* ================= SMART QR / BARCODE PARSER & SAFETY CHECKS ================= */
   const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 'tiny.cc'];
 
   function analyzeQR(raw) {
     const text = raw.trim();
-    const info = {
-      raw: text,
-      type: 'Text Note',
-      fields: {},
-      warnings: [],
-      actions: []
-    };
+    const info = { raw: text, type: 'Text Note', fields: {}, warnings: [], actions: [] };
 
     if (/^upi:\/\/pay/i.test(text)) {
       info.type = 'UPI Payment';
@@ -1253,32 +1431,29 @@
         const url = new URL(text);
         const p = url.searchParams;
         const vpa = p.get('pa') || 'Unknown';
+        const pn = p.get('pn') || 'Not specified';
+        const amtRaw = p.get('am');
+        const amtNum = amtRaw ? parseFloat(amtRaw) : 0;
         info.fields = {
-          'Payee Name': p.get('pn') || 'Not specified',
+          'Payee Name': pn,
           'UPI ID': vpa,
-          'Amount': p.get('am') ? `₹${p.get('am')} ${p.get('cu') || 'INR'}` : 'Open Amount',
+          'Amount': amtRaw ? `₹${amtRaw} ${p.get('cu') || 'INR'}` : 'Open Amount',
           'Note': p.get('tn') || '—'
         };
-        info.warnings.push({
-          level: 'warn',
-          msg: 'Confirm Payee Name & UPI ID before paying in your UPI app.'
-        });
-        info.actions.push({
-          label: 'Pay via UPI App',
-          sub: 'GPay • PhonePe • Paytm',
-          icon: 'upi',
-          color: 'grad-emerald',
-          href: text,
-          span2: true
-        });
-        info.actions.push({
-          label: 'Copy UPI ID',
-          sub: vpa,
-          icon: 'copy',
-          color: 'grad-blue',
-          onClick: () => copyText(vpa, 'UPI ID copied!')
-        });
+        info.warnings.push({ level: 'warn', msg: 'Confirm Payee Name & UPI ID before paying in your UPI app.' });
+        if (amtNum >= 10000) {
+          info.warnings.push({ level: 'danger', msg: `Large pre-filled amount (₹${amtRaw}) detected. Double-check before approving.` });
+        }
+        info.actions.push({ label: 'Pay via UPI App', sub: 'GPay • PhonePe • Paytm', icon: 'upi', color: 'grad-emerald', href: text, span2: true });
+        info.actions.push({ label: 'Copy UPI ID', sub: vpa, icon: 'copy', color: 'grad-blue', onClick: () => copyText(vpa, 'UPI ID copied!') });
       } catch (e) {}
+      return info;
+    }
+
+    if (/^intent:\/\//i.test(text)) {
+      info.type = 'App Intent Link';
+      info.warnings.push({ level: 'danger', msg: 'App intent redirect detected. Only open if you explicitly trust the source.' });
+      info.actions.push({ label: 'Open Intent', sub: 'Proceed carefully', icon: 'external', color: 'grad-amber', href: text, span2: true });
       return info;
     }
 
@@ -1288,20 +1463,9 @@
       const ssid = getVal('S');
       const pass = getVal('P');
       const enc = getVal('T') || 'None';
-      info.fields = {
-        'Network': ssid || 'Hidden',
-        'Security': enc,
-        'Password': pass ? '•••••••• (Tap Copy below)' : 'Open Network'
-      };
+      info.fields = { 'Network': ssid || 'Hidden', 'Security': enc, 'Password': pass ? '•••••••• (Tap Copy below)' : 'Open Network' };
       if (pass) {
-        info.actions.push({
-          label: 'Copy Password',
-          sub: 'Paste in Wi-Fi settings',
-          icon: 'wifi',
-          color: 'grad-purple',
-          onClick: () => copyText(pass, 'Wi-Fi password copied!'),
-          span2: true
-        });
+        info.actions.push({ label: 'Copy Password', sub: 'Paste in Wi-Fi settings', icon: 'wifi', color: 'grad-purple', onClick: () => copyText(pass, 'Wi-Fi password copied!'), span2: true });
       }
       return info;
     }
@@ -1311,17 +1475,9 @@
       const fn = ((text.match(/FN:(.*)/i) || [])[1] || '').trim();
       const tel = ((text.match(/TEL[^:]*:(.*)/i) || [])[1] || '').trim();
       const email = ((text.match(/EMAIL[^:]*:(.*)/i) || [])[1] || '').trim();
-      info.fields = {
-        'Name': fn || '—',
-        'Phone': tel || '—',
-        'Email': email || '—'
-      };
+      info.fields = { 'Name': fn || '—', 'Phone': tel || '—', 'Email': email || '—' };
       info.actions.push({
-        label: 'Save Contact',
-        sub: 'Download .VCF card',
-        icon: 'contact',
-        color: 'grad-emerald',
-        span2: true,
+        label: 'Save Contact', sub: 'Download .VCF card', icon: 'contact', color: 'grad-emerald', span2: true,
         onClick: () => {
           const blob = new Blob([text], { type: 'text/vcard' });
           const a = document.createElement('a');
@@ -1330,9 +1486,7 @@
           a.click();
         }
       });
-      if (tel) {
-        info.actions.push({ label: 'Call Number', sub: tel, icon: 'phone', color: 'grad-blue', href: `tel:${tel}` });
-      }
+      if (tel) info.actions.push({ label: 'Call Number', sub: tel, icon: 'phone', color: 'grad-blue', href: `tel:${tel}` });
       return info;
     }
 
@@ -1343,11 +1497,7 @@
       const loc = (text.match(/LOCATION:(.*)/i) || [])[1] || '—';
       info.fields = { 'Event': summary, 'Start': dtstart, 'Location': loc };
       info.actions.push({
-        label: 'Add to Calendar',
-        sub: 'Download .ICS invite',
-        icon: 'calendar',
-        color: 'grad-purple',
-        span2: true,
+        label: 'Add to Calendar', sub: 'Download .ICS invite', icon: 'calendar', color: 'grad-purple', span2: true,
         onClick: () => {
           const ics = `BEGIN:VCALENDAR\nVERSION:2.0\n${text}\nEND:VCALENDAR`;
           const blob = new Blob([ics], { type: 'text/calendar' });
@@ -1364,15 +1514,14 @@
       info.type = 'Map Location';
       const coords = text.replace(/^geo:/i, '').split('?')[0];
       info.fields = { 'Coordinates': coords };
-      info.actions.push({
-        label: 'Open in Maps',
-        sub: 'View directions',
-        icon: 'map',
-        color: 'grad-emerald',
-        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`,
-        external: true,
-        span2: true
-      });
+      info.actions.push({ label: 'Open in Maps', sub: 'View directions', icon: 'map', color: 'grad-emerald', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`, external: true, span2: true });
+      return info;
+    }
+
+    if (/^\d{8}$|^\d{12,13}$/.test(text)) {
+      info.type = 'Product Barcode';
+      info.fields = { 'Code': text };
+      info.actions.push({ label: 'Search Product', sub: 'Look up barcode on Google', icon: 'search', color: 'grad-blue', href: `https://www.google.com/search?q=${encodeURIComponent(text)}`, external: true, span2: true });
       return info;
     }
 
@@ -1380,22 +1529,8 @@
       const num = text.replace(/^tel:/i, '').trim();
       info.type = 'Phone Number';
       info.fields = { 'Number': num };
-      info.actions.push({
-        label: 'Call Now',
-        sub: num,
-        icon: 'phone',
-        color: 'grad-emerald',
-        href: `tel:${num}`,
-        span2: true
-      });
-      info.actions.push({
-        label: 'WhatsApp Chat',
-        sub: 'Message on WhatsApp',
-        icon: 'chat',
-        color: 'grad-blue',
-        href: `https://wa.me/${num.replace(/[^0-9]/g, '')}`,
-        external: true
-      });
+      info.actions.push({ label: 'Call Now', sub: num, icon: 'phone', color: 'grad-emerald', href: `tel:${num}`, span2: true });
+      info.actions.push({ label: 'WhatsApp Chat', sub: 'Message on WhatsApp', icon: 'chat', color: 'grad-whatsapp', href: `https://wa.me/${num.replace(/[^0-9]/g, '')}`, external: true });
       return info;
     }
 
@@ -1403,14 +1538,7 @@
       const mail = text.replace(/^mailto:/i, '').split('?')[0];
       info.type = 'Email Address';
       info.fields = { 'Email': mail };
-      info.actions.push({
-        label: 'Send Email',
-        sub: mail,
-        icon: 'mail',
-        color: 'grad-blue',
-        href: text.startsWith('mailto:') ? text : `mailto:${mail}`,
-        span2: true
-      });
+      info.actions.push({ label: 'Send Email', sub: mail, icon: 'mail', color: 'grad-blue', href: text.startsWith('mailto:') ? text : `mailto:${mail}`, span2: true });
       return info;
     }
 
@@ -1418,14 +1546,7 @@
       info.type = 'SMS Message';
       const parts = text.replace(/^(smsto|sms):/i, '').split(':');
       info.fields = { 'To': parts[0] || '—', 'Body': parts.slice(1).join(':') || '—' };
-      info.actions.push({
-        label: 'Send SMS',
-        sub: parts[0] || 'Open Messages',
-        icon: 'chat',
-        color: 'grad-amber',
-        href: `sms:${parts[0]}`,
-        span2: true
-      });
+      info.actions.push({ label: 'Send SMS', sub: parts[0] || 'Open Messages', icon: 'chat', color: 'grad-amber', href: `sms:${parts[0]}`, span2: true });
       return info;
     }
 
@@ -1436,10 +1557,7 @@
         const host = u.hostname.toLowerCase();
         const isWA = host.includes('wa.me') || host.includes('whatsapp.com');
         info.type = isWA ? 'WhatsApp Link' : 'Website Link';
-        info.fields = {
-          'Domain': host,
-          'Security': u.protocol === 'https:' ? 'HTTPS Encrypted' : 'HTTP Unencrypted'
-        };
+        info.fields = { 'Domain': host, 'Security': u.protocol === 'https:' ? 'HTTPS Encrypted' : 'HTTP Unencrypted' };
 
         if (u.protocol === 'http:') {
           info.warnings.push({ level: 'danger', msg: 'Unencrypted HTTP link. Avoid entering passwords or personal details.' });
@@ -1448,35 +1566,17 @@
           info.warnings.push({ level: 'warn', msg: 'Shortened URL hides the final destination. Open only if you trust the sender.' });
         }
         if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes('xn--')) {
-          info.warnings.push({ level: 'danger', msg: 'Suspicious IP or lookalike domain detected.' });
+          info.warnings.push({ level: 'danger', msg: 'Suspicious IP or lookalike punycode domain detected.' });
         }
 
-        info.actions.push({
-          label: isWA ? 'Open WhatsApp' : 'Open Website',
-          sub: host,
-          icon: isWA ? 'chat' : 'external',
-          color: isWA ? 'grad-emerald' : 'grad-blue',
-          href: fullUrl,
-          external: true,
-          span2: true
-        });
+        info.actions.push({ label: isWA ? 'Open WhatsApp' : 'Open Website', sub: host, icon: isWA ? 'chat' : 'external', color: isWA ? 'grad-whatsapp' : 'grad-blue', href: fullUrl, external: true, span2: true });
       } catch (e) {}
       return info;
     }
 
+    info.actions.push({ label: 'Search on Google', sub: 'Look up scanned text', icon: 'search', color: 'grad-blue', href: `https://www.google.com/search?q=${encodeURIComponent(text)}`, external: true });
     info.actions.push({
-      label: 'Search on Google',
-      sub: 'Look up scanned text',
-      icon: 'search',
-      color: 'grad-blue',
-      href: `https://www.google.com/search?q=${encodeURIComponent(text)}`,
-      external: true
-    });
-    info.actions.push({
-      label: 'Make QR From This',
-      sub: 'Customize & export',
-      icon: 'qr',
-      color: 'grad-purple',
+      label: 'Make QR From This', sub: 'Customize & export', icon: 'qr', color: 'grad-purple',
       onClick: () => {
         closeScanPopup();
         document.querySelector('[data-tab="gen-tab"]').click();
@@ -1486,108 +1586,111 @@
         updateQR();
       }
     });
-
     return info;
   }
 
-  /* ================= IMMEDIATE POPUP RENDERING ================= */
+  /* ================= POPUP RENDERING (SINGLE + MULTI-CODE PICKER) ================= */
+  function renderSingleResult(raw, saveToHist = true) {
+    const parsed = analyzeQR(raw);
+    if (saveToHist) addToHistory(parsed);
+
+    document.getElementById('popup-title').textContent = `✨ ${parsed.type} Detected`;
+    const popupContent = document.getElementById('popup-content');
+    popupContent.innerHTML = '';
+
+    const warningsHtml = parsed.warnings.map(w =>
+      `<div class="alert-box ${w.level === 'danger' ? 'alert-danger' : 'alert-warn'}">⚠️ <span>${escapeHtml(w.msg)}</span></div>`
+    ).join('');
+
+    const entries = Object.entries(parsed.fields);
+    const tableHtml = entries.length
+      ? `<table class="parsed-table">${entries.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join('')}</table>`
+      : '';
+
+    const block = document.createElement('div');
+    block.innerHTML = `${warningsHtml}${tableHtml}<div class="raw-box">${escapeHtml(parsed.raw)}</div><div class="graphic-actions-grid"></div>`;
+    const grid = block.querySelector('.graphic-actions-grid');
+
+    parsed.actions.forEach(act => {
+      const el = document.createElement(act.href ? 'a' : 'button');
+      el.className = `g-action-tile ${act.color || 'grad-blue'} ${act.span2 ? 'span-2' : ''}`;
+      if (act.href) {
+        el.href = act.href;
+        if (act.external) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      } else {
+        el.type = 'button';
+        el.onclick = act.onClick;
+      }
+      el.innerHTML = `
+        <span class="g-icon-bubble">${ICONS[act.icon] || ICONS.external}</span>
+        <span class="g-action-meta"><span>${escapeHtml(act.label)}</span>${act.sub ? `<span class="g-action-sub">${escapeHtml(act.sub)}</span>` : ''}</span>
+      `;
+      grid.appendChild(el);
+    });
+
+    const copyTile = document.createElement('button');
+    copyTile.type = 'button';
+    copyTile.className = 'g-action-tile grad-amber';
+    copyTile.onclick = () => copyText(parsed.raw);
+    copyTile.innerHTML = `<span class="g-icon-bubble">${ICONS.copy}</span><span class="g-action-meta"><span>Copy</span><span class="g-action-sub">To clipboard</span></span>`;
+    grid.appendChild(copyTile);
+
+    const waTile = document.createElement('button');
+    waTile.type = 'button';
+    waTile.className = 'g-action-tile grad-whatsapp';
+    waTile.onclick = () => shareOnWhatsApp(parsed.raw);
+    waTile.innerHTML = `<span class="g-icon-bubble">${ICONS.chat}</span><span class="g-action-meta"><span>WhatsApp</span><span class="g-action-sub">One-tap send</span></span>`;
+    grid.appendChild(waTile);
+
+    const shareTile = document.createElement('button');
+    shareTile.type = 'button';
+    shareTile.className = 'g-action-tile grad-pink span-2';
+    shareTile.onclick = () => shareResult(parsed.raw);
+    shareTile.innerHTML = `<span class="g-icon-bubble">${ICONS.share}</span><span class="g-action-meta"><span>Share Result</span><span class="g-action-sub">Includes QR Studio link</span></span>`;
+    grid.appendChild(shareTile);
+
+    popupContent.appendChild(block);
+    popupOpen = true;
+    document.getElementById('scan-modal').classList.add('open');
+    document.getElementById('last-scan-bar').style.display = 'block';
+  }
+
   function handleDecodedResults(rawList, saveToHist = true) {
     const unique = [...new Set(rawList.map(r => r.trim()).filter(Boolean))];
     if (!unique.length) return;
 
-    const popupContent = document.getElementById('popup-content');
-    popupContent.innerHTML = '';
+    if (unique.length === 1) {
+      renderSingleResult(unique[0], saveToHist);
+      return;
+    }
 
-    unique.forEach((raw, idx) => {
+    // Multiple codes detected -> let user pick
+    document.getElementById('popup-title').textContent = `✨ ${unique.length} Codes Found`;
+    const popupContent = document.getElementById('popup-content');
+    popupContent.innerHTML = `<p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.6rem;">Tap a code to inspect actions &amp; safety checks:</p><div class="multi-pick-list"></div>`;
+    const list = popupContent.querySelector('.multi-pick-list');
+    unique.forEach(raw => {
       const parsed = analyzeQR(raw);
       if (saveToHist) addToHistory(parsed);
-
-      if (idx === 0) {
-        document.getElementById('popup-title').textContent = `✨ ${parsed.type} Detected`;
-      }
-
-      const block = document.createElement('div');
-      if (idx > 0) block.style.marginTop = '1.1rem';
-
-      const warningsHtml = parsed.warnings.map(w =>
-        `<div class="alert-box ${w.level === 'danger' ? 'alert-danger' : 'alert-warn'}">⚠️ <span>${escapeHtml(w.msg)}</span></div>`
-      ).join('');
-
-      const entries = Object.entries(parsed.fields);
-      const tableHtml = entries.length
-        ? `<table class="parsed-table">${entries.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join('')}</table>`
-        : '';
-
-      block.innerHTML = `
-        ${warningsHtml}
-        ${tableHtml}
-        <div class="raw-box">${escapeHtml(parsed.raw)}</div>
-        <div class="graphic-actions-grid"></div>
-      `;
-
-      const grid = block.querySelector('.graphic-actions-grid');
-
-      parsed.actions.forEach(act => {
-        const el = document.createElement(act.href ? 'a' : 'button');
-        el.className = `g-action-tile ${act.color || 'grad-blue'} ${act.span2 ? 'span-2' : ''}`;
-        if (act.href) {
-          el.href = act.href;
-          if (act.external) {
-            el.target = '_blank';
-            el.rel = 'noopener noreferrer';
-          }
-        } else {
-          el.type = 'button';
-          el.onclick = act.onClick;
-        }
-        el.innerHTML = `
-          <span class="g-icon-bubble">${ICONS[act.icon] || ICONS.external}</span>
-          <span class="g-action-meta">
-            <span>${escapeHtml(act.label)}</span>
-            ${act.sub ? `<span class="g-action-sub">${escapeHtml(act.sub)}</span>` : ''}
-          </span>
-        `;
-        grid.appendChild(el);
-      });
-
-      const copyTile = document.createElement('button');
-      copyTile.type = 'button';
-      copyTile.className = 'g-action-tile grad-amber';
-      copyTile.onclick = () => copyText(parsed.raw);
-      copyTile.innerHTML = `
-        <span class="g-icon-bubble">${ICONS.copy}</span>
-        <span class="g-action-meta">
-          <span>Copy Content</span>
-          <span class="g-action-sub">Save to clipboard</span>
-        </span>
-      `;
-      grid.appendChild(copyTile);
-
-      const shareTile = document.createElement('button');
-      shareTile.type = 'button';
-      shareTile.className = 'g-action-tile grad-pink';
-      shareTile.onclick = () => shareResult(parsed.raw);
-      shareTile.innerHTML = `
-        <span class="g-icon-bubble">${ICONS.share}</span>
-        <span class="g-action-meta">
-          <span>Share Result</span>
-          <span class="g-action-sub">Includes QR Studio link</span>
-        </span>
-      `;
-      grid.appendChild(shareTile);
-
-      popupContent.appendChild(block);
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'multi-pick-item';
+      item.innerHTML = `<span class="type-pill">${escapeHtml(parsed.type)}</span><div style="font-family:monospace; font-size:0.78rem; margin-top:0.35rem; word-break:break-all; color:#e2e8f0;">${escapeHtml(raw.slice(0, 120))}</div>`;
+      item.onclick = () => renderSingleResult(raw, false);
+      list.appendChild(item);
     });
-
+    popupOpen = true;
     document.getElementById('scan-modal').classList.add('open');
     document.getElementById('last-scan-bar').style.display = 'block';
   }
 
   function closeScanPopup() {
+    popupOpen = false;
     document.getElementById('scan-modal').classList.remove('open');
   }
 
   function reopenPopup() {
+    popupOpen = true;
     document.getElementById('scan-modal').classList.add('open');
   }
 
@@ -1595,7 +1698,93 @@
     if (e.target.id === 'scan-modal') closeScanPopup();
   });
 
-  /* ================= CAMERA SCANNER (PINCH ZOOM + CONTINUOUS FOCUS) ================= */
+  /* ================= LIVE EDGE PREVIEW OVERLAY ================= */
+  function clearEdgeOverlay() {
+    const canvas = document.getElementById('edge-overlay');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById('vf-frame').classList.remove('detected');
+  }
+
+  function drawEdgeOverlay(video, barcodes) {
+    const canvas = document.getElementById('edge-overlay');
+    const container = document.getElementById('reader-container');
+    const rect = container.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.round(rect.width * dpr);
+    const ch = Math.round(rect.height * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, cw, ch);
+
+    if (!barcodes.length || !video.videoWidth || !video.videoHeight) {
+      document.getElementById('vf-frame').classList.remove('detected');
+      return;
+    }
+
+    document.getElementById('vf-frame').classList.add('detected');
+
+    // Compute object-fit: cover mapping from video coordinates -> container canvas
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    const scale = Math.max(cw / vw, ch / vh);
+    const offsetX = (cw - vw * scale) / 2;
+    const offsetY = (ch - vh * scale) / 2;
+
+    barcodes.forEach(b => {
+      const pts = b.cornerPoints;
+      if (!pts || pts.length < 3) return;
+      ctx.save();
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = p.x * scale + offsetX;
+        const y = p.y * scale + offsetY;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 3 * dpr;
+      ctx.shadowColor = 'rgba(16, 185, 129, 0.9)';
+      ctx.shadowBlur = 12 * dpr;
+      ctx.fill();
+      ctx.stroke();
+
+      // Corner dots
+      ctx.fillStyle = '#a7f3d0';
+      pts.forEach(p => {
+        const x = p.x * scale + offsetX;
+        const y = p.y * scale + offsetY;
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    });
+
+    clearTimeout(edgeClearTimer);
+    edgeClearTimer = setTimeout(clearEdgeOverlay, 350);
+  }
+
+  function triggerSuccessFeedback(rawList) {
+    const first = rawList[0];
+    const now = Date.now();
+    if (first === lastScannedText && now - lastScanTime < 2600) return;
+    lastScannedText = first;
+    lastScanTime = now;
+    playScanChime();
+    if (navigator.vibrate) navigator.vibrate(75);
+    handleDecodedResults(rawList, true);
+  }
+
+  /* ================= CAMERA SCANNER (NATIVE FAST LOOP + FALLBACK) ================= */
   async function applyZoomLevel(val) {
     currentZoom = parseFloat(val);
     const badge = document.getElementById('zoom-badge');
@@ -1609,9 +1798,7 @@
     }
 
     if (label) label.textContent = `${currentZoom.toFixed(1)}x`;
-    if (slider && Math.abs(parseFloat(slider.value) - currentZoom) > 0.02) {
-      slider.value = currentZoom;
-    }
+    if (slider && Math.abs(parseFloat(slider.value) - currentZoom) > 0.02) slider.value = currentZoom;
     if (badge) {
       badge.textContent = `${currentZoom.toFixed(1)}x`;
       badge.style.display = 'block';
@@ -1620,16 +1807,12 @@
     }
 
     if (activeVideoTrack && activeVideoTrack.applyConstraints && zoomCaps) {
-      try {
-        await activeVideoTrack.applyConstraints({ advanced: [{ zoom: currentZoom }] });
-      } catch (e) {}
+      try { await activeVideoTrack.applyConstraints({ advanced: [{ zoom: currentZoom }] }); } catch (e) {}
     }
   }
 
   async function triggerFocus() {
-    if (!activeVideoTrack || !activeVideoTrack.applyConstraints) {
-      return showToast('Autofocus active');
-    }
+    if (!activeVideoTrack || !activeVideoTrack.applyConstraints) return showToast('Autofocus active');
     try {
       const caps = activeVideoTrack.getCapabilities ? activeVideoTrack.getCapabilities() : {};
       if (caps.focusMode && caps.focusMode.includes('continuous')) {
@@ -1646,101 +1829,28 @@
     }
   }
 
-  async function startCamera(deviceId = null) {
-    try {
-      if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
-      if (html5QrCode.isScanning) await html5QrCode.stop();
-
-      document.getElementById('cam-placeholder').style.display = 'none';
-      document.getElementById('cam-controls').style.display = 'flex';
-
-      if (!cameras.length) {
-        cameras = await Html5Qrcode.getCameras();
-        const backIdx = cameras.findIndex(c => /back|rear|environment/i.test(c.label));
-        if (backIdx !== -1) currentCamIdx = backIdx;
-      }
-
-      const config = {
-        fps: 18,
-        qrbox: { width: 230, height: 230 },
-        videoConstraints: {
-          facingMode: deviceId ? undefined : 'environment',
-          deviceId: deviceId ? { exact: deviceId } : undefined,
-          width: { ideal: 1920 },
-          height: { ideal: 1080 },
-          focusMode: { ideal: 'continuous' }
-        }
-      };
-      const target = deviceId || (cameras[currentCamIdx] ? cameras[currentCamIdx].id : { facingMode: 'environment' });
-
-      await html5QrCode.start(
-        target,
-        config,
-        (decodedText) => {
-          const now = Date.now();
-          if (decodedText === lastScannedText && now - lastScanTime < 2800) return;
-          lastScannedText = decodedText;
-          lastScanTime = now;
-          if (navigator.vibrate) navigator.vibrate(90);
-          handleDecodedResults([decodedText], true);
-        },
-        () => {}
-      );
-
-      setupHardwareControls();
-    } catch (err) {
-      showToast('Camera permission denied — use Gallery upload below');
-      document.getElementById('cam-placeholder').style.display = 'flex';
-      document.getElementById('cam-controls').style.display = 'none';
-    }
-  }
-
-  async function stopCamera() {
-    if (html5QrCode && html5QrCode.isScanning) {
-      await html5QrCode.stop();
-    }
-    activeVideoTrack = null;
-    zoomCaps = null;
-    currentZoom = 1;
-    torchOn = false;
-    document.getElementById('btn-torch').textContent = '🔦 Flash: Off';
-    document.getElementById('cam-controls').style.display = 'none';
-    document.getElementById('zoom-wrap').style.display = 'none';
-    document.getElementById('zoom-badge').style.display = 'none';
-    document.getElementById('cam-placeholder').style.display = 'flex';
-  }
-
-  function setupHardwareControls() {
+  function setupHardwareControlsForTrack(track) {
+    activeVideoTrack = track;
     setTimeout(async () => {
-      const video = document.querySelector('#reader video');
-      if (!video || !video.srcObject) return;
-      const track = video.srcObject.getVideoTracks()[0];
-      if (!track) return;
-      activeVideoTrack = track;
-
+      if (!track || track.readyState !== 'live') return;
       const caps = track.getCapabilities ? track.getCapabilities() : {};
 
-      // Enforce Continuous Focus for fast QR lock
       if (caps.focusMode && caps.focusMode.includes('continuous')) {
-        try {
-          await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
-        } catch (e) {}
+        try { await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
       }
 
-      // Torch
       const torchBtn = document.getElementById('btn-torch');
       if (caps.torch) {
         torchBtn.style.display = 'inline-flex';
         torchBtn.onclick = async () => {
           torchOn = !torchOn;
           await track.applyConstraints({ advanced: [{ torch: torchOn }] });
-          torchBtn.textContent = torchOn ? '🔦 Flash: On' : '🔦 Flash: Off';
+          torchBtn.textContent = torchOn ? '🔦 Flash: On' : '🔦 Flash';
         };
       } else {
         torchBtn.style.display = 'none';
       }
 
-      // Zoom Slider + Pinch-to-Zoom
       const zoomWrap = document.getElementById('zoom-wrap');
       const zoomSlider = document.getElementById('zoom-slider');
       if (caps.zoom) {
@@ -1759,10 +1869,164 @@
         zoomCaps = null;
         zoomWrap.style.display = 'none';
       }
-    }, 450);
+    }, 350);
   }
 
-  // Pinch-to-Zoom & Tap-to-Focus on Camera Container
+  async function initNativeDetector() {
+    if (!('BarcodeDetector' in window)) return null;
+    try {
+      const supported = await BarcodeDetector.getSupportedFormats();
+      const chosen = SUPPORTED_FORMATS.filter(f => supported.includes(f));
+      if (!chosen.length) return null;
+      return new BarcodeDetector({ formats: chosen });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function startNativeFastLoop(video) {
+    let lastCheck = 0;
+    const loop = async (ts) => {
+      if (!usingNativeFastScan || !activeNativeStream) return;
+      if (!popupOpen && video.readyState >= 2 && ts - lastCheck > 85) {
+        lastCheck = ts;
+        try {
+          const barcodes = await nativeDetector.detect(video);
+          if (barcodes.length) {
+            drawEdgeOverlay(video, barcodes);
+            const values = barcodes.map(b => b.rawValue).filter(Boolean);
+            if (values.length) triggerSuccessFeedback(values);
+          } else {
+            drawEdgeOverlay(video, []);
+          }
+        } catch (e) {}
+      }
+      detectRafId = requestAnimationFrame(loop);
+    };
+    detectRafId = requestAnimationFrame(loop);
+  }
+
+  async function startCamera(deviceId = null) {
+    ensureAudioCtx();
+    await stopCamera();
+
+    document.getElementById('cam-placeholder').style.display = 'none';
+    document.getElementById('cam-controls').style.display = 'flex';
+    const engineBadge = document.getElementById('engine-badge');
+
+    try {
+      if (!nativeDetector) nativeDetector = await initNativeDetector();
+
+      // Enumerate cameras once for Flip Camera button
+      if (!cameras.length && navigator.mediaDevices?.enumerateDevices) {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        cameras = devices.filter(d => d.kind === 'videoinput').map(d => ({ id: d.deviceId, label: d.label || '' }));
+        const backIdx = cameras.findIndex(c => /back|rear|environment/i.test(c.label));
+        if (backIdx !== -1) currentCamIdx = backIdx;
+      }
+
+      const targetDeviceId = deviceId || (cameras[currentCamIdx] ? cameras[currentCamIdx].id : undefined);
+
+      // Fast Path: Native BarcodeDetector + Live Green Edge Overlay
+      if (nativeDetector && navigator.mediaDevices?.getUserMedia) {
+        const constraints = {
+          video: {
+            facingMode: targetDeviceId ? undefined : { ideal: 'environment' },
+            deviceId: targetDeviceId ? { exact: targetDeviceId } : undefined,
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        };
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        activeNativeStream = stream;
+        usingNativeFastScan = true;
+
+        const readerEl = document.getElementById('reader');
+        readerEl.innerHTML = '';
+        const video = document.createElement('video');
+        video.setAttribute('playsinline', 'true');
+        video.muted = true;
+        video.srcObject = stream;
+        readerEl.appendChild(video);
+        await video.play();
+
+        engineBadge.textContent = 'FAST AUTO-DETECT';
+        engineBadge.style.display = 'block';
+
+        setupHardwareControlsForTrack(stream.getVideoTracks()[0]);
+        startNativeFastLoop(video);
+        return;
+      }
+
+      // Fallback Path: html5-qrcode
+      usingNativeFastScan = false;
+      if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
+      engineBadge.textContent = 'LIVE SCAN';
+      engineBadge.style.display = 'block';
+
+      const config = {
+        fps: 20,
+        qrbox: { width: 240, height: 240 },
+        videoConstraints: {
+          facingMode: targetDeviceId ? undefined : 'environment',
+          deviceId: targetDeviceId ? { exact: targetDeviceId } : undefined,
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          focusMode: { ideal: 'continuous' }
+        }
+      };
+
+      await html5QrCode.start(
+        targetDeviceId || { facingMode: 'environment' },
+        config,
+        (decodedText) => {
+          document.getElementById('vf-frame').classList.add('detected');
+          setTimeout(() => document.getElementById('vf-frame').classList.remove('detected'), 350);
+          triggerSuccessFeedback([decodedText]);
+        },
+        () => {}
+      );
+
+      const fallbackVideo = document.querySelector('#reader video');
+      if (fallbackVideo && fallbackVideo.srcObject) {
+        setupHardwareControlsForTrack(fallbackVideo.srcObject.getVideoTracks()[0]);
+      }
+    } catch (err) {
+      showToast('Camera permission denied — use Gallery upload below');
+      document.getElementById('cam-placeholder').style.display = 'flex';
+      document.getElementById('cam-controls').style.display = 'none';
+      engineBadge.style.display = 'none';
+    }
+  }
+
+  async function stopCamera() {
+    usingNativeFastScan = false;
+    if (detectRafId) {
+      cancelAnimationFrame(detectRafId);
+      detectRafId = null;
+    }
+    if (activeNativeStream) {
+      activeNativeStream.getTracks().forEach(t => t.stop());
+      activeNativeStream = null;
+    }
+    if (html5QrCode && html5QrCode.isScanning) {
+      try { await html5QrCode.stop(); } catch (e) {}
+    }
+    activeVideoTrack = null;
+    zoomCaps = null;
+    currentZoom = 1;
+    torchOn = false;
+    clearEdgeOverlay();
+    document.getElementById('btn-torch').textContent = '🔦 Flash';
+    document.getElementById('cam-controls').style.display = 'none';
+    document.getElementById('zoom-wrap').style.display = 'none';
+    document.getElementById('zoom-badge').style.display = 'none';
+    document.getElementById('engine-badge').style.display = 'none';
+    document.getElementById('cam-placeholder').style.display = 'flex';
+  }
+
+  // Pinch-to-Zoom & Tap-to-Focus
   const readerContainer = document.getElementById('reader-container');
   readerContainer.addEventListener('touchstart', (e) => {
     if (e.touches.length === 2 && zoomCaps) {
@@ -1780,14 +2044,11 @@
       const dx = e.touches[0].clientX - e.touches[1].clientX;
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       const dist = Math.hypot(dx, dy);
-      const scale = dist / pinchStartDist;
-      applyZoomLevel(pinchStartZoom * scale);
+      applyZoomLevel(pinchStartZoom * (dist / pinchStartDist));
     }
   }, { passive: true });
 
-  readerContainer.addEventListener('touchend', () => {
-    pinchStartDist = 0;
-  });
+  readerContainer.addEventListener('touchend', () => { pinchStartDist = 0; });
 
   document.getElementById('btn-start-cam').onclick = () => startCamera();
   document.getElementById('btn-stop-cam').onclick = () => stopCamera();
@@ -1801,10 +2062,11 @@
     }
   };
 
-  /* ================= IMAGE / SCREENSHOT SCANNING ================= */
+  /* ================= IMAGE / SCREENSHOT SCANNING WITH CONTRAST PASS ================= */
   async function scanImageFile(file) {
     if (!file) return;
-    if (html5QrCode && html5QrCode.isScanning) await stopCamera();
+    ensureAudioCtx();
+    await stopCamera();
 
     const imgUrl = URL.createObjectURL(file);
     const img = new Image();
@@ -1815,9 +2077,9 @@
 
     if ('BarcodeDetector' in window) {
       try {
-        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        const detector = new BarcodeDetector({ formats: SUPPORTED_FORMATS });
         const barcodes = await detector.detect(img);
-        found = barcodes.map(b => b.rawValue);
+        found = barcodes.map(b => b.rawValue).filter(Boolean);
       } catch (e) {}
     }
 
@@ -1829,7 +2091,20 @@
       ctx.drawImage(img, 0, 0);
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const code = jsQR(imageData.data, imageData.width, imageData.height);
-      if (code && code.data) found.push(code.data);
+      if (code && code.data) {
+        found.push(code.data);
+      } else {
+        // Contrast + grayscale enhancement pass for dim/blurry screenshots
+        const d = imageData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const boosted = gray < 130 ? Math.max(0, gray * 0.6) : Math.min(255, gray * 1.25);
+          d[i] = d[i + 1] = d[i + 2] = boosted;
+        }
+        ctx.putImageData(imageData, 0, 0);
+        const retry = jsQR(d, canvas.width, canvas.height);
+        if (retry && retry.data) found.push(retry.data);
+      }
     }
 
     if (!found.length) {
@@ -1843,9 +2118,10 @@
     URL.revokeObjectURL(imgUrl);
 
     if (found.length) {
+      playScanChime();
       handleDecodedResults(found, true);
     } else {
-      showToast('No readable QR code found in image');
+      showToast('No readable QR or barcode found in image');
     }
   }
 
@@ -1872,15 +2148,24 @@
     }
   });
 
-  /* ================= HISTORY ================= */
+  /* ================= DUPLICATE-SMART HISTORY ================= */
   function addToHistory(parsed) {
-    scanHistory.unshift({
-      id: Date.now() + Math.random().toString(36).slice(2, 6),
-      raw: parsed.raw,
-      type: parsed.type,
-      timestamp: new Date().toLocaleString(),
-      fav: false
-    });
+    const existingIdx = scanHistory.findIndex(i => i.raw === parsed.raw);
+    if (existingIdx !== -1) {
+      const existing = scanHistory.splice(existingIdx, 1)[0];
+      existing.timestamp = new Date().toLocaleString();
+      existing.count = (existing.count || 1) + 1;
+      scanHistory.unshift(existing);
+    } else {
+      scanHistory.unshift({
+        id: Date.now() + Math.random().toString(36).slice(2, 6),
+        raw: parsed.raw,
+        type: parsed.type,
+        timestamp: new Date().toLocaleString(),
+        count: 1,
+        fav: false
+      });
+    }
     if (scanHistory.length > 200) scanHistory.pop();
     saveHistory();
   }
@@ -1908,8 +2193,9 @@
     list.innerHTML = filtered.map(item => `
       <div class="history-item">
         <div style="flex:1; min-width:200px;">
-          <div style="display:flex; align-items:center; gap:0.45rem; margin-bottom:0.3rem;">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.3rem;">
             <span class="type-pill">${escapeHtml(item.type)}</span>
+            ${(item.count || 1) > 1 ? `<span class="count-pill">×${item.count}</span>` : ''}
             <span style="font-size:0.72rem; color:var(--muted);">${escapeHtml(item.timestamp)}</span>
           </div>
           <div style="font-family:monospace; font-size:0.82rem; word-break:break-all;">${escapeHtml(item.raw)}</div>
@@ -1935,7 +2221,7 @@
   }
 
   function reopenScan(raw) {
-    handleDecodedResults([raw], false);
+    renderSingleResult(raw, false);
   }
 
   document.getElementById('hist-search').oninput = renderHistory;
@@ -1953,8 +2239,8 @@
 
   function exportHistory(fmt) {
     if (!scanHistory.length) return showToast('History is empty');
-    const content = 'DateTime,Type,Favorite,Content\n' + scanHistory.map(i =>
-      `"${i.timestamp}","${i.type}","${i.fav ? 'Yes' : 'No'}","${i.raw.replace(/"/g, '""')}"`
+    const content = 'DateTime,Type,Scans,Favorite,Content\n' + scanHistory.map(i =>
+      `"${i.timestamp}","${i.type}","${i.count || 1}","${i.fav ? 'Yes' : 'No'}","${i.raw.replace(/"/g, '""')}"`
     ).join('\n');
     const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
@@ -1963,13 +2249,14 @@
     a.click();
   }
 
-  /* ================= QR GENERATOR ================= */
+  /* ================= QR GENERATOR WITH CONTRAST GUARDRAIL & UPI PRESETS ================= */
   let logoDataUrl = null;
   const qrCode = new QRCodeStyling({
     width: 240,
     height: 240,
     type: 'canvas',
     data: PAGE_URL,
+    qrOptions: { errorCorrectionLevel: 'M' },
     dotsOptions: { color: '#0f172a', type: 'rounded' },
     backgroundOptions: { color: '#ffffff' },
     imageOptions: { crossOrigin: 'anonymous', margin: 6, imageSize: 0.35 }
@@ -1996,9 +2283,14 @@
           <input type="number" id="f-upi-amt" placeholder="500" />
         </div>
         <div>
-          <label>Note</label>
+          <label>Note / Invoice Ref</label>
           <input type="text" id="f-upi-note" placeholder="Payment" />
         </div>
+      </div>
+      <div class="preset-chips">
+        <button type="button" class="preset-chip" onclick="setUpiPreset('')">Open Amount</button>
+        <button type="button" class="preset-chip" onclick="setUpiPreset('500')">Fixed ₹500</button>
+        <button type="button" class="preset-chip" onclick="copyText(buildPayload(), 'UPI link copied!')">Copy UPI Intent</button>
       </div>
     `,
     wifi: `
@@ -2024,6 +2316,27 @@
       <input type="url" id="f-vc-url" value="https://ankitkrshah.github.io/" />
     `
   };
+
+  function setUpiPreset(amt) {
+    const el = document.getElementById('f-upi-amt');
+    if (el) { el.value = amt; updateQR(); }
+  }
+
+  function hexLuminance(hex) {
+    const c = hex.replace('#', '');
+    const rgb = [0, 2, 4].map(i => {
+      const v = parseInt(c.substr(i, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+
+  function checkContrast(fg, bg) {
+    const l1 = hexLuminance(fg);
+    const l2 = hexLuminance(bg);
+    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    document.getElementById('contrast-warn').style.display = ratio < 2.6 ? 'flex' : 'none';
+  }
 
   function buildPayload() {
     const type = document.getElementById('gen-type').value;
@@ -2067,14 +2380,15 @@
   }
 
   function updateQR() {
+    const fg = document.getElementById('qr-fg').value;
+    const bg = document.getElementById('qr-bg').value;
+    checkContrast(fg, bg);
     qrCode.update({
       data: buildPayload(),
       image: logoDataUrl || undefined,
-      dotsOptions: {
-        color: document.getElementById('qr-fg').value,
-        type: document.getElementById('qr-dots').value
-      },
-      backgroundOptions: { color: document.getElementById('qr-bg').value }
+      qrOptions: { errorCorrectionLevel: logoDataUrl ? 'H' : 'M' },
+      dotsOptions: { color: fg, type: document.getElementById('qr-dots').value },
+      backgroundOptions: { color: bg }
     });
   }
 
@@ -2118,6 +2432,7 @@
       type: ext === 'svg' ? 'svg' : 'canvas',
       data: buildPayload(),
       image: logoDataUrl || undefined,
+      qrOptions: { errorCorrectionLevel: logoDataUrl ? 'H' : 'M' },
       dotsOptions: {
         color: document.getElementById('qr-fg').value,
         type: document.getElementById('qr-dots').value
