@@ -21,9 +21,7 @@
       --head-picks:linear-gradient(135deg,#0f766e 0%,#0369a1 100%);
       --head-rec:linear-gradient(135deg,#be185d 0%,#9333ea 100%);
     }
-    [data-theme="dark"] {
-      --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b;
-    }
+    [data-theme="dark"] { --bg:#090d16; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 44px; }
@@ -46,12 +44,12 @@
     .sec-head.picks { background: var(--head-picks); }
     .sec-head.rec { background: var(--head-rec); }
     .sec-head-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .sec-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .sec-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .sec-title { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.01em; color: #fff; }
-    .upd-box { font-size: 0.61rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.28); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .upd-box { font-size: 0.61rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.28); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .dot-live { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
     .dot-warn { width: 6px; height: 6px; border-radius: 50%; background: #fde047; }
-    .sec-hint { font-size: 0.67rem; color: rgba(255,255,255,0.88); font-weight: 500; }
+    .sec-hint { font-size: 0.67rem; color: rgba(255,255,255,0.9); font-weight: 500; }
 
     .chev-btn { width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.34); background: rgba(255,255,255,0.16); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .18s ease, background .15s; }
     .chev-btn:hover { background: rgba(255,255,255,0.28); }
@@ -77,6 +75,10 @@
     .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     [data-theme="dark"] .chip.active { background: #f8fafc; color: #0f172a; }
 
+    .sync-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(16,185,129,0.45); background: linear-gradient(135deg,#059669,#0284c7); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sync-btn.spinning svg { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     /* Releases Grid: 2 posters per row on mobile */
     .radar-grid { padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .r-card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; display: flex; flex-direction: column; }
@@ -86,12 +88,12 @@
     .badge-type { position: absolute; top: 6px; left: 6px; font-size: 0.56rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase; }
     .badge-type.ott { background: #059669; color: #fff; }
     .badge-type.theatre { background: #f59e0b; color: #0f172a; }
-    .badge-imdb { position: absolute; top: 6px; right: 6px; background: rgba(15,23,42,0.88); color: #fde68a; font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-decoration: none; }
+    .badge-imdb { position: absolute; top: 6px; right: 6px; background: rgba(15,23,42,0.9); color: #fde68a; font-size: 0.59rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-decoration: none; font-variant-numeric: tabular-nums; }
     .save-btn { position: absolute; bottom: 6px; right: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(15,23,42,0.82); color: #fff; font-size: 0.6rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; cursor: pointer; }
     .save-btn.saved { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
     .r-body { padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .r-title { font-size: 0.78rem; font-weight: 800; line-height: 1.25; }
-    .r-meta { display: flex; flex-wrap: wrap; gap: 3px; font-size: 0.62rem; color: var(--muted); font-weight: 600; }
+    .r-meta { display: flex; flex-wrap: wrap; gap: 3px; font-size: 0.62rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
     .plat-pill { background: rgba(37,99,235,0.12); color: #2563eb; padding: 1px 5px; border-radius: 4px; }
     [data-theme="dark"] .plat-pill { background: rgba(96,165,250,0.16); color: #93c5fd; }
     .r-syn { font-size: 0.66rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -103,11 +105,11 @@
     .m-card { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .m-top { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
     .m-title { font-size: 0.8rem; font-weight: 800; }
-    .rating-badge { background: #0f172a; color: #fde68a; font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    .rating-badge { background: #0f172a; color: #fde68a; font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .tags { display: flex; flex-wrap: wrap; gap: 3px; }
     .tag { font-size: 0.62rem; font-weight: 600; padding: 2px 5px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
     .review { font-size: 0.7rem; color: var(--muted); font-style: italic; }
-    .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; }
+    .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
 
     /* Recommend Form Panel */
     .rec-panel { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -123,9 +125,7 @@
       .radar-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px; }
       .picks-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px; }
     }
-    @media (max-width: 480px) {
-      .picks-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 480px) { .picks-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -153,15 +153,16 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. OTT & Theatre Releases (DEFAULT COLLAPSED) -->
+    <!-- 1. OTT Releases (DEFAULT COLLAPSED) -->
     <section class="sec-shell" id="radar">
       <div class="sec-head releases" data-toggle-head="body-radar">
         <div class="sec-head-left">
           <div class="sec-title-row">
             <h1 class="sec-title">OTT Releases</h1>
             <span class="upd-box"><span class="dot-live" id="status-dot"></span><span id="radar-updated-text">Syncing…</span></span>
+            <span class="upd-box" id="radar-count">0 titles</span>
           </div>
-          <span class="sec-hint">Tap to browse weekly India OTT, English streams &amp; theatre drops.</span>
+          <span class="sec-hint">Tap to browse India OTT, English streams &amp; theatre drops.</span>
         </div>
         <button type="button" class="chev-btn" id="btn-body-radar" data-collapse="body-radar" aria-expanded="false" aria-label="Toggle OTT Releases">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -208,7 +209,7 @@
             <h2 class="sec-title">User's Pick</h2>
             <span class="upd-box" id="count-subtitle">Syncing…</span>
           </div>
-          <span class="sec-hint">Tap to view top community-rated movies &amp; web series.</span>
+          <span class="sec-hint">Tap to view community-rated picks with date &amp; votes.</span>
         </div>
         <button type="button" class="chev-btn" id="btn-body-picks" data-collapse="body-picks" aria-expanded="false" aria-label="Toggle User's Pick">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -220,12 +221,14 @@
           <div class="filter-top">
             <input type="search" id="search-input" class="search" placeholder="Search community picks…" oninput="renderCards()" />
             <select id="sort-select" class="chip" onchange="renderCards()">
+              <option value="recent">Recent</option>
               <option value="rating">Top Rated</option>
               <option value="votes">Most Votes</option>
-              <option value="recent">Recent</option>
               <option value="az">A–Z</option>
             </select>
-            <button type="button" class="chip" onclick="loadData()">↻</button>
+            <button type="button" class="sync-btn" id="syncBtn" onclick="loadData()" title="Refresh Picks" aria-label="Refresh Picks">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
           </div>
           <div class="chip-row">
             <div id="genre-pills" class="chip-row"><button class="chip active" onclick="setGenre('all', this)">All</button></div>
@@ -240,15 +243,15 @@
       </div>
     </section>
 
-    <!-- 3. Recommendations Form (DEFAULT OPEN) -->
+    <!-- 3. Recommend a Title (DEFAULT OPEN) -->
     <section class="sec-shell" id="submit-form">
       <div class="sec-head rec" data-toggle-head="body-rec">
         <div class="sec-head-left">
           <div class="sec-title-row">
             <h2 class="sec-title">Recommend a Title</h2>
-            <span class="upd-box">~30 sec</span>
+            <span class="upd-box">Instant Sync</span>
           </div>
-          <span class="sec-hint">Share a must-watch—auto-adds to User's Pick above.</span>
+          <span class="sec-hint">Your recommendation will instant sync in above User's Pick section.</span>
         </div>
         <button type="button" class="chev-btn" id="btn-body-rec" data-collapse="body-rec" aria-expanded="true" aria-label="Toggle Recommendations">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -258,7 +261,7 @@
       <div id="body-rec">
         <div class="rec-panel">
           <div class="rec-bar">
-            <span>Quick form—no login required.</span>
+            <span>Submit below—instant sync into User's Pick above (tap ↻ if cached).</span>
             <a class="rec-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe71isv2tTN0hA3XEBTaMGsJ0C0ZaqE_xKWaSLayhuqPObULw/viewform" target="_blank" rel="noopener noreferrer">Open Form ↗</a>
           </div>
           <div class="iframe-wrap">
@@ -355,6 +358,21 @@
       return isNaN(d.getTime()) ? ds : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" });
     }
 
+    function parseSheetTimestamp(raw) {
+      if (!raw) return 0;
+      const ms = Date.parse(raw);
+      if (!Number.isNaN(ms)) return ms;
+      const m = String(raw).match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (!m) return 0;
+      const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0));
+      return Number.isNaN(d.getTime()) ? 0 : d.getTime();
+    }
+
+    function fmtShortDateFromMs(ms) {
+      if (!ms) return "";
+      return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" });
+    }
+
     function setRadarWindow(win, btn) { activeRadarWin = win; document.querySelectorAll(".r-tab").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
     function setRadarType(t, btn) { activeRadarType = t; document.querySelectorAll("#radar-type-toggle .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
     function setRadarFormat(f, btn) { activeRadarFmt = f; document.querySelectorAll("#radar-fmt-toggle .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
@@ -410,19 +428,21 @@
         (b.release_date||"").localeCompare(a.release_date||"")
       );
 
+      document.getElementById("radar-count").textContent = `${list.length} titles`;
       if (!list.length) { grid.innerHTML = `<div class="status">No matching titles.</div>`; return; }
 
       grid.innerHTML = list.map((item) => {
         const isSaved = savedSet.has(item._key);
         const isTheatre = (item.release_type||"").toLowerCase() === "theatre";
+        const votesTxt = item.imdb_votes ? ` (${item.imdb_votes})` : "";
         const imdb = item.imdb_rating
-          ? (item.imdb_url ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener">★ ${escapeHTML(item.imdb_rating)}</a>` : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}</span>`)
+          ? (item.imdb_url ? `<a class="badge-imdb" href="${escapeHTML(item.imdb_url)}" target="_blank" rel="noopener">★ ${escapeHTML(item.imdb_rating)}${escapeHTML(votesTxt)}</a>` : `<span class="badge-imdb">★ ${escapeHTML(item.imdb_rating)}${escapeHTML(votesTxt)}</span>`)
           : "";
         const poster = item.poster_url
           ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">${escapeHTML(item.title)}</div>`
           : `<div class="poster-fallback">${escapeHTML(item.title)}</div>`;
         const link = item.imdb_url || `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
-        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★':'☆'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span></div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
+        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★':'☆'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span>${item.language?`<span>${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
       }).join("");
     }
 
@@ -474,31 +494,41 @@
       );
       if (sort === "rating") list.sort((a,b) => b.rating - a.rating || b.votes - a.votes);
       else if (sort === "votes") list.sort((a,b) => b.votes - a.votes);
-      else if (sort === "recent") list.sort((a,b) => b.idx - a.idx);
+      else if (sort === "recent") list.sort((a,b) => (b.tsMs - a.tsMs) || (b.idx - a.idx));
       else list.sort((a,b) => a.title.localeCompare(b.title));
       document.getElementById("count-subtitle").textContent = `${list.length} picks`;
       document.getElementById("cards-grid").innerHTML = list.length
-        ? list.map((i) => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by">By <strong>${escapeHTML(i.by)}</strong></div></div>`).join("")
+        ? list.map((i) => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by"><span>By <strong>${escapeHTML(i.by)}</strong></span><span>${escapeHTML(i.dateLabel || "")}</span></div></div>`).join("")
         : `<div class="status">No matching picks.</div>`;
     }
 
     async function loadData() {
+      const syncBtn = document.getElementById("syncBtn");
+      syncBtn?.classList.add("spinning");
       try {
         const rows = parseCSV(await (await fetch(SHEET_CSV_URL + "&t=" + Date.now())).text());
         const map = new Map();
         rows.slice(1).forEach((r, idx) => {
           const title = (r[1]||"").trim(); if (!title) return;
+          const tsMs = parseSheetTimestamp(r[0]);
           const k = normalizeKey(title), rating = parseFloat((r[4]||"").match(/[\d.]+/)?.[0]||0);
-          if (!map.has(k)) map.set(k, { title, format:r[2]||"", genre:r[3]||"Other", ratingSum:rating>0?rating:0, ratingCount:rating>0?1:0, votes:1, ott:r[5]||"", review:r[6]||"", by:r[7]||"Anonymous", idx });
-          else { const e = map.get(k); e.votes++; if (rating>0){e.ratingSum+=rating;e.ratingCount++;} if (r[5]) e.ott=r[5]; if (r[6]) e.review=r[6]; e.idx=Math.max(e.idx,idx); }
+          if (!map.has(k)) map.set(k, { title, format:r[2]||"", genre:r[3]||"Other", ratingSum:rating>0?rating:0, ratingCount:rating>0?1:0, votes:1, ott:r[5]||"", review:r[6]||"", by:r[7]||"Anonymous", tsMs, idx });
+          else { const e = map.get(k); e.votes++; if (rating>0){e.ratingSum+=rating;e.ratingCount++;} if (r[5]) e.ott=r[5]; if (r[6]) e.review=r[6]; e.tsMs=Math.max(e.tsMs,tsMs); e.idx=Math.max(e.idx,idx); }
         });
-        allItems = Array.from(map.values()).map((g) => ({ ...g, rating: g.ratingCount?g.ratingSum/g.ratingCount:0, by: g.votes>1 ? `${g.by} + ${g.votes-1}` : g.by }));
+        allItems = Array.from(map.values()).map((g) => ({
+          ...g,
+          rating: g.ratingCount ? g.ratingSum / g.ratingCount : 0,
+          by: g.votes > 1 ? `${g.by} + ${g.votes - 1}` : g.by,
+          dateLabel: fmtShortDateFromMs(g.tsMs),
+        }));
         const genres = [...new Set(allItems.map(i=>i.genre).filter(Boolean))].sort();
         document.getElementById("genre-pills").innerHTML = `<button class="chip ${activeGenre==='all'?'active':''}" onclick="setGenre('all',this)">All</button>` + genres.map(g=>`<button class="chip ${activeGenre.toLowerCase()===g.toLowerCase()?'active':''}" onclick="setGenre('${escapeHTML(g)}',this)">${escapeHTML(g)}</button>`).join("");
         renderCards();
       } catch {
         document.getElementById("count-subtitle").textContent = "Offline";
         document.getElementById("cards-grid").innerHTML = `<div class="status">Sheet sync unavailable.</div>`;
+      } finally {
+        syncBtn?.classList.remove("spinning");
       }
     }
 
