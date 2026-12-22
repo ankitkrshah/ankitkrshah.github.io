@@ -64,17 +64,22 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-y: scroll;
+      overflow-x: hidden;
+      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg-base);
       color: var(--text-main);
-      min-height: 100vh;
+      min-height: 100dvh;
       line-height: 1.45;
-      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      overflow-y: visible;
+      touch-action: pan-y;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
     /* FROZEN TOP HEADER: Home Left | Brand | Share, WhatsApp & Copy Link Right */
@@ -239,9 +244,9 @@
     .cam-viewport {
       position: relative;
       width: 100%;
-      height: 68vh;
-      min-height: 360px;
-      max-height: 76vh;
+      height: 58dvh;
+      min-height: 310px;
+      max-height: 64dvh;
       background: #070d1a;
       border-radius: 12px;
       overflow: hidden;
@@ -250,6 +255,58 @@
       justify-content: center;
       touch-action: none;
     }
+
+    .quick-shutter-fab {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .quick-shutter-fab:active { transform: translateX(-50%) scale(0.94); }
+
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px) {
+      .quick-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    details.collapse-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    details.collapse-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.collapse-card > summary::-webkit-details-marker { display: none; }
+    details.collapse-card[open] > summary { border-bottom: 1px solid var(--border); }
+    details.collapse-card .collapse-body { padding: 12px; }
 
     #camVideo {
       width: 100%;
@@ -752,6 +809,9 @@
           <span class="edge-status-chip" id="liveEdgeReadout">Scanning Edges...</span>
           <span class="edge-status-chip" id="autoLockPill" style="display:none;">Locking...</span>
         </div>
+        <button type="button" id="quickShutterFab" class="quick-shutter-fab" title="Quick Capture" aria-label="Quick Capture">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
       </div>
 
       <div class="cam-bottom-controls">
@@ -825,70 +885,77 @@
           </div>
         </div>
 
-        <!-- Right: Enhancement, Deskew, Grid, Mask & Batch Filter -->
+        <!-- Right: Tilt Up, HD Color Default, Quick Actions & Collapsed Fine-Tuning -->
         <div>
-          <div class="tool-group">
-            <label>🎨 Scan Mode</label>
-            <div class="filter-grid" id="filterBtns">
-              <button type="button" class="filter-btn active" data-filter="magicClean">🪄 Magic Clean (No Shadow)</button>
-              <button type="button" class="filter-btn" data-filter="hdColor">✨ HD Color</button>
-              <button type="button" class="filter-btn" data-filter="bw">⚫ B&amp;W Sharp</button>
-              <button type="button" class="filter-btn" data-filter="grayscale">🩶 Grayscale</button>
-              <button type="button" class="filter-btn span-2" data-filter="original">📷 Original (Unfiltered)</button>
-            </div>
-            <button type="button" id="applyFilterAllBtn" class="btn" style="width:100%; margin-top:7px;">
-              📑 Apply Current Filter to All Pages
-            </button>
-          </div>
-
-          <div class="tool-group">
-            <div class="slider-label"><span>📐 Deskew / Tilt</span><span id="tiltLabel">0°</span></div>
+          <div class="tool-group" style="background:var(--bg-soft); padding:10px 12px; border-radius:12px; border:1px solid var(--border);">
+            <div class="slider-label" style="color:var(--text-main);"><span>📐 Tilt / Deskew</span><span id="tiltLabel">0°</span></div>
             <input type="range" id="tiltRange" min="-15" max="15" step="0.5" value="0" />
           </div>
 
           <div class="tool-group">
-            <div class="slider-label"><span>🔬 HD Sharpen</span><span id="sharpLabel">70%</span></div>
-            <input type="range" id="sharpRange" min="0" max="100" step="5" value="70" />
+            <label>🎨 Scan Mode (Default: HD Color)</label>
+            <div class="filter-grid" id="filterBtns">
+              <button type="button" class="filter-btn active" data-filter="hdColor">✨ HD Color</button>
+              <button type="button" class="filter-btn" data-filter="magicClean">🪄 Magic Clean</button>
+              <button type="button" class="filter-btn" data-filter="bw">⚫ B&amp;W Sharp</button>
+              <button type="button" class="filter-btn" data-filter="grayscale">🩶 Grayscale</button>
+              <button type="button" class="filter-btn span-2" data-filter="original">📷 Original</button>
+            </div>
           </div>
 
-          <div class="tool-group">
-            <div class="slider-label"><span>☀️ Brightness</span><span id="brightLabel">0</span></div>
-            <input type="range" id="brightRange" min="-60" max="60" step="2" value="0" />
+          <div class="quick-bar">
+            <button type="button" id="quickRetakeBtn" class="btn btn-rose">🔁 Retake</button>
+            <button type="button" id="quickCropBtn" class="btn btn-blue">✂️ Crop</button>
+            <button type="button" id="applyPageSaveBtn" class="btn btn-green">💾 Save</button>
+            <button type="button" id="addMoreFromEditorBtn" class="btn btn-blue">➕ Next Page</button>
           </div>
 
-          <div class="tool-group">
-            <div class="slider-label"><span>🌓 Contrast</span><span id="contrastLabel">15</span></div>
-            <input type="range" id="contrastRange" min="-50" max="70" step="2" value="15" />
-          </div>
+          <details class="collapse-card">
+            <summary>
+              <span>⚙️ Fine Tune, Mask &amp; Export Options</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Tap to expand</span>
+            </summary>
+            <div class="collapse-body">
+              <div class="tool-group">
+                <div class="slider-label"><span>🔬 HD Sharpen</span><span id="sharpLabel">70%</span></div>
+                <input type="range" id="sharpRange" min="0" max="100" step="5" value="70" />
+              </div>
 
-          <div class="toggle-row">
-            <span>📏 Alignment Grid</span>
-            <input type="checkbox" id="gridToggle" />
-          </div>
+              <div class="tool-group">
+                <div class="slider-label"><span>☀️ Brightness</span><span id="brightLabel">0</span></div>
+                <input type="range" id="brightRange" min="-60" max="60" step="2" value="0" />
+              </div>
 
-          <div class="toggle-row">
-            <span>🔒 Blur / Mask Brush</span>
-            <input type="checkbox" id="maskBrushToggle" />
-          </div>
+              <div class="tool-group">
+                <div class="slider-label"><span>🌓 Contrast</span><span id="contrastLabel">15</span></div>
+                <input type="range" id="contrastRange" min="-50" max="70" step="2" value="15" />
+              </div>
 
-          <div class="toggle-row">
-            <span>🔁 Keep Filter for Next Page</span>
-            <input type="checkbox" id="keepFilterToggle" checked />
-          </div>
+              <button type="button" id="applyFilterAllBtn" class="btn" style="width:100%; margin-bottom:8px;">
+                📑 Apply Current Filter to All Pages
+              </button>
 
-          <div class="toggle-row">
-            <span>📄 Export PDF Edge-to-Edge (No White Margin)</span>
-            <input type="checkbox" id="edgeToEdgePdfToggle" checked />
-          </div>
+              <div class="toggle-row">
+                <span>📏 Alignment Grid</span>
+                <input type="checkbox" id="gridToggle" />
+              </div>
 
-          <div class="sub-actions" style="justify-content:stretch;">
-            <button type="button" id="applyPageSaveBtn" class="btn btn-green" style="flex:1;">
-              💾 Save Page
-            </button>
-            <button type="button" id="addMoreFromEditorBtn" class="btn btn-blue" style="flex:1;">
-              ➕ Scan Next
-            </button>
-          </div>
+              <div class="toggle-row">
+                <span>🔒 Blur / Mask Brush</span>
+                <input type="checkbox" id="maskBrushToggle" />
+              </div>
+
+              <div class="toggle-row">
+                <span>🔁 Keep Filter for Next Page</span>
+                <input type="checkbox" id="keepFilterToggle" checked />
+              </div>
+
+              <div class="toggle-row" style="margin-bottom:0;">
+                <span>📄 Export PDF Edge-to-Edge (No White Margin)</span>
+                <input type="checkbox" id="edgeToEdgePdfToggle" checked />
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -1437,7 +1504,7 @@
     function startLiveEdgeLoop() {
       const tick = (ts) => {
         if (!state.stream) return;
-        if (!document.hidden && camVideo.videoWidth && camVideo.videoHeight && ts - state.lastEdgeCheck > 120) {
+        if (!document.hidden && camVideo.videoWidth && camVideo.videoHeight && ts - state.lastEdgeCheck > 85) {
           state.lastEdgeCheck = ts;
           const cw = camViewport.clientWidth;
           const ch = camViewport.clientHeight;
@@ -1447,9 +1514,9 @@
           }
           liveEdgeCtx.clearRect(0, 0, cw, ch);
 
-          const rawQuad = detectQuadFromFrame(camVideo, 280);
+          const rawQuad = detectQuadFromFrame(camVideo, 200);
           const jitter = quadJitter(state.smoothedQuad, rawQuad);
-          state.smoothedQuad = smoothQuad(state.smoothedQuad, rawQuad, 0.42);
+          state.smoothedQuad = smoothQuad(state.smoothedQuad, rawQuad, 0.62);
 
           const badge = document.getElementById('liveEdgeReadout');
           const lockPill = document.getElementById('autoLockPill');
@@ -1598,6 +1665,18 @@
     }
 
     document.getElementById('shutterBtn').addEventListener('click', captureCurrentFrame);
+    document.getElementById('quickShutterFab').addEventListener('click', captureCurrentFrame);
+    document.getElementById('quickRetakeBtn').addEventListener('click', () => {
+      if (state.activeIdx >= 0) {
+        state.pages.splice(state.activeIdx, 1);
+        setActivePage(state.pages.length ? state.pages.length - 1 : -1);
+        renderPages();
+      }
+      openCameraForIdSide(null);
+    });
+    document.getElementById('quickCropBtn').addEventListener('click', () => {
+      document.getElementById('applyAllSideCropBtn').click();
+    });
 
     // ==================== GALLERY & FRONT/BACK ID ====================
     document.getElementById('pickGalleryBtn').addEventListener('click', () => {
@@ -1791,7 +1870,7 @@
         workingUrl: dataUrl,
         finalUrl: dataUrl,
         quad: preQuad,
-        filter: prev ? prev.filter : 'magicClean',
+        filter: prev ? prev.filter : 'hdColor',
         tilt: 0,
         sharpness: prev ? prev.sharpness : 70,
         brightness: prev ? prev.brightness : 0,
@@ -2286,7 +2365,7 @@
       p.workingUrl = p.originalUrl;
       p.finalUrl = p.originalUrl;
       p.quad = null;
-      p.filter = 'magicClean';
+      p.filter = 'hdColor';
       p.tilt = 0;
       p.sharpness = 70;
       p.brightness = 0;
