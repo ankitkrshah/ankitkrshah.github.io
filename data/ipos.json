@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 03:18 PM IST",
+  "last_updated": "23-Dec-26 · 04:15 PM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -24,7 +24,7 @@
       "de": "High",
       "promoter_pre": "98.92%",
       "promoter_post": "71.55%",
-      "subscription": 1.0,
+      "subscription": 1.2,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1×",
+          "value": "1.2×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
@@ -250,7 +250,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 2.01,
+      "subscription": 2.2,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "NO (AVOID)",
@@ -284,7 +284,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "2.01×",
+          "value": "2.2×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -363,7 +363,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.9,
+      "subscription": 0.94,
       "gmp_rs": 3.5,
       "gmp_pct": 2.6,
       "verdict": "AWAITING DATA",
@@ -397,7 +397,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.9×",
+          "value": "0.94×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -476,7 +476,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.23,
+      "subscription": 0.24,
       "gmp_rs": 1.0,
       "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
@@ -510,7 +510,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.23×",
+          "value": "0.24×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
