@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 11:38 AM IST",
+  "last_updated": "23-Dec-26 · 11:42 AM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -30,12 +30,87 @@
       "verdict": "NO (AVOID)",
       "confidence": "8/10",
       "notes": "PAT fell 84% in FY26; debt rose.",
-      "score": "1.0/10",
+      "score": "2.5/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
-        "P/E",
-        "D/E"
+        "Valuation (P/E)",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "live",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.18×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "80% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "3.4%",
+          "earned": 0.11,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "71.55%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹33.2 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -64,15 +139,90 @@
       "subscription": null,
       "gmp_rs": null,
       "gmp_pct": null,
-      "verdict": "AWAITING DATA",
+      "verdict": "YES (APPLY)",
       "confidence": "6/10",
       "notes": "Flat PAT & supplier lock-in.",
-      "score": null,
+      "score": "8.4/10",
       "metrics_source": null,
-      "data_quality": "insufficient",
+      "data_quality": "partial",
       "missing": [
-        "GMP",
-        "Subscription"
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "—",
+          "earned": null,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "—",
+          "earned": null,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "13.8×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "14.8%",
+          "earned": 0.3,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "71.1%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.14×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹64.8 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -101,16 +251,90 @@
       "subscription": 1.12,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
-      "verdict": "AWAITING DATA",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Specialty chemicals; opens 22-Dec-26.",
-      "score": null,
+      "score": "2.8/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "insufficient",
+      "data_quality": "partial",
       "missing": [
-        "P/E",
-        "RoE",
-        "D/E"
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "live",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+8.5%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.12×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹400 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -139,16 +363,90 @@
       "subscription": 0.66,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
-      "verdict": "AWAITING DATA",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": null,
+      "score": "1.0/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "insufficient",
+      "data_quality": "partial",
       "missing": [
-        "P/E",
-        "RoE",
-        "D/E"
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "live",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.66×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -177,16 +475,90 @@
       "subscription": 0.16,
       "gmp_rs": 0.5,
       "gmp_pct": 0.5,
-      "verdict": "AWAITING DATA",
+      "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Opens 22-Dec-26; track QIB day 1-2.",
-      "score": null,
+      "score": "2.1/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "insufficient",
+      "data_quality": "partial",
       "missing": [
-        "P/E",
-        "RoE",
-        "D/E"
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "live",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.5%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.16×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹3409.5 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -222,10 +594,83 @@
       "metrics_source": "ipomaster.net",
       "data_quality": "insufficient",
       "missing": [
-        "Subscription",
-        "P/E",
-        "RoE",
-        "D/E"
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+6.8%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "—",
+          "earned": null,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
       ]
     },
     {
@@ -259,9 +704,86 @@
       "verdict": "CLOSED",
       "confidence": "8/10",
       "notes": "Integrated lab-grown diamond player; watch US tariff & China component risk.",
-      "score": "9.2/10",
+      "score": "9.4/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+50.3%",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "108.72×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "40.2×",
+          "earned": 0.9,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "84% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "48%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "87.37%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.27×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1100 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Apar Advertisers",
@@ -294,7 +816,84 @@
       "notes": "Trademark suit & client concentration.",
       "score": "6.3/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1.3%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "7.7×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "54.8%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "73.66%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.02×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹18.8 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "NDR InvIT Trust",
@@ -327,9 +926,87 @@
       "verdict": "CLOSED",
       "confidence": "7/10",
       "notes": "Yield InvIT; low near-term listing pop.",
-      "score": "1.0/10",
+      "score": "1.9/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Return ratios (RoE)"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue structure (fresh vs OFS)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.17×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "60% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "35.7%",
+          "earned": 0.22,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "14.9×",
+          "earned": 0.12,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹750 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Carlsberg India",
@@ -362,9 +1039,86 @@
       "verdict": "CLOSED",
       "confidence": "7/10",
       "notes": "Strong alcobev moat & RoCE; 100% OFS so no fresh growth funds.",
-      "score": "7.8/10",
+      "score": "7.6/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+22.8%",
+          "earned": 1.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "64.76×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "44×",
+          "earned": 0.9,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "0% fresh",
+          "earned": 0.2,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "23.8%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "85%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.01×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹3672.8 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "APPL Containers",
@@ -397,9 +1151,86 @@
       "verdict": "CLOSED",
       "confidence": "8/10",
       "notes": "Sharp FY26 revenue & PAT drop; steep P/E.",
-      "score": "3.9/10",
+      "score": "4.7/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+3.5%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "5.28×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "77.8×",
+          "earned": 0.15,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "33% fresh",
+          "earned": 0.5,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "3.5%",
+          "earned": 0.11,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "71.4%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.26×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹306.7 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Ujin Pharma",
@@ -432,9 +1263,86 @@
       "verdict": "CLOSED",
       "confidence": "7/10",
       "notes": "Thin PAT margin & 1.63× debt/equity.",
-      "score": "5.2/10",
+      "score": "5.5/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+4.6%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.56×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "25.9×",
+          "earned": 1.2,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "62% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "29.2%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "61.24%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "1.63×",
+          "earned": 0.12,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹293 Cr",
+          "earned": 0.25,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Harit Industries",
@@ -465,9 +1373,87 @@
       "verdict": "CLOSED",
       "confidence": "7/10",
       "notes": "Flat GMP & high SME ticket.",
-      "score": "3.8/10",
+      "score": "5.8/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Promoter holding after issue",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.1%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.39×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "15×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "67.88%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹70 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Hotel Polo Towers",
@@ -500,9 +1486,86 @@
       "verdict": "CLOSED",
       "confidence": "9/10",
       "notes": "Rich P/E (~91.5×) with weak subscription.",
-      "score": "1.9/10",
+      "score": "2.9/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.24×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "91.5×",
+          "earned": 0.15,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "60% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "16.6%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "76.79%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.56×",
+          "earned": 0.3,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹418 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Svatantra Microfin",
@@ -533,9 +1596,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Sillverton Industries",
@@ -566,9 +1707,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Atomberg Technologies",
@@ -601,9 +1820,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Listed at ₹166 vs ₹127 issue price (132.3× sub).",
-      "score": "—",
+      "score": "9.2/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+30.7%",
+          "earned": 2.07,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "132.3×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1500 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Social Worth Technologies",
@@ -634,9 +1931,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Lalbaba Engineering",
@@ -669,9 +2044,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Listed ₹530.05 vs ₹422 issue price (62.48× sub).",
-      "score": "—",
+      "score": "9.1/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+25.6%",
+          "earned": 2.07,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "62.48×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "InCred Holdings",
@@ -702,9 +2155,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Veritas Finance",
@@ -737,9 +2268,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Listed ₹325 vs ₹351 issue price (1.06× sub).",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+-7.4%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.06×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Milestone Gears",
@@ -770,9 +2379,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Mehta Hitech Industries",
@@ -803,9 +2490,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     },
     {
       "name": "Gujarat Victory Forging",
@@ -836,9 +2601,87 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
+      "score": "1.0/10",
       "data_quality": "closed",
-      "missing": []
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "closed",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ]
     }
   ],
   "auto_fetch_hits": 270
