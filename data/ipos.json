@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 12:56 PM IST",
+  "last_updated": "23-Dec-26 · 01:30 PM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -24,7 +24,7 @@
       "de": "High",
       "promoter_pre": "98.92%",
       "promoter_post": "71.55%",
-      "subscription": 0.53,
+      "subscription": 0.59,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.53×",
+          "value": "0.59×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -250,7 +250,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 1.4,
+      "subscription": 1.49,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "NO (AVOID)",
@@ -284,7 +284,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.4×",
+          "value": "1.49×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
@@ -363,9 +363,9 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.71,
-      "gmp_rs": 0.0,
-      "gmp_pct": 0.0,
+      "subscription": 0.81,
+      "gmp_rs": 3.5,
+      "gmp_pct": 2.6,
       "verdict": "AWAITING DATA",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
@@ -389,15 +389,15 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
+          "value": "+2.6%",
+          "earned": 0.68,
           "weight": 2.5,
           "stage": "live"
         },
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.71×",
+          "value": "0.81×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -476,9 +476,9 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.19,
-      "gmp_rs": 0.5,
-      "gmp_pct": 0.5,
+      "subscription": 0.2,
+      "gmp_rs": 1.0,
+      "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Opens 22-Dec-26; track QIB day 1-2.",
@@ -502,7 +502,7 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+0.5%",
+          "value": "+1%",
           "earned": 0.68,
           "weight": 2.5,
           "stage": "live"
@@ -510,7 +510,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.19×",
+          "value": "0.2×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
