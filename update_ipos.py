@@ -15,9 +15,28 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 SOURCE_URL = "https://ipomaster.net/ipo/{slug}-ipo/gmp"
 SOURCE_OVERRIDES = {}
 
-# A published rating needs at least this many of the 5 criteria to be real data
-# (and always at least one live market signal: GMP or subscription).
-MIN_CRITERIA = 3
+# Verdict tiers. Scores are a 0-10 quality score rescaled over the criteria that
+# actually have data, so a missing input is never scored as a bad one.
+YES_AT = 6.5      # 6.5 and above  -> YES (APPLY)
+WATCH_AT = 4.5    # 4.5 to 6.49    -> WATCH
+# below 4.5 -> NO (AVOID)
+
+# A verdict needs this much evidence behind it, otherwise the card says
+# AWAITING DATA instead of guessing.
+MIN_CRITERIA = 2
+MIN_WEIGHT = 3.0
+
+# (key, label, weight, when the input becomes available)
+CRITERIA = [
+    ("gmp", "GMP cushion", 2.5, "live"),
+    ("subscription", "Subscription demand", 2.5, "live"),
+    ("pe", "Valuation (P/E)", 1.5, "listing"),
+    ("structure", "Issue structure (fresh vs OFS)", 1.0, "listing"),
+    ("roe", "Return ratios (RoE)", 0.75, "listing"),
+    ("promoter", "Promoter holding after issue", 0.75, "listing"),
+    ("de", "Balance sheet (D/E)", 0.5, "listing"),
+    ("size", "Issue size", 0.5, "listing"),
+]
 
 
 def slugify(name: str) -> str:
@@ -79,105 +98,219 @@ def num(value):
     return float(match.group(1)) if match else None
 
 
-def compute_score_and_verdict(item: dict):
-    """Unified 1-10 Quality Score. Missing inputs are excluded, never scored as bad."""
+# Each scorer returns the share of that criterion's weight earned (0.0-1.0),
+# or None when the input is not available.
+
+def band_gmp(v):
+    if v is None:
+        return None
+    if v >= 40:
+        return 1.00
+    if v >= 25:
+        return 0.83
+    if v >= 10:
+        return 0.67
+    if v > 0:
+        return 0.27
+    return 0.00
+
+
+def band_subscription(v):
+    if v is None:
+        return None
+    if v >= 50:
+        return 1.00
+    if v >= 15:
+        return 0.88
+    if v >= 5:
+        return 0.68
+    if v >= 2:
+        return 0.40
+    if v >= 1:
+        return 0.20
+    return 0.00
+
+
+def band_pe(v):
+    if v is None:
+        return None
+    if v <= 20:
+        return 1.00
+    if v <= 35:
+        return 0.80
+    if v <= 50:
+        return 0.60
+    if v <= 70:
+        return 0.30
+    return 0.10
+
+
+def band_roe(v):
+    if v is None:
+        return None
+    if v >= 25:
+        return 1.00
+    if v >= 15:
+        return 0.75
+    if v >= 8:
+        return 0.40
+    return 0.15
+
+
+def band_de(v):
+    if v is None:
+        return None
+    if v <= 0.5:
+        return 1.00
+    if v <= 1.0:
+        return 0.60
+    return 0.25
+
+
+def band_structure(share):
+    if share is None:
+        return None
+    if share >= 0.8:
+        return 1.00
+    if share >= 0.5:
+        return 0.75
+    if share >= 0.2:
+        return 0.50
+    return 0.20
+
+
+def band_promoter(post_pct):
+    if post_pct is None:
+        return None
+    if post_pct >= 60:
+        return 1.00
+    if post_pct >= 40:
+        return 0.65
+    return 0.30
+
+
+def band_size(cr):
+    if cr is None or cr <= 0:
+        return None
+    if cr >= 1000:
+        return 1.00
+    if cr >= 300:
+        return 0.70
+    if cr >= 100:
+        return 0.50
+    return 0.30
+
+
+def fresh_share(item):
+    fresh = num(item.get("fresh_cr"))
+    ofs = num(item.get("ofs_cr"))
+    if fresh is None or ofs is None:
+        return None
+    total = fresh + ofs
+    if total <= 0:
+        return None
+    return fresh / total
+
+
+def fmt_value(key, value, item):
+    if value is None:
+        return "—"
+    if key == "gmp":
+        return f"+{value:g}%"
+    if key == "subscription":
+        return f"{value:g}×"
+    if key == "pe":
+        return f"{value:g}×"
+    if key == "roe":
+        return f"{value:g}%"
+    if key == "de":
+        return f"{value:g}×"
+    if key == "structure":
+        return f"{value * 100:.0f}% fresh"
+    if key == "promoter":
+        return f"{value:g}%"
+    if key == "size":
+        return f"₹{value:g} Cr"
+    return str(value)
+
+
+def evaluate(item: dict) -> dict:
+    """Score an IPO on the criteria that actually have data.
+
+    Returns score / verdict / basis plus the breakdown, so the page can say
+    exactly which inputs carried the call.
+    """
+    values = {
+        "gmp": num(item.get("gmp_pct")),
+        "subscription": num(item.get("subscription")),
+        "pe": num(item.get("pe")),
+        "structure": fresh_share(item),
+        "roe": num(item.get("roe")),
+        "promoter": num(item.get("promoter_post")),
+        "de": num(item.get("de")),
+        "size": num(item.get("issue_size_cr")),
+    }
+    scorers = {
+        "gmp": band_gmp,
+        "subscription": band_subscription,
+        "pe": band_pe,
+        "structure": band_structure,
+        "roe": band_roe,
+        "promoter": band_promoter,
+        "de": band_de,
+        "size": band_size,
+    }
+
+    breakdown, missing, basis_fields = [], [], []
+    earned = available = 0.0
+    for key, label, weight, stage in CRITERIA:
+        value = values.get(key)
+        share = scorers[key](value)
+        if share is None:
+            missing.append(label)
+            breakdown.append({"key": key, "label": label, "value": "—", "earned": None,
+                              "weight": weight, "stage": stage})
+            continue
+        earned += weight * share
+        available += weight
+        basis_fields.append(label)
+        breakdown.append({"key": key, "label": label, "value": fmt_value(key, value, item),
+                          "earned": round(weight * share, 2), "weight": weight, "stage": stage})
+
+    known = len(basis_fields)
+    has_market = values["gmp"] is not None or values["subscription"] is not None
+    basis = "live" if has_market else "preliminary"
+
     if item.get("status") == "Closed":
-        # Same honest rules for past IPOs: a 1.7/10 produced from missing data is
-        # not a result, so it is not shown either.
-        score, _v, _q, _m = compute_score_and_verdict({**item, "status": "Live"})
-        return score or "—", "CLOSED", "closed", []
+        # Past IPOs keep the same rules; the verdict reads CLOSED.
+        if known < MIN_CRITERIA or available < MIN_WEIGHT:
+            return {"score": "—", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
+                    "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
+        score = round(min(10.0, max(1.0, 10.0 * earned / available)), 1)
+        return {"score": f"{score}/10", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
+                "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
-    gmp = num(item.get("gmp_pct"))
-    sub = num(item.get("subscription"))
-    pe = num(item.get("pe"))
-    roe = num(item.get("roe"))
-    de = num(item.get("de"))
+    if known < MIN_CRITERIA or available < MIN_WEIGHT:
+        return {"score": None, "verdict": "AWAITING DATA", "data_quality": "insufficient", "basis": "none",
+                "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
-    score = 0.0
-    known = 0
-    missing = []
-
-    # 1. GMP Cushion (max 3.0 pts)
-    if gmp is None:
-        missing.append("GMP")
+    score = round(min(10.0, max(1.0, 10.0 * earned / available)), 1)
+    if score >= YES_AT:
+        verdict = "YES (APPLY)"
+    elif score >= WATCH_AT:
+        verdict = "WATCH"
     else:
-        known += 1
-        if gmp >= 40:
-            score += 3.0
-        elif gmp >= 25:
-            score += 2.5
-        elif gmp >= 10:
-            score += 2.0
-        elif gmp > 0:
-            score += 0.8
+        verdict = "NO (AVOID)"
 
-    # 2. Subscription Demand (max 2.5 pts)
-    if sub is None:
-        missing.append("Subscription")
-    else:
-        known += 1
-        if sub >= 50:
-            score += 2.5
-        elif sub >= 15:
-            score += 2.2
-        elif sub >= 5:
-            score += 1.7
-        elif sub >= 2:
-            score += 1.0
-        elif sub >= 1:
-            score += 0.5
-
-    # 3. Valuation / P/E (max 2.0 pts)
-    if pe is None:
-        missing.append("P/E")
-    else:
-        known += 1
-        if pe <= 20:
-            score += 2.0
-        elif pe <= 35:
-            score += 1.6
-        elif pe <= 50:
-            score += 1.2
-        elif pe <= 70:
-            score += 0.6
-        else:
-            score += 0.2
-
-    # 4. Financial Quality / RoE (max 1.5 pts)
-    if roe is None:
-        missing.append("RoE")
-    else:
-        known += 1
-        if roe >= 25:
-            score += 1.5
-        elif roe >= 15:
-            score += 1.1
-        elif roe >= 8:
-            score += 0.6
-        else:
-            score += 0.2
-
-    # 5. Leverage & Structure (max 1.0 pt)
-    if de is None:
-        missing.append("D/E")
-    else:
-        known += 1
-        if de <= 0.5:
-            score += 1.0
-        elif de <= 1.0:
-            score += 0.6
-        else:
-            score += 0.3
-
-    # Honesty gate: a score needs at least 3 of 5 criteria, and at least one
-    # live market signal. Otherwise publish no rating at all.
-    if known < MIN_CRITERIA or (gmp is None and sub is None):
-        return None, "AWAITING DATA", "insufficient", missing
-
-    score = round(min(10.0, max(1.0, score)), 1)
-    verdict = "YES (APPLY)" if score >= 6.5 else "NO (AVOID)"
-    quality = "full" if known == 5 else "partial"
-    return f"{score}/10", verdict, quality, missing
+    return {
+        "score": f"{score}/10",
+        "verdict": verdict,
+        "data_quality": "full" if known == len(CRITERIA) else "partial",
+        "basis": basis,
+        "basis_fields": basis_fields,
+        "missing": missing,
+        "breakdown": breakdown,
+    }
 
 
 def main():
@@ -225,7 +358,7 @@ def main():
             item["metrics_source"] = "ipomaster.net" if metrics else None
             time.sleep(0.6)
 
-        item["score"], item["verdict"], item["data_quality"], item["missing"] = compute_score_and_verdict(item)
+        item.update(evaluate(item))
         kept.append(item)
 
     rank = {"Closing Today": 0, "Live": 1, "Upcoming": 2}

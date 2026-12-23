@@ -59,7 +59,6 @@
     .badge-score{background:#ede9fe;color:#5b21b6;font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px}
     .badge-v{font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
     .v-yes{background:#dcfce7;color:#166534}.v-no{background:#fee2e2;color:#991b1b}.v-watch{background:#fef3c7;color:#92400e}.v-closed{background:#e2e8f0;color:#334155}.v-wait{background:#e0e7ff;color:#3730a3;border:1px dashed #818cf8}
-    .badge-cl{background:#e2e8f0;color:#334155;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid #cbd5e1;white-space:nowrap}
     /* 3 clean front rows */
     .front-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.71rem;color:var(--muted)}
     .front-rows div{background:var(--bg);border-radius:8px;padding:5px 7px}
@@ -147,6 +146,7 @@
       <button class="pill active" data-stage="LIVE">Live</button>
       <button class="pill" data-stage="Upcoming">Upcoming</button>
       <button class="pill" data-stage="YES">YES (APPLY)</button>
+      <button class="pill" data-stage="WATCH">WATCH</button>
     </div>
 
     <div class="card-list" id="activeList"></div>
@@ -158,14 +158,20 @@
 
     <section class="method-box" aria-label="Methodology">
       <h3>🧭 How IPO Pulse Arrives at Each Score &amp; Verdict</h3>
-      <p style="color:var(--muted)">Every active IPO is evaluated on a unified <strong>1–10 Quality Score</strong> (higher = stronger). Scores of <strong>6.5/10 and above</strong> receive <strong>YES (APPLY)</strong>; scores below 6.5 receive <strong>NO (AVOID)</strong>.<br><strong>If the live inputs are not available, the card shows AWAITING DATA instead of a score</strong> - a missing number is never scored as a bad number, so no verdict is published from missing data.</p>
+      <p style="color:var(--muted)">Every active IPO gets a <strong>0–10 Quality Score</strong> and one of three verdicts: <strong>YES (APPLY)</strong> at 6.5 and above, <strong>WATCH</strong> from 4.5 to 6.49, <strong>NO (AVOID)</strong> below 4.5.<br>
+      Each criterion below is scored as a share of its weight, and the total is rescaled to 10 over <em>only the criteria that actually have data</em> - so a missing number never counts against an IPO. A verdict needs at least two criteria and 3.0 of the 10 points available, otherwise the card says <strong>AWAITING DATA</strong>.</p>
+      <p style="color:var(--muted)"><strong>Early read:</strong> an IPO that has just opened has no subscription book and often no GMP. While both are missing the verdict is marked <strong>preliminary</strong> and is built from listing-day facts only - P/E, issue structure, RoE, promoter holding, D/E and issue size - so a card reading "WATCH · prelim" on day one firms up or downgrades once the book fills. Open any card to see exactly which inputs carried its call.</p>
       <div class="method-grid">
-        <div class="method-item"><strong>1. GMP Cushion (30%)</strong><br>40%+ (3.0) · 25–40% (2.5) · 10–25% (2.0) · &lt;10% (0.8)</div>
-        <div class="method-item"><strong>2. Subscription Demand (25%)</strong><br>50×+ (2.5) · 15–50× (2.2) · 5–15× (1.7) · 2–5× (1.0)</div>
-        <div class="method-item"><strong>3. Valuation / P/E (20%)</strong><br>≤20× (2.0) · 20–35× (1.6) · 35–50× (1.2) · &gt;70× (0.2)</div>
-        <div class="method-item"><strong>4. Return Ratios / RoE (15%)</strong><br>25%+ (1.5) · 15–25% (1.1) · 8–15% (0.6)</div>
-        <div class="method-item"><strong>5. Balance Sheet D/E (10%)</strong><br>≤0.5× (1.0) · 0.5–1.0× (0.6) · &gt;1.0× (0.3)</div>
+        <div class="method-item"><strong>GMP cushion · 25%</strong><br>Live. 40%+ (full) · 25–40% · 10–25% · 0–10% (0.27) · 0% (none)</div>
+        <div class="method-item"><strong>Subscription demand · 25%</strong><br>Live. 50×+ (full) · 15–50× · 5–15× · 2–5× · 1–2× · under 1× (none)</div>
+        <div class="method-item"><strong>Valuation / P/E · 15%</strong><br>Listing. ≤20× (full) · 20–35× · 35–50× · 50–70× · &gt;70×</div>
+        <div class="method-item"><strong>Issue structure · 10%</strong><br>Listing. Fresh share of the issue: 80%+ (full) · 50–80% · 20–50% · under 20% is mostly offer-for-sale</div>
+        <div class="method-item"><strong>RoE · 7.5%</strong><br>Listing. 25%+ (full) · 15–25% · 8–15% · under 8%</div>
+        <div class="method-item"><strong>Promoter holding after issue · 7.5%</strong><br>Listing. 60%+ (full) · 40–60% · under 40%</div>
+        <div class="method-item"><strong>Balance sheet D/E · 5%</strong><br>Listing. ≤0.5× (full) · 0.5–1.0× · above 1.0×</div>
+        <div class="method-item"><strong>Issue size · 5%</strong><br>Listing. ₹1000 Cr+ (full) · ₹300–1000 Cr · ₹100–300 Cr · under ₹100 Cr</div>
       </div>
+      <p style="color:var(--muted);font-size:.68rem;margin-top:8px">Sector-relative valuation is not included: no free source for sector P/E is reachable from this page, so P/E is judged against absolute bands rather than its industry.</p>
     </section>
 
     <footer id="disc" class="disc-box">
@@ -203,7 +209,8 @@
     const subClass = s => s >= 50 ? 'sub-3' : (s >= 10 ? 'sub-2' : (s >= 2 ? 'sub-1' : 'sub-0'));
 
     function shareTextFor(r) {
-      return `📊 ${r.name} (${r.type} IPO)\nVerdict: ${r.verdict || 'AWAITING DATA'} | Score: ${r.score || 'not rated yet'}\nBand: ${r.price_max ? `₹${r.price_min}–₹${r.price_max}` : 'TBD'} | 1 Lot: ${lotAmt(r)}\nSub: ${r.subscription || 0}× | GMP: ${r.gmp_pct ? `+${r.gmp_pct}%` : '—'}\nClose: ${fmtDate(r.close_date)}\n\nFull tracker: ${PAGE_URL}`;
+      const vtxt = (!r.verdict || r.verdict === 'CLOSED') ? (r.verdict || 'AWAITING DATA') : r.verdict + (r.basis === 'preliminary' ? ' (preliminary)' : '');
+      return `📊 ${r.name} (${r.type} IPO)\nVerdict: ${vtxt} | Score: ${r.score || 'not rated yet'}\nBand: ${r.price_max ? `₹${r.price_min}–₹${r.price_max}` : 'TBD'} | 1 Lot: ${lotAmt(r)}\nSub: ${r.subscription || 0}× | GMP: ${r.gmp_pct ? `+${r.gmp_pct}%` : '—'}\nClose: ${fmtDate(r.close_date)}\n\nFull tracker: ${PAGE_URL}`;
     }
 
     async function doShare(text, title='IPO Pulse') {
@@ -224,10 +231,11 @@
     };
 
     function cardHTML(r) {
-      const ind = r.status === 'Closing Today' ? '<span class="badge-ct">CT</span>'
-        : r.status === 'Live' ? '<span class="badge-o">O</span>'
-        : (r.status === 'Closed' ? `<span class="badge-cl">Closed ${fmtDate(r.close_date)}</span>` : '');
-      const vcls = (r.verdict||'').includes('YES')?'v-yes':(r.verdict||'').includes('NO')?'v-no':(r.verdict==='CLOSED'?'v-closed':(r.verdict||'').includes('AWAITING')?'v-wait':'v-watch');
+      const ind = r.status === 'Closing Today' ? '<span class="badge-ct">CT</span>' : (r.status === 'Live' ? '<span class="badge-o">O</span>' : '');
+      const vcls = (r.verdict||'').includes('YES')?'v-yes':(r.verdict||'').includes('NO')?'v-no':(r.verdict==='CLOSED'?'v-closed':(r.verdict||'').includes('AWAITING')?'v-wait':(r.verdict||'').includes('WATCH')?'v-watch':'v-wait');
+      const vLabel = (!r.verdict || r.verdict === 'CLOSED' || r.verdict === 'AWAITING DATA')
+        ? (r.verdict || 'AWAITING DATA')
+        : r.verdict + (r.basis === 'preliminary' ? ' \u00b7 prelim' : '');
       const scoreTxt = (r.score && r.score !== '—') ? (r.data_quality === 'partial' ? r.score + '*' : r.score) : '';
       const gmpVal = Number(r.gmp_pct || 0);
       const subVal = Number(r.subscription || 0);
@@ -236,7 +244,7 @@
           <div class="row-top">
             <div class="name-wrap">${ind}<strong>${r.name}</strong>${scoreTxt ? `<span class="badge-score">${scoreTxt}</span>` : ''}</div>
             <div style="display:flex;align-items:center;gap:5px">
-              <span class="badge-v ${vcls}">${r.verdict || 'AWAITING DATA'}</span>
+              <span class="badge-v ${vcls}">${vLabel}</span>
               <button class="card-share" data-share="${encodeURIComponent(r.name)}" title="Share ${r.name}">↗</button>
             </div>
           </div>
@@ -265,12 +273,22 @@
         <div class="m-tile"><small>Promoter Hold</small>${r.promoter_pre} → ${r.promoter_post}</div>
       `;
       const missing = (r.missing || []).join(', ');
-      const dataNote = r.data_quality === 'insufficient'
-        ? `<div style="margin-bottom:8px"><strong>No rating yet.</strong> ${missing ? `Live ${missing} is not available, so` : 'Key inputs are not available, so'} no score or verdict is published. Subscription and GMP are shown only where they are live.</div>`
-        : (r.data_quality === 'partial' && missing
-          ? `<div style="margin-bottom:8px"><strong>Partial data (*):</strong> score uses ${5 - (r.missing || []).length} of 5 criteria. Missing: ${missing}.</div>`
+      const bd = (r.breakdown || []);
+      const used = bd.filter(c => c.earned !== null);
+      const basisNote = r.basis === 'preliminary'
+        ? `<div style="margin-bottom:8px"><strong>Preliminary read.</strong> No GMP or subscription yet, so this verdict is built only from what is published at listing: ${(r.basis_fields || []).join(', ')}. It will firm up or downgrade as the book fills.</div>`
+        : (r.basis === 'live'
+          ? `<div style="margin-bottom:8px"><strong>Live read.</strong> Carried by: ${(r.basis_fields || []).join(', ')}.</div>`
           : '');
-      mNotes.innerHTML = dataNote + `<strong>Key Analyst Notes:</strong> ${r.notes || 'Verify RHP disclosures before bidding.'}<br><br><strong>Listing Date:</strong> ${fmtDate(r.listing_date)} ${r.listing_price ? `· Listed at ₹${r.listing_price} (${r.listing_gain})` : ''}`;
+      const breakdownRows = used.length
+        ? `<div style="margin-bottom:8px"><strong>How the score is built</strong><br>${used.map(c => `${c.label}: ${c.value} \u2192 ${c.earned}/${c.weight}`).join('<br>')}</div>`
+        : '';
+      const dataNote = r.data_quality === 'insufficient'
+        ? `<div style="margin-bottom:8px"><strong>No rating yet.</strong> ${missing ? `Not enough of the inputs are available (${missing}), so` : 'Key inputs are not available, so'} no score or verdict is published. Subscription and GMP are shown only where they are live.</div>`
+        : (r.data_quality === 'partial' && missing
+          ? `<div style="margin-bottom:8px"><strong>Partial data (*):</strong> scored on ${used.length} of ${bd.length} criteria, rescaled to 10. Not available: ${missing}.</div>`
+          : '');
+      mNotes.innerHTML = basisNote + breakdownRows + dataNote + `<strong>Key Analyst Notes:</strong> ${r.notes || 'Verify RHP disclosures before bidding.'}<br><br><strong>Listing Date:</strong> ${fmtDate(r.listing_date)} ${r.listing_price ? `· Listed at ₹${r.listing_price} (${r.listing_gain})` : ''}`;
       modalBg.classList.add('open');
     }
     mShareBtn.onclick = () => activeModalIpo && doShare(shareTextFor(activeModalIpo), activeModalIpo.name);
@@ -280,14 +298,16 @@
     function render() {
       const term = q.value.trim().toLowerCase();
       const match = r => !term || `${r.name} ${r.type} ${r.notes}`.toLowerCase().includes(term);
-      const closed = all.filter(r => r.status === 'Closed' && match(r))
-        .sort((a, b) => String(b.close_date || '').localeCompare(String(a.close_date || '')));
+      const closed = all.filter(r => r.status === 'Closed' && match(r));
       const active = all.filter(r => r.status !== 'Closed' && match(r) &&
         (market === 'ALL' || r.type === market) &&
-        (stage === 'LIVE' ? ['Live','Closing Today'].includes(r.status) : (stage === 'YES' ? (r.verdict||'').includes('YES') : r.status === stage))
+        (stage === 'LIVE' ? ['Live','Closing Today'].includes(r.status)
+          : stage === 'YES' ? (r.verdict||'').includes('YES')
+          : stage === 'WATCH' ? (r.verdict||'').includes('WATCH')
+          : r.status === stage)
       );
       activeList.innerHTML = active.map(cardHTML).join('') || '<div style="padding:14px;color:var(--muted)">No matching IPOs.</div>';
-      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length}) \u00b7 newest first`;
+      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length})`;
       closedList.innerHTML = closed.map(cardHTML).join('');
       document.querySelectorAll('.ipo-card').forEach(el => {
         el.onclick = () => {
