@@ -276,7 +276,7 @@
       const bd = (r.breakdown || []);
       const used = bd.filter(c => c.earned !== null);
       const basisNote = r.basis === 'preliminary'
-        ? `<div style="margin-bottom:8px"><strong>Preliminary read.</strong> No GMP or subscription yet, so this verdict is built only from what is published at listing: ${(r.basis_fields || []).join(', ')}. It will firm up or downgrade as the book fills.</div>`
+        ? `<div style="margin-bottom:8px"><strong>Preliminary read.</strong> ${r.basis_reason || 'Not enough live data yet'} - this verdict uses what is published so far: ${(r.basis_fields || []).join(', ')}. It will firm up or downgrade as bidding fills.</div>`
         : (r.basis === 'live'
           ? `<div style="margin-bottom:8px"><strong>Live read.</strong> Carried by: ${(r.basis_fields || []).join(', ')}.</div>`
           : '');

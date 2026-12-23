@@ -286,19 +286,28 @@ def evaluate(item: dict) -> dict:
 
     known = len(basis_fields)
     has_market = values["gmp"] is not None or values["subscription"] is not None
-    basis = "live" if has_market else "preliminary"
+    # "Preliminary" is about whether bidding has actually started, not about
+    # whether some live field happens to be populated: an Upcoming IPO can carry
+    # an unofficial GMP before its book opens, and that is still a day-one read.
+    book_open = item.get("status") in ("Live", "Closing Today")
+    if not book_open:
+        basis, basis_reason = "preliminary", "Bidding has not opened yet"
+    elif not has_market:
+        basis, basis_reason = "preliminary", "No GMP or subscription yet"
+    else:
+        basis, basis_reason = "live", None
 
     if item.get("status") == "Closed":
         # Past IPOs keep the same rules; the verdict reads CLOSED.
         if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < MIN_LISTING_CRITERIA:
-            return {"score": "—", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
+            return {"score": "—", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed", "basis_reason": None,
                     "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
         score = round(min(10.0, max(1.0, 10.0 * earned / available)), 1)
-        return {"score": f"{score}/10", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
+        return {"score": f"{score}/10", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed", "basis_reason": None,
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
     if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < MIN_LISTING_CRITERIA:
-        return {"score": None, "verdict": "AWAITING DATA", "data_quality": "insufficient", "basis": "none",
+        return {"score": None, "verdict": "AWAITING DATA", "data_quality": "insufficient", "basis": "none", "basis_reason": basis_reason,
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
     score = round(min(10.0, max(1.0, 10.0 * earned / available)), 1)
@@ -314,6 +323,7 @@ def evaluate(item: dict) -> dict:
         "verdict": verdict,
         "data_quality": "full" if known == len(CRITERIA) else "partial",
         "basis": basis,
+        "basis_reason": basis_reason,
         "basis_fields": basis_fields,
         "missing": missing,
         "breakdown": breakdown,
