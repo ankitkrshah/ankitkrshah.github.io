@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 11:42 AM IST",
+  "last_updated": "23-Dec-26 · 11:48 AM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -363,12 +363,12 @@
       "subscription": 0.66,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
-      "verdict": "NO (AVOID)",
+      "verdict": "AWAITING DATA",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": null,
       "metrics_source": "ipomaster.net",
-      "data_quality": "partial",
+      "data_quality": "insufficient",
       "missing": [
         "Valuation (P/E)",
         "Issue structure (fresh vs OFS)",
@@ -377,7 +377,7 @@
         "Balance sheet (D/E)",
         "Issue size"
       ],
-      "basis": "live",
+      "basis": "none",
       "basis_fields": [
         "GMP cushion",
         "Subscription demand"
@@ -1596,7 +1596,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -1707,7 +1707,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -1931,7 +1931,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2044,7 +2044,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Listed ₹530.05 vs ₹422 issue price (62.48× sub).",
-      "score": "9.1/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2155,7 +2155,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2268,7 +2268,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Listed ₹325 vs ₹351 issue price (1.06× sub).",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2379,7 +2379,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2490,7 +2490,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
@@ -2601,7 +2601,7 @@
       "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "1.0/10",
+      "score": "—",
       "data_quality": "closed",
       "missing": [
         "Valuation (P/E)",
