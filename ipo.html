@@ -59,6 +59,7 @@
     .badge-score{background:#ede9fe;color:#5b21b6;font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px}
     .badge-v{font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
     .v-yes{background:#dcfce7;color:#166534}.v-no{background:#fee2e2;color:#991b1b}.v-watch{background:#fef3c7;color:#92400e}.v-closed{background:#e2e8f0;color:#334155}.v-wait{background:#e0e7ff;color:#3730a3;border:1px dashed #818cf8}
+    .badge-cl{background:#e2e8f0;color:#334155;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid #cbd5e1;white-space:nowrap}
     /* 3 clean front rows */
     .front-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.71rem;color:var(--muted)}
     .front-rows div{background:var(--bg);border-radius:8px;padding:5px 7px}
@@ -223,7 +224,9 @@
     };
 
     function cardHTML(r) {
-      const ind = r.status === 'Closing Today' ? '<span class="badge-ct">CT</span>' : (r.status === 'Live' ? '<span class="badge-o">O</span>' : '');
+      const ind = r.status === 'Closing Today' ? '<span class="badge-ct">CT</span>'
+        : r.status === 'Live' ? '<span class="badge-o">O</span>'
+        : (r.status === 'Closed' ? `<span class="badge-cl">Closed ${fmtDate(r.close_date)}</span>` : '');
       const vcls = (r.verdict||'').includes('YES')?'v-yes':(r.verdict||'').includes('NO')?'v-no':(r.verdict==='CLOSED'?'v-closed':(r.verdict||'').includes('AWAITING')?'v-wait':'v-watch');
       const scoreTxt = (r.score && r.score !== '—') ? (r.data_quality === 'partial' ? r.score + '*' : r.score) : '';
       const gmpVal = Number(r.gmp_pct || 0);
@@ -277,13 +280,14 @@
     function render() {
       const term = q.value.trim().toLowerCase();
       const match = r => !term || `${r.name} ${r.type} ${r.notes}`.toLowerCase().includes(term);
-      const closed = all.filter(r => r.status === 'Closed' && match(r));
+      const closed = all.filter(r => r.status === 'Closed' && match(r))
+        .sort((a, b) => String(b.close_date || '').localeCompare(String(a.close_date || '')));
       const active = all.filter(r => r.status !== 'Closed' && match(r) &&
         (market === 'ALL' || r.type === market) &&
         (stage === 'LIVE' ? ['Live','Closing Today'].includes(r.status) : (stage === 'YES' ? (r.verdict||'').includes('YES') : r.status === stage))
       );
       activeList.innerHTML = active.map(cardHTML).join('') || '<div style="padding:14px;color:var(--muted)">No matching IPOs.</div>';
-      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length})`;
+      closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length}) \u00b7 newest first`;
       closedList.innerHTML = closed.map(cardHTML).join('');
       document.querySelectorAll('.ipo-card').forEach(el => {
         el.onclick = () => {

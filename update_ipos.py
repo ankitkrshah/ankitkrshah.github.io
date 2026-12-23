@@ -228,8 +228,20 @@ def main():
         item["score"], item["verdict"], item["data_quality"], item["missing"] = compute_score_and_verdict(item)
         kept.append(item)
 
-    rank = {"Closing Today": 0, "Live": 1, "Upcoming": 2, "Closed": 3}
-    kept.sort(key=lambda x: (rank.get(x.get("status"), 9), -float(x.get("subscription") or 0)))
+    rank = {"Closing Today": 0, "Live": 1, "Upcoming": 2}
+    open_items = [i for i in kept if i.get("status") != "Closed"]
+    closed_items = [i for i in kept if i.get("status") == "Closed"]
+    open_items.sort(key=lambda x: (rank.get(x.get("status"), 9), -float(x.get("subscription") or 0)))
+    # Closed IPOs read newest-first, so the list opens on what just finished.
+    closed_items.sort(key=lambda x: (x.get("close_date") or ""), reverse=True)
+    kept = open_items + closed_items
+
+    # Only rewrite the file when the data actually moved: the "Updated" stamp
+    # stays honest and a frequent workflow run commits nothing when nothing changed.
+    if kept == data.get("ipos"):
+        print(f"No change in IPO data; last_updated stays {data.get('last_updated')} "
+              f"({dropped} archived duplicates dropped)")
+        return
 
     data["ipos"] = kept
     data["last_updated"] = now_ist.strftime("%d-%b-%y · %I:%M %p IST")
