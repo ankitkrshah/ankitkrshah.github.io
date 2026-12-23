@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Studio — Free CV Analyzer, Builder &amp; 52 Word Templates | CMA Ankit Shah</title>
-  <meta name="description" content="No sign-in, no ads, instant download. Upload, analyze, live-edit, and export full A4 Word (.docx) or PDF CVs directly in your browser with 52 templates." />
+  <title>CV Studio — Free CV Analyzer, Builder &amp; 47 Word Templates | CMA Ankit Shah</title>
+  <meta name="description" content="No sign-in, no ads, instant download. Upload, analyze, live-edit, and export full A4 Word (.docx) or PDF CVs directly in your browser with 47 templates." />
   <meta name="keywords" content="free cv builder, no sign in resume maker, editable word cv template, docx resume download, pdf resume export, ats friendly resume, cma ankit shah" />
   <meta name="author" content="CMA Ankit Shah" />
   <meta property="og:title" content="CV Studio — No Sign-In, No Ads, Instant Download" />
@@ -174,6 +174,16 @@
 
     .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
     .audit-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 0.77rem; }
+    .import-summary { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 11px; padding: 9px 11px; margin-bottom: 10px; }
+    .is-row { display: flex; align-items: center; gap: 8px; }
+    .is-meta { font-size: 0.71rem; color: #166534; margin-top: 1px; }
+    #importTitle { font-size: 0.84rem; }
+    .tray { margin-top: 8px; border-top: 1px dashed #86efac; padding-top: 7px; }
+    .tray summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.76rem; font-weight: 700; color: #166534; list-style: none; }
+    .tray summary::-webkit-details-marker { display: none; }
+    .tray summary i { transition: transform .15s; }
+    .tray[open] summary i { transform: rotate(180deg); }
+    .tray .unmapped-row { border-bottom: 1px solid #dcfce7; }
     .unmapped-box { margin-top: 10px; border: 1px solid #fde68a; background: #fffbeb; border-radius: 9px; padding: 10px; }
     .unmapped-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
@@ -260,6 +270,75 @@
     .tpl-frame { border: 3px solid var(--accent); outline: 3px solid var(--accent-soft); outline-offset: -8px; }
     .tpl-ledger .cv-sec { border-left: 5px solid var(--accent); border-bottom: none; padding-left: 10px; }
     .tpl-ribbon .cv-head { border-bottom: 6px double var(--accent); padding-bottom: 12px; }
+    /* --- structural layouts --- */
+    .a4.tpl-band, .a4.tpl-band-side, .a4.tpl-split { padding: 0; }
+    .cv-band { background: var(--accent); color: #fff; padding: 34px 44px 26px; }
+    .cv-band .cv-name, .cv-band .cv-role, .cv-band .cv-contact { color: #fff; }
+    .cv-band .cv-role { opacity: .92; }
+    .cv-band .cv-avatar { border-color: rgba(255,255,255,.7); }
+    .tpl-band .cv-body, .tpl-band-side .cv-body { padding: 24px 44px 34px; }
+    .tpl-band-side .cv-cols { display: grid; grid-template-columns: 1fr 236px; }
+    .tpl-band-side .cv-main { padding: 22px 24px 34px 44px; }
+    .tpl-band-side .cv-side { background: var(--accent-soft); padding: 22px 22px 34px 18px; border-left: 1px solid #dbe3ee; }
+    .tpl-band-side .cv-side .cv-pill { background: #fff; }
+    .tpl-split .cv-head { padding: 34px 44px 14px; }
+    .tpl-split .cv-body { padding: 0 44px 34px; }
+    .tpl-split .cv-summary-band { border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); padding: 10px 0; margin-bottom: 4px; }
+    .tpl-split .cv-cols { display: grid; grid-template-columns: 1fr 240px; gap: 0 24px; }
+    .tpl-split .cv-side { border-left: 1px solid #dbe3ee; padding-left: 18px; }
+    .cv-tl-item { position: relative; padding-left: 96px; margin-left: 7px; padding-bottom: 10px; border-left: 2px solid var(--accent-soft); }
+    .cv-tl-item::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .cv-tl-date { position: absolute; left: -98px; top: 1px; width: 82px; text-align: right; font-size: 10px; font-weight: 700; color: var(--accent); }
+    .cv-tl-body .cv-exp-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+    .cv-tl-body .cv-exp-org { font-size: 11px; font-weight: 600; color: var(--accent); }
+    .cv-row { display: grid; grid-template-columns: 116px 1fr; gap: 0 18px; border-top: 1px solid #e2e8f0; padding: 9px 0; }
+    .cv-row:first-child { border-top: none; padding-top: 0; }
+    .cv-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+    .cv-head-mono { display: flex; align-items: center; gap: 16px; }
+    .cv-mono { width: 74px; height: 74px; border-radius: 14px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; flex-shrink: 0; }
+    .tpl-centered .cv-head { text-align: center; padding-bottom: 12px; border-bottom: 2px solid var(--accent); }
+    .tpl-centered .cv-flex { justify-content: center; }
+    .tpl-centered .cv-contact { justify-content: center; }
+    .tpl-centered .cv-sec { text-align: center; border-bottom: none; border-top: 1px solid var(--accent); padding-top: 5px; }
+    .tpl-compact { font-size: 0.94em; }
+    .tpl-compact .cv-sec { font-size: 10.5px; letter-spacing: .12em; margin: 9px 0 4px; border-bottom-width: 1px; }
+    .tpl-compact .cv-exp { margin-bottom: 5px; }
+    .tpl-compact .cv-ul { margin-top: 1px; }
+    .cv-skilllist { columns: 2; column-gap: 22px; margin-left: 16px; }
+    .tpl-cards .cv-exp, .tpl-carded .cv-exp { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent); padding: 9px 12px; border-radius: 7px; margin-bottom: 7px; }
+
+    /* --- template thumbnails --- */
+    .tpl-preview, .qtpl-preview { padding: 0; background: #fff; }
+    .tstack, .tgrid { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .tgrid { display: grid; grid-template-columns: 1fr; }
+    .tgrid.left { grid-template-columns: 34% 1fr; }
+    .tgrid.right { grid-template-columns: 1fr 34%; }
+    .tmain { flex: 1; padding: 6px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .tcol { padding: 6px 4px; display: flex; flex-direction: column; gap: 4px; }
+    .tb { height: 3px; border-radius: 2px; background: #cbd5e1; flex: 0 0 auto; }
+    .tb.light { background: rgba(255,255,255,.5); }
+    .ts { height: 4px; width: 55%; border-radius: 2px; margin: 2px 0 1px; flex: 0 0 auto; }
+    .th { display: flex; flex-direction: column; gap: 3px; padding-bottom: 4px; flex: 0 0 auto; }
+    .th.dark { padding: 6px; }
+    .tn { height: 6px; width: 60%; border-radius: 2px; }
+    .tr { height: 3px; width: 40%; border-radius: 2px; }
+    .tn-wide { height: 24%; width: 100%; flex: 0 0 auto; }
+    .ttl { padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+    .ttli { display: flex; gap: 5px; align-items: center; }
+    .ttli i { width: 6px; height: 6px; border-radius: 50%; display: block; flex: 0 0 6px; }
+    .ttli .tb { flex: 1; }
+    .trow { display: flex; gap: 5px; padding: 3px 6px; align-items: center; }
+    .tlab { width: 22%; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+    .trow .tb { flex: 1; }
+    .tsum { height: 9px; margin: 3px 6px; }
+    .center { align-items: center; }
+    .center .tb, .center .th { align-self: center; }
+    .tsec-c { height: 4px; width: 60%; border-radius: 2px; margin: 3px 0; flex: 0 0 auto; }
+    .tmono { display: flex; gap: 5px; padding: 6px; align-items: center; flex: 0 0 auto; }
+    .tmono-sq { width: 18px; height: 18px; border-radius: 4px; flex: 0 0 18px; }
+    .tsec-thin { height: 2px; width: 40%; margin: 4px 6px; flex: 0 0 auto; }
+    .tstack { gap: 2px; }
+
 
     /* Quick Template Suggestions */
     .quick-tpl-wrap { margin-top: 12px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
@@ -418,7 +497,7 @@
       </button>
       <button class="step-box step-3" data-mode="gallery">
         <i class="fa-solid fa-layer-group"></i>
-        <div><strong>3. 52 Templates</strong><small>Word &amp; PDF export</small></div>
+        <div><strong>3. <span id="tplCountStep">47</span> Templates</strong><small>Word &amp; PDF export</small></div>
       </button>
     </div>
 
@@ -468,10 +547,9 @@
 
         <div id="auditBox" class="hidden">
           <div class="audit-grid" id="auditCards"></div>
-          <div class="unmapped-box hidden" id="unmappedBox">
-            <strong style="font-size:0.8rem;color:#92400e;"><i class="fa-solid fa-inbox"></i> Unmapped Lines (1-Tap Assign)</strong>
-            <div id="unmappedList" style="margin-top:6px;"></div>
-          </div>
+          <button class="btn btn-primary btn-sm" id="goToCvBtn" style="margin-top:9px;width:100%;">
+            <i class="fa-solid fa-arrow-right"></i> Open my CV
+          </button>
         </div>
       </div>
 
@@ -500,15 +578,30 @@
     <!-- MODE 2: SMARTLY ORGANIZED BUILDER -->
     <section id="builderView" class="builder-grid hidden">
       <div class="panel builder-col" id="builderFieldsAnchor">
+        <div id="importSummary" class="import-summary hidden">
+          <div class="is-row">
+            <i class="fa-solid fa-circle-check" style="color:#059669;"></i>
+            <div style="flex:1;min-width:0;">
+              <strong id="importTitle">Imported</strong>
+              <div id="importMeta" class="is-meta"></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="importReviewBtn">Review</button>
+          </div>
+          <details class="tray hidden" id="importTray">
+            <summary><span id="trayLabel">Lines to review</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div id="trayList"></div>
+          </details>
+        </div>
+
         <div class="collapse-bar">
-          <span style="font-size:0.75rem;font-weight:700;color:var(--accent);"><i class="fa-solid fa-mobile-screen"></i> Quick Mobile Preview</span>
+          <span style="font-size:0.75rem;font-weight:700;color:var(--accent);"><i class="fa-solid fa-mobile-screen"></i> Details</span>
           <button type="button" class="btn btn-primary btn-xs" id="toggleAllSectionsBtn">
-            <i class="fa-solid fa-compress-alt"></i> Collapse &amp; View CV
+            <i class="fa-solid fa-compress-alt"></i> Hide fields, show CV
           </button>
         </div>
 
         <div class="row2" style="margin-bottom:8px;">
-          <div><label>Template (52)</label><select id="tplSelect"></select></div>
+          <div><label>Template (<span id="tplCountLabel">47</span>)</label><select id="tplSelect"></select></div>
           <div>
             <label>Font</label>
             <select id="fontSelect">
@@ -578,7 +671,18 @@
             </div>
           </details>
 
-          <!-- Group 4: Skills & Optional Info (blank by default) -->
+          <!-- Group 4: Projects & Interests -->
+          <details class="sec">
+            <summary><span><i class="fa-solid fa-diagram-project"></i> Projects &amp; Interests</span><i class="fa-solid fa-chevron-down"></i></summary>
+            <div class="sec-body">
+              <div id="projBox" style="display:grid;gap:6px;"></div>
+              <button class="btn btn-outline btn-sm" id="addProj">+ Add Project</button>
+              <label>Interests (comma separated)</label>
+              <textarea id="f_interests" style="min-height:44px;"></textarea>
+            </div>
+          </details>
+
+          <!-- Group 5: Skills & Optional Info (blank by default) -->
           <details class="sec">
             <summary><span><i class="fa-solid fa-bolt"></i> Skills &amp; Optional Info</span><i class="fa-solid fa-chevron-down"></i></summary>
             <div class="sec-body">
@@ -628,10 +732,10 @@
       </div>
     </section>
 
-    <!-- MODE 3: 52 TEMPLATES -->
+    <!-- MODE 3: TEMPLATE GALLERY -->
     <section id="galleryView" class="hidden">
       <div class="filter-bar" id="filterBar">
-        <button class="filter-pill active" data-f="All">All (52)</button>
+        <button class="filter-pill active" data-f="All">All (47)</button>
         <button class="filter-pill" data-f="Sidebar">Sidebar</button>
         <button class="filter-pill" data-f="Photo">Photo</button>
         <button class="filter-pill" data-f="Executive">Executive</button>
@@ -665,7 +769,17 @@
       'Adaptability','Team Mentoring','Process Improvement','Reporting & MIS','Critical Thinking','Quality Assurance'
     ];
 
-    const STYLES = ['classic','modern','minimal','sidebar','sidebar-right','sidebar-soft','executive','carded','bento','diagonal','frame','ledger','ribbon'];
+    // ---------- template catalogue ----------
+    // style = the CSS/typography family; layout = the actual page structure.
+    const STYLES = ['classic','modern','minimal','sidebar','sidebar-right','sidebar-soft','executive','carded','bento','diagonal','frame','ledger','ribbon',
+      'band','band-side','timeline','labels','split','centered','compact','monogram'];
+    const LAYOUT = {
+      classic:'single', modern:'band', minimal:'centered', sidebar:'side-left', 'sidebar-right':'side-right',
+      'sidebar-soft':'side-left', executive:'single', carded:'single', bento:'single', diagonal:'band',
+      frame:'single', ledger:'labels', ribbon:'single', tech:'single',
+      band:'band', 'band-side':'band-side', timeline:'timeline', labels:'labels', split:'split',
+      centered:'centered', compact:'compact', monogram:'monogram'
+    };
     const PALETTES = [
       ['#0f3d66','#e6eff8'],['#065f46','#ecfdf5'],['#334155','#f1f5f9'],
       ['#7f1d1d','#fef2f2'],['#1d4ed8','#eff6ff'],['#5b21b6','#f3e8ff']
@@ -683,7 +797,7 @@
       { id:'side-soft-emerald', name:'Soft Rail Emerald', cat:'Sidebar', photo:false, style:'sidebar-soft', color:'#065f46', soft:'#ecfdf5' },
       { id:'carded-ats', name:'Carded Matrix ATS', cat:'ATS', photo:false, style:'carded', color:'#0f3d66', soft:'#e6eff8' },
       { id:'executive', name:'Senior Leadership', cat:'Executive', photo:false, style:'executive', color:'#7f1d1d', soft:'#fef2f2' },
-      { id:'tech', name:'Tech & Analytics', cat:'Modern', photo:false, style:'modern', color:'#1d4ed8', soft:'#eff6ff' },
+      { id:'tech', name:'Tech & Analytics', cat:'Modern', photo:false, style:'tech', color:'#1d4ed8', soft:'#eff6ff' },
       { id:'editorial', name:'Clean Editorial', cat:'Creative', photo:false, style:'minimal', color:'#334155', soft:'#f1f5f9' }
     ];
 
@@ -694,15 +808,35 @@
       'Card-Grid Portfolio','Tech Terminal','Corporate Ledger','Centered Crest','Modern Ribbon'
     ];
 
+    // 15 templates whose page structure actually differs, not just the palette.
+    const STRUCTURAL_15 = [
+      { name:'Header Band',        style:'band',      cat:'Modern',    color:'#0f3d66', soft:'#e6eff8' },
+      { name:'Band & Rail',        style:'band-side', cat:'Sidebar',   color:'#0f3d66', soft:'#e6eff8' },
+      { name:'Timeline Emerald',   style:'timeline',  cat:'Creative',  color:'#065f46', soft:'#ecfdf5' },
+      { name:'Timeline Slate',     style:'timeline',  cat:'Creative',  color:'#334155', soft:'#f1f5f9' },
+      { name:'Label Ledger',       style:'labels',    cat:'ATS',       color:'#0f3d66', soft:'#e6eff8' },
+      { name:'Label Graphite',     style:'labels',    cat:'ATS',       color:'#1f2937', soft:'#f1f5f9' },
+      { name:'Summary Split',      style:'split',     cat:'Modern',    color:'#1d4ed8', soft:'#eff6ff' },
+      { name:'Summary Split Wine', style:'split',     cat:'Executive', color:'#7f1d1d', soft:'#fef2f2' },
+      { name:'Card Blocks',        style:'cards',     cat:'Modern',    color:'#0f3d66', soft:'#e6eff8' },
+      { name:'Card Blocks Green',  style:'cards',     cat:'Modern',    color:'#065f46', soft:'#ecfdf5' },
+      { name:'Centered Crest',     style:'centered',  cat:'Executive', color:'#0f3d66', soft:'#e6eff8' },
+      { name:'Centered Editorial', style:'centered',  cat:'Creative',  color:'#7f1d1d', soft:'#fef2f2' },
+      { name:'Compact ATS',        style:'compact',   cat:'ATS',       color:'#334155', soft:'#f1f5f9' },
+      { name:'Monogram Royal',     style:'monogram',  cat:'Creative',  color:'#1d4ed8', soft:'#eff6ff' },
+      { name:'Monogram Emerald',   style:'monogram',  cat:'Creative',  color:'#065f46', soft:'#ecfdf5' }
+    ];
+
     const TEMPLATES = [
       ...BASE_TEMPLATES.map(t => ({ ...t, desc: `${t.cat} layout${t.photo?' with portrait':''}.` })),
       ...EXTRA_20_NAMES.map((name, i) => {
-        const style = STYLES[i % STYLES.length];
+        const style = STYLES[i % 13];
         const [color, soft] = PALETTES[i % PALETTES.length];
         const photo = i % 4 === 1;
         const cat = photo ? 'Photo' : CATS[i % CATS.length];
-        return { id:`v2-${i+1}`, name, cat, photo, style, color, soft, desc:`Distinct ${style} design.` };
-      })
+        return { id:`v2-${i+1}`, name, cat, photo, style, color, soft, desc:`${LAYOUT[style] === 'labels' ? 'Label column' : LAYOUT[style] === 'band' ? 'Header band' : 'Distinct'} ${style} design.` };
+      }),
+      ...STRUCTURAL_15.map((t, i) => ({ ...t, id:`s-${i+1}`, photo:false, desc:`${LAYOUT[t.style]} structure.` }))
     ];
 
     // Optional details strictly BLANK by default
@@ -721,9 +855,9 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', ...EMPTY_OPTIONALS, summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
-    const EMPTY_CV = { name:'', role:'', email:'', phone:'', location:'', link:'', photo:'', summary:'', exp:[], edu:[], skills:'', certs:'', unmapped:[], ...EMPTY_OPTIONALS };
+    const EMPTY_CV = { name:'', role:'', email:'', phone:'', location:'', link:'', photo:'', summary:'', exp:[], edu:[], skills:'', certs:'', interests:'', projects:[], unmapped:[], ...EMPTY_OPTIONALS };
     let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v12') || 'null') || {}) };
-    ['exp', 'edu', 'unmapped'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+    ['exp', 'edu', 'projects', 'unmapped'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, liveEditMode = false, undoSnapshot = null;
@@ -837,9 +971,17 @@
       if (!arr.some(x=>x.toLowerCase()===sk.toLowerCase())) { arr.push(sk); state.skills = arr.join(', '); save(); bindBuilder(); renderAllPreviews(); showToast(`Added ${sk}`, true); }
     };
 
-    // ===== Extraction engine (v13) =====
-    // Goal: nothing silently lost, nothing silently wrong. Every input line either lands
-    // in a field or is returned in the unmapped tray for the user to place.
+    // ===== Extraction engine (v14) =====
+    // Pipeline: PDF text items (x, y, w, h) -> per-page column streams -> logical lines
+    // -> labelled sections -> fields. A line that cannot be placed is returned in the
+    // review tray; nothing is invented to fill a field.
+    const TLDS = 'com|net|org|in|co|io|edu|gov|info|biz|me|ai|dev|uk|us|ca|au|de|fr|sg|ae|nl|ie|nz|za';
+
+    // PDFs that letter-space headings emit one glyph run per letter ("C O S T").
+    function collapseSpacedCaps(s) {
+      return String(s || '').replace(/\b(?:[A-Z]\s){1,}[A-Z]\b/g, m => m.replace(/\s+/g, ''));
+    }
+
     function cleanText(raw) {
       return String(raw || '')
         .replace(/\r\n?/g, '\n')
@@ -847,37 +989,41 @@
         .replace(/[\u2018\u2019\u2032]/g, "'")
         .replace(/[\u201c\u201d]/g, '"')
         .replace(/[\u2013\u2014\u2015]/g, '-')
-        .replace(/\u2022|\u25cf|\u25aa|\u2713|\u2714|\u25a0/g, '\n\u2022 ')
+        .replace(/\u2022|\u25cf|\u25aa|\u2713|\u2714|\u25a0|\u25e6|\uf0b7|\uf0a7/g, '\n• ')
         .split('\n')
-        .map(l => l.replace(/[ \t]+/g, ' ').trim())
+        .map(l => collapseSpacedCaps(l.replace(/[ \t]+/g, ' ').trim()))
         .join('\n')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
     }
 
-    // Repair only an email whose top-level domain was pushed to the next line. A URL is
-    // never glued to the following word: that is exactly what used to eat the "SUMMARY"
-    // heading and leave the previous CV's summary in place.
-    const TLDS = 'com|net|org|in|co|io|edu|gov|info|biz|me|ai|dev|uk|us|ca|au|de|fr|sg|ae|nl|ie|nz|za';
+    // Repair an email or URL whose tail was pushed onto the next line ("...@gmail.co" + "m").
     function repairBrokenContacts(text) {
-      return String(text || '')
-        .replace(new RegExp('([A-Z0-9._%+-]+@[A-Z0-9.-]+\\.)\\s*\\n\\s*(' + TLDS + ')\\b', 'gi'),
-          (m, a, b) => a + b.toLowerCase())
+      let t = String(text || '');
+      t = t.replace(/([A-Z0-9._%+-]+@[A-Z0-9.-]*[A-Z0-9]\.)([a-z]{0,3})\s*\n\s*([a-z]{1,3})\b/gi,
+        (m, a, b, c) => {
+          const joined = (a + b + c);
+          return new RegExp('^' + a.slice(a.indexOf('@') + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '.*\\.(?:' + TLDS + ')$', 'i').test(joined) ? joined : m;
+        });
+      t = t.replace(/((?:https?:\/\/|www\.)?(?:[a-z0-9-]+\.)*(?:linkedin|github|behance|dribbble)\.com\/[^\s]*)\s*\n\s*([A-Za-z0-9_%-]{2,})\b/gi,
+        (m, a, b) => a + b);
+      return t;
     }
 
     function stripUrlJunk(url) {
       if (!url) return '';
-      return url.replace(/[.,;:)\]]+$/, '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').trim();
+      return String(url).replace(/[.,;:)\]]+$/, '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').trim();
     }
 
-    // ---- PDF: position-aware line building ----
+    // ---------- geometry: items -> rows -> logical lines ----------
     function buildRows(items) {
       const rows = [];
       const sorted = [...items].sort((a, b) => (b.y - a.y) || (a.x - b.x));
       for (const it of sorted) {
         let hit = null;
         for (const r of rows) {
-          const tol = Math.max(2.5, Math.min(r.h, it.h) * 0.45);
+          const small = Math.min(r.h, it.h), big = Math.max(r.h, it.h);
+          const tol = Math.max(2.4, small * 0.45, small < big * 0.85 ? big * 0.42 : 0);
           if (Math.abs(r.y - it.y) <= tol) { hit = r; break; }
         }
         if (hit) { hit.items.push(it); hit.y = (hit.y * hit.n + it.y) / (hit.n + 1); hit.n++; hit.h = Math.max(hit.h, it.h); }
@@ -888,75 +1034,154 @@
       return rows;
     }
 
-    function rowLine(row) {
-      let out = '';
-      let prevEnd = null, prevH = 10;
-      for (const it of row.items) {
-        if (prevEnd === null) out = it.str;
-        else {
-          const gap = it.x - prevEnd;
-          out += (gap > prevH * 4 ? '  |  ' : ' ') + it.str;
-        }
-        prevEnd = it.x2; prevH = it.h;
+    // Kerning-aware join: a PDF may place every glyph of a date separately, and it may
+    // place each word of a sentence separately. The gap tells them apart.
+    function joinItems(items) {
+      if (!items.length) return '';
+      const H = Math.max(6, ...items.map(i => i.h || 10));
+      const gaps = [];
+      for (let k = 1; k < items.length; k++) gaps.push(items[k].x - items[k - 1].x2);
+      const pos = gaps.filter(g => g >= 0).sort((a, b) => a - b);
+      const med = pos.length ? pos[Math.floor(pos.length / 2)] : 0;
+      const colGap = items.length <= 3 ? Math.max(9, H * 0.85) : Math.max(H * 0.9, med * 3 + 2);
+      let out = collapseSpacedCaps(items[0].str), prev = items[0];
+      for (let k = 1; k < items.length; k++) {
+        const it = items[k];
+        const gap = it.x - prev.x2;
+        const ph = prev.h || H, ih = it.h || H;
+        const atomPrev = prev.str.length <= 2 && prev.w < 0.95 * ph;
+        const atomNext = it.str.length <= 2 && it.w < 0.95 * ih;
+        const txt = collapseSpacedCaps(it.str);
+        let sep;
+        if (gap < -0.6) sep = '';
+        else if (gap > colGap) sep = ' | ';
+        else if (atomPrev && atomNext) sep = gap > Math.max(1.3, ph * 0.14) ? ' ' : '';
+        else if (atomPrev || atomNext) sep = gap > Math.max(1.3, Math.min(ph, ih) * 0.14) ? ' ' : '';
+        else sep = (gap > Math.max(1.2, Math.min(ph, ih) * 0.12) || /[,.;:!?)\]]$/.test(out)) ? ' ' : '';
+        out += sep + txt;
+        prev = it;
       }
-      return out.replace(/\s+/g, ' ').replace(/\s*\|\s*\|\s*/g, ' | ').trim();
+      return out.replace(/[ \t]+/g, ' ').replace(/\s*\|\s*\|\s*/g, ' | ')
+        .replace(/\s*\|\s*[\u2713\u2714\u2022\u25aa\u25e6\u00b7*]+\s*$/, '').trim();
     }
 
-    function layoutToText(items, pageWidth) {
-      if (!items.length) return '';
+    function normLine(v) {
+      return String(v || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/[\u2018\u2019\u2032]/g, "'")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/[\u2013\u2014\u2015]/g, '-')
+        .replace(/\u2022|\u25cf|\u25aa|\u2713|\u2714|\u25a0|\u25e6|\uf0b7/g, '\u2022 ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function lineFromRow(row) {
+      const items = row.items;
+      const last = items[items.length - 1];
+      return {
+        text: normLine(joinItems(items)),
+        x: Math.min(...items.map(i => i.x)),
+        x2: Math.max(...items.map(i => i.x2)),
+        lastX: last.x,
+        lastX2: last.x2,
+        h: Math.max(...items.map(i => i.h || 10)),
+        size: Math.max(...items.map(i => i.h || 10)),
+        y: row.y
+      };
+    }
+
+    // A visual line that ran to the column edge and continues on the next line at the
+    // same left edge is one logical line: a wrapped bullet, a wrapped address, a split URL.
+    function joinWraps(lines) {
+      if (lines.length < 2) return lines.slice();
+      const leftEdge = Math.min(...lines.map(l => l.x));
+      const rights = lines.map(l => l.x2).sort((a, b) => a - b);
+      const colRight = rights[Math.min(rights.length - 1, Math.floor(rights.length * 0.75))];
+      const tolRight = Math.max(7, (colRight - leftEdge) * 0.08);
+      const gaps = [];
+      for (let i = 1; i < lines.length; i++) { const d = lines[i - 1].y - lines[i].y; if (d > 0.5) gaps.push(d); }
+      gaps.sort((a, b) => a - b);
+      const medGap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+      const centred = (l) => Math.abs((l.x - leftEdge) - (colRight - l.x2)) <= 12;
+      const out = [];
+      for (const l of lines) {
+        const p = out[out.length - 1];
+        let join = false;
+        if (p) {
+          const gapY = p.y - l.y;
+          const sameSize = Math.abs((l.size || 10) - (p.size || 10)) <= Math.max(1.2, (p.size || 10) * 0.22);
+          const anchorX = p.lastX === undefined ? p.x : p.lastX;
+          const anchorX2 = p.lastX2 === undefined ? p.x2 : p.lastX2;
+          const sameLeft = Math.abs(l.x - p.x) <= 4 || Math.abs(l.x - anchorX) <= 4;
+          const prevFull = anchorX2 >= colRight - tolRight;
+          const startsBullet = /^[\u2022\u2713\u25aa\u25e6\u00b7*\-\u2013]/.test(l.text) || /^\d{1,2}[.)]\s/.test(l.text);
+          const steady = gapY > 0 && (!medGap || gapY <= medGap * 1.18) && (!p._lastGap || gapY <= p._lastGap * 1.15);
+          const clean = !headingFor(l.text) && !headingFor(p.text) && !isBareLabel(l.text);
+          const lowerNext = /^[a-z]/.test(l.text);
+          const stopPrev = /(?:[,;/&(-]|\b(?:and|of|the|to|for|with|in|on|at|by|from|or|a|an|as|is|are|was|were|per|via))$/i.test(p.text);
+          const single = /^[A-Za-z]{4,}[.,]$/.test(l.text);
+          const linkTail = /(?:https?:\/\/|www\.|linkedin\.com\/|@)[^\s]*$/i.test(p.text) && /^[A-Za-z0-9._%-]+$/.test(l.text);
+          const centredRun = centred(p) && centred(l) && !/[.!?]$/.test(p.text);
+          if (steady && sameSize && clean && !startsBullet &&
+              ((sameLeft && prevFull && (lowerNext || stopPrev || single)) || linkTail || centredRun)) join = true;
+        }
+        if (join) {
+          const tinyFrag = /^[a-z]{1,3}$/.test(l.text);
+          const linkTail = /(?:https?:\/\/|www\.|linkedin\.com\/|@)[^\s]*$/i.test(p.text);
+          const glue = (linkTail || tinyFrag) && /[A-Za-z0-9]$/.test(p.text) ? '' : ' ';
+          p.text = p.text.replace(/\s+$/, '') + glue + l.text;
+          p.x2 = Math.max(p.x2, l.x2);
+          p.lastX = l.lastX === undefined ? l.x : l.lastX;
+          p.lastX2 = l.lastX2 === undefined ? l.x2 : l.lastX2;
+          p._lastGap = p.y - l.y;
+          p.y = l.y;
+          continue;
+        }
+        out.push({ ...l });
+      }
+      return out;
+    }
+
+    // One page -> the rail column and the main column, each as logical lines.
+    function pageToStreams(items, pageNo) {
       const rows = buildRows(items);
       const minX = Math.min(...items.map(i => i.x));
       const maxX = Math.max(...items.map(i => i.x2));
       const span = Math.max(1, maxX - minX);
       const yTop = Math.max(...rows.map(r => r.y));
       const yBot = Math.min(...rows.map(r => r.y));
-      const lower = items.filter(i => i.y < yTop - (yTop - yBot) * 0.20);
-
+      const lower = items.filter(i => i.y < yTop - (yTop - yBot) * 0.18);
       let best = null;
-      for (let gx = minX + span * 0.14; gx <= minX + span * 0.68; gx += 3) {
+      for (let gx = minX + span * 0.16; gx <= minX + span * 0.74; gx += 3) {
         if (lower.some(i => i.x < gx - 2 && i.x2 > gx + 2)) continue;
+        if (gx - minX < 80 || maxX - gx < 80) continue;
         const L = lower.filter(i => i.x2 <= gx + 2).length;
         const R = lower.filter(i => i.x >= gx - 2).length;
         if (L >= 4 && R >= 4) {
-          const score = Math.min(L, R) * 1000 - Math.abs(gx - (minX + span * 0.42));
+          const score = Math.min(L, R) * 1000 - Math.abs(gx - (minX + span * 0.4));
           if (!best || score > best.score) best = { gx, score };
         }
       }
-      if (!best) return rows.map(rowLine).filter(Boolean).join('\n');
-
+      const tag = (lines) => lines.map(l => ({ ...l, page: pageNo }));
+      if (!best) return { rail: [], main: tag(joinWraps(rows.map(lineFromRow))), cols: 1 };
       const gx = best.gx;
-      const left = items.filter(i => i.x2 <= gx + 2);
-      const right = items.filter(i => i.x >= gx - 2);
-      const EXP_HEAD = /^(work\s+experience|professional\s+experience|employment|experience|work\s+history|career)/i;
-      const scoreSide = (list) => (list.some(i => EXP_HEAD.test(i.str)) ? 3000 : 0)
-        + list.reduce((n, i) => n + i.str.length, 0) / 10;
+      const left = [], right = [], cross = [];
+      for (const it of items) {
+        if (it.x < gx - 2 && it.x2 > gx + 2) cross.push(it);
+        else if (it.x >= gx - 2) right.push(it);
+        else left.push(it);
+      }
+      const EXP_HEAD = /^(work\s+experience|professional\s+experience|employment|experience|work\s+history|career|profile\s+summary|summary|projects?)/i;
+      const scoreSide = (list) => (list.some(i => EXP_HEAD.test(i.str)) ? 3000 : 0) + list.reduce((n, i) => n + i.str.length, 0) / 10;
       const mainIsRight = scoreSide(right) >= scoreSide(left);
-
-      // Rows above the first row that has text on both sides of the gutter are the
-      // header block: they belong to the page, not to a column.
-      const hasBoth = (row) => row.items.some(i => i.x2 <= gx + 2) && row.items.some(i => i.x >= gx - 2);
-      const firstTwoColY = rows.filter(hasBoth).reduce((m, r) => Math.max(m, r.y), -Infinity);
-
-      // Split the page into bands: a row that crosses the gutter is full width.
-      const bands = [];
-      for (const row of rows) {
-        const crossing = row.items.some(i => i.x < gx - 2 && i.x2 > gx + 2) || row.y > firstTwoColY + 0.5;
-        const type = crossing ? 'full' : 'two';
-        const last = bands[bands.length - 1];
-        if (!last || last.type !== type) bands.push({ type, rows: [row] });
-        else last.rows.push(row);
-      }
-      const out = [];
-      for (const band of bands) {
-        if (band.type === 'full') { band.rows.forEach(r => { const t = rowLine(r); if (t) out.push(t); }); continue; }
-        const sideOf = (r, wantRight) => r.items.filter(i => wantRight ? i.x >= gx - 2 : i.x2 <= gx + 2);
-        const emit = (wantRight) => band.rows.forEach(r => {
-          const its = sideOf(r, wantRight);
-          if (its.length) { const t = rowLine({ items: its, h: r.h }); if (t) out.push(t); }
-        });
-        emit(mainIsRight); emit(!mainIsRight);
-      }
-      return out.join('\n');
+      const mainIts = (mainIsRight ? right : left).concat(cross);
+      const railIts = mainIsRight ? left : right;
+      return {
+        rail: tag(joinWraps(buildRows(railIts).map(lineFromRow))),
+        main: tag(joinWraps(buildRows(mainIts).map(lineFromRow))),
+        cols: 2, gx
+      };
     }
 
     async function extractPdfText(file) {
@@ -968,7 +1193,6 @@
       let charCount = 0;
       for (let p = 1; p <= doc.numPages; p++) {
         const page = await doc.getPage(p);
-        const vp = page.getViewport({ scale: 1 });
         const tc = await page.getTextContent();
         const items = [];
         for (const it of tc.items) {
@@ -980,13 +1204,633 @@
           items.push({ x, y, w, h, x2: x + w, str: it.str.trim() });
           charCount += it.str.trim().length;
         }
-        if (items.length) pages.push(layoutToText(items, vp.width));
+        if (items.length) pages.push(pageToStreams(items, p));
       }
       if (charCount < 40) throw new Error('This PDF has no text layer (it looks like a scan). Paste the text below instead.');
-      return pages.join('\n');
+      const text = pages.map(pg => [...pg.rail.map(l => l.text), ...pg.main.map(l => l.text)].join('\n')).join('\n');
+      return { pages, text };
+    }
+    // ---------- section vocabulary ----------
+    const SECTIONS = [
+      ['summary', /^(professional\s+summary|career\s+summary|executive\s+summary|profile\s+summary|summary|profile|objective|career\s+objective|about(\s+me)?|overview|professional\s+profile|career\s+profile|career\s+overview|personal\s+summary|brief\s+profile|career\s+snapshot|professional\s+snapshot|at\s+a\s+glance|career\s+brief|executive\s+profile|personal\s+profile)$/i],
+      ['exp', /^(work\s+experience|professional\s+experience|employment\s+history|employment|work\s+history|career\s+history|career|experience|professional\s+background|relevant\s+experience|professional\s+employment|work\s+experience\s*(&|and)\s*achievements?|experience\s*(&|and)\s*achievements?|professional\s+experience\s*(&|and)\s*achievements?|career\s+summary\s*(&|and)\s*experience)$/i],
+      ['edu', /^(education|educational\s+qualifications?|academic\s+qualifications?|academic\s+background|academics|qualifications?|educational\s+background|scholastic\s+record|education\s*(&|and)\s*training|academic\s+details?)$/i],
+      ['skills', /^(key\s+skills|core\s+skills|technical\s+skills|skills|core\s+competencies|competencies|areas\s+of\s+expertise|expertise|technical\s+expertise|technical\s+proficiency|computer\s+proficiency|skill\s+set|skills?\s*(&|and)\s*tools|tools(\s*(&|and)\s*technologies)?|it\s+skills|computer\s+skills|software\s+skills|professional\s+skills|awareness\s+of(\s+tools)?|technology\s+stack|tech\s+stack|software)$/i],
+      ['certs', /^(certifications?|certificates?|licen[cs]es?(\s*(&|and)\s*certifications?)?|professional\s+certifications?|professional\s+membership|memberships?|professional\s+development|courses?(\s*(&|and)\s*certifications?)?|awards?(\s*(&|and)\s*(honou?rs?|achievements?))?|achievements?|honou?rs?(\s*(&|and)\s*awards?)?)$/i],
+      ['languages', /^(languages?(\s+(known|spoken|proficiency))?|linguistic\s+(skills|abilities))$/i],
+      ['interests', /^(interests?|hobbies|hobbies?\s*(&|and)\s*interests?|extra[-\s]?curricular(\s+activities)?|activities|personal\s+interests)$/i],
+      ['projects', /^(projects?|key\s+projects|academic\s+projects|personal\s+projects|publications?|volunteer(ing)?|social\s+work)$/i],
+      ['contact', /^(contact(\s+(details?|info|information))?|reach\s+me|get\s+in\s+touch|personal\s+(details?|information)|additional\s+information|other\s+information|declaration|references?|social\s+links?|links?|online\s+profiles?|profile\s+links?)$/i],
+      ['other', /^(responsibilities|positions?\s+of\s+responsibility|strengths?|weakness(es)?|career\s+highlights?)$/i]
+    ];
+    const HEADING_KEYWORDS = /(experience|employ|skill|educat|qualific|summar|profile|certif|project|award|achiev|personal|declaration|reference|language|interest|competenc|objective|contact|detail|membership|licen|tools)/i;
+
+    function headingFor(text) {
+      const t = String(text || '').replace(/^[\s\-–—•*|]+/, '').replace(/[:.\s]+$/, '').trim();
+      if (!t || t.length > 52) return null;
+      for (const [key, re] of SECTIONS) if (re.test(t)) return key;
+      const words = t.split(/\s+/);
+      if (words.length <= 6 && HEADING_KEYWORDS.test(t) && !/[.!?]$/.test(String(text).trim()) && !/\d{4}/.test(t)) {
+        const caps = /^[A-Z0-9&/,\-\s]+$/.test(t);
+        const lastWord = words[words.length - 1];
+        const titleish = words.length <= 3
+          && words.every(w => /^[A-Z]/.test(w) || /^(and|&|of|the)$/i.test(w))
+          && /^(experience|summary|profile|skills|education|qualifications|certifications|history|details|information|background|objective|overview|interests|projects|languages|tools|links)$/i.test(lastWord);
+        if (caps || titleish) {
+          if (/employ|experience|career/i.test(t)) return 'exp';
+          if (/skill|competenc|expertise|tools/i.test(t)) return 'skills';
+          if (/educat|qualific|academic/i.test(t)) return 'edu';
+          if (/certif|licen|award|achievement|honou?r|membership/i.test(t)) return 'certs';
+          if (/summar|profile|objective|about/i.test(t)) return 'summary';
+          if (/interest|hobb|activit/i.test(t)) return 'interests';
+          if (/project|publication|volunteer/i.test(t)) return 'projects';
+          if (/language/i.test(t)) return 'languages';
+          if (/contact|personal|reference|link/i.test(t)) return 'contact';
+        }
+      }
+      return null;
     }
 
-    // ---- DOCX: read the package directly so tables, headers and footers survive ----
+    // "EXPERIENCE | 6 Years 3 Months" is a label-value pair, not a section heading.
+    function headingSplit(text) {
+      const t = String(text || '').replace(/^[\s\-–—•*|]+/, '').trim();
+      if (!t) return null;
+      const exact = headingFor(t);
+      if (exact) return { key: exact, rest: '' };
+      const squeezed = t.replace(/\b([A-Z])\s+(?=[A-Za-z])/g, '$1').replace(/\b([a-z])\s+(?=[a-z]\b)/g, '$1');
+      if (squeezed !== t) { const sq = headingFor(squeezed); if (sq) return { key: sq, rest: '' }; }
+      const m = t.match(/^([A-Za-z][A-Za-z&/ .,]{2,34}?)\s*\|\s*(.+)$/);
+      if (m) { const k = headingFor(m[1].trim()); if (k) return { key: k, rest: m[2].trim() }; }
+      const m2 = t.match(/^([A-Za-z][A-Za-z&/ .,]{2,34}?)\s*:\s*(.+)$/);
+      if (m2) { const k = headingFor(m2[1].trim()); if (k) return { key: k, rest: m2[2].trim() }; }
+      return null;
+    }
+
+    const MON = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?';
+    const D1 = '(?:' + MON + "\\s*'?\\s*\\d{2,4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}|\\d{4})";
+    const D2 = '(?:' + D1 + '|present|current|till\\s*date|to\\s*date|now|ongoing)';
+    const DATE_RANGE = new RegExp('(' + D1 + ')\\s*(?:-|to|until|through|till)\\s*(' + D2 + ')', 'i');
+    const SINCE_DATE = new RegExp('(?:since|from)\\s+(' + D1 + ')', 'i');
+    const YEAR_ONLY = /^(?:19|20)\d{2}$/;
+
+    const ROLE_WORDS = /\b(?:analyst|manager|engineer|accountant|consultant|associate|executive|officer|lead|director|head|intern|trainee|developer|designer|specialist|architect|auditor|advisor|adviser|scientist|administrator|coordinator|supervisor|technician|strategist|controller|treasurer|partner|president|founder|owner|ca|cma|cs|cfa|article|assistant|vp|chief|gm|agm|dgm|sde|swe|qa|ba|pm|hr|sales|marketing|finance|operations|procurement|logistics|teacher|professor|nurse|doctor|lawyer|advocate|paralegal|writer|editor|recruiter|banker|underwriter|actuary|statistician|economist|planner|buyer|merchandiser|chef|driver|clerk|apprentice)\b/i;
+    const ORG_WORDS = /\b(?:pvt|private|ltd|limited|llp|llc|inc|corp|corporation|co|company|group|holdings?|technologies|technology|solutions|services|systems|labs?|consulting|consultancy|associates|partners|bank|capital|finance|financial|industr[a-z]*|enterprises?|ventures?|infotech|software|global|international|institute|university|college|school|hospital|pharma|motors|steel|cement|retail|logistics|media|studios?|agency|foundation|trust)\b/i;
+
+    const CITIES = /(mumbai|navi mumbai|thane|delhi|new delhi|gurugram|gurgaon|noida|ghaziabad|faridabad|bengaluru|bangalore|hyderabad|secunderabad|chennai|kolkata|howrah|pune|ahmedabad|gandhinagar|surat|vadodara|rajkot|jaipur|jodhpur|udaipur|kota|ajmer|lucknow|kanpur|varanasi|agra|meerut|patna|ranchi|bhopal|indore|gwalior|jabalpur|raipur|bhubaneswar|cuttack|guwahati|shillong|dehradun|chandigarh|mohali|panchkula|ludhiana|amritsar|jalandhar|nashik|nagpur|aurangabad|kolhapur|coimbatore|madurai|salem|tiruchirappalli|trichy|kochi|cochin|kozhikode|calicut|thrissur|thiruvananthapuram|trivandrum|visakhapatnam|vizag|vijayawada|mysore|mysuru|mangalore|hubli|goa|panaji|pondicherry|puducherry|jamshedpur|dhanbad|bhilai|siliguri|bareilly|aligarh|moradabad|gorakhpur|jammu|srinagar|shimla|rishra|hooghly|uttarpara|serampore|dubai|abu dhabi|sharjah|doha|riyadh|jeddah|muscat|kuwait|manama|london|manchester|birmingham|new york|new jersey|san francisco|bay area|seattle|austin|boston|chicago|dallas|houston|atlanta|toronto|vancouver|sydney|melbourne|singapore|kuala lumpur|hong kong|tokyo|berlin|munich|paris|amsterdam|dublin|zurich|geneva|manila|remote|hybrid)/i;
+    const REGIONS = /(west bengal|maharashtra|karnataka|tamil nadu|telangana|andhra pradesh|kerala|gujarat|rajasthan|uttar pradesh|madhya pradesh|bihar|jharkhand|odisha|orissa|punjab|haryana|assam|goa|delhi ncr|uttarakhand|himachal|chhattisgarh|india|bharat)/i;
+    function findCity(t) { const m = String(t || '').match(CITIES); return m ? m[0] : null; }
+    function findRegion(t) { const m = String(t || '').match(REGIONS); return m ? m[0] : null; }
+
+    function cleanFieldValue(v) { return String(v || '').replace(/^[\s,;:|•\-–]+|[\s,;:|•\-–]+$/g, '').trim(); }
+
+    const JUNK_LINE = /^(?:_+|-{2,}|–+|•|\||page\s*\d+(\s*of\s*\d+)?|\d{1,3}|\d{1,2}\s*\/\s*\d{1,2})$/i;
+    const JUNK_TEXT = /^(?:achievements?\s*\/?\s*tasks?|tasks?\s*\/?\s*achievements?|key\s+achievements?|job\s+description|responsibilities\s*:?|role\s*:?)$/i;
+    const DECLARATION = /^(?:i\s+(?:hereby\s+)?declare|declaration\b|place\s*:|date\s*:|signature|\(signature|references?\s+available)/i;
+    function isJunkLine(t) {
+      const s = String(t || '').trim();
+      if (!s) return true;
+      if (JUNK_LINE.test(s) || JUNK_TEXT.test(s) || DECLARATION.test(s)) return true;
+      if (/^_{3,}|signature\s*(?:&|and)\s*date/i.test(s)) return true;
+      if (!/[A-Za-z]/.test(s) && s.length <= 3) return true;
+      return false;
+    }
+
+    const DEGREE_RE = /\b(?:b\.?\s?com|m\.?\s?com|b\.?\s?sc|m\.?\s?sc|b\.?\s?tech|m\.?\s?tech|b\.?\s?e|m\.?\s?e|b\.?\s?a|m\.?\s?a|b\.?\s?b\.?\s?a|mba|pgdm|pgp|pgdbm|bca|mca|llb|llm|ph\.?\s?d|diploma|bachelor|master|chartered\s+accountant|ca|cma|icwa|cs|cfa|b\.?\s?ed|b\.?\s?pharm|m\.?\s?pharm|b\.?\s?arch|hsc|ssc|icse|isc|secondary|class\s*(?:xii|x|12|10)|12th|10th|intermediate|higher\s+secondary|graduation|post\s*graduation)\b/i;
+
+    function looksLikeName(s) {
+      const t = cleanFieldValue(s);
+      if (!t || t.length > 60) return false;
+      if (/[@\d|•,:/()\[\]]/.test(t)) return false;
+      if (DEGREE_RE.test(t)) return false;
+      if (findCity(t) || findRegion(t)) return false;
+      if (/\b(resume|curriculum vitae|biodata|bio-data|cv|contact|details|profile|email|phone|address)\b/i.test(t)) return false;
+      if (headingFor(t)) return false;
+      const words = t.split(/\s+/).filter(Boolean);
+      if (!words.length || words.length > 5) return false;
+      if (words.some(w => w.length > 18)) return false;
+      if (ROLE_WORDS.test(t) && !/^(ca|cma|cs|cfa)\b/i.test(t)) return false;
+      const caps = words.filter(w => /^[A-Z]/.test(w)).length;
+      return caps >= Math.ceil(words.length * 0.6);
+    }
+
+    // ---------- header: contact block, name, headline, summary ----------
+    const LABELS = [
+      ['email', /^(e-?mail(\s*id)?|mail|email\s*address)$/i],
+      ['phone', /^(phone|mobile|cell|contact|contact\s*(no|number|#)?|tel|telephone|m|ph|call)$/i],
+      ['alt', /^(alt|alternate|alternate\s*(no|number)|other\s*(no|number))$/i],
+      ['location', /^(location|address|add|city|place|residence|current\s*(location|city))$/i],
+      ['link', /^(linkedin|link|links|website|web|portfolio|blog|profile|url|social|social\s*links?)$/i],
+      ['name', /^(name|candidate|candidate\s*name)$/i],
+      ['meta', /^(experience|total\s*experience|dob|date\s*of\s*birth|birth|birth\s*on|nationality|marital|marital\s*status|passport|passport\s*status|sex|gender|religion|status|languages?|hobbies|interests?)$/i]
+    ];
+    function labelKind(s) {
+      const t = String(s || '').replace(/[.:#]+$/, '').trim();
+      if (!t || t.length > 24) return null;
+      for (const [k, re] of LABELS) if (re.test(t)) return k;
+      return null;
+    }
+    function splitLabelValue(text) {
+      const t = String(text || '').trim();
+      const bar = t.split(/\s*\|\s*/);
+      if (bar.length >= 2) {
+        const k = labelKind(bar[0]);
+        if (k) return { kind: k, value: cleanFieldValue(bar.slice(1).join(' | ')) };
+      }
+      const m = t.match(/^([A-Za-z][A-Za-z. ]{0,22}?)\s*:\s*(.+)$/);
+      if (m) { const k = labelKind(m[1]); if (k) return { kind: k, value: cleanFieldValue(m[2]) }; }
+      return null;
+    }
+    function isBareLabel(t) {
+      const s = String(t || '').replace(/[.:#]+$/, '').trim();
+      return s.length >= 2 && !!labelKind(s) && s.split(/\s+/).length <= 3 && !/@|\d{4}/.test(s);
+    }
+    function isContactValue(t) {
+      return /@|^\+?\d[\d\s()-]{7,}$|^https?:\/\/|linkedin\.com|^www\./i.test(String(t || '').trim());
+    }
+
+    function phoneFrom(lines) {
+      const re = /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}(?:[\s.-]?\d{2,5})?/g;
+      for (const l of lines) {
+        if (/\d{1,2}[\/.]\d{4}/.test(l) && !/\+|\b(phone|mobile|cell|tel|contact)\b/i.test(l)) continue;
+        const matches = l.match(re) || [];
+        for (const m of matches) {
+          const digits = m.replace(/\D/g, '');
+          if (digits.length >= 10 && digits.length <= 13) return cleanFieldValue(m);
+        }
+      }
+      return '';
+    }
+
+    function parseHeader(headerLines) {
+      const out = { name: '', role: '', email: '', phone: '', alt: '', location: '', link: '', summary: '', meta: [] };
+      const vals = { email: [], phone: [], alt: [], location: [], link: [], name: [], meta: [] };
+      const plain = [];
+      for (const l of headerLines) {
+        const lv = splitLabelValue(l.text);
+        if (lv) { vals[lv.kind].push(lv.value); continue; }
+        plain.push(l);
+      }
+      // Address block: a bare ADDRESS/LOCATION label followed by the lines under it.
+      let addressBlock = '';
+      const used = new Set();
+      for (let i = 0; i < plain.length; i++) {
+        if (!/^(address|add|location|residence)$/i.test(plain[i].text.replace(/[.:]+$/, '').trim())) continue;
+        const parts = [];
+        used.add(plain[i]);
+        for (let k = i + 1; k < plain.length && k <= i + 5; k++) {
+          const t = plain[k].text;
+          if (isBareLabel(t) || headingFor(t)) break;
+          if (!/[,\d]/.test(t) && !findRegion(t) && t.length > 40) break;
+          used.add(plain[k]);
+          if (/^pin\b/i.test(t)) continue;
+          parts.push(t);
+          if (findRegion(t)) break;
+        }
+        if (parts.length) { addressBlock = parts.join(', '); break; }
+      }
+      out.email = (vals.email.find(v => /@/.test(v)) || (headerLines.map(l => l.text).join('\n').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [''])[0] || '');
+      out.phone = (vals.phone.find(v => v.replace(/\D/g, '').length >= 10) || phoneFrom(headerLines.map(l => l.text)) || '');
+      out.alt = vals.alt.find(v => v.replace(/\D/g, '').length >= 10) || '';
+      const linkSrc = vals.link.join(' ') || headerLines.map(l => l.text).join(' ');
+      const lm = linkSrc.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com\/(?:in|pub)\/[A-Za-z0-9_%-]+)/i)
+        || linkSrc.match(/(?:https?:\/\/)?(?:www\.)?(?:github|behance|dribbble)\.com\/[A-Za-z0-9_\/-]+/i)
+        || linkSrc.match(/(?:https?:\/\/|www\.)[A-Za-z0-9-]+\.[A-Za-z]{2,}(?:\/[^\s|,;]*)?/i);
+      out.link = lm ? stripUrlJunk(lm[0]) : '';
+      if (vals.location.length) out.location = cleanFieldValue(vals.location[0]);
+      else if (addressBlock) out.location = cleanFieldValue(addressBlock).replace(/\s*,\s*,+/g, ',').replace(/\s+/g, ' ');
+      if (!out.location) {
+        for (const l of plain) {
+          const cleaned = l.text.replace(/\S+@\S+/g, ' ').replace(/(?:https?:\/\/|www\.)\S+|linkedin\.com\/\S+/gi, ' ').trim();
+          if (!cleaned || cleaned.length > 80) continue;
+          const parts = cleaned.split(/\s*\|\s*/).map(x => x.trim()).filter(x => findCity(x) || findRegion(x));
+          if (parts.length) { out.location = cleanFieldValue(parts.join(', ')); used.add(l); break; }
+        }
+      }
+      out.meta = vals.meta.slice();
+
+      // Name: the largest type on the header block, joined when it is split over two lines.
+      const cands = plain.filter(l => looksLikeName(l.text) && !isBareLabel(l.text) && !isContactValue(l.text));
+      let nameLines = [];
+      if (cands.length) {
+        const maxSize = Math.max(...cands.map(l => l.size || 0));
+        const top = cands.filter(l => (l.size || 0) >= maxSize - 0.6).sort((a, b) => b.y - a.y);
+        if (top.length) {
+          nameLines = [top[0]];
+          for (let i = 1; i < top.length; i++) {
+            const prev = nameLines[nameLines.length - 1];
+            const gap = Math.abs(prev.y - top[i].y);
+            const capsy = /^[A-Z]/.test(top[i].text) && top[i].text.split(/\s+/).length <= 2 && !ROLE_WORDS.test(top[i].text);
+            if (gap > 4 && gap < 60 && capsy && !isContactValue(top[i].text)) nameLines.push(top[i]);
+            else break;
+          }
+        }
+      }
+      if (!nameLines.length) {
+        const hit = plain.find(l => looksLikeName(l.text) && !isBareLabel(l.text) && !isContactValue(l.text));
+        if (hit) nameLines = [hit];
+      }
+      nameLines.forEach(l => used.add(l));
+      out.name = cleanFieldValue(nameLines.map(l => l.text).join(' '));
+      const nameY = nameLines.length ? Math.min(...nameLines.map(l => l.y)) : Infinity;
+
+      // Headline: the first short line under the name that is not contact or summary.
+      const below = plain.filter(l => l.y < nameY && !nameLines.includes(l))
+        .filter(l => !isBareLabel(l.text) && !isContactValue(l.text))
+        .sort((a, b) => b.y - a.y);
+      const roleLine = below.find(l => l.text.length <= 90 && (ROLE_WORDS.test(l.text) || (/^[A-Z]/.test(l.text) && l.text.split(/\s+/).length <= 7 && !/[.]$/.test(l.text))));
+      if (roleLine) { out.role = cleanFieldValue(roleLine.text); used.add(roleLine); }
+
+      const summaryParts = below.filter(l => l !== roleLine && l.text.length >= 45 && !isContactValue(l.text));
+      summaryParts.forEach(l => used.add(l));
+      out.summary = summaryParts.map(l => l.text).join(' ').trim();
+
+      for (const l of plain) if (isContactValue(l.text) || /@/.test(l.text)) used.add(l);
+      out.leftovers = [];
+      for (const l of plain) {
+        if (used.has(l) || isBareLabel(l.text)) continue;
+        out.leftovers.push(l.text);
+      }
+      vals.meta.forEach(v => { if (v) out.leftovers.push(v); });
+      return out;
+    }
+
+    // ---------- section parsers ----------
+    function matchDate(text) {
+      const t = String(text || '');
+      const m = t.match(DATE_RANGE);
+      if (m) return { range: cleanFieldValue(m[0]), before: cleanFieldValue(t.slice(0, m.index)), after: cleanFieldValue(t.slice(m.index + m[0].length)) };
+      const s = t.match(SINCE_DATE);
+      if (s) return { range: cleanFieldValue(s[1] + ' - Present'), before: cleanFieldValue(t.slice(0, s.index)), after: cleanFieldValue(t.slice(s.index + s[0].length)) };
+      return null;
+    }
+    function isHeaderish(t) {
+      if (!t || t.length > 95) return false;
+      if (/@|^https?:/i.test(t)) return false;
+      if (/[.;]$/.test(t) && t.length > 55) return false;
+      return ROLE_WORDS.test(t) || ORG_WORDS.test(t) || (t.split(/\s+/).length <= 7 && /^[A-Z]/.test(t) && !/[.]$/.test(t));
+    }
+    function splitHeaderLine(t) {
+      const parts = t.split(/\s*[|•·]\s*|\s{3,}/).map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) return parts;
+      const at = t.split(/\s+(?:at|@)\s+/i);
+      if (at.length === 2) return at.map(s => s.trim());
+      const dash = t.split(/\s+-\s+/);
+      if (dash.length === 2 && ROLE_WORDS.test(dash[0]) && /(pvt|ltd|limited|llp|llc|inc|corp|technolog|solutions|services|consult|associates|group|company|industr|&\s*co)/i.test(dash[1])) return dash.map(s => s.trim());
+      return [t.trim()];
+    }
+    function splitTitleOrg(heads) {
+      const h = heads.map(cleanFieldValue).filter(Boolean);
+      if (!h.length) return { title: '', org: '' };
+      if (h.length === 1) {
+        const parts = splitHeaderLine(h[0]);
+        if (parts.length >= 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) return { title: parts[0], org: '' };
+        return { title: parts[0] || '', org: parts.slice(1).join(', ') };
+      }
+      const [a, b] = h;
+      const aOrg = ORG_WORDS.test(a) && !ROLE_WORDS.test(a), bOrg = ORG_WORDS.test(b) && !ROLE_WORDS.test(b);
+      const aRole = ROLE_WORDS.test(a), bRole = ROLE_WORDS.test(b);
+      if (bOrg && !aOrg) return { title: a, org: b };
+      if (aOrg && !bOrg) return { title: b, org: a };
+      if (!aRole && bRole) return { title: b, org: a };
+      return { title: a, org: b };
+    }
+
+    function parseExperience(bucket) {
+      const lines = bucket.filter(l => l.text && !isJunkLine(l.text));
+      const entries = [];
+      let cur = null;
+      const fresh = () => ({ head: [], date: '', loc: '', bullets: [] });
+      const push = () => { if (cur && (cur.head.length || cur.date || cur.bullets.length)) entries.push(cur); cur = null; };
+      for (let i = 0; i < lines.length; i++) {
+        const t = lines[i].text;
+        const d = matchDate(t);
+        const isDateLine = d && d.before.length <= 80 && t.length <= 150;
+        if (isDateLine) {
+          if (cur && cur.date) push();
+          if (!cur) cur = fresh();
+          cur.date = d.range;
+          if (d.after) cur.loc = d.after.replace(/^[,\s|]+/, '');
+          if (d.before) cur.head.push(d.before);
+          continue;
+        }
+        let nextDate = 0;
+        for (let k = 1; k <= 2; k++) {
+          const nx = lines[i + k];
+          if (!nx) break;
+          const nd = matchDate(nx.text);
+          if (nd && nd.before.length <= 80) { nextDate = k; break; }
+        }
+        if (cur && cur.date && nextDate && isHeaderish(t)) push();
+        if (!cur) cur = fresh();
+        if (!cur.date && cur.head.length < 3 && t.length <= 70 && (isHeaderish(t) || !/[.;]$/.test(t))) { cur.head.push(t); continue; }
+        cur.bullets.push(t);
+      }
+      push();
+      return entries.map(e => {
+        const { title, org } = splitTitleOrg(e.head);
+        const bullets = e.bullets
+          .map(b => cleanFieldValue(b.replace(/^[\u2022•✓▪◦*\-–]+\s*/, '')))
+          .filter(b => b && b.length > 1)
+          .join('\n');
+        const date = [e.date, e.loc].filter(Boolean).join(' · ');
+        return { title, org, date, bullets };
+      }).filter(r => r.title || r.org || r.bullets);
+    }
+
+    function parseEducation(bucket) {
+      const lines = bucket.filter(l => l.text && !isJunkLine(l.text));
+      const out = [];
+      let cur = null, pendingYear = '';
+      const push = () => { if (cur && (cur.title || cur.org)) out.push(cur); cur = null; };
+      for (const l of lines) {
+        const t = l.text;
+        const yearMatch = t.match(/\b(?:19|20)\d{2}\b(?:\s*(?:-|to)\s*(?:\d{4}|present))?/i);
+        const monthYear = t.match(/\b(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}\b\s*(?:(?:-|to)\s*(?:(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}|present))?/i);
+        const dateStr = monthYear ? monthYear[0] : (yearMatch ? yearMatch[0] : '');
+        const isDateOnly = /^(?:(?:19|20)\d{2}|(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2})\s*,?$/.test(t.trim())
+          || /^(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}\s*(?:-|to)\s*(?:(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}|present)\s*,?$/i.test(t.trim());
+        const isInst = /\b(institute|university|college|school|academy|board|vidyapeeth|vidyalaya|polytechnic)\b/i.test(t) && !DEGREE_RE.test(t);
+        const isGrade = /^(grade|cgpa|percentage|marks|score)\b|^\d{1,3}(?:\.\d+)?\s*%$/i.test(t);
+        if (isGrade) { if (cur) cur.org = cur.org ? cur.org + ' · ' + cleanFieldValue(t) : cleanFieldValue(t); continue; }
+        if (isDateOnly) {
+          if (cur && !cur.date) { cur.date = cleanFieldValue(t); continue; }
+          if (cur) { push(); }
+          pendingYear = cleanFieldValue(t);
+          continue;
+        }
+        if (DEGREE_RE.test(t) && !isInst) {
+          push();
+          const rest = cleanFieldValue(dateStr ? t.replace(dateStr, ' ') : t).replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+          const parts = splitHeaderLine(rest);
+          const title = (parts.length >= 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) ? parts[0] : (parts[0] || rest);
+          cur = { title, org: parts.slice(1).join(', '), date: dateStr ? cleanFieldValue(dateStr) : pendingYear };
+          pendingYear = '';
+          continue;
+        }
+        if (cur && /\($/.test(cur.title) && !cur.org) { cur.title = cleanFieldValue(cur.title + ' ' + t); continue; }
+        if (!cur) { cur = { title: '', org: '', date: pendingYear }; pendingYear = ''; }
+        if (/^[)\]}a-z]/.test(t) && cur.title) { cur.title = cleanFieldValue(cur.title + ' ' + t); continue; }
+        if (isInst && !cur.org) { cur.org = cleanFieldValue(t); continue; }
+        if (!cur.org) { cur.org = cleanFieldValue(t); continue; }
+        if (cur.org.length < 90 && !dateStr) { cur.org = cleanFieldValue(cur.org + ', ' + t); continue; }
+        if (dateStr && !cur.date) cur.date = cleanFieldValue(dateStr);
+      }
+      push();
+      return out.filter(e => e.title || e.org);
+    }
+
+    function parseSkills(bucket) {
+      const out = [];
+      for (const line of mergeParagraphs(bucket)) {
+        const tokens = line.text.split(/[,;|•·]|\s\/\s/).map(s => cleanFieldValue(s)).filter(Boolean);
+        for (const tok of tokens) {
+          const clean = cleanFieldValue(tok.replace(/^(?:and|&)\s+/i, ''));
+          if (!clean || clean.length > 60 || !/[A-Za-z]/.test(clean) || clean.length < 2) continue;
+          if (!out.some(x => x.toLowerCase() === clean.toLowerCase())) out.push(clean);
+        }
+      }
+      return out;
+    }
+
+    // A wrapped line sits closer to the line above it than a new item does. Find the
+    // split in the spacing; when the spacing is uniform there is no wrapping to undo.
+    function paragraphThreshold(lines) {
+      const gaps = [];
+      for (let i = 1; i < lines.length; i++) { const g = (lines[i - 1].y || 0) - (lines[i].y || 0); if (g > 0.5) gaps.push(g); }
+      if (gaps.length < 2) return 0;
+      const min = Math.min(...gaps);
+      const near = gaps.filter(g => g <= min * 3).sort((a, b) => a - b);
+      if (near.length < 2) return 0;
+      let best = 0, at = -1;
+      for (let i = 1; i < near.length; i++) {
+        const r = near[i] / Math.max(0.1, near[i - 1]);
+        if (r > best) { best = r; at = i; }
+      }
+      if (best < 1.4 || at < 1) return 0;
+      return (near[at - 1] + near[at]) / 2;
+    }
+
+    function textContinues(prev, next) {
+      if (!prev || !next) return false;
+      const dq = (prev.match(/"/g) || []).length;
+      const paren = (prev.match(/\(/g) || []).length - (prev.match(/\)/g) || []).length;
+      if (dq % 2 === 1 || paren > 0) return true;
+      if (/^[a-z]/.test(next)) return true;
+      if (/[,;/&-]$|\b(?:and|of|the|to|for|with|in|on|at|by|from|or|a|an|as|is|are|was|were|per|via)$/i.test(prev)) return true;
+      return false;
+    }
+
+    function mergeParagraphs(lines) {
+      const thresh = paragraphThreshold(lines);
+      if (!thresh) return lines.slice();
+      const out = [];
+      for (const l of lines) {
+        const p = out[out.length - 1];
+        const gap = p ? (p._y || 0) - (l.y || 0) : 0;
+        const terminal = p && /[.!?]$/.test(p.text);
+        const close = gap > 0 && gap <= thresh;
+        const loose = gap > 0 && gap <= thresh * 1.8 && textContinues(p && p.text, l.text);
+        if (p && !terminal && (close || loose)) {
+          p.text = p.text.replace(/\s+$/, '') + ' ' + l.text;
+          p._y = l.y;
+          continue;
+        }
+        out.push({ ...l, _y: l.y });
+      }
+      return out;
+    }
+
+    function parseCerts(bucket) {
+      const out = [];
+      for (const line of mergeParagraphs(bucket)) {
+        const t = cleanFieldValue(line.text.replace(/^[\u2022•✓▪◦*\-–]+\s*/, ''));
+        if (!t || t.length < 3 || !/[A-Za-z]{2}/.test(t)) continue;
+        if (!out.some(x => x.toLowerCase() === t.toLowerCase())) out.push(t);
+      }
+      return out;
+    }
+
+    const PROFICIENCY = /^(native|full\s+professional|professional\s+working|limited\s+working|elementary|basic|fluent|conversational|intermediate|advanced|beginner|mother\s+tongue)/i;
+    function parseLanguages(bucket) {
+      const toks = [];
+      for (const line of bucket) {
+        line.text.split(/[,;|•·]|\s\/\s|\s{2,}/).map(s => cleanFieldValue(s)).filter(Boolean)
+          .forEach(t => { if (/[A-Za-z]{2}/.test(t) && t.length <= 60) toks.push(t); });
+      }
+      if (!toks.length) return '';
+      if (toks.length >= 4 && toks.filter(t => PROFICIENCY.test(t)).length >= Math.floor(toks.length / 2)) {
+        const pairs = [];
+        for (let i = 0; i < toks.length; i++) {
+          if (PROFICIENCY.test(toks[i])) { if (pairs.length) pairs[pairs.length - 1] += ' (' + toks[i] + ')'; }
+          else pairs.push(toks[i]);
+        }
+        return pairs.join(', ');
+      }
+      return toks.join(', ');
+    }
+
+    function parseInterests(bucket) {
+      const toks = [];
+      for (const line of mergeParagraphs(bucket)) {
+        line.text.split(/[,;|•·]|\s\/\s|\s{2,}/).map(s => cleanFieldValue(s)).filter(Boolean)
+          .forEach(t => { if (/[A-Za-z]{2}/.test(t) && t.length <= 60 && !toks.some(x => x.toLowerCase() === t.toLowerCase())) toks.push(t); });
+      }
+      return toks.join(', ');
+    }
+    // ---------- document assembly ----------
+    function plainToLines(text) {
+      return String(text || '').split('\n').map((raw, i) => {
+        const t = raw.replace(/^\s*(?:[-*•·▪✓■>]|\(?\d{1,2}[.)])\s+/, '').trim();
+        return t ? { text: t, page: 1, y: -i, size: 10, x: 0, x2: 100 } : null;
+      }).filter(Boolean);
+    }
+
+    function isLabelPair(t) { return /^[A-Za-z][A-Za-z .]{1,24}\s*(?:\||:)\s*\S/.test(String(t || '').trim()); }
+
+    function collectSections(pages, text) {
+      const rail = [], main = [];
+      if (pages && pages.length) {
+        pages.forEach(pg => {
+          (pg.rail || []).forEach(l => rail.push(l));
+          (pg.main || []).forEach(l => main.push(l));
+        });
+      } else {
+        plainToLines(text).forEach(l => main.push(l));
+      }
+      const header = [];
+      const takeHeader = (lines) => {
+        let i = 0;
+        while (i < lines.length) {
+          const l = lines[i];
+          if ((l.page || 1) > 1) break;
+          const hs = headingSplit(l.text);
+          if (hs && hs.key && !isLabelPair(l.text)) break;
+          if (/^[•✓]/.test(l.text)) break;
+          if (matchDate(l.text) && l.text.length < 40) break;
+          header.push(l); i++;
+        }
+        return lines.slice(i);
+      };
+      const railBody = takeHeader(rail);
+      const mainBody = takeHeader(main);
+      const buckets = { summary: [], exp: [], edu: [], skills: [], certs: [], languages: [], interests: [], projects: [], contact: [], other: [], meta: [], stray: [] };
+      const walk = (lines) => {
+        let current = null, labelPending = null;
+        for (const l of lines) {
+          const t = l.text;
+          if (isJunkLine(t)) continue;
+          const hs = headingSplit(t);
+          if (hs && hs.key) {
+            current = hs.key; labelPending = null;
+            if (hs.rest) buckets[current].push({ ...l, text: hs.rest });
+            continue;
+          }
+          const lv = splitLabelValue(t);
+          if (lv && lv.kind === 'meta') { buckets.meta.push({ label: t.split(/\s*[|:]\s*/)[0].trim(), value: lv.value }); labelPending = null; continue; }
+          if (lv) { buckets.contact.push({ ...l, text: lv.value }); labelPending = null; continue; }
+          if (labelPending) { buckets.meta.push({ label: labelPending, value: cleanFieldValue(t) }); labelPending = null; continue; }
+          if (isBareLabel(t) && /[A-Za-z]{2}/.test(t) && !/^(skills?|summary|profile|education)$/i.test(t)) {
+            labelPending = t.replace(/[.:#]+$/, '').trim();
+            continue;
+          }
+          if (!current) { buckets.stray.push(l); continue; }
+          buckets[current].push(l);
+        }
+      };
+      walk(railBody);
+      walk(mainBody);
+      return { header, buckets, all: { rail, main } };
+    }
+
+    // ---- Main parser: starts from a blank CV, never from whatever was there before ----
+    function parseCv(input) {
+      const isDoc = input && typeof input === 'object' && input.pages;
+      const pages = isDoc ? input.pages : null;
+      const raw = isDoc ? input.text : String(input || '');
+      const text = repairBrokenContacts(cleanText(raw));
+      const { header, buckets } = collectSections(pages, text);
+
+      const hdr = parseHeader(header);
+      const contactLines = buckets.contact.map(l => l.text);
+      const contactText = contactLines.join('\n');
+      if (!hdr.link) {
+        const m = contactText.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com\/(?:in|pub)\/[A-Za-z0-9_%-]+)/i)
+          || contactText.match(/(?:https?:\/\/)?(?:www\.)?(?:github|behance|dribbble)\.com\/[A-Za-z0-9_\/-]+/i)
+          || contactText.match(/(?:https?:\/\/|www\.)[A-Za-z0-9-]+\.[A-Za-z]{2,}(?:\/[^\s|,;]*)?/i);
+        if (m) hdr.link = stripUrlJunk(m[0]);
+      }
+      if (!hdr.email) { const m = contactText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (m) hdr.email = m[0]; }
+      if (!hdr.location) {
+        const hit = contactLines.find(t => findCity(t) || findRegion(t));
+        if (hit) hdr.location = cleanFieldValue(hit);
+      }
+      if (!hdr.phone) hdr.phone = phoneFrom(contactLines);
+      const metaPairs = buckets.meta || [];
+      const metaVal = (re) => { const hit = metaPairs.find(m => re.test(m.label || '')); return hit ? hit.value : ''; };
+
+      const exp = parseExperience(buckets.exp);
+      const projects = parseExperience(buckets.projects);
+      const edu = parseEducation(buckets.edu);
+      const skills = parseSkills(buckets.skills);
+      const certs = parseCerts(buckets.certs);
+      const languages = parseLanguages(buckets.languages);
+      const interests = parseInterests(buckets.interests);
+      const summary = (hdr.summary || buckets.summary.map(l => l.text).join(' ')).replace(/\s+/g, ' ').trim();
+
+      // Everything that did not land in a field is surfaced, never dropped.
+      const unmapped = [];
+      const pushUn = (t) => {
+        const s = cleanFieldValue(String(t || '').replace(/^[•✓]+\s*/, ''));
+        if (!s || s.length < 2 || !/[A-Za-z]{2}/.test(s)) return;
+        if (unmapped.some(x => x.toLowerCase() === s.toLowerCase())) return;
+        unmapped.push(s);
+      };
+      (hdr.leftovers || []).forEach(pushUn);
+      metaPairs.forEach(m => { if (!/^(marital|nationality)/i.test(m.label || '')) pushUn((m.label ? m.label + ': ' : '') + m.value); });
+      buckets.other.forEach(l => pushUn(l.text));
+      buckets.stray.forEach(l => pushUn(l.text));
+      buckets.contact.forEach(l => { if (!/@|linkedin|https?:\/\//i.test(l.text)) pushUn(l.text); });
+
+      const next = {
+        ...EMPTY_CV,
+        name: hdr.name,
+        role: hdr.role,
+        email: hdr.email,
+        phone: hdr.phone,
+        location: hdr.location,
+        link: hdr.link,
+        summary,
+        exp,
+        edu,
+        skills: skills.join(', '),
+        certs: certs.join('\n'),
+        languages,
+        interests,
+        projects,
+        marital: metaVal(/^marital/i) || '',
+        nationality: metaVal(/^nationality/i) || '',
+        unmapped
+      };
+      if (hdr.alt) next.phone = [hdr.phone, hdr.alt].filter(Boolean).join(' / ');
+      const placed = text.split('\n').filter(Boolean).length - unmapped.length;
+      return {
+        next,
+        stats: {
+          total: text.split('\n').filter(Boolean).length,
+          placed: Math.max(0, placed),
+          unmapped: unmapped.length,
+          roles: exp.length,
+          projects: projects.length,
+          edu: edu.length,
+          skills: skills.length,
+          certs: certs.length,
+          summary: !!summary
+        },
+        cleaned: text
+      };
+    }
+
+    // ---------- DOCX ----------
     async function readZip(buf) {
       const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
       let eocd = -1;
@@ -1092,14 +1936,13 @@
             if (/^word\/header\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) headerLines.push(t); }
             if (/^word\/footer\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) footerLines.push(t); }
           }
-          // Headers usually hold the contact block; keep footers only when they carry contact detail.
           const usefulFooter = footerLines.filter(t => /@|linkedin\.com|https?:\/\/|\+?\d[\d\s-]{8,}/i.test(t));
-          return [headerLines.join('\n'), body, usefulFooter.join('\n')].filter(Boolean).join('\n');
+          return { pages: null, text: [headerLines.join('\n'), body, usefulFooter.join('\n')].filter(Boolean).join('\n') };
         }
       } catch (e) { /* fall through to mammoth */ }
       if (!window.mammoth) throw new Error('Word reader not loaded');
       const r = await window.mammoth.extractRawText({ arrayBuffer: buf.buffer });
-      return r.value || '';
+      return { pages: null, text: r.value || '' };
     }
 
     async function extractDocument(file) {
@@ -1107,8 +1950,9 @@
       if (name.endsWith('.pdf')) return extractPdfText(file);
       if (name.endsWith('.docx')) return extractDocxText(file);
       if (name.endsWith('.doc')) throw new Error('Old .doc files are not supported. Save as .docx or PDF, or paste the text below.');
-      return file.text();
+      return { pages: null, text: await file.text() };
     }
+
     function polishLine(b, tone = 'impact') {
       let s = String(b || '').replace(/^[\u2022\u25cf\u25aa\u2713\u25a0\-\u2013\u2014|]+\s*/, '').trim();
       if (!s) return s;
@@ -1116,375 +1960,6 @@
       const verb = tone === 'exec' ? 'Directed' : tone === 'ats' ? 'Managed' : 'Delivered';
       if (weak.test(s)) s = `${verb} ${s.replace(weak, '')}`;
       return s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? '' : '.');
-    }
-    // ---- Section vocabulary ----
-    const SECTIONS = [
-      ['summary', /^(professional\s+summary|career\s+summary|executive\s+summary|profile\s+summary|summary|profile|objective|career\s+objective|about(\s+me)?|overview|professional\s+profile|career\s+profile|highlights?|career\s+overview|personal\s+summary|brief\s+profile|career\s+snapshot|professional\s+snapshot|at\s+a\s+glance|career\s+brief|executive\s+profile)$/i],
-      ['exp', /^(work\s+experience|professional\s+experience|employment\s+history|employment|work\s+history|career\s+history|career|experience|professional\s+background|relevant\s+experience|professional\s+employment|work\s+experience\s*(&|and)\s*achievements?|experience\s*(&|and)\s*achievements?|professional\s+experience\s*(&|and)\s*achievements?|career\s+summary\s*(&|and)\s*experience)$/i],
-      ['edu', /^(education|educational\s+qualifications?|academic\s+qualifications?|academic\s+background|academics|qualifications?|educational\s+background|scholastic\s+record|education\s*(&|and)\s*training|academic\s+details?)$/i],
-      ['skills', /^(key\s+skills|core\s+skills|technical\s+skills|skills|core\s+competencies|competencies|areas\s+of\s+expertise|expertise|technical\s+expertise|technical\s+proficiency|skill\s+set|skills?\s*(&|and)\s*tools|tools(\s*(&|and)\s*technologies)?|it\s+skills|computer\s+skills|software\s+skills|professional\s+skills)$/i],
-      ['certs', /^(certifications?|certificates?|licen[cs]es?(\s*(&|and)\s*certifications?)?|professional\s+certifications?|professional\s+development|courses?(\s*(&|and)\s*certifications?)?|awards?(\s*(&|and)\s*(honou?rs?|achievements?))?|achievements?|honou?rs?(\s*(&|and)\s*awards?)?|memberships?)$/i],
-      ['languages', /^(languages?(\s+(known|spoken|proficiency))?|linguistic\s+(skills|abilities))$/i],
-      ['contact', /^(contact(\s+(details?|info|information))?|reach\s+me|get\s+in\s+touch|personal\s+details?|personal\s+information|additional\s+information|other\s+information|declaration|references?|interests?|hobbies|extra[-\s]?curricular(\s+activities)?)$/i],
-      ['other', /^(projects?|key\s+projects|academic\s+projects|personal\s+projects|publications?|volunteer(ing)?|social\s+work|responsibilities|positions?\s+of\s+responsibility|strengths?|weakness(es)?|hobbies?\s*(&|and)\s*interests?)$/i]
-    ];
-    const HEADING_KEYWORDS = /(experience|employ|skill|educat|qualific|summar|profile|certif|project|award|achiev|personal|declaration|reference|language|interest|competenc|objective|contact|detail)/i;
-
-    function headingFor(text) {
-      const t = text.replace(/^[\s\-–—•*|]+/, '').replace(/[:.\s]+$/, '').trim();
-      if (!t || t.length > 52) return null;
-      for (const [key, re] of SECTIONS) if (re.test(t)) return key;
-      // All-caps (or Title Case short) heading that carries a section word but no sentence.
-      const words = t.split(/\s+/);
-      if (words.length <= 6 && HEADING_KEYWORDS.test(t) && !/[.!?]$/.test(text.trim()) && !/\d{4}/.test(t)) {
-        const caps = /^[A-Z0-9&/,\-\s]+$/.test(t);
-        const lastWord = words[words.length - 1];
-        const titleish = words.length <= 3
-          && words.every(w => /^[A-Z]/.test(w) || /^(and|&|of|the)$/i.test(w))
-          && /^(experience|summary|profile|skills|education|qualifications|certifications|history|details|information|background|objective|overview)$/i.test(lastWord);
-        if (caps || titleish) {
-          if (/employ|experience|career/i.test(t)) return 'exp';
-          if (/skill|competenc|expertise|tools/i.test(t)) return 'skills';
-          if (/educat|qualific|academic/i.test(t)) return 'edu';
-          if (/certif|licen|award|achievement|honou?r|membership/i.test(t)) return 'certs';
-          if (/summar|profile|objective|about/i.test(t)) return 'summary';
-          if (/contact|personal|reference|language|interest/i.test(t)) return 'contact';
-          if (/project|publication|volunteer|responsib|strength/i.test(t)) return 'other';
-        }
-      }
-      return null;
-    }
-
-    const MON = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?';
-    const D1 = '(?:' + MON + "\\s*'?\\s*\\d{2,4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}|\\d{4})";
-    const D2 = '(?:' + D1 + '|present|current|till\\s*date|to\\s*date|now|ongoing)';
-    const DATE_RANGE = new RegExp('(' + D1 + ')\\s*(?:-|to|until|through|till)\\s*(' + D2 + ')', 'i');
-    const SINCE_DATE = new RegExp('(?:since|from)\\s+(' + D1 + ')', 'i');
-    const DATE_ONLY = new RegExp('^\\s*(?:' + D1 + '|since\\s+' + D1 + '|from\\s+' + D1 + ')\\s*$', 'i');
-    const YEAR_ONLY = /^(?:19|20)\d{2}$/;
-
-    const ROLE_WORDS = /(analyst|manager|engineer|accountant|consultant|associate|executive|officer|lead|director|head|intern|trainee|developer|designer|specialist|architect|auditor|advisor|adviser|scientist|administrator|coordinator|supervisor|technician|strategist|controller|treasurer|partner|president|founder|owner|ca|cma|cs|cfa|article|assistant|vp|chief|gm|agm|dgm|sde|swe|qa|ba|pm|hr|sales|marketing|finance|operations|procurement|logistics|teacher|professor|nurse|doctor|lawyer|advocate|paralegal|writer|editor|recruiter|banker|underwriter|actuary|statistician|economist|planner|buyer|merchandiser|chef|driver|clerk|apprentice)/i;
-    const ORG_WORDS = /(pvt|private|ltd|limited|llp|llc|inc|corp|corporation|co\.|company|group|holdings?|technologies|technology|solutions|services|systems|labs?|consulting|consultancy|associates|partners|bank|capital|finance|financial|industr|enterprises?|ventures?|infotech|software|global|international|institute|university|college|school|hospital|pharma|motors|steel|cement|retail|logistics|media|studios?|agency|foundation|trust|&\s*co)/i;
-
-    function isBullet(line) {
-      if (line.bullet) return true;
-      const t = line.text;
-      if (t.length > 90) return true;
-      if (/^[a-z]/.test(t)) return true;
-      if (/[.;]$/.test(t) && t.length > 45) return true;
-      return false;
-    }
-    function isHeaderLike(t) {
-      if (!t || t.length > 95) return false;
-      if (/@|^https?:/i.test(t)) return false;
-      if (/[.;]$/.test(t) && t.length > 60) return false;
-      return ROLE_WORDS.test(t) || ORG_WORDS.test(t) || (t.split(/\s+/).length <= 8 && /^[A-Z]/.test(t));
-    }
-    function splitHeaderLine(t) {
-      const parts = t.split(/\s*[|•·]\s*|\s{3,}/).map(s => s.trim()).filter(Boolean);
-      if (parts.length >= 2) return parts;
-      const at = t.split(/\s+(?:at|@)\s+/i);
-      if (at.length === 2) return at.map(s => s.trim());
-      const dash = t.split(/\s+-\s+/);
-      if (dash.length === 2 && ROLE_WORDS.test(dash[0]) && ORG_WORDS.test(dash[1])) return dash.map(s => s.trim());
-      return [t.trim()];
-    }
-
-    const CITIES = /(mumbai|navi mumbai|thane|delhi|new delhi|gurugram|gurgaon|noida|ghaziabad|faridabad|bengaluru|bangalore|hyderabad|secunderabad|chennai|kolkata|howrah|pune|ahmedabad|gandhinagar|surat|vadodara|rajkot|jaipur|jodhpur|udaipur|kota|ajmer|lucknow|kanpur|varanasi|agra|meerut|noida|patna|ranchi|bhopal|indore|gwalior|jabalpur|raipur|bhubaneswar|cuttack|guwahati|shillong|dehradun|chandigarh|mohali|panchkula|ludhiana|amritsar|jalandhar|nashik|nagpur|aurangabad|kolhapur|coimbatore|madurai|salem|tiruchirappalli|trichy|kochi|cochin|kozhikode|calicut|thrissur|thiruvananthapuram|trivandrum|visakhapatnam|vizag|vijayawada|mysore|mysuru|mangalore|hubli|goa|panaji|pondicherry|puducherry|jamshedpur|dhanbad|bhilai|siliguri|bareilly|aligarh|moradabad|gorakhpur|jammu|srinagar|shimla|dubai|abu dhabi|sharjah|doha|riyadh|jeddah|muscat|kuwait|manama|london|manchester|birmingham|new york|new jersey|san francisco|bay area|seattle|austin|boston|chicago|dallas|houston|atlanta|toronto|vancouver|sydney|melbourne|singapore|kuala lumpur|hong kong|tokyo|berlin|munich|paris|amsterdam|dublin|zurich|geneva|remote|hybrid)/i;
-    function findCity(t) { const m = String(t || '').match(CITIES); return m ? m[0] : null; }
-
-    function cleanFieldValue(v) { return String(v || '').replace(/^[\s,;:|•\-]+|[\s,;:|•\-]+$/g, '').trim(); }
-
-    function looksLikeName(s) {
-      const t = cleanFieldValue(s);
-      if (!t || t.length > 60) return false;
-      if (/[@\d|•,:/()\[\]]/.test(t)) return false;
-      if (DEGREE_RE.test(t)) return false;
-      if (findCity(t)) return false;
-      if (/\b(resume|curriculum vitae|biodata|bio-data|cv|contact|details|profile)\b/i.test(t)) return false;
-      if (headingFor(t)) return false;
-      const words = t.split(/\s+/).filter(Boolean);
-      if (!words.length || words.length > 5) return false;
-      if (words.some(w => w.length > 18)) return false;
-      if (ROLE_WORDS.test(t) && !/^(ca|cma|cs|cfa)\b/i.test(t)) return false;
-      const caps = words.filter(w => /^[A-Z]/.test(w)).length;
-      return caps >= Math.ceil(words.length * 0.6);
-    }
-
-    function phoneFrom(lines) {
-      const re = /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}(?:[\s.-]?\d{2,5})?/g;
-      for (const l of lines) {
-        if (/\d{1,2}[\/.]\d{4}/.test(l) && !/\+|\b(phone|mobile|cell|tel|contact)\b/i.test(l)) continue;
-        const matches = l.match(re) || [];
-        for (const m of matches) {
-          const digits = m.replace(/\D/g, '');
-          if (digits.length >= 10 && digits.length <= 13) return cleanFieldValue(m);
-        }
-      }
-      return '';
-    }
-
-    function parseExperience(bucket) {
-      const entries = [];
-      let cur = null;
-      const push = () => { if (cur && (cur.head.length || cur.bullets.length || cur.date)) entries.push(cur); cur = null; };
-      const newEntry = (head, date, line) => {
-        if (line) line.used = true;
-        return { head: head ? [head] : [], date: date || '', bullets: [], lines: line ? [line] : [] };
-      };
-      for (const line of bucket) {
-        const t = line.text;
-        const since = t.match(SINCE_DATE);
-        const rangeMatch = t.match(DATE_RANGE);
-        const dm = rangeMatch || (since ? [since[1] + ' - Present', since[1], 'Present'] : null);
-        const stripRe = rangeMatch ? DATE_RANGE : SINCE_DATE;
-        const dateOnly = DATE_ONLY.test(t);
-        if (isBullet(line) && !dateOnly) {
-          if (!cur) cur = newEntry('', '', null);
-          cur.bullets.push(line); line.used = true;
-          continue;
-        }
-        if (dateOnly) {
-          line.used = true;
-          if (cur && !cur.date) { cur.date = cleanFieldValue(t); cur.lines.push(line); }
-          else { push(); cur = newEntry('', cleanFieldValue(t), line); }
-          continue;
-        }
-        if (dm) {
-          const rest = cleanFieldValue(t.replace(stripRe, ' '));
-          if (!rest) { line.used = true; if (cur && !cur.date) cur.date = dm[0]; else { push(); cur = newEntry('', dm[0], line); } continue; }
-          if (rest.length > 85) { // long sentence that merely mentions a range: treat as bullet text
-            if (!cur) cur = newEntry('', '', null);
-            cur.bullets.push(line); line.used = true; continue;
-          }
-          push();
-          cur = newEntry(rest, dm[0], line);
-          continue;
-        }
-        // No date on this line.
-        if (!cur) { cur = newEntry(t, '', line); continue; }
-        if (cur.bullets.length === 0 && cur.head.length < 2 && isHeaderLike(t)) {
-          cur.head.push(t); line.used = true; continue;
-        }
-        if (cur.bullets.length === 0 && cur.head.length === 0) { cur.head.push(t); line.used = true; continue; }
-        if (isHeaderLike(t) && (cur.bullets.length > 0 || cur.head.length >= 2)) { push(); cur = newEntry(t, '', line); continue; }
-        cur.bullets.push(line); line.used = true;
-      }
-      push();
-
-      const extras = [];
-      const roles = [];
-      for (const e of entries) {
-        const heads = e.head.map(cleanFieldValue).filter(Boolean);
-        let title = '', org = '';
-        if (heads.length === 1) {
-          const parts = splitHeaderLine(heads[0]);
-          title = parts[0] || '';
-          org = parts.slice(1).join(', ');
-        } else if (heads.length >= 2) {
-          const [a, b] = heads;
-          const aOrg = ORG_WORDS.test(a) && !ROLE_WORDS.test(a), bOrg = ORG_WORDS.test(b);
-          if (bOrg && !aOrg) { title = a; org = b; }
-          else if (aOrg && !bOrg) { org = a; title = b; }
-          else { title = a; org = b; }
-          heads.slice(2).forEach(h => extras.push(h));
-        }
-        if (!title && !org && !e.bullets.length) continue;
-        roles.push({ title: title || '', org: org || '', date: e.date || '', bullets: e.bullets.map(b => cleanFieldValue(b.text)).filter(Boolean).join('\n') });
-      }
-      return { roles, extras };
-    }
-
-    const DEGREE_RE = /\b(?:b\.?\s?com|m\.?\s?com|b\.?\s?sc|m\.?\s?sc|b\.?\s?tech|m\.?\s?tech|b\.?\s?e|m\.?\s?e|b\.?\s?a|m\.?\s?a|b\.?\s?b\.?\s?a|mba|pgdm|pgp|pgdbm|bca|mca|llb|llm|ph\.?\s?d|diploma|bachelor|master|chartered\s+accountant|ca|cma|cs|cfa|b\.?\s?ed|b\.?\s?pharm|m\.?\s?pharm|b\.?\s?arch|hsc|ssc|class\s*(?:xii|x|12|10)|12th|10th|intermediate|higher\s+secondary|graduation|post\s*graduation)\b/i;
-
-    function parseEducation(bucket) {
-      const entries = [];
-      let cur = null;
-      const push = () => { if (cur) entries.push(cur); cur = null; };
-      for (const line of bucket) {
-        const t = line.text;
-        const yearMatch = t.match(/\b(?:19|20)\d{2}\b(?:\s*(?:-|–|to)\s*(?:\d{4}|present))?/i);
-        const institutionLine = /^(institute|university|college|school|academy|board|icai|icsi|iim|iit|nit|deemed)\b/i.test(t);
-        if (DEGREE_RE.test(t) && !institutionLine) {
-          push();
-          const rest = cleanFieldValue(yearMatch ? t.replace(yearMatch[0], ' ') : t);
-          const parts = splitHeaderLine(rest);
-          cur = { title: parts[0] || rest, org: parts.slice(1).join(', '), date: yearMatch ? cleanFieldValue(yearMatch[0]) : '' };
-          line.used = true;
-          continue;
-        }
-        if (!cur) {
-          if (institutionLine && entries.length) { const prev = entries[entries.length - 1]; prev.org = prev.org ? prev.org + ' ' + cleanFieldValue(t) : cleanFieldValue(t); line.used = true; continue; }
-          cur = { title: cleanFieldValue(t), org: '', date: '' }; line.used = true; continue;
-        }
-        if (YEAR_ONLY.test(t.trim()) || /^(?:19|20)\d{2}\s*(?:-|to)\s*(?:\d{4}|present)$/i.test(t.trim())) {
-          if (!cur.date) { cur.date = cleanFieldValue(t); line.used = true; continue; }
-        }
-        if (yearMatch && !cur.date) {
-          cur.date = cleanFieldValue(yearMatch[0]);
-          const rest = cleanFieldValue(t.replace(yearMatch[0], ' '));
-          if (rest) cur.org = cur.org ? cur.org + ' · ' + rest : rest;
-          line.used = true; continue;
-        }
-        if (!cur.org) { cur.org = cleanFieldValue(t); line.used = true; continue; }
-        if (cur.org.length < 90) { cur.org = cleanFieldValue(cur.org + ' · ' + t); line.used = true; continue; }
-      }
-      push();
-      return entries.filter(e => e.title || e.org);
-    }
-
-    function parseSkills(bucket) {
-      const out = [];
-      for (const line of bucket) {
-        const tokens = line.text.split(/[,;|•·]|\s\/\s|\s{3,}/).map(s => cleanFieldValue(s)).filter(Boolean);
-        for (const tok of tokens) {
-          const clean = tok.replace(/^(?:and|&)\s+/i, '').trim();
-          if (!clean || clean.length > 60) continue;
-          if (!out.some(x => x.toLowerCase() === clean.toLowerCase())) out.push(clean);
-        }
-        line.used = true;
-      }
-      return out;
-    }
-
-    function parseCerts(bucket) {
-      const out = [];
-      for (const line of bucket) {
-        const t = cleanFieldValue(line.text);
-        if (t) out.push(t);
-        line.used = true;
-      }
-      return out;
-    }
-
-    // ---- Main parser: starts from a blank CV, never from whatever was there before ----
-    function parseCv(raw) {
-      const text = repairBrokenContacts(cleanText(raw));
-      const lines = text.split('\n').map((rawLine, i) => {
-        const bullet = /^\s*(?:[-*•·▪✓■>]|\(?\d{1,2}[.)])\s+/.test(rawLine);
-        const t = rawLine.replace(/^\s*(?:[-*•·▪✓■>]|\(?\d{1,2}[.)])\s+/, '').trim();
-        return { i, raw: rawLine, text: t, bullet, used: false };
-      }).filter(l => l.text.length > 0);
-
-      const buckets = { header: [], summary: [], exp: [], edu: [], skills: [], certs: [], contact: [], languages: [], other: [] };
-      const pending = [];
-      let current = 'header';
-      for (const line of lines) {
-        if (line.text.length < 2) { line.used = true; continue; }
-        const inline = line.text.match(/^([A-Za-z&\/ ]{3,30}):\s+(.+)$/);
-        const h = headingFor(inline ? inline[1] : line.text);
-        if (h) {
-          current = h;
-          line.used = true;
-          if (inline && inline[2] && inline[2].trim().length > 1) {
-            const contentLine = { i: line.i, raw: line.raw, text: inline[2].trim(), bullet: false, used: false };
-            buckets[h].push(contentLine);
-            pending.push(contentLine);
-          }
-          continue;
-        }
-        buckets[current].push(line);
-      }
-      pending.forEach(l => lines.push(l));
-
-      const headerPool = [...buckets.header, ...buckets.contact];
-
-      // --- name ---
-      let name = '';
-      const nameCands = [];
-      const headlineBits = [];
-      for (const l of headerPool) {
-        const parts = l.text.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
-        let matched = '';
-        for (const part of parts) {
-          const labelled = part.match(/^(?:name|candidate|resume\s+of|cv\s+of)\s*[:\-]\s*(.+)$/i)
-            || (/^[A-Za-z ]{0,18}[:\-]\s+\S/.test(part) ? part.match(/[:\-]\s+(.+)$/) : null);
-          const candidates = [part, labelled ? labelled[1].trim() : ''].filter(Boolean);
-          const hit = candidates.find(v => looksLikeName(v));
-          if (hit) { matched = hit; break; }
-        }
-        if (matched) {
-          nameCands.push({ line: l, value: matched });
-          parts.filter(p => p.toLowerCase() !== matched.toLowerCase()).forEach(p => headlineBits.push(p));
-          break;
-        }
-      }
-      if (nameCands.length) { name = cleanFieldValue(nameCands[0].value); nameCands[0].line.used = true; }
-      if (name) lines.forEach(l => { if (!l.used && l.text.replace(/[^A-Za-z ]/g, '').trim().toLowerCase() === name.toLowerCase()) l.used = true; });
-
-      // --- contact fields ---
-      const email = (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [''])[0];
-      const phone = phoneFrom(headerPool.map(l => l.text));
-      const linkMatch = text.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com\/(?:in|pub)\/[A-Za-z0-9_%-]+)/i)
-        || text.match(/(?:https?:\/\/)?(?:www\.)?(?:github|behance|dribbble)\.com\/[A-Za-z0-9_\/-]+/i)
-        || text.match(/(?:https?:\/\/|www\.)[A-Za-z0-9-]+\.[A-Za-z]{2,}(?:\/[^\s|,;]*)?/i);
-      const link = linkMatch ? stripUrlJunk(linkMatch[0]) : '';
-      let location = '';
-      for (const l of headerPool) {
-        const city = findCity(l.text);
-        if (!city) continue;
-        const t = cleanFieldValue(l.text);
-        location = (t.length <= 48 && !/@|\d{5,}/.test(t)) ? t : city.replace(/\b\w/g, c => c.toUpperCase());
-        l.used = true;
-        break;
-      }
-      for (const l of headerPool) {
-        if (l.used) continue;
-        const t = l.text;
-        if (email && t.includes(email)) { l.used = true; continue; }
-        if (phone && t.replace(/\s/g, '').includes(phone.replace(/\s/g, ''))) { l.used = true; continue; }
-        if (link && (t.toLowerCase().includes(link.toLowerCase().slice(0, 18)) || /^https?:\/\//i.test(t))) { l.used = true; continue; }
-      }
-
-      // --- headline / role ---
-      let role = '';
-      const contactOnly = new Set(buckets.contact);
-      const roleCands = [...buckets.header, ...buckets.contact].filter(l => !l.used && l.text.length <= 90 && !/@|\+\d/.test(l.text)
-        && !/\b(snapshot|summary|profile|objective|contact|details?|resume|curriculum|biodata|declaration)\b/i.test(l.text)
-        && (!contactOnly.has(l) || ROLE_WORDS.test(l.text)));
-      const fromHeadline = headlineBits.find(b => ROLE_WORDS.test(b));
-      const withKeyword = roleCands.find(l => ROLE_WORDS.test(l.text));
-      const pick = fromHeadline ? null : (withKeyword || roleCands.find(l => l.text.split(/\s+/).length <= 8 && /^[A-Z]/.test(l.text)
-        && !/[,&|]/.test(l.text)));
-      if (fromHeadline) role = cleanFieldValue(fromHeadline);
-      else if (pick) { role = cleanFieldValue(pick.text); pick.used = true; }
-
-      // --- summary: a header paragraph with no heading of its own still counts ---
-      const summaryLines = buckets.summary.map(l => l.text);
-      if (!summaryLines.length) {
-        for (const l of headerPool) {
-          if (!l.used && l.text.length >= 55 && !isBullet(l)) { summaryLines.push(l.text); l.used = true; }
-        }
-      }
-      buckets.summary.forEach(l => { l.used = true; });
-
-      const expParsed = parseExperience(buckets.exp);
-      const edu = parseEducation(buckets.edu);
-      const skills = parseSkills(buckets.skills);
-      const certs = parseCerts(buckets.certs);
-      const languages = buckets.languages.map(l => cleanFieldValue(l.text)).filter(Boolean).join(', ');
-      buckets.languages.forEach(l => { l.used = true; });
-
-      const unmapped = lines.filter(l => !l.used && l.text.length > 1).map(l => l.text);
-      const placed = lines.filter(l => l.used).length;
-      const total = lines.length;
-
-      const next = {
-        ...EMPTY_CV,
-        name, role, email, phone, location, link,
-        summary: summaryLines.join(' ').trim(),
-        exp: expParsed.roles,
-        edu,
-        skills: skills.join(', '),
-        certs: certs.join('\n'),
-        languages,
-        unmapped
-      };
-      return {
-        next,
-        stats: { total, placed, unmapped: unmapped.length, roles: expParsed.roles.length, edu: edu.length, skills: skills.length, certs: certs.length, summary: !!next.summary },
-        cleaned: text
-      };
     }
 
     const A4_PAGE_H = 1123;
@@ -1543,12 +2018,14 @@
     }
 
     function renderUnmapped() {
-      const box = document.getElementById('unmappedBox');
-      const list = document.getElementById('unmappedList');
-      if (!box || !list) return;
+      const tray = document.getElementById('importTray');
+      const list = document.getElementById('trayList');
+      const label = document.getElementById('trayLabel');
+      if (!tray || !list) return;
       const lines = state.unmapped || [];
-      if (!lines.length) { box.classList.add('hidden'); list.innerHTML = ''; return; }
-      box.classList.remove('hidden');
+      if (!lines.length) { tray.classList.add('hidden'); list.innerHTML = ''; return; }
+      tray.classList.remove('hidden');
+      if (label) label.textContent = `${lines.length} line${lines.length === 1 ? '' : 's'} not placed yet`;
       list.innerHTML = lines.map((line, i) => `
         <div class="unmapped-row">
           <span style="flex:1;min-width:160px;">${esc(line)}</span>
@@ -1588,6 +2065,35 @@
       return `Placed ${s.placed} of ${s.total} lines: ${bits.join(', ')}. ${s.unmapped ? s.unmapped + ' line(s) need your review below.' : 'Nothing left over.'}`;
     }
 
+    function showImportSummary(s) {
+      const box = document.getElementById('importSummary');
+      if (!box) return;
+      box.classList.remove('hidden');
+      document.getElementById('importTitle').textContent = state.name ? `Imported ${state.name}` : 'CV imported';
+      const bits = [`${s.roles} role${s.roles === 1 ? '' : 's'}`, `${s.edu} education`];
+      if (s.skills) bits.push(`${s.skills} skills`);
+      if (s.certs) bits.push(`${s.certs} cert${s.certs === 1 ? '' : 's'}`);
+      if (s.projects) bits.push(`${s.projects} project${s.projects === 1 ? '' : 's'}`);
+      if (s.unmapped) bits.push(`${s.unmapped} line${s.unmapped === 1 ? '' : 's'} to review`);
+      document.getElementById('importMeta').textContent = bits.join(' · ');
+      const btn = document.getElementById('importReviewBtn');
+      if (btn) {
+        btn.classList.toggle('hidden', !s.unmapped);
+        btn.textContent = s.unmapped ? `Review ${s.unmapped}` : 'Review';
+      }
+      renderUnmapped();
+    }
+
+    function landOnCv(meta) {
+      showImportSummary(meta.stats);
+      switchMode('builder');
+      setBuilderCollapsed(true);
+      requestAnimationFrame(() => {
+        const target = document.getElementById('builderPreviewAnchor');
+        if (target) scrollBelowHeader(target);
+      });
+    }
+
     function renderAudit(s) {
       document.getElementById('auditBox').classList.remove('hidden');
       document.getElementById('auditCards').innerHTML = `
@@ -1610,6 +2116,7 @@
         document.getElementById('pasteCvText').value = meta.cleaned.slice(0, 6000);
         st.textContent = statusLine(meta.stats);
         renderAudit(meta.stats);
+        landOnCv(meta);
         showToast(meta.stats.unmapped ? `Imported - ${meta.stats.unmapped} line(s) to review` : 'CV imported - nothing left over', true);
       } catch (e) {
         st.textContent = e.message;
@@ -1632,6 +2139,7 @@
       state = m.next; save(); bindBuilder(); renderAllPreviews();
       document.getElementById('parseStatus').textContent = statusLine(m.stats);
       renderAudit(m.stats);
+      landOnCv(m);
       showToast(m.stats.unmapped ? `Imported - ${m.stats.unmapped} line(s) to review` : 'Imported - nothing left over', true);
     };
 
@@ -1641,32 +2149,70 @@
         : state;
     }
 
+    function buildSheetHTML(d, tpl, ce) {
+      const style = tpl.style || 'classic';
+      const av = (tpl.photo && d.photo) ? `<img src="${d.photo}" class="cv-avatar" alt="Avatar"/>` : '';
+      const contact = `<div class="cv-contact">${[d.email, d.phone, d.location, d.link].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('')}</div>`;
+      const nameEl = `<div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div>`;
+      const roleEl = `<div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div>`;
+      const skillsArr = (d.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+      const pills = skillsArr.length ? `<div class="cv-pills">${skillsArr.slice(0, 30).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('')}</div>` : '';
+      const skillList = skillsArr.length ? `<ul class="cv-ul cv-skilllist">${skillsArr.slice(0, 40).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
+      const meta = [d.curr_ctc && `CTC: ${d.curr_ctc}`, d.exp_ctc && `Exp: ${d.exp_ctc}`, d.languages && `Lang: ${d.languages}`, d.nationality, d.marital, d.sex, d.religion].filter(Boolean);
+      const metaGrid = meta.length ? `<div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : '';
+      const bulletsOf = (text, i) => (text || '').split('\n').filter(Boolean).map((b, bi) => `<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('');
+
+      const expBlocks = (d.exp || []).map((e, i) => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">| ${esc(e.org)}</span>` : ''}</div>${e.date ? `<div class="cv-exp-date">${esc(e.date)}</div>` : ''}</div>${(e.bullets || '').trim() ? `<ul class="cv-ul">${bulletsOf(e.bullets, i)}</ul>` : ''}</div>`).join('');
+      const expTimeline = (d.exp || []).map((e, i) => `<div class="cv-tl-item"><div class="cv-tl-date">${esc(e.date)}</div><div class="cv-tl-body"><div class="cv-exp-title">${esc(e.title)}</div>${e.org ? `<div class="cv-exp-org">${esc(e.org)}</div>` : ''}${(e.bullets || '').trim() ? `<ul class="cv-ul">${bulletsOf(e.bullets, i)}</ul>` : ''}</div></div>`).join('');
+      const eduBlocks = (d.edu || []).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">${esc(e.org)}</span>` : ''}</div>${e.date ? `<div class="cv-exp-date">${esc(e.date)}</div>` : ''}</div></div>`).join('');
+      const certLines = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const certBlocks = certLines.length ? `<ul class="cv-ul">${certLines.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
+      const projBlocks = (d.projects || []).map(p => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(p.title)}</span>${p.org ? ` <span class="cv-exp-org">| ${esc(p.org)}</span>` : ''}</div>${p.date ? `<div class="cv-exp-date">${esc(p.date)}</div>` : ''}</div>${(p.bullets || '').trim() ? `<ul class="cv-ul">${(p.bullets || '').split('\n').filter(Boolean).map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>`).join('');
+      const interestBlock = d.interests ? `<p class="cv-summary">${esc(d.interests)}</p>` : '';
+      const summaryBlock = d.summary ? `<p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p>` : '';
+      const sec = (label, body) => body ? `<div class="cv-sec">${label}</div>${body}` : '';
+      const row = (label, body) => body ? `<div class="cv-row"><div class="cv-label">${label}</div><div class="cv-row-body">${body}</div></div>` : '';
+
+      const headBlock = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;">${nameEl}${roleEl}${contact}</div></div></div>`;
+      const sideBlock = `<div class="cv-side"><div class="cv-flex">${av}<div>${nameEl}${roleEl}</div></div>${contact}${sec('Skills', pills)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+      const mainFlow = (withSkills) => `<div class="cv-main" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${withSkills ? sec('Skills', pills) : ''}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+      const L = LAYOUT[style] || 'single';
+
+      if (L === 'side-left') return sideBlock + mainFlow(true);
+      if (L === 'side-right') return mainFlow(true) + sideBlock;
+      if (L === 'band' || L === 'band-side') {
+        const band = `<div class="cv-band"><div class="cv-flex">${av}<div style="flex:1;">${nameEl}${roleEl}${contact}</div></div></div>`;
+        if (L === 'band') return band + `<div class="cv-body" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${sec('Skills', pills)}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+        return band + `<div class="cv-cols"><div class="cv-main" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Interests', interestBlock)}</div><div class="cv-side">${sec('Skills', pills)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${meta.length ? sec('Details', metaGrid) : ''}</div></div>`;
+      }
+      if (L === 'split') {
+        return headBlock + `<div class="cv-body" data-flow>${d.summary ? `<div class="cv-summary-band">${summaryBlock}</div>` : ''}<div class="cv-cols"><div class="cv-main">${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Interests', interestBlock)}</div><div class="cv-side">${sec('Skills', pills)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${meta.length ? sec('Details', metaGrid) : ''}</div></div></div>`;
+      }
+      if (L === 'timeline') {
+        return headBlock + `<div class="cv-body" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expTimeline)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${sec('Skills', pills)}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+      }
+      if (L === 'labels') {
+        return headBlock + `<div class="cv-body" data-flow>${row('Profile', summaryBlock)}${row('Experience', expBlocks)}${row('Projects', projBlocks)}${row('Education', eduBlocks)}${row('Certifications', certBlocks)}${row('Skills', pills)}${row('Interests', interestBlock)}${meta.length ? row('Details', metaGrid) : ''}</div>`;
+      }
+      if (L === 'monogram') {
+        const initials = (d.name || 'CV').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        return `<div class="cv-head cv-head-mono"><div class="cv-mono">${esc(initials)}</div><div style="flex:1;">${nameEl}${roleEl}${contact}</div></div><div class="cv-body" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${sec('Skills', pills)}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+      }
+      if (L === 'compact') {
+        return headBlock + `<div class="cv-body" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${sec('Skills', skillList)}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+      }
+      // centred + single
+      return headBlock + `<div class="cv-body" data-flow>${sec('Summary', summaryBlock)}${sec('Experience', expBlocks)}${sec('Projects', projBlocks)}${sec('Education', eduBlocks)}${sec('Certifications', certBlocks)}${sec('Skills', pills)}${sec('Interests', interestBlock)}${meta.length ? sec('Details', metaGrid) : ''}</div>`;
+    }
+
     function renderSheet(el, tpl, opts = {}) {
       const d = getData();
       const ce = liveEditMode ? ' contenteditable="true"' : '';
       el.className = `a4 tpl-${tpl.style}${tightMode ? ' tight' : ''}`;
-      const av = (tpl.photo && d.photo) ? `<img src="${d.photo}" class="cv-avatar" alt="Avatar"/>` : '';
-      const contact = `<div class="cv-contact">${d.email ? `<span>${esc(d.email)}</span>` : ''}${d.phone ? `<span>${esc(d.phone)}</span>` : ''}${d.location ? `<span>${esc(d.location)}</span>` : ''}${d.link ? `<span>${esc(d.link)}</span>` : ''}</div>`;
-      const skills = (d.skills || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 24).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
-      const meta = [d.curr_ctc && `CTC: ${d.curr_ctc}`, d.exp_ctc && `Exp: ${d.exp_ctc}`, d.languages && `Lang: ${d.languages}`, d.nationality && d.nationality, d.marital && d.marital, d.sex && d.sex, d.religion && d.religion].filter(Boolean);
-      // Every role is rendered. Long CVs paginate instead of losing the early jobs.
-      const exp = (d.exp || []).map((e, i) => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">| ${esc(e.org)}</span>` : ''}</div><div class="cv-exp-date">${esc(e.date)}</div></div><ul class="cv-ul">${(e.bullets || '').split('\n').filter(Boolean).map((b, bi) => `<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('')}</ul></div>`).join('');
-      const edu = (d.edu || []).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span>${e.org ? ` — <span class="cv-exp-org">${esc(e.org)}</span>` : ''}</div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
-      const certsList = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean);
-      const certs = certsList.length ? `<div class="cv-sec">Certifications</div><ul class="cv-ul">${certsList.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
-
-      if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft') {
-        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}</div>`;
-      } else if (tpl.style === 'sidebar-right') {
-        el.innerHTML = `<div class="cv-main"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}</div><div class="cv-side"><div class="cv-sec" style="margin-top:0;">Contact</div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}</div>`;
-      } else {
-        el.innerHTML = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}`;
-      }
-
+      el.innerHTML = buildSheetHTML(d, tpl, ce);
       const pages = paginateSheet(el);
       el.dataset.pages = String(pages);
       if (opts.guides) drawPageGuides(el, pages);
-
       if (liveEditMode) {
         el.querySelectorAll('[contenteditable="true"]').forEach(node => {
           node.onblur = () => {
@@ -1687,17 +2233,30 @@
       }
       return pages;
     }
+    function tplThumb(t) {
+      const c = t.color, soft = t.soft;
+      const L = LAYOUT[t.style] || 'single';
+      const lines = (n) => Array.from({ length: n }, (_, i) => `<div class="tb" style="width:${[96, 80, 88, 66][i % 4]}%"></div>`).join('');
+      const sec = `<div class="ts" style="background:${c}"></div>`;
+      const head = (dark) => `<div class="th${dark ? ' dark' : ''}" style="${dark ? `background:${c};` : ''}"><div class="tn" style="background:${dark ? '#fff' : c}"></div><div class="tr" style="background:${dark ? 'rgba(255,255,255,.65)' : '#94a3b8'}"></div></div>`;
+      if (L === 'side-left') return `<div class="tgrid left"><div class="tcol" style="background:${c}"><div class="tn" style="background:#fff"></div>${'<div class="tb light"></div>'.repeat(5)}</div><div class="tmain">${head()}${sec}${lines(5)}</div></div>`;
+      if (L === 'side-right') return `<div class="tgrid right"><div class="tmain">${head()}${sec}${lines(5)}</div><div class="tcol" style="background:${soft};border-left:2px solid ${c}">${'<div class="tb"></div>'.repeat(5)}</div></div>`;
+      if (L === 'band') return `<div class="tstack"><div class="tn-wide" style="background:${c}"></div><div class="tmain">${sec}${lines(6)}</div></div>`;
+      if (L === 'band-side') return `<div class="tstack"><div class="tn-wide" style="background:${c}"></div><div class="tgrid right"><div class="tmain">${sec}${lines(4)}</div><div class="tcol" style="background:${soft}"></div></div></div>`;
+      if (L === 'timeline') return `<div class="tstack">${head()}<div class="ttl">${`<div class="ttli"><i style="background:${c}"></i><div class="tb"></div></div>`.repeat(4)}</div></div>`;
+      if (L === 'labels') return `<div class="tstack">${head()}${`<div class="trow"><div class="tlab" style="background:${c}"></div><div class="tb"></div></div>`.repeat(4)}</div>`;
+      if (L === 'split') return `<div class="tstack">${head()}<div class="tsum" style="border-top:2px solid ${c};border-bottom:2px solid ${c}"></div><div class="tgrid right"><div class="tmain">${lines(4)}</div><div class="tcol" style="background:${soft}"></div></div></div>`;
+      if (L === 'centered') return `<div class="tstack center">${head()}<div class="tsec-c" style="background:${c}"></div>${lines(4)}<div class="tsec-c" style="background:${c}"></div>${lines(3)}</div>`;
+      if (L === 'monogram') return `<div class="tstack"><div class="tmono"><div class="tmono-sq" style="background:${c}"></div><div style="flex:1">${head()}</div></div>${sec}${lines(5)}</div>`;
+      if (L === 'compact') return `<div class="tstack">${head()}<div class="tsec-thin" style="background:${c}"></div>${lines(7)}<div class="tsec-thin" style="background:${c}"></div>${lines(3)}</div>`;
+      return `<div class="tstack">${head()}${sec}${lines(5)}</div>`;
+    }
+
     function renderQuickTemplates() {
       const list = showAllQuickTpls ? TEMPLATES : TEMPLATES.slice(0, 6);
       const html = list.map(t => {
         const isSel = t.id === activeTplId;
-        const bodyBars = `<div class="qtpl-bar" style="background:${t.color};width:70%;"></div><div class="qtpl-bar"></div><div class="qtpl-bar short"></div><div class="qtpl-bar" style="margin-top:3px;"></div><div class="qtpl-bar short"></div>`;
-        let previewInner = '';
-        if (t.style === 'sidebar') previewInner = `<div class="qtpl-mini-rail" style="background:${t.color};"><div style="height:10px;border-radius:3px;background:rgba(255,255,255,0.75);"></div><div style="height:4px;background:rgba(255,255,255,0.45);"></div></div><div class="qtpl-mini-body">${bodyBars}</div>`;
-        else if (t.style === 'sidebar-right') previewInner = `<div class="qtpl-mini-body">${bodyBars}</div><div class="qtpl-mini-rail" style="background:${t.soft};border-left:2px solid ${t.color};"><div style="height:5px;background:${t.color};"></div><div class="qtpl-bar"></div></div>`;
-        else if (t.style === 'modern' || t.style === 'diagonal') previewInner = `<div style="width:100%;display:flex;flex-direction:column;"><div style="height:26px;background:${t.color};padding:5px;"><div style="height:6px;width:58%;background:#fff;border-radius:2px;"></div></div><div class="qtpl-mini-body">${bodyBars}</div></div>`;
-        else previewInner = `<div style="width:100%;display:flex;flex-direction:column;border-top:4px solid ${t.color};"><div class="qtpl-mini-body">${bodyBars}</div></div>`;
-        return `<div class="qtpl-card ${isSel?'selected':''}" onclick="selectTemplate('${t.id}')" title="${esc(t.name)}"><div class="qtpl-preview">${previewInner}</div><div class="qtpl-name">${esc(t.name)}</div></div>`;
+        return `<div class="qtpl-card ${isSel ? 'selected' : ''}" onclick="selectTemplate('${t.id}')" title="${esc(t.name)}"><div class="qtpl-preview">${tplThumb(t)}</div><div class="qtpl-name">${esc(t.name)}</div></div>`;
       }).join('');
       document.getElementById('quickTplAnalyzer').innerHTML = html;
       document.getElementById('quickTplBuilder').innerHTML = html;
@@ -1705,8 +2264,6 @@
       document.getElementById('toggleMoreTplAnalyzer').textContent = label;
       document.getElementById('toggleMoreTplBuilder').textContent = label;
     }
-    document.getElementById('toggleMoreTplAnalyzer').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
-    document.getElementById('toggleMoreTplBuilder').onclick = () => { showAllQuickTpls = !showAllQuickTpls; renderQuickTemplates(); };
 
     function renderAllPreviews() {
       const tpl = TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
@@ -1730,8 +2287,17 @@
       renderAllPreviews();
     };
 
+    document.getElementById('goToCvBtn').onclick = () => { switchMode('builder'); };
+    document.getElementById('importReviewBtn').onclick = () => {
+      const tray = document.getElementById('importTray');
+      if (!tray) return;
+      tray.open = true;
+      scrollBelowHeader(tray);
+    };
+    document.getElementById('addProj').onclick = () => { state.projects.push({ title: 'Project', org: '', date: '', bullets: 'What you built and the result.' }); save(); bindBuilder(); renderAllPreviews(); };
+
     function bindBuilder() {
-      ['name','role','email','phone','location','link','curr_ctc','exp_ctc','marital','sex','nationality','religion','languages','summary','skills','certs'].forEach(k => {
+      ['name','role','email','phone','location','link','curr_ctc','exp_ctc','marital','sex','nationality','religion','languages','summary','skills','certs','interests'].forEach(k => {
         const el = document.getElementById('f_' + k);
         if (!el) return;
         el.value = state[k] || '';
@@ -1744,6 +2310,12 @@
           <input value="${esc(e.title)}" oninput="state.exp[${i}].title=this.value;save();renderAllPreviews()" placeholder="Role"/>
           <div class="row2"><input value="${esc(e.org)}" oninput="state.exp[${i}].org=this.value;save();renderAllPreviews()" placeholder="Company"/><input value="${esc(e.date)}" oninput="state.exp[${i}].date=this.value;save();renderAllPreviews()" placeholder="Dates"/></div>
           <textarea oninput="state.exp[${i}].bullets=this.value;save();renderAllPreviews()">${esc(e.bullets)}</textarea>
+        </div>`).join('');
+      document.getElementById('projBox').innerHTML = state.projects.map((e, i) => `
+        <div class="item-card"><button class="del-btn" onclick="state.projects.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button>
+          <input value="${esc(e.title)}" oninput="state.projects[${i}].title=this.value;save();renderAllPreviews()" placeholder="Project"/>
+          <div class="row2"><input value="${esc(e.org)}" oninput="state.projects[${i}].org=this.value;save();renderAllPreviews()" placeholder="Context"/><input value="${esc(e.date)}" oninput="state.projects[${i}].date=this.value;save();renderAllPreviews()" placeholder="Dates"/></div>
+          <textarea oninput="state.projects[${i}].bullets=this.value;save();renderAllPreviews()">${esc(e.bullets)}</textarea>
         </div>`).join('');
       document.getElementById('eduBox').innerHTML = state.edu.map((e, i) => `
         <div class="item-card"><button class="del-btn" onclick="state.edu.splice(${i},1);save();bindBuilder();renderAllPreviews()">&times;</button>
@@ -1798,7 +2370,7 @@
       };
 
       let sectionsChildren = [];
-      if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft' || tpl.style === 'sidebar-right') {
+      if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft' || tpl.style === 'sidebar-right' || tpl.style === 'band-side' || tpl.style === 'split') {
         const isDark = tpl.style === 'sidebar';
         const sideBg = isDark ? acc : soft;
         const sideTxt = isDark ? 'FFFFFF' : '0F172A';
@@ -1806,10 +2378,10 @@
         const sideW = Math.round(INNER_W * 0.34), mainW = INNER_W - sideW;
         const sideCell = new TableCell({ width: { size: sideW, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: sideBg }, borders: cleanBorders, margins: cellPad, children: [new Paragraph({ children: [new TextRun({ text: d.name || 'CV', bold: true, size: 30, color: sideTxt })] }), new Paragraph({ spacing: { after: 90 }, children: [new TextRun({ text: d.role || '', bold: true, size: 18, color: sideSub })] }), new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: [d.email, d.phone, d.location, d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }), secHdr('Skills', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 17, color: sideTxt })] }), ...(meta.length ? [secHdr('Details', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })] : [])] });
         const mainCell = new TableCell({ width: { size: mainW, type: WidthType.DXA }, borders: cleanBorders, margins: cellPad, children: [secHdr('Summary', { color: acc }), new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', { color: acc }), ...buildExpBlocks(false), secHdr('Education', { color: acc }), ...eduParas, ...(certsList.length ? [secHdr('Certifications', { color: acc }), ...certParas] : [])] });
-        const isRight = tpl.style === 'sidebar-right';
+        const isRight = tpl.style === 'sidebar-right' || tpl.style === 'split';
         sectionsChildren = [new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: isRight ? [mainW, sideW] : [sideW, mainW], layout: TableLayoutType.FIXED, borders: cleanBorders, rows: [new TableRow({ children: isRight ? [mainCell, sideCell] : [sideCell, mainCell] })] })];
       } else {
-        const isBanner = tpl.style === 'modern' || tpl.style === 'diagonal';
+        const isBanner = tpl.style === 'modern' || tpl.style === 'diagonal' || tpl.style === 'band';
         const hdrAlign = tpl.style === 'minimal' ? AlignmentType.CENTER : AlignmentType.LEFT;
         const hdrBorders = tpl.style === 'ribbon' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.DOUBLE, size: 18, color: acc } } : tpl.style === 'executive' ? { left: noBorder, right: noBorder, top: { style: BorderStyle.SINGLE, size: 24, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 12, color: acc } } : tpl.style === 'diagonal' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.SINGLE, size: 24, color: soft } } : cleanBorders;
         const headerTbl = new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: hdrBorders, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' }, margins: cellPad, children: [new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.name || 'CV', bold: true, size: 36, color: isBanner ? 'FFFFFF' : acc })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.role || '', bold: true, size: 19, color: isBanner ? 'E2E8F0' : '475569' })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: contactLine, size: 16, color: isBanner ? 'E2E8F0' : '334155' })] })] })] })] });
@@ -1900,27 +2472,19 @@
       const items = filter === 'All' ? TEMPLATES : filter === 'Photo' ? TEMPLATES.filter(t => t.photo) : TEMPLATES.filter(t => t.cat === filter);
       document.getElementById('galleryGrid').innerHTML = items.map(t => `
         <div class="tpl-card">
-          <div style="display:flex;gap:4px;"><span class="tag">${t.cat}</span>${t.photo?'<span class="tag photo">Photo</span>':''}</div>
-          <div class="tpl-preview" style="--preview-accent:${t.color};--preview-soft:${t.soft};" aria-label="${esc(t.name)} CV template preview">
-            <div class="tpl-preview-paper tpl-${t.style}">
-              <div class="tpl-preview-sidebar"><div class="tpl-preview-title" style="background:rgba(255,255,255,0.85);"></div><div class="tpl-preview-role" style="background:rgba(255,255,255,0.5);"></div><div class="tpl-preview-section" style="background:rgba(255,255,255,0.55);"></div><div class="tpl-preview-line"></div><div class="tpl-preview-line short"></div></div>
-              <div class="tpl-preview-main">
-                <div class="tpl-preview-head"><span class="tpl-preview-avatar"></span><div style="flex:1;"><div class="tpl-preview-title"></div><div class="tpl-preview-role"></div></div></div>
-                <div class="tpl-preview-contact"><span></span><span></span><span></span></div>
-                <div class="tpl-preview-section"></div><div class="tpl-preview-line medium"></div><div class="tpl-preview-line"></div>
-                <div class="tpl-preview-section"></div><div class="tpl-preview-line"></div><div class="tpl-preview-line medium"></div><div class="tpl-preview-line short"></div>
-                <div class="tpl-preview-section"></div><div class="tpl-preview-line medium"></div><div class="tpl-preview-line short"></div>
-              </div>
-            </div>
-          </div>
-          <strong style="font-size:0.9rem;">${t.name}</strong>
-          <span style="font-size:0.74rem;color:var(--muted);">${t.desc}</span>
+          <div style="display:flex;gap:4px;"><span class="tag">${t.cat}</span>${t.photo ? '<span class="tag photo">Photo</span>' : ''}</div>
+          <div class="tpl-preview" style="--preview-accent:${t.color};--preview-soft:${t.soft};" aria-label="${esc(t.name)} CV template preview">${tplThumb(t)}</div>
+          <strong style="font-size:0.9rem;">${esc(t.name)}</strong>
+          <span style="font-size:0.74rem;color:var(--muted);">${esc(t.desc)}</span>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto;">
             <button class="btn btn-outline btn-xs" onclick="selectTemplate('${t.id}');switchMode('builder')">Use</button>
             <button class="btn btn-primary btn-xs" onclick="exportDocx('${t.id}','${t.id}.docx')">.docx</button>
           </div>
         </div>`).join('');
+      const all = document.querySelector('.filter-pill[data-f="All"]');
+      if (all) all.textContent = `All (${TEMPLATES.length})`;
     }
+
     window.switchMode = m => {
       document.querySelectorAll('.step-box').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
       document.getElementById('analyzerView').classList.toggle('hidden', m !== 'analyzer');
@@ -1940,6 +2504,12 @@
     document.getElementById('shareBtn').onclick = () => navigator.share ? navigator.share({ title: 'CV Studio', url: u }) : showToast('Link ready');
 
     document.getElementById('tplSelect').innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+    const tplCount = String(TEMPLATES.length);
+    const stepCount = document.getElementById('tplCountStep');
+    if (stepCount) stepCount.textContent = tplCount;
+    const labelCount = document.getElementById('tplCountLabel');
+    if (labelCount) labelCount.textContent = tplCount;
+    document.title = document.title.replace(/\b\d+(?= Word Templates)/, tplCount);
     bindBuilder(); renderGallery('All'); selectTemplate(activeTplId);
   </script>
 </body>
