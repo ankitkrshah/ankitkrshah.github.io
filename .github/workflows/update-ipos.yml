@@ -1,17 +1,28 @@
-name: Update IPO Tracker (9AM / 12PM / 3PM IST)
+name: Update IPO Tracker (hourly, 7:37am-5:37pm IST)
 
+# GitHub's own scheduler is best-effort: on this repo the 9am/12pm/3pm runs
+# arrived 47-71 minutes late, every time, with no queue wait (see the run
+# history). So instead of promising three punctual runs, this refreshes hourly
+# through the day: whatever the scheduler's delay, the data is never much more
+# than an hour old, and the page shows exactly when it last changed.
 on:
   schedule:
-    # 03:30 UTC = 9:00 AM IST | 06:30 UTC = 12:00 PM IST | 09:30 UTC = 3:00 PM IST
-    - cron: '30 3,6,9 * * *'
+    # :07 past the hour, 02:07-12:07 UTC = 07:37-17:37 IST
+    - cron: '7 2-12 * * *'
+  # One-click manual run from the Actions tab.
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-ipos
+  cancel-in-progress: false
+
 jobs:
   update-ipos:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
