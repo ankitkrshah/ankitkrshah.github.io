@@ -25,6 +25,10 @@ WATCH_AT = 4.5    # 4.5 to 6.49    -> WATCH
 # AWAITING DATA instead of guessing.
 MIN_CRITERIA = 2
 MIN_WEIGHT = 3.0
+# ...and at least one company-level fact. A subscription book or a GMP on its
+# own is not a rating: day-1/2 books are thin by nature and GMP is unofficial.
+# Without a listing-day input the card shows the live numbers and no verdict.
+MIN_LISTING_CRITERIA = 1
 
 # (key, label, weight, when the input becomes available)
 CRITERIA = [
@@ -263,6 +267,7 @@ def evaluate(item: dict) -> dict:
 
     breakdown, missing, basis_fields = [], [], []
     earned = available = 0.0
+    listing_known = 0
     for key, label, weight, stage in CRITERIA:
         value = values.get(key)
         share = scorers[key](value)
@@ -273,6 +278,8 @@ def evaluate(item: dict) -> dict:
             continue
         earned += weight * share
         available += weight
+        if stage == "listing":
+            listing_known += 1
         basis_fields.append(label)
         breakdown.append({"key": key, "label": label, "value": fmt_value(key, value, item),
                           "earned": round(weight * share, 2), "weight": weight, "stage": stage})
@@ -283,14 +290,14 @@ def evaluate(item: dict) -> dict:
 
     if item.get("status") == "Closed":
         # Past IPOs keep the same rules; the verdict reads CLOSED.
-        if known < MIN_CRITERIA or available < MIN_WEIGHT:
+        if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < MIN_LISTING_CRITERIA:
             return {"score": "—", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
                     "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
         score = round(min(10.0, max(1.0, 10.0 * earned / available)), 1)
         return {"score": f"{score}/10", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed",
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
-    if known < MIN_CRITERIA or available < MIN_WEIGHT:
+    if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < MIN_LISTING_CRITERIA:
         return {"score": None, "verdict": "AWAITING DATA", "data_quality": "insufficient", "basis": "none",
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
@@ -319,6 +326,10 @@ def main():
 
     with open(DATA_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
+
+    # Snapshot before anything mutates the loaded items (they are updated in
+    # place), so the "did anything change?" test below compares real values.
+    previous_items = json.loads(json.dumps(data.get("ipos", [])))
 
     now_ist = datetime.now(IST)
     today_str = now_ist.strftime("%Y-%m-%d")
@@ -371,7 +382,7 @@ def main():
 
     # Only rewrite the file when the data actually moved: the "Updated" stamp
     # stays honest and a frequent workflow run commits nothing when nothing changed.
-    if kept == data.get("ipos"):
+    if kept == previous_items:
         print(f"No change in IPO data; last_updated stays {data.get('last_updated')} "
               f"({dropped} archived duplicates dropped)")
         return
