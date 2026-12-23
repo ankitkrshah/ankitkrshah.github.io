@@ -982,6 +982,22 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* ---------- toast must never sit on the controls a screen needs ---------- */
+    #toast.at-top {
+      bottom: auto;
+      top: calc(12px + env(safe-area-inset-top));
+      transform: translate(-50%, -20px);
+    }
+    #toast.mid {
+      bottom: auto;
+      top: 40dvh;
+      transform: translate(-50%, -20px);
+    }
+    #toast.at-top.show, #toast.mid.show { transform: translate(-50%, 0); }
+
+    /* leave room above the editor sheet for the toast */
+    .sheet-in { max-height: calc(100dvh - 84px); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
       html { scroll-behavior: auto; }
@@ -1343,13 +1359,27 @@
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
     var toastTimer = 0;
+
+    // A status pill must never hide the controls of the screen that is open:
+    // over the editor sheet it goes to the top of the viewport, over a
+    // full-screen camera, crop or preview screen it goes over the media.
+    function syncToastPos() {
+      var el = $('toast');
+      if (!el) return;
+      var media = !cam.hidden || !$('cropScreen').hidden || !$('previewScreen').hidden;
+      el.classList.toggle('at-top', !media && !$('editor').hidden);
+      el.classList.toggle('mid', media);
+    }
+
     function toast(msg) {
       var el = $('toast');
+      syncToastPos();
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
     }
+
 
     function newCanvas(w, h) {
       var c = document.createElement('canvas');
@@ -3457,6 +3487,16 @@
       });
     }
 
+    // keep the toast clear of whichever screen is open
+    (function () {
+      if (!window.MutationObserver) return;
+      var mo = new MutationObserver(syncToastPos);
+      [cam, $('editor'), $('cropScreen'), $('previewScreen')].forEach(function (el) {
+        mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
+      });
+      syncToastPos();
+    })();
+
     renderDoc();
     syncCamChrome();
     updateStrip();
@@ -3466,7 +3506,7 @@
       state: state, detect: Detector.detect, version: '3.0.0',
       rebuildPage: rebuildPage, buildDocumentCanvases: buildDocumentCanvases,
       openEditor: openEditor, openCrop: openCrop, openPreview: openPreview,
-      setTilt: setTilt, styleOn: styleOn, crop: crop, pv: pv
+      setTilt: setTilt, styleOn: styleOn, crop: crop, pv: pv, toast: toast
     };
   })();
   </script>
