@@ -229,6 +229,11 @@
     .cv-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 12px; font-size: 10.5px; color: #334155; }
 
+    .a4 { position: relative; }
+    .page-guide { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #94a3b8; pointer-events: none; z-index: 6; }
+    .page-guide span { position: absolute; right: 8px; top: 3px; font-size: 9px; font-weight: 700; background: #eef2f7; color: #64748b; padding: 1px 6px; border-radius: 4px; }
+    .page-note { font-size: 0.72rem; font-weight: 700; color: #b45309; background: #fef3c7; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+
     /* Template Style Families */
     .tpl-sidebar { padding: 0; display: grid; grid-template-columns: 278px 516px; }
     .tpl-sidebar .cv-side { background: var(--accent); color: #fff; padding: 40px 26px; min-height: 1123px; overflow-wrap: anywhere; }
@@ -607,7 +612,7 @@
 
       <div id="builderPreviewAnchor">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-          <strong style="font-size:0.84rem;"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
+          <strong id="builderPreviewLabel" style="font-size:0.84rem;"><i class="fa-regular fa-eye"></i> Live A4 Preview</strong>
           <button class="btn btn-outline btn-xs" id="liveEditToggleB"><i class="fa-solid fa-i-cursor"></i> Live Edit: OFF</button>
         </div>
         <div class="preview-stage">
@@ -716,12 +721,13 @@
       ops:{ name:'Meera Joshi', role:'Operations Lead', email:'meera.joshi@example.com', phone:'+91 90000 24680', location:'Delhi, India', link:'', photo:'', ...EMPTY_OPTIONALS, summary:'Operations lead driving SLA adherence and SOP execution.', exp:[{ title:'Client Ops Lead', org:'Sample Logistics', date:'2021–Present', bullets:'Cut onboarding turnaround ~20%.' }], edu:[{ title:'BBA', org:'Metro University', date:'2020' }], skills:'Project Management, Negotiation, Client Relations', certs:'' }
     };
 
+    const EMPTY_CV = { name:'', role:'', email:'', phone:'', location:'', link:'', photo:'', summary:'', exp:[], edu:[], skills:'', certs:'', unmapped:[], ...EMPTY_OPTIONALS };
     let state = { ...structuredClone(PRESETS.finance), ...(JSON.parse(localStorage.getItem('cv_studio_v12') || 'null') || {}) };
+    ['exp', 'edu', 'unmapped'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
     let tightMode = false, anonMode = false, liveEditMode = false, undoSnapshot = null;
     let showAllQuickTpls = false, sectionsCollapsed = false;
-    let unmappedLines = [];
 
     const save = () => localStorage.setItem('cv_studio_v12', JSON.stringify(state));
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -777,7 +783,11 @@
     function updateMobileScale() {
       document.querySelectorAll('.preview-stage').forEach(stage => {
         const usable = Math.max(260, stage.clientWidth - 24);
-        stage.style.setProperty('--cv-scale', Math.min(1, usable / 794).toFixed(3));
+        const scale = Math.min(1, usable / 794);
+        stage.style.setProperty('--cv-scale', scale.toFixed(3));
+        const sheet = stage.querySelector('.a4');
+        const frame = stage.querySelector('.scale-frame');
+        if (sheet && frame) frame.style.height = (Math.max(sheet.offsetHeight, 1123) * scale) + 'px';
       });
     }
     window.addEventListener('resize', updateMobileScale);
@@ -827,158 +837,763 @@
       if (!arr.some(x=>x.toLowerCase()===sk.toLowerCase())) { arr.push(sk); state.skills = arr.join(', '); save(); bindBuilder(); renderAllPreviews(); showToast(`Added ${sk}`, true); }
     };
 
+    // ===== Extraction engine (v13) =====
+    // Goal: nothing silently lost, nothing silently wrong. Every input line either lands
+    // in a field or is returned in the unmapped tray for the user to place.
     function cleanText(raw) {
-      return raw
-        .replace(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.)\s*\n?\s*([A-Z]{2,6})\b/gi,'$1$2')
-        .replace(/(linkedin\.com\/in\/[a-z0-9-]+)\s*\n?\s*([a-z0-9-]+)\b/gi,'$1$2')
-        .replace(/[ \t]+/g,' ').trim();
+      return String(raw || '')
+        .replace(/\r\n?/g, '\n')
+        .replace(/\u00a0/g, ' ')
+        .replace(/[\u2018\u2019\u2032]/g, "'")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/[\u2013\u2014\u2015]/g, '-')
+        .replace(/\u2022|\u25cf|\u25aa|\u2713|\u2714|\u25a0/g, '\n\u2022 ')
+        .split('\n')
+        .map(l => l.replace(/[ \t]+/g, ' ').trim())
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
     }
-    function polishLine(b, tone='impact') {
-      let s = b.replace(/^[•●▪✓■\-–—|]+\s*/,'').trim(); if (!s) return s;
-      const weak = /^(responsible for|worked on|handled|helped with|assisted in|tasked with)\s+/i;
-      const verb = tone === 'exec' ? 'Directed' : tone === 'ats' ? 'Managed' : 'Delivered';
-      if (weak.test(s)) s = `${verb} ${s.replace(weak,'')}`;
-      return s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s)?'':'.');
-    }
-    window.polishSummaryField = () => { undoSnapshot=structuredClone(state); state.summary=polishLine(state.summary||'',document.getElementById('toneSelect').value); save(); bindBuilder(); renderAllPreviews(); showToast('Polished',true); };
 
-    // Column-aware PDF extraction
-    async function extractPdfLines(file) {
+    // Repair only an email whose top-level domain was pushed to the next line. A URL is
+    // never glued to the following word: that is exactly what used to eat the "SUMMARY"
+    // heading and leave the previous CV's summary in place.
+    const TLDS = 'com|net|org|in|co|io|edu|gov|info|biz|me|ai|dev|uk|us|ca|au|de|fr|sg|ae|nl|ie|nz|za';
+    function repairBrokenContacts(text) {
+      return String(text || '')
+        .replace(new RegExp('([A-Z0-9._%+-]+@[A-Z0-9.-]+\\.)\\s*\\n\\s*(' + TLDS + ')\\b', 'gi'),
+          (m, a, b) => a + b.toLowerCase())
+    }
+
+    function stripUrlJunk(url) {
+      if (!url) return '';
+      return url.replace(/[.,;:)\]]+$/, '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').trim();
+    }
+
+    // ---- PDF: position-aware line building ----
+    function buildRows(items) {
+      const rows = [];
+      const sorted = [...items].sort((a, b) => (b.y - a.y) || (a.x - b.x));
+      for (const it of sorted) {
+        let hit = null;
+        for (const r of rows) {
+          const tol = Math.max(2.5, Math.min(r.h, it.h) * 0.45);
+          if (Math.abs(r.y - it.y) <= tol) { hit = r; break; }
+        }
+        if (hit) { hit.items.push(it); hit.y = (hit.y * hit.n + it.y) / (hit.n + 1); hit.n++; hit.h = Math.max(hit.h, it.h); }
+        else rows.push({ y: it.y, h: it.h, n: 1, items: [it] });
+      }
+      rows.forEach(r => r.items.sort((a, b) => a.x - b.x));
+      rows.sort((a, b) => b.y - a.y);
+      return rows;
+    }
+
+    function rowLine(row) {
+      let out = '';
+      let prevEnd = null, prevH = 10;
+      for (const it of row.items) {
+        if (prevEnd === null) out = it.str;
+        else {
+          const gap = it.x - prevEnd;
+          out += (gap > prevH * 4 ? '  |  ' : ' ') + it.str;
+        }
+        prevEnd = it.x2; prevH = it.h;
+      }
+      return out.replace(/\s+/g, ' ').replace(/\s*\|\s*\|\s*/g, ' | ').trim();
+    }
+
+    function layoutToText(items, pageWidth) {
+      if (!items.length) return '';
+      const rows = buildRows(items);
+      const minX = Math.min(...items.map(i => i.x));
+      const maxX = Math.max(...items.map(i => i.x2));
+      const span = Math.max(1, maxX - minX);
+      const yTop = Math.max(...rows.map(r => r.y));
+      const yBot = Math.min(...rows.map(r => r.y));
+      const lower = items.filter(i => i.y < yTop - (yTop - yBot) * 0.20);
+
+      let best = null;
+      for (let gx = minX + span * 0.14; gx <= minX + span * 0.68; gx += 3) {
+        if (lower.some(i => i.x < gx - 2 && i.x2 > gx + 2)) continue;
+        const L = lower.filter(i => i.x2 <= gx + 2).length;
+        const R = lower.filter(i => i.x >= gx - 2).length;
+        if (L >= 4 && R >= 4) {
+          const score = Math.min(L, R) * 1000 - Math.abs(gx - (minX + span * 0.42));
+          if (!best || score > best.score) best = { gx, score };
+        }
+      }
+      if (!best) return rows.map(rowLine).filter(Boolean).join('\n');
+
+      const gx = best.gx;
+      const left = items.filter(i => i.x2 <= gx + 2);
+      const right = items.filter(i => i.x >= gx - 2);
+      const EXP_HEAD = /^(work\s+experience|professional\s+experience|employment|experience|work\s+history|career)/i;
+      const scoreSide = (list) => (list.some(i => EXP_HEAD.test(i.str)) ? 3000 : 0)
+        + list.reduce((n, i) => n + i.str.length, 0) / 10;
+      const mainIsRight = scoreSide(right) >= scoreSide(left);
+
+      // Rows above the first row that has text on both sides of the gutter are the
+      // header block: they belong to the page, not to a column.
+      const hasBoth = (row) => row.items.some(i => i.x2 <= gx + 2) && row.items.some(i => i.x >= gx - 2);
+      const firstTwoColY = rows.filter(hasBoth).reduce((m, r) => Math.max(m, r.y), -Infinity);
+
+      // Split the page into bands: a row that crosses the gutter is full width.
+      const bands = [];
+      for (const row of rows) {
+        const crossing = row.items.some(i => i.x < gx - 2 && i.x2 > gx + 2) || row.y > firstTwoColY + 0.5;
+        const type = crossing ? 'full' : 'two';
+        const last = bands[bands.length - 1];
+        if (!last || last.type !== type) bands.push({ type, rows: [row] });
+        else last.rows.push(row);
+      }
+      const out = [];
+      for (const band of bands) {
+        if (band.type === 'full') { band.rows.forEach(r => { const t = rowLine(r); if (t) out.push(t); }); continue; }
+        const sideOf = (r, wantRight) => r.items.filter(i => wantRight ? i.x >= gx - 2 : i.x2 <= gx + 2);
+        const emit = (wantRight) => band.rows.forEach(r => {
+          const its = sideOf(r, wantRight);
+          if (its.length) { const t = rowLine({ items: its, h: r.h }); if (t) out.push(t); }
+        });
+        emit(mainIsRight); emit(!mainIsRight);
+      }
+      return out.join('\n');
+    }
+
+    async function extractPdfText(file) {
       const pdfjs = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
-      if (pdfjs?.GlobalWorkerOptions) pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      if (!pdfjs) throw new Error('PDF reader not loaded');
+      if (pdfjs.GlobalWorkerOptions) pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const pages = [];
-
+      let charCount = 0;
       for (let p = 1; p <= doc.numPages; p++) {
         const page = await doc.getPage(p);
         const vp = page.getViewport({ scale: 1 });
         const tc = await page.getTextContent();
-        const items = tc.items.filter(it => it.str && it.str.trim()).map(it => ({ x: it.transform[4], y: it.transform[5], str: it.str.trim() }));
-        const midX = vp.width * 0.42;
-        const leftItems = items.filter(i => i.x < midX);
-        const rightItems = items.filter(i => i.x >= midX);
-        const isTwoCol = leftItems.length >= 6 && rightItems.length >= 6;
-        const cluster = (arr) => {
-          const rows = new Map();
-          for (const it of arr) {
-            const yKey = Math.round(it.y / 5) * 5;
-            if (!rows.has(yKey)) rows.set(yKey, []);
-            rows.get(yKey).push(it);
-          }
-          return [...rows.keys()].sort((a, b) => b - a).map(y => rows.get(y).sort((a, b) => a.x - b.x).map(i => i.str).join(' ')).join('\n');
-        };
-        pages.push(isTwoCol ? `${cluster(leftItems)}\n${cluster(rightItems)}` : cluster(items));
+        const items = [];
+        for (const it of tc.items) {
+          if (!it.str || !it.str.trim()) continue;
+          const tr = it.transform || [1, 0, 0, 10, 0, 0];
+          const h = Math.abs(tr[3]) || it.height || 10;
+          const x = tr[4], y = tr[5];
+          const w = it.width || (it.str.length * h * 0.5);
+          items.push({ x, y, w, h, x2: x + w, str: it.str.trim() });
+          charCount += it.str.trim().length;
+        }
+        if (items.length) pages.push(layoutToText(items, vp.width));
       }
-      const out = cleanText(pages.join('\n'));
-      if (out.length < 40) throw new Error('Scanned PDF');
+      if (charCount < 40) throw new Error('This PDF has no text layer (it looks like a scan). Paste the text below instead.');
+      return pages.join('\n');
+    }
+
+    // ---- DOCX: read the package directly so tables, headers and footers survive ----
+    async function readZip(buf) {
+      const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      let eocd = -1;
+      for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('Not a zip');
+      const count = dv.getUint16(eocd + 10, true);
+      let off = dv.getUint32(eocd + 16, true);
+      const entries = {};
+      for (let n = 0; n < count; n++) {
+        if (dv.getUint32(off, true) !== 0x02014b50) break;
+        const method = dv.getUint16(off + 10, true);
+        const compSize = dv.getUint32(off + 20, true);
+        const nameLen = dv.getUint16(off + 28, true);
+        const extraLen = dv.getUint16(off + 30, true);
+        const commentLen = dv.getUint16(off + 32, true);
+        const localOff = dv.getUint32(off + 42, true);
+        const name = new TextDecoder().decode(buf.subarray(off + 46, off + 46 + nameLen));
+        entries[name] = { method, compSize, localOff };
+        off += 46 + nameLen + extraLen + commentLen;
+      }
+      const read = async (name) => {
+        const e = entries[name];
+        if (!e) return null;
+        const lo = e.localOff;
+        const nameLen = dv.getUint16(lo + 26, true), extraLen = dv.getUint16(lo + 28, true);
+        const start = lo + 30 + nameLen + extraLen;
+        const data = buf.subarray(start, start + e.compSize);
+        if (e.method === 0) return new TextDecoder().decode(data);
+        if (typeof DecompressionStream === 'undefined') return null;
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        return new TextDecoder().decode(await new Response(stream).arrayBuffer());
+      };
+      return { names: Object.keys(entries), read };
+    }
+
+    function docxXmlToText(xml) {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      if (doc.getElementsByTagName('parsererror').length) return '';
+      const pText = (p) => {
+        let s = '';
+        const walk = (n) => {
+          for (const c of n.childNodes) {
+            if (c.nodeType !== 1) continue;
+            const ln = c.localName;
+            if (ln === 't') s += c.textContent;
+            else if (ln === 'tab') s += '  ';
+            else if (ln === 'br' || ln === 'cr') s += '\n';
+            else if (ln === 'delText' || ln === 'instrText') { /* skip deleted text and field codes */ }
+            else walk(c);
+          }
+        };
+        walk(p);
+        return s;
+      };
+      const cellText = (tc) => {
+        const parts = [];
+        for (const c of tc.children) {
+          if (c.localName === 'p') { const t = pText(c).trim(); if (t) parts.push(t); }
+          else if (c.localName === 'tbl') parts.push(...tableRows(c));
+        }
+        return parts.join(' ');
+      };
+      const tableRows = (tbl) => {
+        const rows = [];
+        for (const tr of Array.from(tbl.children).filter(c => c.localName === 'tr')) {
+          const cells = Array.from(tr.children).filter(c => c.localName === 'tc').map(cellText).filter(Boolean);
+          if (cells.length) rows.push(cells.join('  |  '));
+        }
+        return rows;
+      };
+      const lines = [];
+      const walkBody = (el) => {
+        for (const c of el.children) {
+          if (c.localName === 'p') { const t = pText(c).trim(); if (t) lines.push(t); }
+          else if (c.localName === 'tbl') lines.push(...tableRows(c));
+          else if (c.localName === 'sectPr') { /* page setup only */ }
+          else walkBody(c);
+        }
+      };
+      walkBody(doc.documentElement);
+      return lines.join('\n');
+    }
+
+    function xmlPlainText(xml) {
+      return String(xml || '')
+        .replace(/<w:p[ >][\s\S]*?<\/w:p>/g, (m) => m.replace(/<[^>]+>/g, '') + '\n')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+        .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+    }
+
+    async function extractDocxText(file) {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      try {
+        const zip = await readZip(buf);
+        const bodyXml = await zip.read('word/document.xml');
+        const body = bodyXml ? docxXmlToText(bodyXml) : '';
+        if (body && body.trim()) {
+          const headerLines = [], footerLines = [];
+          for (const name of zip.names) {
+            if (/^word\/header\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) headerLines.push(t); }
+            if (/^word\/footer\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) footerLines.push(t); }
+          }
+          // Headers usually hold the contact block; keep footers only when they carry contact detail.
+          const usefulFooter = footerLines.filter(t => /@|linkedin\.com|https?:\/\/|\+?\d[\d\s-]{8,}/i.test(t));
+          return [headerLines.join('\n'), body, usefulFooter.join('\n')].filter(Boolean).join('\n');
+        }
+      } catch (e) { /* fall through to mammoth */ }
+      if (!window.mammoth) throw new Error('Word reader not loaded');
+      const r = await window.mammoth.extractRawText({ arrayBuffer: buf.buffer });
+      return r.value || '';
+    }
+
+    async function extractDocument(file) {
+      const name = (file.name || '').toLowerCase();
+      if (name.endsWith('.pdf')) return extractPdfText(file);
+      if (name.endsWith('.docx')) return extractDocxText(file);
+      if (name.endsWith('.doc')) throw new Error('Old .doc files are not supported. Save as .docx or PDF, or paste the text below.');
+      return file.text();
+    }
+    function polishLine(b, tone = 'impact') {
+      let s = String(b || '').replace(/^[\u2022\u25cf\u25aa\u2713\u25a0\-\u2013\u2014|]+\s*/, '').trim();
+      if (!s) return s;
+      const weak = /^(responsible for|worked on|handled|helped with|assisted in|tasked with)\s+/i;
+      const verb = tone === 'exec' ? 'Directed' : tone === 'ats' ? 'Managed' : 'Delivered';
+      if (weak.test(s)) s = `${verb} ${s.replace(weak, '')}`;
+      return s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? '' : '.');
+    }
+    // ---- Section vocabulary ----
+    const SECTIONS = [
+      ['summary', /^(professional\s+summary|career\s+summary|executive\s+summary|profile\s+summary|summary|profile|objective|career\s+objective|about(\s+me)?|overview|professional\s+profile|career\s+profile|highlights?|career\s+overview|personal\s+summary|brief\s+profile|career\s+snapshot|professional\s+snapshot|at\s+a\s+glance|career\s+brief|executive\s+profile)$/i],
+      ['exp', /^(work\s+experience|professional\s+experience|employment\s+history|employment|work\s+history|career\s+history|career|experience|professional\s+background|relevant\s+experience|professional\s+employment|work\s+experience\s*(&|and)\s*achievements?|experience\s*(&|and)\s*achievements?|professional\s+experience\s*(&|and)\s*achievements?|career\s+summary\s*(&|and)\s*experience)$/i],
+      ['edu', /^(education|educational\s+qualifications?|academic\s+qualifications?|academic\s+background|academics|qualifications?|educational\s+background|scholastic\s+record|education\s*(&|and)\s*training|academic\s+details?)$/i],
+      ['skills', /^(key\s+skills|core\s+skills|technical\s+skills|skills|core\s+competencies|competencies|areas\s+of\s+expertise|expertise|technical\s+expertise|technical\s+proficiency|skill\s+set|skills?\s*(&|and)\s*tools|tools(\s*(&|and)\s*technologies)?|it\s+skills|computer\s+skills|software\s+skills|professional\s+skills)$/i],
+      ['certs', /^(certifications?|certificates?|licen[cs]es?(\s*(&|and)\s*certifications?)?|professional\s+certifications?|professional\s+development|courses?(\s*(&|and)\s*certifications?)?|awards?(\s*(&|and)\s*(honou?rs?|achievements?))?|achievements?|honou?rs?(\s*(&|and)\s*awards?)?|memberships?)$/i],
+      ['languages', /^(languages?(\s+(known|spoken|proficiency))?|linguistic\s+(skills|abilities))$/i],
+      ['contact', /^(contact(\s+(details?|info|information))?|reach\s+me|get\s+in\s+touch|personal\s+details?|personal\s+information|additional\s+information|other\s+information|declaration|references?|interests?|hobbies|extra[-\s]?curricular(\s+activities)?)$/i],
+      ['other', /^(projects?|key\s+projects|academic\s+projects|personal\s+projects|publications?|volunteer(ing)?|social\s+work|responsibilities|positions?\s+of\s+responsibility|strengths?|weakness(es)?|hobbies?\s*(&|and)\s*interests?)$/i]
+    ];
+    const HEADING_KEYWORDS = /(experience|employ|skill|educat|qualific|summar|profile|certif|project|award|achiev|personal|declaration|reference|language|interest|competenc|objective|contact|detail)/i;
+
+    function headingFor(text) {
+      const t = text.replace(/^[\s\-–—•*|]+/, '').replace(/[:.\s]+$/, '').trim();
+      if (!t || t.length > 52) return null;
+      for (const [key, re] of SECTIONS) if (re.test(t)) return key;
+      // All-caps (or Title Case short) heading that carries a section word but no sentence.
+      const words = t.split(/\s+/);
+      if (words.length <= 6 && HEADING_KEYWORDS.test(t) && !/[.!?]$/.test(text.trim()) && !/\d{4}/.test(t)) {
+        const caps = /^[A-Z0-9&/,\-\s]+$/.test(t);
+        const lastWord = words[words.length - 1];
+        const titleish = words.length <= 3
+          && words.every(w => /^[A-Z]/.test(w) || /^(and|&|of|the)$/i.test(w))
+          && /^(experience|summary|profile|skills|education|qualifications|certifications|history|details|information|background|objective|overview)$/i.test(lastWord);
+        if (caps || titleish) {
+          if (/employ|experience|career/i.test(t)) return 'exp';
+          if (/skill|competenc|expertise|tools/i.test(t)) return 'skills';
+          if (/educat|qualific|academic/i.test(t)) return 'edu';
+          if (/certif|licen|award|achievement|honou?r|membership/i.test(t)) return 'certs';
+          if (/summar|profile|objective|about/i.test(t)) return 'summary';
+          if (/contact|personal|reference|language|interest/i.test(t)) return 'contact';
+          if (/project|publication|volunteer|responsib|strength/i.test(t)) return 'other';
+        }
+      }
+      return null;
+    }
+
+    const MON = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?';
+    const D1 = '(?:' + MON + "\\s*'?\\s*\\d{2,4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{4}|\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}|\\d{4})";
+    const D2 = '(?:' + D1 + '|present|current|till\\s*date|to\\s*date|now|ongoing)';
+    const DATE_RANGE = new RegExp('(' + D1 + ')\\s*(?:-|to|until|through|till)\\s*(' + D2 + ')', 'i');
+    const SINCE_DATE = new RegExp('(?:since|from)\\s+(' + D1 + ')', 'i');
+    const DATE_ONLY = new RegExp('^\\s*(?:' + D1 + '|since\\s+' + D1 + '|from\\s+' + D1 + ')\\s*$', 'i');
+    const YEAR_ONLY = /^(?:19|20)\d{2}$/;
+
+    const ROLE_WORDS = /(analyst|manager|engineer|accountant|consultant|associate|executive|officer|lead|director|head|intern|trainee|developer|designer|specialist|architect|auditor|advisor|adviser|scientist|administrator|coordinator|supervisor|technician|strategist|controller|treasurer|partner|president|founder|owner|ca|cma|cs|cfa|article|assistant|vp|chief|gm|agm|dgm|sde|swe|qa|ba|pm|hr|sales|marketing|finance|operations|procurement|logistics|teacher|professor|nurse|doctor|lawyer|advocate|paralegal|writer|editor|recruiter|banker|underwriter|actuary|statistician|economist|planner|buyer|merchandiser|chef|driver|clerk|apprentice)/i;
+    const ORG_WORDS = /(pvt|private|ltd|limited|llp|llc|inc|corp|corporation|co\.|company|group|holdings?|technologies|technology|solutions|services|systems|labs?|consulting|consultancy|associates|partners|bank|capital|finance|financial|industr|enterprises?|ventures?|infotech|software|global|international|institute|university|college|school|hospital|pharma|motors|steel|cement|retail|logistics|media|studios?|agency|foundation|trust|&\s*co)/i;
+
+    function isBullet(line) {
+      if (line.bullet) return true;
+      const t = line.text;
+      if (t.length > 90) return true;
+      if (/^[a-z]/.test(t)) return true;
+      if (/[.;]$/.test(t) && t.length > 45) return true;
+      return false;
+    }
+    function isHeaderLike(t) {
+      if (!t || t.length > 95) return false;
+      if (/@|^https?:/i.test(t)) return false;
+      if (/[.;]$/.test(t) && t.length > 60) return false;
+      return ROLE_WORDS.test(t) || ORG_WORDS.test(t) || (t.split(/\s+/).length <= 8 && /^[A-Z]/.test(t));
+    }
+    function splitHeaderLine(t) {
+      const parts = t.split(/\s*[|•·]\s*|\s{3,}/).map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) return parts;
+      const at = t.split(/\s+(?:at|@)\s+/i);
+      if (at.length === 2) return at.map(s => s.trim());
+      const dash = t.split(/\s+-\s+/);
+      if (dash.length === 2 && ROLE_WORDS.test(dash[0]) && ORG_WORDS.test(dash[1])) return dash.map(s => s.trim());
+      return [t.trim()];
+    }
+
+    const CITIES = /(mumbai|navi mumbai|thane|delhi|new delhi|gurugram|gurgaon|noida|ghaziabad|faridabad|bengaluru|bangalore|hyderabad|secunderabad|chennai|kolkata|howrah|pune|ahmedabad|gandhinagar|surat|vadodara|rajkot|jaipur|jodhpur|udaipur|kota|ajmer|lucknow|kanpur|varanasi|agra|meerut|noida|patna|ranchi|bhopal|indore|gwalior|jabalpur|raipur|bhubaneswar|cuttack|guwahati|shillong|dehradun|chandigarh|mohali|panchkula|ludhiana|amritsar|jalandhar|nashik|nagpur|aurangabad|kolhapur|coimbatore|madurai|salem|tiruchirappalli|trichy|kochi|cochin|kozhikode|calicut|thrissur|thiruvananthapuram|trivandrum|visakhapatnam|vizag|vijayawada|mysore|mysuru|mangalore|hubli|goa|panaji|pondicherry|puducherry|jamshedpur|dhanbad|bhilai|siliguri|bareilly|aligarh|moradabad|gorakhpur|jammu|srinagar|shimla|dubai|abu dhabi|sharjah|doha|riyadh|jeddah|muscat|kuwait|manama|london|manchester|birmingham|new york|new jersey|san francisco|bay area|seattle|austin|boston|chicago|dallas|houston|atlanta|toronto|vancouver|sydney|melbourne|singapore|kuala lumpur|hong kong|tokyo|berlin|munich|paris|amsterdam|dublin|zurich|geneva|remote|hybrid)/i;
+    function findCity(t) { const m = String(t || '').match(CITIES); return m ? m[0] : null; }
+
+    function cleanFieldValue(v) { return String(v || '').replace(/^[\s,;:|•\-]+|[\s,;:|•\-]+$/g, '').trim(); }
+
+    function looksLikeName(s) {
+      const t = cleanFieldValue(s);
+      if (!t || t.length > 60) return false;
+      if (/[@\d|•,:/()\[\]]/.test(t)) return false;
+      if (DEGREE_RE.test(t)) return false;
+      if (findCity(t)) return false;
+      if (/\b(resume|curriculum vitae|biodata|bio-data|cv|contact|details|profile)\b/i.test(t)) return false;
+      if (headingFor(t)) return false;
+      const words = t.split(/\s+/).filter(Boolean);
+      if (!words.length || words.length > 5) return false;
+      if (words.some(w => w.length > 18)) return false;
+      if (ROLE_WORDS.test(t) && !/^(ca|cma|cs|cfa)\b/i.test(t)) return false;
+      const caps = words.filter(w => /^[A-Z]/.test(w)).length;
+      return caps >= Math.ceil(words.length * 0.6);
+    }
+
+    function phoneFrom(lines) {
+      const re = /(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?)?\d{3,5}[\s.-]?\d{3,5}(?:[\s.-]?\d{2,5})?/g;
+      for (const l of lines) {
+        if (/\d{1,2}[\/.]\d{4}/.test(l) && !/\+|\b(phone|mobile|cell|tel|contact)\b/i.test(l)) continue;
+        const matches = l.match(re) || [];
+        for (const m of matches) {
+          const digits = m.replace(/\D/g, '');
+          if (digits.length >= 10 && digits.length <= 13) return cleanFieldValue(m);
+        }
+      }
+      return '';
+    }
+
+    function parseExperience(bucket) {
+      const entries = [];
+      let cur = null;
+      const push = () => { if (cur && (cur.head.length || cur.bullets.length || cur.date)) entries.push(cur); cur = null; };
+      const newEntry = (head, date, line) => {
+        if (line) line.used = true;
+        return { head: head ? [head] : [], date: date || '', bullets: [], lines: line ? [line] : [] };
+      };
+      for (const line of bucket) {
+        const t = line.text;
+        const since = t.match(SINCE_DATE);
+        const rangeMatch = t.match(DATE_RANGE);
+        const dm = rangeMatch || (since ? [since[1] + ' - Present', since[1], 'Present'] : null);
+        const stripRe = rangeMatch ? DATE_RANGE : SINCE_DATE;
+        const dateOnly = DATE_ONLY.test(t);
+        if (isBullet(line) && !dateOnly) {
+          if (!cur) cur = newEntry('', '', null);
+          cur.bullets.push(line); line.used = true;
+          continue;
+        }
+        if (dateOnly) {
+          line.used = true;
+          if (cur && !cur.date) { cur.date = cleanFieldValue(t); cur.lines.push(line); }
+          else { push(); cur = newEntry('', cleanFieldValue(t), line); }
+          continue;
+        }
+        if (dm) {
+          const rest = cleanFieldValue(t.replace(stripRe, ' '));
+          if (!rest) { line.used = true; if (cur && !cur.date) cur.date = dm[0]; else { push(); cur = newEntry('', dm[0], line); } continue; }
+          if (rest.length > 85) { // long sentence that merely mentions a range: treat as bullet text
+            if (!cur) cur = newEntry('', '', null);
+            cur.bullets.push(line); line.used = true; continue;
+          }
+          push();
+          cur = newEntry(rest, dm[0], line);
+          continue;
+        }
+        // No date on this line.
+        if (!cur) { cur = newEntry(t, '', line); continue; }
+        if (cur.bullets.length === 0 && cur.head.length < 2 && isHeaderLike(t)) {
+          cur.head.push(t); line.used = true; continue;
+        }
+        if (cur.bullets.length === 0 && cur.head.length === 0) { cur.head.push(t); line.used = true; continue; }
+        if (isHeaderLike(t) && (cur.bullets.length > 0 || cur.head.length >= 2)) { push(); cur = newEntry(t, '', line); continue; }
+        cur.bullets.push(line); line.used = true;
+      }
+      push();
+
+      const extras = [];
+      const roles = [];
+      for (const e of entries) {
+        const heads = e.head.map(cleanFieldValue).filter(Boolean);
+        let title = '', org = '';
+        if (heads.length === 1) {
+          const parts = splitHeaderLine(heads[0]);
+          title = parts[0] || '';
+          org = parts.slice(1).join(', ');
+        } else if (heads.length >= 2) {
+          const [a, b] = heads;
+          const aOrg = ORG_WORDS.test(a) && !ROLE_WORDS.test(a), bOrg = ORG_WORDS.test(b);
+          if (bOrg && !aOrg) { title = a; org = b; }
+          else if (aOrg && !bOrg) { org = a; title = b; }
+          else { title = a; org = b; }
+          heads.slice(2).forEach(h => extras.push(h));
+        }
+        if (!title && !org && !e.bullets.length) continue;
+        roles.push({ title: title || '', org: org || '', date: e.date || '', bullets: e.bullets.map(b => cleanFieldValue(b.text)).filter(Boolean).join('\n') });
+      }
+      return { roles, extras };
+    }
+
+    const DEGREE_RE = /\b(?:b\.?\s?com|m\.?\s?com|b\.?\s?sc|m\.?\s?sc|b\.?\s?tech|m\.?\s?tech|b\.?\s?e|m\.?\s?e|b\.?\s?a|m\.?\s?a|b\.?\s?b\.?\s?a|mba|pgdm|pgp|pgdbm|bca|mca|llb|llm|ph\.?\s?d|diploma|bachelor|master|chartered\s+accountant|ca|cma|cs|cfa|b\.?\s?ed|b\.?\s?pharm|m\.?\s?pharm|b\.?\s?arch|hsc|ssc|class\s*(?:xii|x|12|10)|12th|10th|intermediate|higher\s+secondary|graduation|post\s*graduation)\b/i;
+
+    function parseEducation(bucket) {
+      const entries = [];
+      let cur = null;
+      const push = () => { if (cur) entries.push(cur); cur = null; };
+      for (const line of bucket) {
+        const t = line.text;
+        const yearMatch = t.match(/\b(?:19|20)\d{2}\b(?:\s*(?:-|–|to)\s*(?:\d{4}|present))?/i);
+        const institutionLine = /^(institute|university|college|school|academy|board|icai|icsi|iim|iit|nit|deemed)\b/i.test(t);
+        if (DEGREE_RE.test(t) && !institutionLine) {
+          push();
+          const rest = cleanFieldValue(yearMatch ? t.replace(yearMatch[0], ' ') : t);
+          const parts = splitHeaderLine(rest);
+          cur = { title: parts[0] || rest, org: parts.slice(1).join(', '), date: yearMatch ? cleanFieldValue(yearMatch[0]) : '' };
+          line.used = true;
+          continue;
+        }
+        if (!cur) {
+          if (institutionLine && entries.length) { const prev = entries[entries.length - 1]; prev.org = prev.org ? prev.org + ' ' + cleanFieldValue(t) : cleanFieldValue(t); line.used = true; continue; }
+          cur = { title: cleanFieldValue(t), org: '', date: '' }; line.used = true; continue;
+        }
+        if (YEAR_ONLY.test(t.trim()) || /^(?:19|20)\d{2}\s*(?:-|to)\s*(?:\d{4}|present)$/i.test(t.trim())) {
+          if (!cur.date) { cur.date = cleanFieldValue(t); line.used = true; continue; }
+        }
+        if (yearMatch && !cur.date) {
+          cur.date = cleanFieldValue(yearMatch[0]);
+          const rest = cleanFieldValue(t.replace(yearMatch[0], ' '));
+          if (rest) cur.org = cur.org ? cur.org + ' · ' + rest : rest;
+          line.used = true; continue;
+        }
+        if (!cur.org) { cur.org = cleanFieldValue(t); line.used = true; continue; }
+        if (cur.org.length < 90) { cur.org = cleanFieldValue(cur.org + ' · ' + t); line.used = true; continue; }
+      }
+      push();
+      return entries.filter(e => e.title || e.org);
+    }
+
+    function parseSkills(bucket) {
+      const out = [];
+      for (const line of bucket) {
+        const tokens = line.text.split(/[,;|•·]|\s\/\s|\s{3,}/).map(s => cleanFieldValue(s)).filter(Boolean);
+        for (const tok of tokens) {
+          const clean = tok.replace(/^(?:and|&)\s+/i, '').trim();
+          if (!clean || clean.length > 60) continue;
+          if (!out.some(x => x.toLowerCase() === clean.toLowerCase())) out.push(clean);
+        }
+        line.used = true;
+      }
       return out;
     }
 
-    // Section-alias + date-anchored parser + Unmapped Lines tray
-    function parseCv(raw) {
-      const text = cleanText(raw);
-      const tone = document.getElementById('toneSelect').value;
-      const lines = text.split(/\r?\n/).map(l => l.replace(/^[•●▪✓■\-–—|]+\s*/, '').trim()).filter(Boolean);
-
-      const email = (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [])[0] || state.email;
-      const phone = (text.match(/(?:\+?\d{1,3}[\s-]?)?\d{5}[\s-]?\d{5}/) || [])[0] || state.phone;
-      const link = (text.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_-]+/i) || [])[0] || state.link;
-      const loc = (text.match(/\b(Kolkata|Bengaluru|Bangalore|Mumbai|Delhi|Hyderabad|Pune|Chennai|Noida|Gurugram)\b/i) || [])[0];
-
-      const name = lines.find(l => !/@|phone|email|resume|curriculum|skills|experience|summary|objective/i.test(l) && l.length >= 3 && l.length <= 55) || state.name;
-      const role = lines.find(l => l !== name && /(manager|analyst|accountant|engineer|consultant|lead|director|ca|cma|developer|finance|controller)/i.test(l) && l.length <= 95) || state.role;
-
-      const headingAliases = {
-        summary: /^(profile\s*summary|summary|objective|about(\s*me)?|career\s*overview)$/i,
-        exp: /^(work\s*experience|experience|employment(\s*history)?|career\s*history)$/i,
-        edu: /^(education|academic(\s*qualifications)?|qualifications)$/i,
-        skills: /^(key\s*skills|skills|core\s*competencies|technical\s*skills|tools)$/i,
-        certs: /^(certifications?|certificates?|awards?|memberships?)$/i
-      };
-
-      const buckets = { header: [], summary: [], exp: [], edu: [], skills: [], certs: [] };
-      let current = 'header';
-      for (const l of lines) {
-        let matched = null;
-        for (const [k, re] of Object.entries(headingAliases)) { if (re.test(l)) { matched = k; break; } }
-        if (matched) { current = matched; continue; }
-        buckets[current].push(l);
+    function parseCerts(bucket) {
+      const out = [];
+      for (const line of bucket) {
+        const t = cleanFieldValue(line.text);
+        if (t) out.push(t);
+        line.used = true;
       }
+      return out;
+    }
 
-      const dateRe = /\b((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*['\s-]?\d{2,4}|\d{1,2}\/\d{4}|\d{4})\s*(?:–|-|to)\s*(present|till\s*date|current|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*['\s-]?\d{2,4}|\d{1,2}\/\d{4}|\d{4})\b/i;
-      const parsedExp = [];
-      let curRole = null;
-      const leftover = [];
+    // ---- Main parser: starts from a blank CV, never from whatever was there before ----
+    function parseCv(raw) {
+      const text = repairBrokenContacts(cleanText(raw));
+      const lines = text.split('\n').map((rawLine, i) => {
+        const bullet = /^\s*(?:[-*•·▪✓■>]|\(?\d{1,2}[.)])\s+/.test(rawLine);
+        const t = rawLine.replace(/^\s*(?:[-*•·▪✓■>]|\(?\d{1,2}[.)])\s+/, '').trim();
+        return { i, raw: rawLine, text: t, bullet, used: false };
+      }).filter(l => l.text.length > 0);
 
-      for (const line of buckets.exp) {
-        const dm = line.match(dateRe);
-        if (dm) {
-          if (curRole) parsedExp.push(curRole);
-          const beforeDate = line.replace(dateRe, '').replace(/[|•\-–]+$/, '').trim();
-          const parts = beforeDate.split(/\s*[|–-]\s*/);
-          curRole = { title: parts[0] || role || 'Role', org: parts[1] || 'Organization', date: dm[0], bullets: '' };
-        } else if (curRole) {
-          const p = polishLine(line, tone);
-          curRole.bullets = curRole.bullets ? `${curRole.bullets}\n${p}` : p;
-        } else if (line.length > 18) {
-          leftover.push(line);
+      const buckets = { header: [], summary: [], exp: [], edu: [], skills: [], certs: [], contact: [], languages: [], other: [] };
+      const pending = [];
+      let current = 'header';
+      for (const line of lines) {
+        if (line.text.length < 2) { line.used = true; continue; }
+        const inline = line.text.match(/^([A-Za-z&\/ ]{3,30}):\s+(.+)$/);
+        const h = headingFor(inline ? inline[1] : line.text);
+        if (h) {
+          current = h;
+          line.used = true;
+          if (inline && inline[2] && inline[2].trim().length > 1) {
+            const contentLine = { i: line.i, raw: line.raw, text: inline[2].trim(), bullet: false, used: false };
+            buckets[h].push(contentLine);
+            pending.push(contentLine);
+          }
+          continue;
+        }
+        buckets[current].push(line);
+      }
+      pending.forEach(l => lines.push(l));
+
+      const headerPool = [...buckets.header, ...buckets.contact];
+
+      // --- name ---
+      let name = '';
+      const nameCands = [];
+      const headlineBits = [];
+      for (const l of headerPool) {
+        const parts = l.text.split(/\s*[|•]\s*/).map(s => s.trim()).filter(Boolean);
+        let matched = '';
+        for (const part of parts) {
+          const labelled = part.match(/^(?:name|candidate|resume\s+of|cv\s+of)\s*[:\-]\s*(.+)$/i)
+            || (/^[A-Za-z ]{0,18}[:\-]\s+\S/.test(part) ? part.match(/[:\-]\s+(.+)$/) : null);
+          const candidates = [part, labelled ? labelled[1].trim() : ''].filter(Boolean);
+          const hit = candidates.find(v => looksLikeName(v));
+          if (hit) { matched = hit; break; }
+        }
+        if (matched) {
+          nameCands.push({ line: l, value: matched });
+          parts.filter(p => p.toLowerCase() !== matched.toLowerCase()).forEach(p => headlineBits.push(p));
+          break;
         }
       }
-      if (curRole) parsedExp.push(curRole);
+      if (nameCands.length) { name = cleanFieldValue(nameCands[0].value); nameCands[0].line.used = true; }
+      if (name) lines.forEach(l => { if (!l.used && l.text.replace(/[^A-Za-z ]/g, '').trim().toLowerCase() === name.toLowerCase()) l.used = true; });
 
-      // Add unmapped header overflow lines
-      buckets.header.slice(6).forEach(l => { if (l.length > 18 && !l.includes('@')) leftover.push(l); });
+      // --- contact fields ---
+      const email = (text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || [''])[0];
+      const phone = phoneFrom(headerPool.map(l => l.text));
+      const linkMatch = text.match(/(?:https?:\/\/)?(?:www\.)?(?:linkedin\.com\/(?:in|pub)\/[A-Za-z0-9_%-]+)/i)
+        || text.match(/(?:https?:\/\/)?(?:www\.)?(?:github|behance|dribbble)\.com\/[A-Za-z0-9_\/-]+/i)
+        || text.match(/(?:https?:\/\/|www\.)[A-Za-z0-9-]+\.[A-Za-z]{2,}(?:\/[^\s|,;]*)?/i);
+      const link = linkMatch ? stripUrlJunk(linkMatch[0]) : '';
+      let location = '';
+      for (const l of headerPool) {
+        const city = findCity(l.text);
+        if (!city) continue;
+        const t = cleanFieldValue(l.text);
+        location = (t.length <= 48 && !/@|\d{5,}/.test(t)) ? t : city.replace(/\b\w/g, c => c.toUpperCase());
+        l.used = true;
+        break;
+      }
+      for (const l of headerPool) {
+        if (l.used) continue;
+        const t = l.text;
+        if (email && t.includes(email)) { l.used = true; continue; }
+        if (phone && t.replace(/\s/g, '').includes(phone.replace(/\s/g, ''))) { l.used = true; continue; }
+        if (link && (t.toLowerCase().includes(link.toLowerCase().slice(0, 18)) || /^https?:\/\//i.test(t))) { l.used = true; continue; }
+      }
+
+      // --- headline / role ---
+      let role = '';
+      const contactOnly = new Set(buckets.contact);
+      const roleCands = [...buckets.header, ...buckets.contact].filter(l => !l.used && l.text.length <= 90 && !/@|\+\d/.test(l.text)
+        && !/\b(snapshot|summary|profile|objective|contact|details?|resume|curriculum|biodata|declaration)\b/i.test(l.text)
+        && (!contactOnly.has(l) || ROLE_WORDS.test(l.text)));
+      const fromHeadline = headlineBits.find(b => ROLE_WORDS.test(b));
+      const withKeyword = roleCands.find(l => ROLE_WORDS.test(l.text));
+      const pick = fromHeadline ? null : (withKeyword || roleCands.find(l => l.text.split(/\s+/).length <= 8 && /^[A-Z]/.test(l.text)
+        && !/[,&|]/.test(l.text)));
+      if (fromHeadline) role = cleanFieldValue(fromHeadline);
+      else if (pick) { role = cleanFieldValue(pick.text); pick.used = true; }
+
+      // --- summary: a header paragraph with no heading of its own still counts ---
+      const summaryLines = buckets.summary.map(l => l.text);
+      if (!summaryLines.length) {
+        for (const l of headerPool) {
+          if (!l.used && l.text.length >= 55 && !isBullet(l)) { summaryLines.push(l.text); l.used = true; }
+        }
+      }
+      buckets.summary.forEach(l => { l.used = true; });
+
+      const expParsed = parseExperience(buckets.exp);
+      const edu = parseEducation(buckets.edu);
+      const skills = parseSkills(buckets.skills);
+      const certs = parseCerts(buckets.certs);
+      const languages = buckets.languages.map(l => cleanFieldValue(l.text)).filter(Boolean).join(', ');
+      buckets.languages.forEach(l => { l.used = true; });
+
+      const unmapped = lines.filter(l => !l.used && l.text.length > 1).map(l => l.text);
+      const placed = lines.filter(l => l.used).length;
+      const total = lines.length;
 
       const next = {
-        ...state,
-        ...EMPTY_OPTIONALS,
-        name, role, email, phone, link,
-        location: loc ? `${loc}, India` : state.location,
-        summary: buckets.summary.length ? polishLine(buckets.summary.join(' ').slice(0, 340), tone) : state.summary,
-        exp: parsedExp.length ? parsedExp.slice(0, 4) : state.exp,
-        edu: buckets.edu.length ? buckets.edu.slice(0, 3).map(l => ({ title: l.slice(0, 90), org: 'Institution', date: (l.match(/\b(19|20)\d{2}\b/) || [''])[0] })) : state.edu,
-        skills: buckets.skills.length ? buckets.skills.join(', ').replace(/\s*,\s*,+/g, ', ').slice(0, 260) : state.skills,
-        certs: buckets.certs.length ? buckets.certs.slice(0, 4).join('\n') : state.certs
+        ...EMPTY_CV,
+        name, role, email, phone, location, link,
+        summary: summaryLines.join(' ').trim(),
+        exp: expParsed.roles,
+        edu,
+        skills: skills.join(', '),
+        certs: certs.join('\n'),
+        languages,
+        unmapped
       };
+      return {
+        next,
+        stats: { total, placed, unmapped: unmapped.length, roles: expParsed.roles.length, edu: edu.length, skills: skills.length, certs: certs.length, summary: !!next.summary },
+        cleaned: text
+      };
+    }
 
-      unmappedLines = leftover.slice(0, 10);
-      const detectedCount = [buckets.summary.length, buckets.exp.length, buckets.edu.length, buckets.skills.length].filter(n => n > 0).length;
-      return { next, detectedCount, cleaned: text };
+    const A4_PAGE_H = 1123;
+
+    function offsetTopWithin(node, root) {
+      let y = 0, n = node;
+      while (n && n !== root) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    }
+
+    // Push any block that would straddle a page break onto the next page, so the
+    // preview and the PDF cut between blocks instead of through a line of text.
+    function paginateSheet(el) {
+      el.querySelectorAll('[data-pushed]').forEach(n => { n.style.marginTop = ''; delete n.dataset.pushed; });
+      el.style.minHeight = '';
+      el.style.height = '';
+      const isSide = /tpl-sidebar/.test(el.className);
+      const container = isSide ? el.querySelector('.cv-main') : el;
+      if (!container) return 1;
+      const blocks = [...container.children].filter(n => n.nodeType === 1 && !n.classList.contains('page-guide'));
+      for (let pass = 0; pass < 4; pass++) {
+        let moved = false;
+        for (const b of blocks) {
+          const top = offsetTopWithin(b, el);
+          const h = b.offsetHeight;
+          if (!h) continue;
+          const pageEnd = (Math.floor(top / A4_PAGE_H) + 1) * A4_PAGE_H;
+          const needRoom = b.classList.contains('cv-sec') ? h + 48 : h;
+          const offsetInPage = top - Math.floor(top / A4_PAGE_H) * A4_PAGE_H;
+          if (top + needRoom > pageEnd + 0.5 && h < A4_PAGE_H * 0.85 && offsetInPage > 4) {
+            const push = pageEnd - top + 14;
+            b.style.marginTop = ((parseFloat(b.style.marginTop) || 0) + push) + 'px';
+            b.dataset.pushed = '1';
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      const height = Math.max(el.scrollHeight, el.offsetHeight, A4_PAGE_H);
+      const pages = Math.max(1, Math.ceil(height / A4_PAGE_H));
+      // Fill the last page so a sidebar rail does not stop halfway down it.
+      el.style.height = (pages * A4_PAGE_H) + 'px';
+      el.style.minHeight = (pages * A4_PAGE_H) + 'px';
+      return pages;
+    }
+
+    function drawPageGuides(el, pages) {
+      el.querySelectorAll('.page-guide').forEach(n => n.remove());
+      for (let i = 1; i < pages; i++) {
+        const g = document.createElement('div');
+        g.className = 'page-guide';
+        g.style.top = (i * A4_PAGE_H) + 'px';
+        g.innerHTML = `<span>Page ${i + 1} of ${pages}</span>`;
+        el.appendChild(g);
+      }
     }
 
     function renderUnmapped() {
       const box = document.getElementById('unmappedBox');
       const list = document.getElementById('unmappedList');
-      if (!unmappedLines.length) { box.classList.add('hidden'); return; }
+      if (!box || !list) return;
+      const lines = state.unmapped || [];
+      if (!lines.length) { box.classList.add('hidden'); list.innerHTML = ''; return; }
       box.classList.remove('hidden');
-      list.innerHTML = unmappedLines.map((line, i) => `
+      list.innerHTML = lines.map((line, i) => `
         <div class="unmapped-row">
           <span style="flex:1;min-width:160px;">${esc(line)}</span>
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
             <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'summary')">+ Summary</button>
-            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'exp')">+ Role Bullet</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'exp')">+ Role bullet</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'edu')">+ Education</button>
             <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'skills')">+ Skill</button>
             <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'certs')">+ Cert</button>
+            <button class="btn btn-outline btn-xs" onclick="assignUnmapped(${i},'ignore')">Ignore</button>
           </div>
         </div>`).join('');
     }
+
     window.assignUnmapped = (idx, target) => {
-      const line = unmappedLines.splice(idx, 1)[0];
-      if (!line) return;
+      const lines = state.unmapped || [];
+      const line = lines[idx];
+      if (line === undefined) return;
+      lines.splice(idx, 1);
       if (target === 'summary') state.summary = (state.summary ? state.summary + ' ' : '') + line;
-      else if (target === 'exp') { if (!state.exp.length) state.exp.push({ title: state.role || 'Role', org: 'Company', date: '', bullets: '' }); state.exp[0].bullets = (state.exp[0].bullets ? state.exp[0].bullets + '\n' : '') + line; }
-      else if (target === 'skills') state.skills = (state.skills ? state.skills + ', ' : '') + line;
-      else if (target === 'certs') state.certs = (state.certs ? state.certs + '\n' : '') + line;
+      else if (target === 'exp') {
+        if (!state.exp.length) state.exp.push({ title: state.role || 'Role', org: '', date: '', bullets: '' });
+        const r = state.exp[state.exp.length - 1];
+        r.bullets = r.bullets ? r.bullets + '\n' + line : line;
+      } else if (target === 'edu') state.edu.push({ title: line.slice(0, 120), org: '', date: '' });
+      else if (target === 'skills') state.skills = state.skills ? state.skills + ', ' + line : line;
+      else if (target === 'certs') state.certs = state.certs ? state.certs + '\n' + line : line;
+      state.unmapped = lines;
       save(); bindBuilder(); renderAllPreviews(); renderUnmapped();
-      showToast(`Moved to ${target}`);
+      showToast(target === 'ignore' ? 'Line dismissed' : 'Moved to ' + target, true);
     };
 
-    function renderAudit(meta) {
+    function statusLine(s) {
+      const bits = [`${s.roles} role${s.roles === 1 ? '' : 's'}`, `${s.edu} education`];
+      if (s.skills) bits.push(`${s.skills} skill${s.skills === 1 ? '' : 's'}`);
+      if (s.certs) bits.push(`${s.certs} certification${s.certs === 1 ? '' : 's'}`);
+      return `Placed ${s.placed} of ${s.total} lines: ${bits.join(', ')}. ${s.unmapped ? s.unmapped + ' line(s) need your review below.' : 'Nothing left over.'}`;
+    }
+
+    function renderAudit(s) {
       document.getElementById('auditBox').classList.remove('hidden');
       document.getElementById('auditCards').innerHTML = `
-        <div class="audit-card"><strong>Sections Mapped</strong><div>${meta.detectedCount} / 4 core blocks</div></div>
-        <div class="audit-card"><strong>Roles Detected</strong><div>${state.exp.length} entries</div></div>
-        <div class="audit-card"><strong>Unmapped Lines</strong><div>${unmappedLines.length} to review</div></div>`;
+        <div class="audit-card"><strong>Lines Placed</strong><div>${s.placed} / ${s.total}</div></div>
+        <div class="audit-card"><strong>Roles Detected</strong><div>${s.roles} entries</div></div>
+        <div class="audit-card"><strong>To Review</strong><div>${s.unmapped} line(s)</div></div>`;
       renderUnmapped();
     }
 
@@ -987,19 +1602,19 @@
       const st = document.getElementById('parseStatus');
       st.textContent = `Reading ${file.name}...`;
       try {
-        let txt = '';
-        if (file.name.toLowerCase().endsWith('.pdf')) txt = await extractPdfLines(file);
-        else if (file.name.toLowerCase().endsWith('.docx')) txt = cleanText((await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value || '');
-        else txt = await file.text();
+        const raw = await extractDocument(file);
+        const meta = parseCv(raw);
         undoSnapshot = structuredClone(state);
-        const meta = parseCv(txt);
-        state = meta.next; save(); bindBuilder(); renderAllPreviews();
+        state = meta.next;
+        save(); bindBuilder(); renderAllPreviews();
         document.getElementById('pasteCvText').value = meta.cleaned.slice(0, 6000);
-        st.textContent = `Extracted ${state.exp.length} roles — check Unmapped Lines or Edit Fields.`;
-        renderAudit(meta); showToast('CV extracted!', true);
+        st.textContent = statusLine(meta.stats);
+        renderAudit(meta.stats);
+        showToast(meta.stats.unmapped ? `Imported - ${meta.stats.unmapped} line(s) to review` : 'CV imported - nothing left over', true);
       } catch (e) {
-        st.textContent = `${e.message} — paste text below.`;
-        document.getElementById('pasteCvText').closest('details').open = true;
+        st.textContent = e.message;
+        const d = document.getElementById('pasteCvText')?.closest('details');
+        if (d) d.open = true;
       }
     }
 
@@ -1014,8 +1629,10 @@
       if (!t) return;
       undoSnapshot = structuredClone(state);
       const m = parseCv(t);
-      state = m.next; save(); bindBuilder(); renderAllPreviews(); renderAudit(m);
-      showToast('Imported!', true);
+      state = m.next; save(); bindBuilder(); renderAllPreviews();
+      document.getElementById('parseStatus').textContent = statusLine(m.stats);
+      renderAudit(m.stats);
+      showToast(m.stats.unmapped ? `Imported - ${m.stats.unmapped} line(s) to review` : 'Imported - nothing left over', true);
     };
 
     function getData() {
@@ -1024,24 +1641,31 @@
         : state;
     }
 
-    function renderSheet(el, tpl) {
+    function renderSheet(el, tpl, opts = {}) {
       const d = getData();
       const ce = liveEditMode ? ' contenteditable="true"' : '';
       el.className = `a4 tpl-${tpl.style}${tightMode ? ' tight' : ''}`;
       const av = (tpl.photo && d.photo) ? `<img src="${d.photo}" class="cv-avatar" alt="Avatar"/>` : '';
-      const contact = `<div class="cv-contact">${d.email?`<span>${esc(d.email)}</span>`:''}${d.phone?`<span>${esc(d.phone)}</span>`:''}${d.location?`<span>${esc(d.location)}</span>`:''}${d.link?`<span>${esc(d.link)}</span>`:''}</div>`;
-      const skills = (d.skills||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,16).map(s=>`<span class="cv-pill">${esc(s)}</span>`).join('');
-      const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality&&d.nationality,d.marital&&d.marital,d.sex&&d.sex,d.religion&&d.religion].filter(Boolean);
-      const exp = (d.exp||[]).slice(0,tightMode?3:5).map((e,i)=>`<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span> <span class="cv-exp-org">| ${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div><ul class="cv-ul">${(e.bullets||'').split('\n').filter(Boolean).map((b,bi)=>`<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('')}</ul></div>`).join('');
-      const edu = (d.edu||[]).map(e=>`<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span> — <span class="cv-exp-org">${esc(e.org)}</span></div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
+      const contact = `<div class="cv-contact">${d.email ? `<span>${esc(d.email)}</span>` : ''}${d.phone ? `<span>${esc(d.phone)}</span>` : ''}${d.location ? `<span>${esc(d.location)}</span>` : ''}${d.link ? `<span>${esc(d.link)}</span>` : ''}</div>`;
+      const skills = (d.skills || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 24).map(s => `<span class="cv-pill">${esc(s)}</span>`).join('');
+      const meta = [d.curr_ctc && `CTC: ${d.curr_ctc}`, d.exp_ctc && `Exp: ${d.exp_ctc}`, d.languages && `Lang: ${d.languages}`, d.nationality && d.nationality, d.marital && d.marital, d.sex && d.sex, d.religion && d.religion].filter(Boolean);
+      // Every role is rendered. Long CVs paginate instead of losing the early jobs.
+      const exp = (d.exp || []).map((e, i) => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">| ${esc(e.org)}</span>` : ''}</div><div class="cv-exp-date">${esc(e.date)}</div></div><ul class="cv-ul">${(e.bullets || '').split('\n').filter(Boolean).map((b, bi) => `<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('')}</ul></div>`).join('');
+      const edu = (d.edu || []).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span>${e.org ? ` — <span class="cv-exp-org">${esc(e.org)}</span>` : ''}</div><div class="cv-exp-date">${esc(e.date)}</div></div></div>`).join('');
+      const certsList = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const certs = certsList.length ? `<div class="cv-sec">Certifications</div><ul class="cv-ul">${certsList.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
 
       if (tpl.style === 'sidebar' || tpl.style === 'sidebar-soft') {
-        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div>`;
+        el.innerHTML = `<div class="cv-side"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}</div><div class="cv-main"><div class="cv-sec" style="margin-top:0;">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}</div>`;
       } else if (tpl.style === 'sidebar-right') {
-        el.innerHTML = `<div class="cv-main"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}</div><div class="cv-side"><div class="cv-sec" style="margin-top:0;">Contact</div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div>`;
+        el.innerHTML = `<div class="cv-main"><div class="cv-flex">${av}<div><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}</div><div class="cv-side"><div class="cv-sec" style="margin-top:0;">Contact</div>${contact}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}</div>`;
       } else {
-        el.innerHTML = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length?`<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}`;
+        el.innerHTML = `<div class="cv-head"><div class="cv-flex">${av}<div style="flex:1;"><div class="cv-name" data-key="name"${ce}>${esc(d.name)}</div><div class="cv-role" data-key="role"${ce}>${esc(d.role)}</div>${contact}</div></div></div><div class="cv-sec">Summary</div><p class="cv-summary" data-key="summary"${ce}>${esc(d.summary)}</p><div class="cv-sec">Experience</div>${exp}<div class="cv-sec">Education</div>${edu}${certs}<div class="cv-sec">Skills</div><div class="cv-pills">${skills}</div>${meta.length ? `<div class="cv-sec">Details</div><div class="cv-meta-grid">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}`;
       }
+
+      const pages = paginateSheet(el);
+      el.dataset.pages = String(pages);
+      if (opts.guides) drawPageGuides(el, pages);
 
       if (liveEditMode) {
         el.querySelectorAll('[contenteditable="true"]').forEach(node => {
@@ -1061,8 +1685,8 @@
           };
         });
       }
+      return pages;
     }
-
     function renderQuickTemplates() {
       const list = showAllQuickTpls ? TEMPLATES : TEMPLATES.slice(0, 6);
       const html = list.map(t => {
@@ -1086,9 +1710,14 @@
 
     function renderAllPreviews() {
       const tpl = TEMPLATES.find(t => t.id === activeTplId) || TEMPLATES[0];
-      renderSheet(document.getElementById('revampPreview'), tpl);
-      renderSheet(document.getElementById('builderPreview'), tpl);
-      document.getElementById('revampPreviewLabel').innerHTML = `<i class="fa-regular fa-eye"></i> <strong>${esc(tpl.name)}</strong>`;
+      const revamp = document.getElementById('revampPreview');
+      const builder = document.getElementById('builderPreview');
+      const pagesA = renderSheet(revamp, tpl, { guides: true });
+      renderSheet(builder, tpl, { guides: true });
+      const note = pagesA > 1 ? ` <span class="page-note">${pagesA} pages</span>` : '';
+      document.getElementById('revampPreviewLabel').innerHTML = `<i class="fa-regular fa-eye"></i> <strong>${esc(tpl.name)}</strong>${note}`;
+      const bl = document.getElementById('builderPreviewLabel');
+      if (bl) bl.innerHTML = `<i class="fa-regular fa-eye"></i> <strong>Live A4 Preview</strong>${note}`;
       renderQuickTemplates();
       updateMobileScale();
     }
@@ -1151,6 +1780,8 @@
 
       const contactLine = [d.email, d.phone, d.location, d.link].filter(Boolean).join('  •  ');
       const meta = [d.curr_ctc&&`CTC: ${d.curr_ctc}`,d.exp_ctc&&`Exp: ${d.exp_ctc}`,d.languages&&`Lang: ${d.languages}`,d.nationality,d.marital,d.sex,d.religion].filter(Boolean);
+      const certsList = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const certParas = certsList.map(c => new Paragraph({ bullet: { level: 0 }, spacing: { after: 30 }, children: [new TextRun({ text: c, size: 18, color: '334155' })] }));
       const eduParas = (d.edu || []).map(e => new Paragraph({ spacing: { after: 45 }, children: [new TextRun({ text: e.title || '', bold: true, size: 18, color: '0F172A' }), new TextRun({ text: ` — ${e.org || ''} (${e.date || ''})`, size: 18, color: '475569' })] }));
 
       const buildExpBlocks = (useCards) => {
@@ -1174,7 +1805,7 @@
         const sideSub = isDark ? 'E2E8F0' : acc;
         const sideW = Math.round(INNER_W * 0.34), mainW = INNER_W - sideW;
         const sideCell = new TableCell({ width: { size: sideW, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: sideBg }, borders: cleanBorders, margins: cellPad, children: [new Paragraph({ children: [new TextRun({ text: d.name || 'CV', bold: true, size: 30, color: sideTxt })] }), new Paragraph({ spacing: { after: 90 }, children: [new TextRun({ text: d.role || '', bold: true, size: 18, color: sideSub })] }), new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: [d.email, d.phone, d.location, d.link].filter(Boolean).join('\n'), size: 16, color: sideTxt })] }), secHdr('Skills', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 17, color: sideTxt })] }), ...(meta.length ? [secHdr('Details', { color: sideTxt, bottomRule: true }), new Paragraph({ children: [new TextRun({ text: meta.join('\n'), size: 16, color: sideTxt })] })] : [])] });
-        const mainCell = new TableCell({ width: { size: mainW, type: WidthType.DXA }, borders: cleanBorders, margins: cellPad, children: [secHdr('Summary', { color: acc }), new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', { color: acc }), ...buildExpBlocks(false), secHdr('Education', { color: acc }), ...eduParas] });
+        const mainCell = new TableCell({ width: { size: mainW, type: WidthType.DXA }, borders: cleanBorders, margins: cellPad, children: [secHdr('Summary', { color: acc }), new Paragraph({ children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', { color: acc }), ...buildExpBlocks(false), secHdr('Education', { color: acc }), ...eduParas, ...(certsList.length ? [secHdr('Certifications', { color: acc }), ...certParas] : [])] });
         const isRight = tpl.style === 'sidebar-right';
         sectionsChildren = [new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: isRight ? [mainW, sideW] : [sideW, mainW], layout: TableLayoutType.FIXED, borders: cleanBorders, rows: [new TableRow({ children: isRight ? [mainCell, sideCell] : [sideCell, mainCell] })] })];
       } else {
@@ -1183,7 +1814,7 @@
         const hdrBorders = tpl.style === 'ribbon' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.DOUBLE, size: 18, color: acc } } : tpl.style === 'executive' ? { left: noBorder, right: noBorder, top: { style: BorderStyle.SINGLE, size: 24, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 12, color: acc } } : tpl.style === 'diagonal' ? { top: noBorder, left: noBorder, right: noBorder, bottom: { style: BorderStyle.SINGLE, size: 24, color: soft } } : cleanBorders;
         const headerTbl = new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: hdrBorders, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: isBanner ? acc : 'FFFFFF' }, margins: cellPad, children: [new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.name || 'CV', bold: true, size: 36, color: isBanner ? 'FFFFFF' : acc })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.role || '', bold: true, size: 19, color: isBanner ? 'E2E8F0' : '475569' })] }), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: contactLine, size: 16, color: isBanner ? 'E2E8F0' : '334155' })] })] })] })] });
         const hdrOpts = tpl.style === 'bento' ? { color: acc, fill: soft, bottomRule: false } : tpl.style === 'ledger' ? { color: acc, leftBar: true, bottomRule: false } : { color: acc, align: hdrAlign };
-        const bodyContent = [headerTbl, secHdr('Summary', hdrOpts), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', hdrOpts), ...buildExpBlocks(tpl.style === 'carded'), secHdr('Education', hdrOpts), ...eduParas, secHdr('Skills', hdrOpts), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 18, color: '334155' })] }), ...(meta.length ? [secHdr('Details', hdrOpts), new Paragraph({ children: [new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])];
+        const bodyContent = [headerTbl, secHdr('Summary', hdrOpts), new Paragraph({ alignment: hdrAlign, children: [new TextRun({ text: d.summary || '', size: 18, color: '334155' })] }), secHdr('Experience', hdrOpts), ...buildExpBlocks(tpl.style === 'carded'), secHdr('Education', hdrOpts), ...eduParas, ...(certsList.length ? [secHdr('Certifications', hdrOpts), ...certParas] : []), secHdr('Skills', hdrOpts), new Paragraph({ children: [new TextRun({ text: d.skills || '', size: 18, color: '334155' })] }), ...(meta.length ? [secHdr('Details', hdrOpts), new Paragraph({ children: [new TextRun({ text: meta.join('  |  '), size: 16, color: '475569' })] })] : [])];
         sectionsChildren = tpl.style === 'frame' ? [new Table({ width: { size: INNER_W, type: WidthType.DXA }, columnWidths: [INNER_W], layout: TableLayoutType.FIXED, borders: { top: { style: BorderStyle.SINGLE, size: 18, color: acc }, bottom: { style: BorderStyle.SINGLE, size: 18, color: acc }, left: { style: BorderStyle.SINGLE, size: 18, color: acc }, right: { style: BorderStyle.SINGLE, size: 18, color: acc } }, rows: [new TableRow({ children: [new TableCell({ width: { size: INNER_W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'FFFFFF' }, margins: cellPad, children: bodyContent })] })] })] : bodyContent;
       }
 
@@ -1199,9 +1830,10 @@
       clone.style.cssText = 'width:794px;min-height:1123px;transform:none;box-shadow:none;margin:0;';
       clone.style.setProperty('--accent', tpl.color || activeColor);
       clone.style.setProperty('--accent-soft', tpl.soft || activeSoft);
-      renderSheet(clone, tpl);
+      renderSheet(clone, tpl, { guides: false });
       host.appendChild(clone);
       document.body.appendChild(host);
+      paginateSheet(clone); // measure again now that the clone is in the document
       try {
         if (document.fonts?.ready) await document.fonts.ready;
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -1253,7 +1885,11 @@
       try { await navigator.clipboard.writeText(`${d.name}\n${d.role}\n\n${d.summary}\n\n${d.skills}`); showToast('ATS text copied!'); } catch {}
     };
 
-    document.getElementById('tightenBtn').onclick = () => { tightMode = !tightMode; renderAllPreviews(); };
+    document.getElementById('tightenBtn').onclick = () => {
+      tightMode = !tightMode; renderAllPreviews();
+      const p = Number(document.getElementById('revampPreview').dataset.pages || 1);
+      if (tightMode) showToast(p > 1 ? `Tightened - still ${p} pages, so trim a bullet or a role` : 'Tightened - fits on one page');
+    };
     document.getElementById('anonBtn').onclick = () => { anonMode = !anonMode; renderAllPreviews(); };
     document.getElementById('addExp').onclick = () => { state.exp.push({title:'Role',org:'Company',date:'2025',bullets:'Impact bullet.'}); save(); bindBuilder(); renderAllPreviews(); };
     document.getElementById('addEdu').onclick = () => { state.edu.push({title:'Degree',org:'Institute',date:'2022'}); save(); bindBuilder(); renderAllPreviews(); };
