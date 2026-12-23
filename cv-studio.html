@@ -1537,8 +1537,19 @@
       }).filter(r => r.title || r.org || r.bullets);
     }
 
+    function joinOpenParens(lines) {
+      const out = [];
+      for (const l of lines) {
+        const p = out[out.length - 1];
+        const open = p ? (p.text.match(/\(/g) || []).length - (p.text.match(/\)/g) || []).length : 0;
+        if (p && open > 0) { p.text = p.text.replace(/\s+$/, '') + ' ' + l.text; continue; }
+        out.push({ ...l });
+      }
+      return out;
+    }
+
     function parseEducation(bucket) {
-      const lines = bucket.filter(l => l.text && !isJunkLine(l.text));
+      const lines = joinOpenParens(bucket.filter(l => l.text && !isJunkLine(l.text)));
       const out = [];
       let cur = null, pendingYear = '';
       const push = () => { if (cur && (cur.title || cur.org)) out.push(cur); cur = null; };
@@ -2089,6 +2100,7 @@
       switchMode('builder');
       setBuilderCollapsed(true);
       requestAnimationFrame(() => {
+        renderAllPreviews();
         const target = document.getElementById('builderPreviewAnchor');
         if (target) scrollBelowHeader(target);
       });
