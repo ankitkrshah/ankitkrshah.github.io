@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 11:48 AM IST",
+  "last_updated": "23-Dec-26 · 12:56 PM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -24,7 +24,7 @@
       "de": "High",
       "promoter_pre": "98.92%",
       "promoter_post": "71.55%",
-      "subscription": 0.18,
+      "subscription": 0.53,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.18×",
+          "value": "0.53×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -111,7 +111,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Eco Fuel Systems",
@@ -223,7 +224,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": "No GMP or subscription yet"
     },
     {
       "name": "Supreet Chemicals",
@@ -248,7 +250,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 1.12,
+      "subscription": 1.4,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "NO (AVOID)",
@@ -282,7 +284,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.12×",
+          "value": "1.4×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
@@ -335,7 +337,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Krishna Buildspace",
@@ -360,7 +363,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.66,
+      "subscription": 0.71,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "AWAITING DATA",
@@ -394,7 +397,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.66×",
+          "value": "0.71×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -447,7 +450,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Sagar Defence Engineering",
@@ -472,7 +476,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.16,
+      "subscription": 0.19,
       "gmp_rs": 0.5,
       "gmp_pct": 0.5,
       "verdict": "NO (AVOID)",
@@ -506,7 +510,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.16×",
+          "value": "0.19×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -559,7 +563,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Transline Technologies",
@@ -567,44 +572,44 @@
       "status": "Upcoming",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
-      "listing_date": "TBD",
-      "price_min": 0,
-      "price_max": 0,
-      "lot_size": 0,
-      "issue_size_cr": 0,
+      "listing_date": "2027-01-04",
+      "price_min": 252,
+      "price_max": 265,
+      "lot_size": 56,
+      "issue_size_cr": 429.07,
       "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
+      "ofs_cr": 429.07,
+      "rev_fy25": "₹371.1 Cr",
+      "rev_fy26": "₹488.5 Cr",
+      "pat_fy25": "₹48.3 Cr",
+      "pat_fy26": "₹70.3 Cr",
+      "pe": "~33.8×",
+      "roe": "32.87%",
+      "roce": "46.99%",
+      "de": "0.44×",
+      "promoter_pre": "70.81%",
       "promoter_post": "TBD",
       "subscription": null,
       "gmp_rs": 18.0,
       "gmp_pct": 6.8,
-      "verdict": "AWAITING DATA",
+      "verdict": "WATCH",
       "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": null,
+      "notes": "All offer-for-sale: 1.62 Cr shares, no fresh issue, so the company raises nothing. FY26 (year to Mar-2026): revenue ₹488.5 Cr, PAT ₹70.3 Cr, RoE 32.87%, D/E 0.44. Jun-2026 quarter: revenue ₹46.9 Cr, loss ₹2.3 Cr, RoE -0.92% (quarterly, not annual). P/E 33.8x at the ₹265 cap, computed from FY26 EPS ₹7.84. Source: RHP dated 17-Dec-2026 (cover, p121, p124); price band, lot and dates from exchange coverage.",
+      "score": "5.4/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "insufficient",
+      "data_quality": "partial",
       "missing": [
         "Subscription demand",
+        "Promoter holding after issue"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
         "Valuation (P/E)",
         "Issue structure (fresh vs OFS)",
         "Return ratios (RoE)",
-        "Promoter holding after issue",
         "Balance sheet (D/E)",
         "Issue size"
-      ],
-      "basis": "none",
-      "basis_fields": [
-        "GMP cushion"
       ],
       "breakdown": [
         {
@@ -626,24 +631,24 @@
         {
           "key": "pe",
           "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
+          "value": "33.8×",
+          "earned": 1.2,
           "weight": 1.5,
           "stage": "listing"
         },
         {
           "key": "structure",
           "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
+          "value": "0% fresh",
+          "earned": 0.2,
           "weight": 1.0,
           "stage": "listing"
         },
         {
           "key": "roe",
           "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
+          "value": "32.87%",
+          "earned": 0.75,
           "weight": 0.75,
           "stage": "listing"
         },
@@ -658,20 +663,22 @@
         {
           "key": "de",
           "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
+          "value": "0.44×",
+          "earned": 0.5,
           "weight": 0.5,
           "stage": "listing"
         },
         {
           "key": "size",
           "label": "Issue size",
-          "value": "—",
-          "earned": null,
+          "value": "₹429.07 Cr",
+          "earned": 0.35,
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "data_source": "RHP 17-Dec-2026 https://translineindia.com/documents/ipo-documents/rhp.pdf (cover, printed p121, p124); band/lot/dates: ET 23-Dec-2026 + zerodha.com/ipo/440628",
+      "basis_reason": "Bidding has not opened yet"
     },
     {
       "name": "Anjali Labtech",
@@ -783,7 +790,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Apar Advertisers",
@@ -893,7 +901,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "NDR InvIT Trust",
@@ -1006,7 +1015,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Carlsberg India",
@@ -1118,7 +1128,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "APPL Containers",
@@ -1230,7 +1241,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Ujin Pharma",
@@ -1342,7 +1354,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Harit Industries",
@@ -1453,7 +1466,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Hotel Polo Towers",
@@ -1565,7 +1579,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Svatantra Microfin",
@@ -1676,7 +1691,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Sillverton Industries",
@@ -1787,7 +1803,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Atomberg Technologies",
@@ -1900,7 +1917,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Social Worth Technologies",
@@ -2011,7 +2029,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Lalbaba Engineering",
@@ -2124,7 +2143,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "InCred Holdings",
@@ -2235,7 +2255,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Veritas Finance",
@@ -2348,7 +2369,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Milestone Gears",
@@ -2459,7 +2481,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Mehta Hitech Industries",
@@ -2570,7 +2593,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     },
     {
       "name": "Gujarat Victory Forging",
@@ -2681,7 +2705,8 @@
           "weight": 0.5,
           "stage": "listing"
         }
-      ]
+      ],
+      "basis_reason": null
     }
   ],
   "auto_fetch_hits": 270
