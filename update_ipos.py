@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -8,15 +9,24 @@ DATA_PATH = "data/ipos.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 
-# Verified public endpoints parsed lightly for subscription (x) & GMP (%)
-LIVE_SOURCES = {
-    "carlsbergindia": "https://ipomaster.net/ipo/carlsberg-india-ipo/gmp",
-    "anjalilabtech": "https://ipomaster.net/ipo/anjali-labtech-ipo/gmp",
-}
+# Free public GMP + subscription pages. The slug is derived from the IPO name,
+# so new IPOs are picked up automatically. Add an entry here only when a page
+# lives at a different URL, or set "source_url" on that IPO in data/ipos.json.
+SOURCE_URL = "https://ipomaster.net/ipo/{slug}-ipo/gmp"
+SOURCE_OVERRIDES = {}
+
+# A published rating needs at least this many of the 5 criteria to be real data
+# (and always at least one live market signal: GMP or subscription).
+MIN_CRITERIA = 3
 
 
 def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def url_slug(name: str) -> str:
+    """'Sagar Defence Engineering' -> 'sagar-defence-engineering' (keeps hyphens)."""
+    return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
 
 
 def fetch_html(url: str, timeout: int = 12) -> str:
@@ -26,10 +36,11 @@ def fetch_html(url: str, timeout: int = 12) -> str:
 
 
 def extract_live_metrics(html: str) -> dict:
+    """Return only the metrics actually found on the page. Missing keys = unknown."""
     out = {}
     text = re.sub(r"<[^>]+>", " ", html)
     text = re.sub(r"\s+", " ", text)
-    m_gmp = re.search(r"GMP(?:\s+is)?\s*₹\s*([0-9]+(?:\.[0-9]+)?)\s*\(\+?([0-9]+(?:\.[0-9]+)?)%", text, re.I)
+    m_gmp = re.search(r"GMP(?:\s+is)?\s*₹\s*([0-9]+(?:\.[0-9]+)?)\s*\(\+?(-?[0-9]+(?:\.[0-9]+)?)%", text, re.I)
     if m_gmp:
         out["gmp_rs"] = float(m_gmp.group(1))
         out["gmp_pct"] = float(m_gmp.group(2))
@@ -39,85 +50,134 @@ def extract_live_metrics(html: str) -> dict:
     return out
 
 
-def compute_score_and_verdict(item: dict) -> tuple[str, str]:
-    """Unified 1-10 Investment Quality Score (higher = stronger)."""
+def live_metrics_for(item: dict) -> dict:
+    slug = slugify(item.get("name", ""))
+    url = (item.get("source_url") or SOURCE_OVERRIDES.get(slug)
+           or SOURCE_URL.format(slug=url_slug(item.get("name", ""))))
+    try:
+        metrics = extract_live_metrics(fetch_html(url))
+        print(f"[LIVE] {item.get('name')}: {metrics or 'no metrics on page'}")
+        return metrics
+    except Exception as exc:
+        print(f"[WARN] Live fetch failed for {item.get('name')} ({url}): {exc}")
+        return {}
+
+
+UNKNOWN_TOKENS = {"", "-", "—", "–", "n/a", "na", "tbd", "none", "null"}
+
+
+def num(value):
+    """A real number, or None when the field carries no usable value (TBD / N/A / blank)."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
+    if text.lower() in UNKNOWN_TOKENS:
+        return None
+    match = re.search(r"(-?[0-9]+(?:\.[0-9]+)?)", text)
+    return float(match.group(1)) if match else None
+
+
+def compute_score_and_verdict(item: dict):
+    """Unified 1-10 Quality Score. Missing inputs are excluded, never scored as bad."""
     if item.get("status") == "Closed":
-        return item.get("score", "—"), "CLOSED"
-    if item.get("status") == "Upcoming" and not (item.get("subscription") or 0):
-        return "TBD", "WATCH"
+        # Same honest rules for past IPOs: a 1.7/10 produced from missing data is
+        # not a result, so it is not shown either.
+        score, _v, _q, _m = compute_score_and_verdict({**item, "status": "Live"})
+        return score or "—", "CLOSED", "closed", []
+
+    gmp = num(item.get("gmp_pct"))
+    sub = num(item.get("subscription"))
+    pe = num(item.get("pe"))
+    roe = num(item.get("roe"))
+    de = num(item.get("de"))
 
     score = 0.0
+    known = 0
+    missing = []
+
     # 1. GMP Cushion (max 3.0 pts)
-    gmp = float(item.get("gmp_pct") or 0)
-    if gmp >= 40:
-        score += 3.0
-    elif gmp >= 25:
-        score += 2.5
-    elif gmp >= 10:
-        score += 2.0
-    elif gmp > 0:
-        score += 0.8
+    if gmp is None:
+        missing.append("GMP")
+    else:
+        known += 1
+        if gmp >= 40:
+            score += 3.0
+        elif gmp >= 25:
+            score += 2.5
+        elif gmp >= 10:
+            score += 2.0
+        elif gmp > 0:
+            score += 0.8
 
     # 2. Subscription Demand (max 2.5 pts)
-    sub = float(item.get("subscription") or 0)
-    if sub >= 50:
-        score += 2.5
-    elif sub >= 15:
-        score += 2.2
-    elif sub >= 5:
-        score += 1.7
-    elif sub >= 2:
-        score += 1.0
-    elif sub >= 1:
-        score += 0.5
+    if sub is None:
+        missing.append("Subscription")
+    else:
+        known += 1
+        if sub >= 50:
+            score += 2.5
+        elif sub >= 15:
+            score += 2.2
+        elif sub >= 5:
+            score += 1.7
+        elif sub >= 2:
+            score += 1.0
+        elif sub >= 1:
+            score += 0.5
 
     # 3. Valuation / P/E (max 2.0 pts)
-    pe_str = str(item.get("pe") or "")
-    m_pe = re.search(r"([0-9]+(?:\.[0-9]+)?)", pe_str)
-    if m_pe:
-        pe_val = float(m_pe.group(1))
-        if pe_val <= 20:
+    if pe is None:
+        missing.append("P/E")
+    else:
+        known += 1
+        if pe <= 20:
             score += 2.0
-        elif pe_val <= 35:
+        elif pe <= 35:
             score += 1.6
-        elif pe_val <= 50:
+        elif pe <= 50:
             score += 1.2
-        elif pe_val <= 70:
+        elif pe <= 70:
             score += 0.6
         else:
             score += 0.2
-    else:
-        score += 0.8
 
     # 4. Financial Quality / RoE (max 1.5 pts)
-    roe_str = str(item.get("roe") or "")
-    m_roe = re.search(r"([0-9]+(?:\.[0-9]+)?)", roe_str)
-    if m_roe:
-        roe_val = float(m_roe.group(1))
-        if roe_val >= 25:
+    if roe is None:
+        missing.append("RoE")
+    else:
+        known += 1
+        if roe >= 25:
             score += 1.5
-        elif roe_val >= 15:
+        elif roe >= 15:
             score += 1.1
-        elif roe_val >= 8:
+        elif roe >= 8:
             score += 0.6
         else:
             score += 0.2
-    else:
-        score += 0.6
 
     # 5. Leverage & Structure (max 1.0 pt)
-    de_str = str(item.get("de") or "")
-    m_de = re.search(r"([0-9]+(?:\.[0-9]+)?)", de_str)
-    if m_de and float(m_de.group(1)) <= 0.5:
-        score += 1.0
-    elif m_de and float(m_de.group(1)) <= 1.0:
-        score += 0.6
+    if de is None:
+        missing.append("D/E")
     else:
-        score += 0.3
+        known += 1
+        if de <= 0.5:
+            score += 1.0
+        elif de <= 1.0:
+            score += 0.6
+        else:
+            score += 0.3
+
+    # Honesty gate: a score needs at least 3 of 5 criteria, and at least one
+    # live market signal. Otherwise publish no rating at all.
+    if known < MIN_CRITERIA or (gmp is None and sub is None):
+        return None, "AWAITING DATA", "insufficient", missing
 
     score = round(min(10.0, max(1.0, score)), 1)
     verdict = "YES (APPLY)" if score >= 6.5 else "NO (AVOID)"
-    return f"{score}/10", verdict
+    quality = "full" if known == 5 else "partial"
+    return f"{score}/10", verdict, quality, missing
 
 
 def main():
@@ -132,19 +192,8 @@ def main():
     cutoff_14d = (now_ist - timedelta(days=14)).strftime("%Y-%m-%d")
 
     kept = []
+    dropped = 0
     for item in data.get("ipos", []):
-        slug = slugify(item.get("name", ""))
-        if slug in LIVE_SOURCES:
-            try:
-                html = fetch_html(LIVE_SOURCES[slug])
-                metrics = extract_live_metrics(html)
-                for k, v in metrics.items():
-                    if v > 0:
-                        item[k] = v
-                print(f"[LIVE] {item['name']}: {metrics}")
-            except Exception as exc:
-                print(f"[WARN] Live fetch skipped for {item['name']}: {exc}")
-
         # Status classification
         open_d = item.get("open_date") or ""
         close_d = item.get("close_date") or ""
@@ -162,8 +211,21 @@ def main():
 
         if item["status"] == "Closed" and close_d < cutoff_14d:
             continue
+        # Leftovers from the retired calendar scraper: duplicated, dataless cards.
+        if item.get("status") == "Archived":
+            dropped += 1
+            continue
 
-        item["score"], item["verdict"] = compute_score_and_verdict(item)
+        # Live subscription / GMP for everything still open. Fields we could not
+        # verify are cleared to null so a stale 0 never looks like real data.
+        if item["status"] != "Closed":
+            metrics = live_metrics_for(item)
+            for key in ("subscription", "gmp_rs", "gmp_pct"):
+                item[key] = metrics.get(key)
+            item["metrics_source"] = "ipomaster.net" if metrics else None
+            time.sleep(0.6)
+
+        item["score"], item["verdict"], item["data_quality"], item["missing"] = compute_score_and_verdict(item)
         kept.append(item)
 
     rank = {"Closing Today": 0, "Live": 1, "Upcoming": 2, "Closed": 3}
@@ -176,7 +238,7 @@ def main():
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     os.replace(tmp, DATA_PATH)
-    print(f"OK: {len(kept)} IPOs updated at {data['last_updated']}")
+    print(f"OK: {len(kept)} IPOs updated at {data['last_updated']} ({dropped} archived duplicates dropped)")
 
 
 if __name__ == "__main__":
