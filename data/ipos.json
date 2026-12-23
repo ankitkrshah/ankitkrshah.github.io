@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 02:21 PM IST",
+  "last_updated": "23-Dec-26 · 03:18 PM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -24,13 +24,13 @@
       "de": "High",
       "promoter_pre": "98.92%",
       "promoter_post": "71.55%",
-      "subscription": 0.78,
+      "subscription": 1.0,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "NO (AVOID)",
       "confidence": "8/10",
       "notes": "PAT fell 84% in FY26; debt rose.",
-      "score": "2.5/10",
+      "score": "3.1/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -58,8 +58,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.78×",
-          "earned": 0.0,
+          "value": "1×",
+          "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
         },
@@ -250,13 +250,13 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 1.77,
+      "subscription": 2.01,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Specialty chemicals; opens 22-Dec-26.",
-      "score": "2.8/10",
+      "score": "3.7/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -284,8 +284,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.77×",
-          "earned": 0.5,
+          "value": "2.01×",
+          "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
         },
@@ -363,7 +363,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.85,
+      "subscription": 0.9,
       "gmp_rs": 3.5,
       "gmp_pct": 2.6,
       "verdict": "AWAITING DATA",
@@ -397,7 +397,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.85×",
+          "value": "0.9×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -476,7 +476,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.21,
+      "subscription": 0.23,
       "gmp_rs": 1.0,
       "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
@@ -510,7 +510,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.21×",
+          "value": "0.23×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
