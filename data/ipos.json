@@ -1,5 +1,5 @@
 {
-  "last_updated": "23-Dec-26 · 04:15 PM IST",
+  "last_updated": "23-Dec-26 · 05:09 PM IST",
   "ipos": [
     {
       "name": "Neptune Holidays",
@@ -250,7 +250,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 2.2,
+      "subscription": 2.52,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "NO (AVOID)",
@@ -284,7 +284,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "2.2×",
+          "value": "2.52×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -363,7 +363,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.94,
+      "subscription": 0.99,
       "gmp_rs": 3.5,
       "gmp_pct": 2.6,
       "verdict": "AWAITING DATA",
@@ -397,7 +397,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.94×",
+          "value": "0.99×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
@@ -476,7 +476,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.24,
+      "subscription": 0.26,
       "gmp_rs": 1.0,
       "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
@@ -510,7 +510,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.24×",
+          "value": "0.26×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
