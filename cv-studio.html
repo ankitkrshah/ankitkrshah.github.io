@@ -239,7 +239,12 @@
     .cv-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 12px; font-size: 10.5px; color: #334155; }
 
-    .a4 { position: relative; }
+    .a4 { position: relative; overflow-wrap: break-word; word-break: break-word; }
+    .a4 .cv-ul li, .a4 .cv-summary, .a4 .cv-contact span, .a4 .cv-exp-title, .a4 .cv-exp-org, .a4 .cv-row-body, .a4 .cv-tl-body { overflow-wrap: break-word; word-break: break-word; min-width: 0; }
+    .a4 .cv-exp-head { align-items: flex-start; }
+    .a4 .cv-exp-head > div:first-child { min-width: 0; flex: 1 1 auto; }
+    .a4 .cv-exp-date { flex: 0 0 auto; max-width: 46%; white-space: normal; text-align: right; overflow-wrap: break-word; }
+    .a4 .cv-ul { max-width: 100%; }
     .page-guide { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #94a3b8; pointer-events: none; z-index: 6; }
     .page-guide span { position: absolute; right: 8px; top: 3px; font-size: 9px; font-weight: 700; background: #eef2f7; color: #64748b; padding: 1px 6px; border-radius: 4px; }
     .page-note { font-size: 0.72rem; font-weight: 700; color: #b45309; background: #fef3c7; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
@@ -286,9 +291,11 @@
     .tpl-split .cv-summary-band { border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); padding: 10px 0; margin-bottom: 4px; }
     .tpl-split .cv-cols { display: grid; grid-template-columns: 1fr 240px; gap: 0 24px; }
     .tpl-split .cv-side { border-left: 1px solid #dbe3ee; padding-left: 18px; }
-    .cv-tl-item { position: relative; padding-left: 96px; margin-left: 7px; padding-bottom: 10px; border-left: 2px solid var(--accent-soft); }
-    .cv-tl-item::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-    .cv-tl-date { position: absolute; left: -98px; top: 1px; width: 82px; text-align: right; font-size: 10px; font-weight: 700; color: var(--accent); }
+    .cv-tl-item { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; padding-bottom: 11px; }
+    .cv-tl-date { text-align: right; font-size: 10px; line-height: 1.35; font-weight: 700; color: var(--accent); padding-top: 1px; overflow-wrap: break-word; }
+    .cv-tl-body { position: relative; border-left: 2px solid var(--accent-soft); padding-left: 14px; min-width: 0; }
+    .cv-tl-body::before { content: ''; position: absolute; left: -7px; top: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+    .cv-tl-loc { font-size: 10px; color: #64748b; margin-top: 1px; }
     .cv-tl-body .cv-exp-title { font-size: 12px; font-weight: 700; color: #0f172a; }
     .cv-tl-body .cv-exp-org { font-size: 11px; font-weight: 600; color: var(--accent); }
     .cv-row { display: grid; grid-template-columns: 116px 1fr; gap: 0 18px; border-top: 1px solid #e2e8f0; padding: 9px 0; }
@@ -2175,7 +2182,12 @@
       const bulletsOf = (text, i) => (text || '').split('\n').filter(Boolean).map((b, bi) => `<li data-exp="${i}" data-bullet="${bi}"${ce}>${esc(b)}</li>`).join('');
 
       const expBlocks = (d.exp || []).map((e, i) => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title" data-exp="${i}" data-field="title"${ce}>${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">| ${esc(e.org)}</span>` : ''}</div>${e.date ? `<div class="cv-exp-date">${esc(e.date)}</div>` : ''}</div>${(e.bullets || '').trim() ? `<ul class="cv-ul">${bulletsOf(e.bullets, i)}</ul>` : ''}</div>`).join('');
-      const expTimeline = (d.exp || []).map((e, i) => `<div class="cv-tl-item"><div class="cv-tl-date">${esc(e.date)}</div><div class="cv-tl-body"><div class="cv-exp-title">${esc(e.title)}</div>${e.org ? `<div class="cv-exp-org">${esc(e.org)}</div>` : ''}${(e.bullets || '').trim() ? `<ul class="cv-ul">${bulletsOf(e.bullets, i)}</ul>` : ''}</div></div>`).join('');
+      const expTimeline = (d.exp || []).map((e, i) => {
+        const parts = String(e.date || '').split('·').map(x => x.trim()).filter(Boolean);
+        const when = parts[0] || '';
+        const where = parts.slice(1).join(' · ');
+        return `<div class="cv-tl-item"><div class="cv-tl-date">${esc(when)}</div><div class="cv-tl-body"><div class="cv-exp-title">${esc(e.title)}</div>${e.org ? `<div class="cv-exp-org">${esc(e.org)}</div>` : ''}${where ? `<div class="cv-tl-loc">${esc(where)}</div>` : ''}${(e.bullets || '').trim() ? `<ul class="cv-ul">${bulletsOf(e.bullets, i)}</ul>` : ''}</div></div>`;
+      }).join('');
       const eduBlocks = (d.edu || []).map(e => `<div class="cv-exp"><div class="cv-exp-head"><div><span class="cv-exp-title">${esc(e.title)}</span>${e.org ? ` <span class="cv-exp-org">${esc(e.org)}</span>` : ''}</div>${e.date ? `<div class="cv-exp-date">${esc(e.date)}</div>` : ''}</div></div>`).join('');
       const certLines = (d.certs || '').split('\n').map(s => s.trim()).filter(Boolean);
       const certBlocks = certLines.length ? `<ul class="cv-ul">${certLines.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
