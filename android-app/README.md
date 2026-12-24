@@ -12,16 +12,23 @@ a browser bar.
 
 ## Where the signing key lives
 
-The signing key is deliberately **not** in this repository: the repo is public, and a
+The signing key is deliberately **not** in this repository: this repo is public, and a
 key stored beside the app it signs is only an offline brute-force target. It is held in
-the site owner's Instinct vault as "CMA Ankit Android app signing key" (alias `cmahub`,
-2048-bit RSA, 30-year validity), together with its password.
+two places, neither of them public:
+
+- **The key file:** the owner's private GitHub repository
+  `ankitkrshah/cma-ankit-android-signing`, as `keystore.jks`, with
+  `keystore.jks.base64.txt` holding the same file base64-encoded.
+- **The keystore password:** the owner's Instinct vault, entry
+  "CMA Ankit Android app signing key".
+
+Keystore alias `cmahub`, 2048-bit RSA, self-signed, valid until December 2056.
 
 Every future version must be signed with that same key. A different key makes Android
-treat it as a separate app, and phones will refuse the update over the installed copy.
+treat it as a separate app, and phones refuse the update over the installed copy.
 
 ## Shipping an update
 
-Raise `versionCode` and `versionName`, build, sign with the vault key, and upload the
+Raise `versionCode` and `versionName`, build, sign with the key above, and upload the
 new APK to the repository root. The source lives outside this repository; ask Instinct
 for it.
