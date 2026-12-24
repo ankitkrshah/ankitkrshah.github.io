@@ -1,4 +1,4 @@
-const CACHE_NAME = "cma-ankit-hub-v3";
+const CACHE_NAME = "cma-ankit-hub-v4";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
 const CORE_ASSETS = [
   "/",
@@ -60,8 +60,14 @@ self.addEventListener("fetch", (event) => {
 
   // 2. Standard GET requests: Network-first, fallback to cache
   if (event.request.method !== "GET") return;
+
+  // Page loads skip the browser's HTTP cache (GitHub Pages sends max-age=600), so a
+  // deployed change reaches the page - and the Android app - on the very next load
+  // instead of up to ten minutes later. Assets keep their normal caching.
+  const isPage = event.request.mode === "navigate" || event.request.destination === "document";
+
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, isPage ? { cache: "no-store" } : undefined)
       .then((response) => {
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
