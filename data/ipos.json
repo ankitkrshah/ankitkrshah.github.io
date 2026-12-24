@@ -1,5 +1,5 @@
 {
-  "last_updated": "24-Dec-26 · 12:26 PM IST",
+  "last_updated": "24-Dec-26 · 01:30 PM IST",
   "ipos": [
     {
       "name": "Supreet Chemicals",
@@ -24,7 +24,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 7.42,
+      "subscription": 11.44,
       "gmp_rs": 12.0,
       "gmp_pct": 8.5,
       "verdict": "WATCH",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "7.42×",
+          "value": "11.44×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -137,7 +137,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 1.99,
+      "subscription": 2.44,
       "gmp_rs": 3.5,
       "gmp_pct": 2.6,
       "verdict": "AWAITING DATA",
@@ -171,8 +171,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.99×",
-          "earned": 0.5,
+          "value": "2.44×",
+          "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
         },
@@ -250,13 +250,13 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 0.45,
+      "subscription": 1.1,
       "gmp_rs": 1.0,
       "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Opens 22-Dec-26; track QIB day 1-2.",
-      "score": "2.1/10",
+      "score": "3.0/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -284,8 +284,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.45×",
-          "earned": 0.0,
+          "value": "1.1×",
+          "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
         },
