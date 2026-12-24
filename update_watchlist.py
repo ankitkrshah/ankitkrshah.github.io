@@ -269,18 +269,26 @@ def enrich(item, stats):
         flat = in_block.get("flatrate") or []
         if flat and item.get("release_type") == "OTT":
             item["platform"] = normalize_platform(flat[0].get("provider_name") or "")
-        # The India theatrical date, when the title also had a cinema run.
-        if media == "movie" and item.get("release_type") == "OTT":
+        # The India cinema date, and any platform TMDB names on the digital entry.
+        if media == "movie":
             for entry in ((data.get("release_dates") or {}).get("results") or []):
                 if entry.get("iso_3166_1") != "IN":
                     continue
                 for rel in entry.get("release_dates") or []:
-                    if rel.get("type") in (2, 3) and (rel.get("release_date") or "")[:10]:
-                        item["theatrical_date"] = rel["release_date"][:10]
-                        break
+                    day = (rel.get("release_date") or "")[:10]
+                    if not day:
+                        continue
+                    if rel.get("type") in (2, 3) and item.get("release_type") == "OTT":
+                        item["theatrical_date"] = day
+                    note = normalize_platform(rel.get("note") or "")
+                    if rel.get("type") in (4, 6) and note and item.get("platform") in ("", "OTT"):
+                        for alias, canonical in PLATFORM_ALIASES.items():
+                            if alias in note.lower():
+                                item["platform"] = canonical
+                                break
 
     if not item.get("platform"):
-        item["platform"] = item.get("platform_hint") or ("Theatres" if item["release_type"] == "Theatre" else "OTT")
+        item["platform"] = item.get("platform_hint") or ("Theatres" if item["release_type"] == "Theatre" else "")
 
     rating, votes = "", ""
     if OMDB_API_KEY and (item.get("imdb_url") or item["title"]):
@@ -493,7 +501,7 @@ def final_row(item):
         "title": item.get("title") or "",
         "release_date": date,
         "release_type": "OTT" if is_ott else "Theatre",
-        "platform": item.get("platform") or ("OTT" if is_ott else "Theatres"),
+        "platform": item.get("platform") or ("" if is_ott else "Theatres"),
         "format": "Web Series" if item.get("media") == "tv" else "Movie",
         "language": item.get("language") or "",
         "genre": item.get("genre") or "",
