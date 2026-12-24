@@ -3,11 +3,16 @@
    never to someone who has already chosen, never on a non-Android device. */
 (function () {
   var STORAGE_KEY = "cma_app_prompt_v1";
-  var APK_URL = "/cma-ankit-hub-1.0.apk";
+  var APK_URL = "/cma-ankit-hub-1.1.apk";
   var ua = navigator.userAgent || "";
 
-  // The Android app's WebView adds this token, so the app never asks to install itself.
+  // The Android app marks itself two ways: a user-agent token and a JS interface. Either one
+  // means the app is already installed, so it must never offer to install itself.
   if (/CmaAnkitHub/i.test(ua)) return;
+  if (window.CMAApp) return;
+  try {
+    if (document.documentElement.classList.contains("cma-in-app")) return;
+  } catch (e) {}
   // The APK is Android-only.
   if (!/Android/i.test(ua)) return;
   // Already running as an installed app: nothing to offer.
