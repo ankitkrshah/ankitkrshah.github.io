@@ -1,5 +1,5 @@
 {
-  "last_updated": "24-Dec-26 · 05:12 PM IST",
+  "last_updated": "24-Dec-26 · 06:20 PM IST",
   "ipos": [
     {
       "name": "Supreet Chemicals",
@@ -24,7 +24,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 44.92,
+      "subscription": 45.24,
       "gmp_rs": 4.0,
       "gmp_pct": 2.8,
       "verdict": "WATCH",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "44.92×",
+          "value": "45.24×",
           "earned": 2.2,
           "weight": 2.5,
           "stage": "live"
