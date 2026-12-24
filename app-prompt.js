@@ -90,6 +90,7 @@
     // Never cover the hero: show the card only once there is room for it below the
     // hero section on this screen, or as soon as the visitor scrolls that far.
     var shown = false;
+    var started = false;
     function revealIfRoom() {
       if (shown) return;
       var hero = document.querySelector(".hero");
@@ -103,9 +104,25 @@
         window.removeEventListener("resize", revealIfRoom);
       }
     }
+    function begin() {
+      if (started || shown) return;
+      started = true;
+      setTimeout(revealIfRoom, 1500);
+      var checks = 0;
+      var timer = setInterval(function () {
+        checks++;
+        if (shown || checks > 12) { clearInterval(timer); return; }
+        revealIfRoom();
+      }, 700);
+    }
     window.addEventListener("scroll", revealIfRoom, { passive: true });
     window.addEventListener("resize", revealIfRoom);
-    setTimeout(revealIfRoom, 1800);
+    // Wait for fonts and images so the hero's real height is known before deciding.
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    fontsReady.then(function () {
+      if (document.readyState === "complete") { begin(); } else { window.addEventListener("load", begin); }
+    });
+    setTimeout(begin, 6000);
   }
 
   if (document.readyState === "loading") {
