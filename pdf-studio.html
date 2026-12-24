@@ -37,10 +37,6 @@
       line-height: 1.5;
       -webkit-text-size-adjust: 100%;
     }
-    body.app-reader-mode {
-      background: #0F172A;
-      color: #F8FAFC;
-    }
 
     /* TOP NAV (Matched to qr-code.html / site header) */
     .top-nav {
@@ -97,140 +93,287 @@
     }
 
     /* =========================================================
-       1. ANDROID WEBAPK / OS FULLSCREEN READER MODE
-       (Hidden in normal browser; activates automatically when
-        opened via Android Share / Open With / ?mode=viewer)
+       PDF VIEWER (full-screen, Acrobat-style) — replaces old reader
        ========================================================= */
-    #apkReaderView {
-      display: none;
-      flex-direction: column;
-      min-height: calc(100vh - 58px);
+    #pdfViewer {
+      position: fixed; inset: 0; z-index: 9000;
+      display: none; flex-direction: column;
+      background: #0B1220;
+      color: #E8EEF7;
+      -webkit-tap-highlight-color: transparent;
     }
-    body.app-reader-mode #apkReaderView { display: flex; }
-    body.app-reader-mode #browserStudioView,
-    body.app-reader-mode .site-footer { display: none; }
+    #pdfViewer.open { display: flex; }
+    body.pv-lock { overflow: hidden; }
+    #pdfViewer, #pdfViewer * { box-sizing: border-box; }
 
-    .reader-toolbar {
-      position: sticky;
-      top: 57px;
-      z-index: 50;
-      background: #1E293B;
-      border-bottom: 1px solid #334155;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .r-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .r-file-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #F8FAFC;
-      max-width: 210px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .r-btn {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #F8FAFC;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .r-btn:hover { background: rgba(255, 255, 255, 0.18); }
-    .r-btn.edit-cta {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #052E21;
-      font-weight: 800;
-    }
-
-    .quick-edit-bar {
-      display: none;
-      background: #0F172A;
-      border-bottom: 1px solid #334155;
-      padding: 10px 14px;
-    }
-    .quick-edit-bar.visible { display: block; }
-    .qe-chips {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-    .qe-chip {
-      background: #1E293B;
-      border: 1px solid #334155;
-      color: #F8FAFC;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .qe-chip:hover { background: var(--emerald); color: #052E21; border-color: var(--emerald); }
-
-    .reader-pages {
-      flex: 1;
+    #pdfViewer [hidden] { display: none !important; }
+    .pv-stage {
+      position: absolute; inset: 0;
       overflow: auto;
-      padding: 16px 10px 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: calc(58px + env(safe-area-inset-top, 0px)) 0 calc(78px + env(safe-area-inset-bottom, 0px));
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
     }
-    .r-page-slot {
+    .pv-stage::-webkit-scrollbar { width: 10px; height: 10px; }
+    .pv-stage::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; border: 3px solid #0B1220; }
+    .pv-pages { position: relative; width: 100%; }
+
+    .pv-page {
       position: relative;
+      margin: 0 auto 12px;
       background: #FFFFFF;
-      border-radius: 5px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255,255,255,0.06);
       overflow: hidden;
-      flex-shrink: 0;
+      transition: box-shadow 0.2s ease;
     }
-    .r-page-slot canvas { display: block; width: 100%; height: 100%; }
-    .r-page-tag {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      color: #FFFFFF;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      pointer-events: none;
+    .pv-page canvas { display: block; width: 100%; height: 100%; }
+    .pv-page .pv-ph {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(100deg, #F1F5F9 30%, #E2E8F0 50%, #F1F5F9 70%);
+      background-size: 220% 100%;
+      animation: pvShimmer 1.4s ease-in-out infinite;
+      color: #94A3B8; font-size: 12px; font-weight: 700; letter-spacing: .04em;
     }
-    .r-pass-box {
-      background: #1E293B;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 360px;
-      width: 100%;
-      margin: 40px auto;
-      text-align: center;
+    @keyframes pvShimmer { 0% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+    .pv-page.rendered .pv-ph { display: none; }
+
+    /* selectable text */
+    .pv-text {
+      position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+      overflow: hidden; line-height: 1; opacity: 1;
+      text-size-adjust: none; -webkit-text-size-adjust: none;
+      forced-color-adjust: none; transform-origin: 0 0; z-index: 3;
+      --scale-factor: 1; --total-scale-factor: 1;
     }
-    .r-pass-box h3 { font-size: 17px; margin-bottom: 6px; }
-    .r-pass-box p { font-size: 13px; color: #94A3B8; margin-bottom: 14px; }
-    .r-pass-box input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0F172A;
-      color: #FFFFFF;
-      margin-bottom: 10px;
-      font-size: 14px;
+    .pv-text span, .pv-text br {
+      color: transparent; position: absolute; white-space: pre;
+      cursor: text; transform-origin: 0% 0%;
+    }
+    .pv-text .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: -1; cursor: default; user-select: none; }
+    .pv-text ::selection { background: rgba(59, 130, 246, 0.35); }
+    #pdfViewer.selecting .pv-page { box-shadow: 0 6px 22px rgba(0,0,0,.5); }
+
+    /* search highlights */
+    .pv-hl { position: absolute; z-index: 2; background: rgba(250, 204, 21, 0.42); border-radius: 2px; pointer-events: none; }
+    .pv-hl.cur { background: rgba(249, 115, 22, 0.62); box-shadow: 0 0 0 1.5px rgba(249,115,22,.9); }
+
+    /* ---------- top bar ---------- */
+    .pv-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; align-items: center; gap: 2px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px;
+      min-height: 52px;
+      background: linear-gradient(180deg, rgba(11,18,32,0.96) 0%, rgba(11,18,32,0.86) 70%, rgba(11,18,32,0) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.24s cubic-bezier(.2,.8,.2,1), opacity .24s ease;
+    }
+    .pv-titlewrap { flex: 1; min-width: 0; padding: 0 4px; }
+    .pv-name {
+      font-size: 14px; font-weight: 700; color: #F8FAFC; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pv-sub { font-size: 11px; font-weight: 600; color: #94A3B8; margin-top: 1px; }
+    .pv-ic {
+      width: 38px; height: 38px; flex: 0 0 auto;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: 0; border-radius: 10px;
+      color: #E2E8F0; cursor: pointer; padding: 0;
+      transition: background .15s ease, color .15s ease;
+    }
+    .pv-ic:hover { background: rgba(255,255,255,0.1); }
+    .pv-ic:active { background: rgba(255,255,255,0.18); }
+    .pv-ic svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .pv-ic.sm { width: 32px; height: 32px; }
+    .pv-ic.sm svg { width: 17px; height: 17px; }
+    .pv-ic.accent { color: #34D399; }
+
+    /* ---------- search bar ---------- */
+    .pv-search {
+      position: absolute; z-index: 31; left: 8px; right: 8px;
+      top: calc(56px + env(safe-area-inset-top, 0px));
+      display: flex; align-items: center; gap: 6px;
+      background: #172033; border: 1px solid #2A3852; border-radius: 12px;
+      padding: 6px 6px 6px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45);
+      animation: pvDrop .18s ease;
+    }
+    @keyframes pvDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .pv-search input {
+      flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+      color: #F1F5F9; font-family: inherit; font-size: 14px; padding: 6px 0;
+    }
+    .pv-search input::placeholder { color: #64748B; }
+    .pv-search input::-webkit-search-cancel-button,
+    .pv-search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+    .pv-hits { font-size: 11.5px; font-weight: 700; color: #94A3B8; white-space: nowrap; padding-right: 2px; }
+    .pv-hits.none { color: #F87171; }
+
+    /* ---------- floating page pill ---------- */
+    .pv-pill {
+      position: absolute; right: 12px; z-index: 25;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      background: rgba(23, 32, 51, 0.92); color: #E2E8F0;
+      border: 1px solid rgba(148,163,184,0.22);
+      font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+      padding: 6px 11px; border-radius: 999px;
+      opacity: 0; transform: translateY(6px); pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .pv-pill.show { opacity: 1; transform: none; }
+    .pv-pill b { color: #FFFFFF; }
+
+    /* ---------- bottom bar ---------- */
+    .pv-foot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      min-height: 52px;
+      background: linear-gradient(0deg, rgba(11,18,32,0.98) 0%, rgba(11,18,32,0.9) 65%, rgba(11,18,32,0) 100%);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.24s cubic-bezier(.2,.8,.2,1), opacity .24s ease;
+    }
+    .pv-foot .pv-ic { width: 44px; height: 44px; }
+    #pvThumbsBtn { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); }
+    #pvZoomBtn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
+    .pv-pagebtn {
+      font-family: inherit; font-size: 13px; font-weight: 700; color: #E2E8F0;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 10px; padding: 9px 14px; cursor: pointer; white-space: nowrap;
+      min-width: 74px;
+    }
+    .pv-pagebtn:hover { background: rgba(255,255,255,0.13); }
+    #pvZoomBtn { font-size: 12px; font-weight: 700; padding: 9px 12px; }
+
+    #pdfViewer.hide-chrome .pv-top { transform: translateY(-104%); opacity: 0; pointer-events: none; }
+    #pdfViewer.hide-chrome .pv-foot { transform: translateY(104%); opacity: 0; pointer-events: none; }
+    #pdfViewer.hide-chrome .pv-pill { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+    /* ---------- sheets & scrim ---------- */
+    .pv-scrim {
+      position: absolute; inset: 0; z-index: 40;
+      background: rgba(3, 7, 18, 0.55);
+      opacity: 0; transition: opacity .2s ease;
+    }
+    .pv-scrim.show { opacity: 1; }
+    .pv-sheet {
+      position: absolute; z-index: 41; left: 0; right: 0; bottom: 0;
+      background: #131C2E; border-top-left-radius: 18px; border-top-right-radius: 18px;
+      border-top: 1px solid #24324A;
+      padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(102%); transition: transform .26s cubic-bezier(.2,.8,.2,1);
+      max-height: 74%; overflow: auto;
+      box-shadow: 0 -12px 40px rgba(0,0,0,.5);
+    }
+    .pv-sheet.show { transform: none; }
+    .pv-grab { width: 38px; height: 4px; border-radius: 999px; background: #334155; margin: 2px auto 10px; }
+    .pv-sheet h4 { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7C8CA6; margin: 4px 4px 8px; }
+    .pv-opt {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      background: transparent; border: 0; border-radius: 12px;
+      padding: 12px 10px; color: #E8EEF7; font-family: inherit; font-size: 14px; font-weight: 600;
+      text-align: left; cursor: pointer;
+    }
+    .pv-opt:hover, .pv-opt:active { background: rgba(255,255,255,0.07); }
+    .pv-opt .ic { width: 22px; display: inline-flex; justify-content: center; color: #93A4BD; font-size: 16px; }
+    .pv-svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .pv-opt .sub { margin-left: auto; font-size: 12px; font-weight: 600; color: #7C8CA6; }
+    .pv-opt.on { background: rgba(16,185,129,0.14); color: #A7F3D0; }
+    .pv-opt.on .ic { color: #34D399; }
+    .pv-sep { height: 1px; background: #24324A; margin: 6px 8px; }
+    .pv-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px; }
+    .pv-tool {
+      background: #1B2740; border: 1px solid #27344C; border-radius: 12px;
+      padding: 12px 8px; color: #E8EEF7; font-family: inherit; font-size: 11.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .pv-tool:hover { border-color: #34D399; color: #A7F3D0; }
+    .pv-tool .e { font-size: 18px; display: inline-flex; color: #A9BAD3; }
+    .pv-tool .e .pv-svg { width: 22px; height: 22px; }
+    .pv-tool:hover .e { color: #34D399; }
+
+    /* ---------- thumbnails drawer ---------- */
+    .pv-drawer {
+      position: absolute; z-index: 42; top: 0; bottom: 0; left: 0;
+      width: min(78vw, 300px);
+      background: #101A2B; border-right: 1px solid #24324A;
+      transform: translateX(-102%); transition: transform .26s cubic-bezier(.2,.8,.2,1);
+      display: flex; flex-direction: column;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+    .pv-drawer.show { transform: none; }
+    .pv-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 8px 10px 16px; font-size: 13px; font-weight: 800; color: #CBD5E1;
+    }
+    .pv-thumbs { flex: 1; overflow: auto; padding: 4px 12px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+    .pv-th {
+      position: relative; border-radius: 6px; overflow: hidden; background: #FFFFFF;
+      border: 2px solid transparent; cursor: pointer; flex: 0 0 auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,.4);
+    }
+    .pv-th.cur { border-color: #34D399; }
+    .pv-th img { display: block; width: 100%; min-height: 60px; }
+    .pv-th .n {
+      position: absolute; bottom: 4px; right: 5px; background: rgba(15,23,42,.82); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
     }
 
+    /* ---------- misc ---------- */
+    .pv-toast {
+      position: absolute; z-index: 50; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
+      background: #1F2A40; color: #F1F5F9; border: 1px solid #2E3C56;
+      font-size: 12.5px; font-weight: 600; padding: 9px 15px; border-radius: 999px;
+      transition: opacity .2s ease, transform .2s ease; white-space: nowrap;
+      max-width: 88vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .pv-progress { position: absolute; z-index: 60; left: 0; right: 0; top: 0; height: 2.5px; background: transparent; }
+    .pv-progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #10B981, #34D399); transition: width .2s ease; }
+    .pv-progress.done { opacity: 0; transition: opacity .4s ease .2s; }
+
+    .pv-center {
+      position: absolute; inset: 0; z-index: 45;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: rgba(11,18,32,0.94);
+    }
+    .pv-card {
+      width: 100%; max-width: 340px; background: #16203350; border: 1px solid #2A3852;
+      background: #162033; border-radius: 16px; padding: 22px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    }
+    .pv-card h3 { font-size: 16px; font-weight: 800; color: #F8FAFC; margin-bottom: 6px; }
+    .pv-card p { font-size: 12.5px; color: #94A3B8; margin-bottom: 14px; line-height: 1.5; }
+    .pv-card input {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #33415A;
+      background: #0B1220; color: #F8FAFC; font-family: inherit; font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    .pv-card input:focus { border-color: #34D399; }
+    .pv-card button {
+      width: 100%; padding: 11px; border-radius: 10px; border: 0; cursor: pointer;
+      background: #10B981; color: #04261B; font-family: inherit; font-size: 13.5px; font-weight: 800;
+    }
+    .pv-card .err { color: #F87171; font-size: 12px; font-weight: 700; margin-top: 8px; }
+
+    @media (min-width: 900px) {
+      .pv-page { margin-bottom: 18px; }
+      .pv-top { padding-left: 14px; padding-right: 14px; }
+      .pv-name { font-size: 15px; }
+      .pv-sheet { left: 50%; right: auto; width: 420px; transform: translate(-50%, 102%); border-radius: 18px; bottom: 22px; }
+      .pv-sheet.show { transform: translate(-50%, 0); }
+    }
+
+    /* studio tool cards use the same SVG icon set as the viewer */
+    .sel-icon { display: flex; align-items: center; color: #142942; }
+    .sel-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sel-card.active .sel-icon { color: #FFFFFF; }
+    @media (max-width: 560px) { .sel-icon { margin-bottom: 0; } }
     /* =========================================================
        2. BROWSER STUDIO MODE (CLEAN & DIRECT TOOL WORKSPACE)
        ========================================================= */
@@ -472,6 +615,8 @@
     .preview-canvas {
       max-width: 100%;
       max-height: 520px;
+      width: auto;
+      height: auto;
       background: #FFFFFF;
       border-radius: 6px;
       box-shadow: 0 6px 20px rgba(20, 41, 66, 0.12);
@@ -510,6 +655,43 @@
       .workspace { padding: 16px; }
       .action-btn { width: 100%; }
     }
+
+    /* ---- studio landing: open-in-viewer CTA + compact mobile cards ---- */
+    .hero-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .hero-open {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: #10B981; color: #04261B; border: 0; border-radius: 11px;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800;
+      padding: 12px 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(16,185,129,0.28);
+    }
+    .hero-open:hover { filter: brightness(1.05); }
+    .hero-open svg { width: 18px; height: 18px; stroke: #04261B; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-hint { font-size: 12px; color: #A7B6CB; font-weight: 500; }
+    body.dropping::after {
+      content: "Drop a PDF to open it in the viewer";
+      position: fixed; inset: 12px; z-index: 9500; border: 2px dashed #34D399;
+      border-radius: 16px; background: rgba(6, 78, 59, 0.82); color: #ECFDF5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 800; pointer-events: none;
+    }
+    .studio-toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px);
+      background: #142942; color: #F8FAFC; font-size: 12.5px; font-weight: 600;
+      padding: 10px 16px; border-radius: 999px; z-index: 8000; opacity: 0;
+      transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+      max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .studio-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 560px) {
+      .selector-grid { gap: 8px; }
+      .sel-card { flex-direction: row; align-items: center; gap: 9px; padding: 11px 12px; }
+      .sel-card .sel-icon { font-size: 17px; line-height: 1; }
+      .sel-card strong { font-size: 12.5px; line-height: 1.25; }
+      .hero-open { width: 100%; justify-content: center; }
+      .hero-hint { width: 100%; text-align: center; }
+    }
+    input[type="range"] { accent-color: var(--navy); height: 22px; }
+    input[type="color"] { width: 34px; height: 26px; border: 1px solid #CBD5E1; border-radius: 6px; background: #fff; padding: 2px; vertical-align: middle; }
   </style>
 </head>
 <body>
@@ -526,45 +708,63 @@
   </nav>
 
   <!-- =========================================================
-       MODE 1: ANDROID WEBAPK / OS FULLSCREEN READER VIEW
+       FULL-SCREEN PDF VIEWER (read mode). Opening any document
+       lands here; the editor is one tap away.
        ========================================================= -->
-  <section id="apkReaderView">
-    <div class="reader-toolbar">
-      <div class="r-group">
-        <span class="r-file-title" id="rDocTitle">Document.pdf</span>
-        <span style="font-size:12px;color:#94A3B8;" id="rPageCount"></span>
+  <div id="pdfViewer" aria-hidden="true">
+    <div class="pv-stage" id="pvStage"><div class="pv-pages" id="pvPages"></div></div>
+
+    <header class="pv-top" id="pvTop">
+      <button type="button" class="pv-ic" id="pvBack" aria-label="Back to studio">
+        <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="pv-titlewrap">
+        <div class="pv-name" id="pvName">document.pdf</div>
+        <div class="pv-sub" id="pvSub"></div>
       </div>
-      <div class="r-group">
-        <button type="button" class="r-btn" onclick="apkZoom(-0.2)">−</button>
-        <span style="font-size:11.5px;font-weight:700;min-width:38px;text-align:center;" id="rZoomLabel">100%</span>
-        <button type="button" class="r-btn" onclick="apkZoom(0.2)">+</button>
-        <button type="button" class="r-btn" id="rUnlockSaveBtn" style="display:none;border-color:#34D399;color:#6EE7B7;" onclick="downloadSharedPdf('unlocked-')">🔓 Save Unlocked</button>
-        <button type="button" class="r-btn" onclick="shareSharedPdf()">📤 Share</button>
-        <button type="button" class="r-btn edit-cta" onclick="toggleApkEditBar()">✏️ Edit PDF</button>
-      </div>
+      <button type="button" class="pv-ic" id="pvSearchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button type="button" class="pv-ic accent" id="pvEditBtn" aria-label="Edit this PDF">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+      </button>
+      <button type="button" class="pv-ic" id="pvMoreBtn" aria-label="More">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>
+      </button>
+    </header>
+
+    <div class="pv-search" id="pvSearch" hidden>
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#64748B;fill:none;stroke-width:2;flex:0 0 auto;"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="pvSearchInput" type="search" placeholder="Search in document" autocomplete="off" />
+      <span class="pv-hits" id="pvHits"></span>
+      <button type="button" class="pv-ic sm" id="pvPrevHit" aria-label="Previous match"><svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+      <button type="button" class="pv-ic sm" id="pvNextHit" aria-label="Next match"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="pv-ic sm" id="pvCloseSearch" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
 
-    <div class="quick-edit-bar" id="apkQuickEditBar">
-      <div class="qe-chips">
-        <span style="font-size:12px;font-weight:700;color:#A7F3D0;">Open in Studio Tool:</span>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('sign')">✍️ Sign</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('annotate')">🖍️ Annotate</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('redact')">⬛ Redact</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('organize')">✂️ Split/Rotate</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('compress')">🗜️ Compress</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('crop')">📐 Crop</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('watermark')">💧 Watermark</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('pagenum')">🔢 Page #</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('extract')">📝 Extract Text</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('pdf2img')">📷 To Images</button>
-        <button type="button" class="qe-chip" onclick="openSharedInTool('merge')">📑 Merge</button>
-        <button type="button" class="qe-chip" onclick="exitReaderToStudio()">🛠️ All 16 Tools</button>
-      </div>
-    </div>
+    <div class="pv-pill" id="pvPill"><b id="pvPillCur">1</b> / <span id="pvPillTot">1</span></div>
 
-    <div class="reader-pages" id="apkReaderPages"></div>
-  </section>
+    <footer class="pv-foot" id="pvFoot">
+      <button type="button" class="pv-ic" id="pvThumbsBtn" aria-label="Page thumbnails">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button type="button" class="pv-ic" id="pvPrevPage" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <button type="button" class="pv-pagebtn" id="pvPageBtn">1 / 1</button>
+      <button type="button" class="pv-ic" id="pvNextPage" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="pv-pagebtn" id="pvZoomBtn">100%</button>
+    </footer>
 
+    <div class="pv-scrim" id="pvScrim" hidden></div>
+    <div class="pv-sheet" id="pvSheet" hidden></div>
+
+    <aside class="pv-drawer" id="pvDrawer" aria-hidden="true">
+      <div class="pv-drawer-head"><span id="pvDrawerTitle">Pages</span><button type="button" class="pv-ic sm" id="pvDrawerClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="pv-thumbs" id="pvThumbs"></div>
+    </aside>
+
+    <div class="pv-progress" id="pvProgress"><span></span></div>
+    <div class="pv-toast" id="pvToast"></div>
+  </div>
   <!-- =========================================================
        MODE 2: BROWSER STUDIO (16 DIRECT EDITING TOOLS)
        ========================================================= -->
@@ -572,36 +772,44 @@
     <section class="hero-card">
       <span class="privacy-badge">🔒 100% Browser-Based • Zero Server Uploads</span>
       <h1>Private PDF Studio</h1>
-      <p>16 professional PDF tools running completely offline inside your browser—merge, organize, sign, annotate, redact sensitive info, crop, compress, unlock, and convert with live previews.</p>
+      <p>Open any PDF in a clean full-screen reader, or edit it with 16 offline tools — merge, organize, sign, annotate, redact, crop, compress and convert. Nothing leaves your device.</p>
+      <div class="hero-cta">
+        <button type="button" class="hero-open" onclick="document.getElementById('pvOpenInput').click()">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H12l2 2h5.5A2.5 2.5 0 0122 7.5v9A2.5 2.5 0 0119.5 19h-13A2.5 2.5 0 014 16.5z"/></svg>
+          Open a PDF
+        </button>
+        <span class="hero-hint">Opens in the reader · or drop a file anywhere</span>
+      </div>
+      <input type="file" id="pvOpenInput" accept="application/pdf,.pdf" hidden onchange="handleViewerOpenPick(this)" />
     </section>
 
     <!-- Smart Memory Bar: lets you switch across all 16 tools without re-uploading -->
     <div class="loaded-banner" id="loadedBanner">
       <div><strong>📄 Loaded in Memory:</strong> <span id="loadedFileName">document.pdf</span> <span style="opacity:0.8;">(Switch any tool below—auto-loaded!)</span></div>
       <div class="mini-btns">
-        <button type="button" class="mini-btn" onclick="openCurrentInFullscreenReader()">👁️ Read Fullscreen</button>
+        <button type="button" class="mini-btn" onclick="openCurrentInFullscreenReader()">👁️ Open in viewer</button>
         <button type="button" class="mini-btn danger" onclick="clearSharedBuffer()">✕ Clear</button>
       </div>
     </div>
 
     <!-- 16 Tool Selector Cards -->
     <section class="selector-grid">
-      <button class="sel-card active" data-tool="merge" onclick="openTool('merge', this)"><div class="sel-icon">📑</div><strong>Merge PDFs</strong><span>Combine &amp; reorder</span></button>
-      <button class="sel-card" data-tool="organize" onclick="openTool('organize', this)"><div class="sel-icon">✂️</div><strong>Organize / Split</strong><span>Rotate, delete, extract</span></button>
-      <button class="sel-card" data-tool="sign" onclick="openTool('sign', this)"><div class="sel-icon">✍️</div><strong>Sign PDF</strong><span>Draw &amp; place signature</span></button>
-      <button class="sel-card" data-tool="annotate" onclick="openTool('annotate', this)"><div class="sel-icon">🖍️</div><strong>Annotate &amp; Draw</strong><span>Highlight, pen &amp; notes</span></button>
-      <button class="sel-card" data-tool="redact" onclick="openTool('redact', this)"><div class="sel-icon">⬛</div><strong>Redact / Blackout</strong><span>Hide sensitive info</span></button>
-      <button class="sel-card" data-tool="compress" onclick="openTool('compress', this)"><div class="sel-icon">🗜️</div><strong>Compress PDF</strong><span>Shrink file size</span></button>
-      <button class="sel-card" data-tool="unlock" onclick="openTool('unlock', this)"><div class="sel-icon">🔓</div><strong>Unlock PDF</strong><span>Remove password</span></button>
-      <button class="sel-card" data-tool="crop" onclick="openTool('crop', this)"><div class="sel-icon">📐</div><strong>Crop Margins</strong><span>Trim white borders</span></button>
-      <button class="sel-card" data-tool="img2pdf" onclick="openTool('img2pdf', this)"><div class="sel-icon">🖼️</div><strong>Images to PDF</strong><span>JPG/PNG/WebP to PDF</span></button>
-      <button class="sel-card" data-tool="pdf2img" onclick="openTool('pdf2img', this)"><div class="sel-icon">📷</div><strong>PDF to Images</strong><span>Export PNG/JPG/ZIP</span></button>
-      <button class="sel-card" data-tool="extract" onclick="openTool('extract', this)"><div class="sel-icon">📝</div><strong>Extract Text</strong><span>PDF to editable TXT</span></button>
-      <button class="sel-card" data-tool="watermark" onclick="openTool('watermark', this)"><div class="sel-icon">💧</div><strong>Watermark</strong><span>Live text stamp</span></button>
-      <button class="sel-card" data-tool="pagenum" onclick="openTool('pagenum', this)"><div class="sel-icon">🔢</div><strong>Page Numbers</strong><span>Custom numbering</span></button>
-      <button class="sel-card" data-tool="metadata" onclick="openTool('metadata', this)"><div class="sel-icon">🏷️</div><strong>Edit Metadata</strong><span>Edit or wipe info</span></button>
-      <button class="sel-card" data-tool="flatten" onclick="openTool('flatten', this)"><div class="sel-icon">🔒</div><strong>Flatten PDF</strong><span>Lock forms &amp; layers</span></button>
-      <button class="sel-card" data-tool="grayscale" onclick="openTool('grayscale', this)"><div class="sel-icon">🖨️</div><strong>Grayscale PDF</strong><span>Ink-saver B&amp;W</span></button>
+      <button class="sel-card active" data-tool="merge" onclick="openTool('merge', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 3v5h5"/><path d="M10 12h6M10 16h6"/></svg></div><strong>Merge PDFs</strong><span>Combine &amp; reorder</span></button>
+      <button class="sel-card" data-tool="organize" onclick="openTool('organize', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.4 6H20M8.4 18H20M8 8l8 8"/></svg></div><strong>Organize / Split</strong><span>Rotate, delete, extract</span></button>
+      <button class="sel-card" data-tool="sign" onclick="openTool('sign', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3 0 3-7 6-7s3 7 6 7 3-4 6-4"/></svg></div><strong>Sign PDF</strong><span>Draw &amp; place signature</span></button>
+      <button class="sel-card" data-tool="annotate" onclick="openTool('annotate', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><strong>Annotate &amp; Draw</strong><span>Highlight, pen &amp; notes</span></button>
+      <button class="sel-card" data-tool="redact" onclick="openTool('redact', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" stroke="none"/></svg></div><strong>Redact / Blackout</strong><span>Hide sensitive info</span></button>
+      <button class="sel-card" data-tool="compress" onclick="openTool('compress', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M15 21v-6h6M3 9l6-6M21 15l-6 6"/></svg></div><strong>Compress PDF</strong><span>Shrink file size</span></button>
+      <button class="sel-card" data-tool="unlock" onclick="openTool('unlock', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg></div><strong>Unlock PDF</strong><span>Remove password</span></button>
+      <button class="sel-card" data-tool="crop" onclick="openTool('crop', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></svg></div><strong>Crop Margins</strong><span>Trim white borders</span></button>
+      <button class="sel-card" data-tool="img2pdf" onclick="openTool('img2pdf', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M21 15l-4-4-8 8"/></svg></div><strong>Images to PDF</strong><span>JPG/PNG/WebP to PDF</span></button>
+      <button class="sel-card" data-tool="pdf2img" onclick="openTool('pdf2img', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v6"/><path d="M10 3v5h5"/><rect x="3" y="13" width="12" height="8" rx="1.6"/><path d="M6 17.5l2-2 3 3"/></svg></div><strong>PDF to Images</strong><span>Export PNG/JPG/ZIP</span></button>
+      <button class="sel-card" data-tool="extract" onclick="openTool('extract', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><strong>Extract Text</strong><span>PDF to editable TXT</span></button>
+      <button class="sel-card" data-tool="watermark" onclick="openTool('watermark', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.6 6 10a6 6 0 01-12 0c0-3.4 6-10 6-10z"/></svg></div><strong>Watermark</strong><span>Live text stamp</span></button>
+      <button class="sel-card" data-tool="pagenum" onclick="openTool('pagenum', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></div><strong>Page Numbers</strong><span>Custom numbering</span></button>
+      <button class="sel-card" data-tool="metadata" onclick="openTool('metadata', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4L12 22l-9-9V4h9z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></div><strong>Edit Metadata</strong><span>Edit or wipe info</span></button>
+      <button class="sel-card" data-tool="flatten" onclick="openTool('flatten', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><strong>Flatten PDF</strong><span>Lock forms &amp; layers</span></button>
+      <button class="sel-card" data-tool="grayscale" onclick="openTool('grayscale', this)"><div class="sel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M8 14h8v7H8z"/></svg></div><strong>Grayscale PDF</strong><span>Ink-saver B&amp;W</span></button>
     </section>
 
     <section class="workspace">
@@ -994,149 +1202,786 @@
     }
 
     /* =========================================================
-       ANDROID WEBAPK / OS FULLSCREEN READER ENGINE
+       PDF VIEWER ENGINE (full-screen read mode)
        ========================================================= */
-    let apkDoc = null;
-    let apkScale = 1.0;
-    let apkObserver = null;
-    let apkRendered = new Set();
-    let apkSlots = [];
+    const PV = {
+      doc: null, bytes: null, name: "document.pdf", total: 0,
+      scale: 1, fit: "width", rot: 0,
+      dims: [],            // [{w,h}] in pt at rotation 0
+      slots: [], rendered: new Set(), textDone: new Set(),
+      obs: null, cur: 1, chrome: true, pinch: null, lastY: 0,
+      search: { open: false, q: "", hits: [], i: -1, items: new Map(), txt: new Map() },
+      thumbsDone: new Set(), loading: null
+    };
+    const pvEl = id => document.getElementById(id);
+    const pvViewer = pvEl("pdfViewer"), pvStage = pvEl("pvStage"), pvPagesEl = pvEl("pvPages");
 
-    async function launchApkReader(arrayBuffer, fileName, password = "") {
-      setSharedPdf(arrayBuffer, fileName);
-      document.body.classList.add("app-reader-mode");
-      document.getElementById("rDocTitle").textContent = fileName || "Document.pdf";
+    function pvToast(msg) {
+      const t = pvEl("pvToast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+    function pvProgress(pct) {
+      const bar = pvEl("pvProgress");
+      bar.classList.remove("done");
+      bar.firstElementChild.style.width = pct + "%";
+      if (pct >= 100) { bar.classList.add("done"); }
+    }
 
-      const container = document.getElementById("apkReaderPages");
-      container.innerHTML = `<div style="padding:40px;color:#CBD5E1;font-size:14px;">Loading ${fileName}...</div>`;
+    function pvSetTitle(name) {
+      PV.name = name || "document.pdf";
+      pvEl("pvName").textContent = PV.name;
+      pvEl("pvSub").textContent = PV.total ? `${PV.total} page${PV.total > 1 ? "s" : ""} · ${pvSize(PV.bytes)}` : pvSize(PV.bytes);
+    }
+    function pvSize(b) {
+      if (!b) return "";
+      const kb = b.byteLength / 1024;
+      return kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : Math.max(1, Math.round(kb)) + " KB";
+    }
 
+    /* ---------- open / close ---------- */
+    async function openPdfViewer(arrayBuffer, fileName, password = "") {
+      if (!arrayBuffer) return;
+      const bytes = arrayBuffer instanceof Uint8Array ? arrayBuffer.slice(0) : new Uint8Array(arrayBuffer.slice(0));
+      PV.bytes = bytes;
+      // opening a document makes it the studio's working document too
       try {
-        apkDoc = await pdfjsLib.getDocument({
-          data: getSharedBuffer(),
-          password: password || undefined
-        }).promise;
+        if (typeof setSharedPdf === "function") {
+          setSharedPdf(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), fileName);
+        }
+      } catch (e) {}
+      pvViewer.classList.add("open");
+      pvViewer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("pv-lock");
+      pvEl("pvSearch").hidden = true;
+      pvEl("pvSearchBtn").style.display = "";
+      PV.search.open = false;
+      PV.search.q = ""; PV.search.hits = []; PV.search.i = -1;
+      PV.search.items.clear(); PV.search.txt.clear();
+      pvEl("pvSearchInput").value = "";
+      pvSetTitle(fileName);
+      pvEl("pvSub").textContent = "Opening…";
+      pvStage.scrollTop = 0;
+      pvPagesEl.innerHTML = "";
+      PV.slots = []; PV.rendered.clear(); PV.textDone.clear(); PV.thumbsDone.clear();
+      PV.dims = []; PV.cur = 1; PV.rot = 0;
+      pvProgress(6);
+      await pvLoadDoc(bytes, password);
+    }
 
-        document.getElementById("rPageCount").textContent = `(${apkDoc.numPages} pg)`;
-        document.getElementById("rUnlockSaveBtn").style.display = password ? "inline-flex" : "none";
-
-        const p1 = await apkDoc.getPage(1);
-        const vp1 = p1.getViewport({ scale: 1 });
-        const targetW = Math.min(window.innerWidth - 20, 840);
-        apkScale = Math.max(0.6, Math.min(targetW / vp1.width, 1.8));
-        document.getElementById("rZoomLabel").textContent = `${Math.round(apkScale * 100)}%`;
-
-        await buildApkSlots();
+    async function pvLoadDoc(bytes, password) {
+      try {
+        const task = pdfjsLib.getDocument({ data: bytes.slice(0), password: password || undefined, isEvalSupported: false });
+        task.onProgress = p => { if (p && p.total) pvProgress(Math.min(80, 8 + (p.loaded / p.total) * 70)); };
+        PV.doc = await task.promise;
+        PV.total = PV.doc.numPages;
+        pvProgress(88);
+        await pvMeasure();
+        PV.fit = window.innerWidth >= 900 ? "page" : "width";
+        pvApplyFit(true);
+        pvBuildSlots();
+        pvSetTitle(PV.name);
+        pvUpdatePager();
+        pvProgress(100);
+        setTimeout(() => { if (!PV.chrome) pvShowChrome(false); }, 60);
       } catch (err) {
         if (err && err.name === "PasswordException") {
-          container.innerHTML = `
-            <div class="r-pass-box">
-              <h3>🔒 Password Protected PDF</h3>
-              <p>${err.code === 2 ? "Incorrect password. Try again." : `Enter password to open "${fileName}".`}</p>
-              <input type="password" id="apkPassInput" placeholder="Enter PDF password" onkeydown="if(event.key==='Enter') submitApkPass()" />
-              <button type="button" class="action-btn" style="width:100%;" onclick="submitApkPass()">Unlock &amp; Open</button>
-            </div>`;
-          setTimeout(() => document.getElementById("apkPassInput")?.focus(), 60);
+          pvPasswordCard(err.code === 2);
         } else {
-          container.innerHTML = `<div class="r-pass-box"><h3>Could Not Open PDF</h3><p>File may be corrupted or empty.</p></div>`;
+          pvProgress(100);
+          pvCenterCard("Could not open this PDF", "The file may be damaged, or it uses an unsupported format.", null);
         }
       }
     }
 
-    function submitApkPass() {
-      const pw = document.getElementById("apkPassInput")?.value || "";
-      launchApkReader(getSharedBuffer(), sharedPdfName, pw);
+    function pvPasswordCard(wrong) {
+      pvProgress(100);
+      const el = document.createElement("div");
+      el.className = "pv-center";
+      el.innerHTML = `<div class="pv-card">
+        <h3>Password protected</h3>
+        <p>Enter the document password to open “${pvEsc(PV.name)}”.</p>
+        <input id="pvPassInput" type="password" placeholder="Document password" autocomplete="off" />
+        <button type="button" id="pvPassGo">Unlock</button>
+        <div class="err" id="pvPassErr">${wrong ? "That password did not work. Try again." : ""}</div>
+      </div>`;
+      pvViewer.appendChild(el);
+      const input = el.querySelector("#pvPassInput");
+      const go = async () => {
+        const pw = input.value;
+        if (!pw) return;
+        el.remove();
+        pvEl("pvSub").textContent = "Opening…";
+        await pvLoadDoc(PV.bytes, pw);
+        if (PV.doc) { PV.unlocked = true; pvToast("Unlocked · Save a copy from the menu"); }
+      };
+      el.querySelector("#pvPassGo").addEventListener("click", go);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+      setTimeout(() => input.focus(), 80);
     }
 
-    async function buildApkSlots() {
-      if (!apkDoc) return;
-      if (apkObserver) apkObserver.disconnect();
-      apkRendered.clear();
-      apkSlots = [];
+    function pvCenterCard(title, msg, actionLabel) {
+      const el = document.createElement("div");
+      el.className = "pv-center";
+      el.innerHTML = `<div class="pv-card"><h3>${pvEsc(title)}</h3><p>${pvEsc(msg)}</p>${actionLabel ? `<button type="button" id="pvCardBtn">${pvEsc(actionLabel)}</button>` : ""}</div>`;
+      pvViewer.appendChild(el);
+      const b = el.querySelector("#pvCardBtn");
+      if (b) b.addEventListener("click", () => { el.remove(); closePdfViewer(); });
+    }
 
-      const container = document.getElementById("apkReaderPages");
-      container.innerHTML = "";
+    function pvEsc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
 
-      const p1 = await apkDoc.getPage(1);
-      const vp1 = p1.getViewport({ scale: apkScale });
+    function closePdfViewer() {
+      pvViewer.classList.remove("open", "hide-chrome");
+      pvViewer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("pv-lock");
+      pvCloseSheet(); pvCloseDrawer();
+      if (PV.obs) { PV.obs.disconnect(); PV.obs = null; }
+      if (PV.doc) { try { PV.doc.destroy(); } catch (e) {} PV.doc = null; }
+      pvPagesEl.innerHTML = "";
+      PV.slots = []; PV.rendered.clear(); PV.textDone.clear();
+      PV.chrome = true;
+    }
 
-      for (let num = 1; num <= apkDoc.numPages; num++) {
-        const slot = document.createElement("div");
-        slot.className = "r-page-slot";
-        slot.dataset.page = num;
-        slot.style.width = `${Math.round(vp1.width)}px`;
-        slot.style.height = `${Math.round(vp1.height)}px`;
-        slot.innerHTML = `<span class="r-page-tag">${num} / ${apkDoc.numPages}</span>`;
-        container.appendChild(slot);
-        apkSlots.push(slot);
+    /* ---------- measuring & layout ---------- */
+    async function pvMeasure() {
+      const probe = Math.min(PV.total, 24);
+      PV.dims = [];
+      for (let i = 1; i <= probe; i++) {
+        const p = await PV.doc.getPage(i);
+        const v = p.getViewport({ scale: 1, rotation: 0 });
+        PV.dims.push({ w: v.width, h: v.height });
       }
-
-      apkObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            renderApkSlot(parseInt(entry.target.dataset.page, 10));
-          }
-        });
-      }, { rootMargin: "400px 0px", threshold: 0.05 });
-
-      apkSlots.forEach(s => apkObserver.observe(s));
+      const d = PV.dims[0] || { w: 595, h: 842 };
+      for (let i = probe; i < PV.total; i++) PV.dims.push({ w: d.w, h: d.h });
     }
 
-    async function renderApkSlot(num) {
-      if (!apkDoc || apkRendered.has(num)) return;
-      apkRendered.add(num);
-      const slot = apkSlots[num - 1];
+    function pvRotated(i) {
+      const d = PV.dims[i] || PV.dims[0] || { w: 595, h: 842 };
+      return (PV.rot % 180 === 90) ? { w: d.h, h: d.w } : { w: d.w, h: d.h };
+    }
+    function pvStageBox() {
+      const cs = getComputedStyle(pvStage);
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      return { w: pvStage.clientWidth - padX, h: pvStage.clientHeight - padY };
+    }
+    function pvFitScale(mode) {
+      const box = pvStageBox();
+      const d = pvRotated(0);
+      const gutter = window.innerWidth < 700 ? 8 : 24;
+      if (mode === "page") {
+        const s = Math.min((box.w - gutter * 2) / d.w, (box.h - gutter * 2) / d.h);
+        return Math.max(0.2, s);
+      }
+      return Math.max(0.2, (box.w - gutter * 2) / d.w);
+    }
+    function pvApplyFit(reset) {
+      if (PV.fit === "width") PV.scale = pvFitScale("width");
+      else if (PV.fit === "page") PV.scale = pvFitScale("page");
+      pvUpdateZoomLabel();
+      pvLayoutSlots();
+    }
+
+    function pvLayoutSlots() {
+      if (!PV.slots.length) return;
+      const anchor = pvAnchorPage();
+      for (let i = 0; i < PV.slots.length; i++) {
+        const r = pvRotated(i);
+        const slot = PV.slots[i];
+        slot.style.width = Math.round(r.w * PV.scale) + "px";
+        slot.style.height = Math.round(r.h * PV.scale) + "px";
+      }
+      // keep the reader on the same page and same relative offset after a zoom/rotate
+      if (anchor) pvScrollToPage(anchor.page, anchor.offset);
+    }
+
+    function pvAnchorPage() {
+      if (!PV.slots.length) return null;
+      const st = pvStage.getBoundingClientRect();
+      const mid = st.top + st.height * 0.35;
+      for (let i = 0; i < PV.slots.length; i++) {
+        const r = PV.slots[i].getBoundingClientRect();
+        if (r.bottom > mid) {
+          const offset = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
+          return { page: i + 1, offset };
+        }
+      }
+      return { page: PV.total, offset: 0 };
+    }
+
+    function pvScrollToPage(n, offset = 0) {
+      const slot = PV.slots[n - 1];
       if (!slot) return;
-
-      const page = await apkDoc.getPage(num);
-      const vp = page.getViewport({ scale: apkScale });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-
-      slot.style.width = `${Math.round(vp.width)}px`;
-      slot.style.height = `${Math.round(vp.height)}px`;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.floor(vp.width * dpr);
-      canvas.height = Math.floor(vp.height * dpr);
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-
-      slot.innerHTML = "";
-      slot.appendChild(canvas);
-      const tag = document.createElement("span");
-      tag.className = "r-page-tag";
-      tag.textContent = `${num} / ${apkDoc.numPages}`;
-      slot.appendChild(tag);
-
-      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const st = pvStage.getBoundingClientRect();
+      const r = slot.getBoundingClientRect();
+      const top = pvStage.scrollTop + (r.top - st.top) - 58 + offset * r.height;
+      pvStage.scrollTop = Math.max(0, top);
     }
 
-    function apkZoom(delta) {
-      if (!apkDoc) return;
-      apkScale = Math.max(0.5, Math.min(apkScale + delta, 3.0));
-      document.getElementById("rZoomLabel").textContent = `${Math.round(apkScale * 100)}%`;
-      buildApkSlots();
+    function pvBuildSlots() {
+      if (PV.obs) PV.obs.disconnect();
+      pvPagesEl.innerHTML = "";
+      PV.slots = []; PV.rendered.clear(); PV.textDone.clear();
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= PV.total; i++) {
+        const r = pvRotated(i - 1);
+        const slot = document.createElement("div");
+        slot.className = "pv-page";
+        slot.dataset.page = i;
+        slot.style.width = Math.round(r.w * PV.scale) + "px";
+        slot.style.height = Math.round(r.h * PV.scale) + "px";
+        slot.innerHTML = `<div class="pv-ph">${i}</div><div class="pv-text"></div>`;
+        frag.appendChild(slot);
+        PV.slots.push(slot);
+      }
+      pvPagesEl.appendChild(frag);
+
+      PV.obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const n = parseInt(e.target.dataset.page, 10);
+          pvRenderPage(n);
+          if (e.intersectionRatio > 0.25) pvRenderText(n);
+        });
+      }, { root: pvStage, rootMargin: "900px 0px", threshold: [0, 0.26] });
+      PV.slots.forEach(s => PV.obs.observe(s));
+      pvRenderPage(1); pvRenderText(1);
+      pvRenderThumbs();
     }
 
-    function toggleApkEditBar() {
-      document.getElementById("apkQuickEditBar").classList.toggle("visible");
+    function pvViewport(page) {
+      return page.getViewport({ scale: PV.scale, rotation: PV.rot });
     }
 
-    async function openSharedInTool(toolName) {
-      document.getElementById("apkQuickEditBar").classList.remove("visible");
-      document.body.classList.remove("app-reader-mode");
-      const card = document.querySelector(`.sel-card[data-tool="${toolName}"]`);
-      await openTool(toolName, card);
+    async function pvRenderPage(n) {
+      if (!PV.doc || PV.rendered.has(n)) return;
+      PV.rendered.add(n);
+      const slot = PV.slots[n - 1];
+      if (!slot) return;
+      try {
+        const page = await PV.doc.getPage(n);
+        const vp = pvViewport(page);
+        const maxPx = 4096;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (vp.width * dpr > maxPx) dpr = Math.max(1, maxPx / vp.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width * dpr);
+        canvas.height = Math.floor(vp.height * dpr);
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
+        slot.insertBefore(canvas, slot.firstChild);
+        slot.classList.add("rendered");
+        pvPaintHighlights(n);
+      } catch (e) {
+        PV.rendered.delete(n);
+      }
     }
 
-    function exitReaderToStudio() {
-      document.getElementById("apkQuickEditBar").classList.remove("visible");
-      document.body.classList.remove("app-reader-mode");
+    async function pvRenderText(n) {
+      if (!PV.doc || PV.textDone.has(n)) return;
+      PV.textDone.add(n);
+      const slot = PV.slots[n - 1];
+      if (!slot) return;
+      try {
+        const page = await PV.doc.getPage(n);
+        const vp = pvViewport(page);
+        const layer = slot.querySelector(".pv-text");
+        const tc = await page.getTextContent();
+        layer.innerHTML = "";
+        layer.style.width = vp.width + "px";
+        layer.style.height = vp.height + "px";
+        layer.style.setProperty("--scale-factor", vp.scale);
+        layer.style.setProperty("--total-scale-factor", vp.scale);
+        const task = pdfjsLib.renderTextLayer({ textContentSource: tc, container: layer, viewport: vp, textDivs: [] });
+        await (task && task.promise ? task.promise : task);
+      } catch (e) {
+        PV.textDone.delete(n);
+      }
     }
 
-    function openCurrentInFullscreenReader() {
-      if (!sharedPdfBytes) return;
-      launchApkReader(getSharedBuffer(), sharedPdfName);
+    async function pvRenderThumbs() {
+      const wrap = pvEl("pvThumbs");
+      if (!wrap.children.length) {
+        for (let i = 1; i <= PV.total; i++) {
+          const d = document.createElement("div");
+          d.className = "pv-th"; d.dataset.page = i;
+          d.innerHTML = `<img alt="Page ${i}" loading="lazy" /><span class="n">${i}</span>`;
+          d.addEventListener("click", () => { pvScrollToPage(i); pvCloseDrawer(); });
+          wrap.appendChild(d);
+        }
+      }
+      pvMarkThumb(PV.cur);
+      const vis = [...wrap.children].filter((c, i) => Math.abs(i + 1 - PV.cur) < 12);
+      for (const c of vis) {
+        const i = parseInt(c.dataset.page, 10);
+        if (PV.thumbsDone.has(i)) continue;
+        PV.thumbsDone.add(i);
+        try {
+          const page = await PV.doc.getPage(i);
+          const vp = page.getViewport({ scale: 0.22, rotation: PV.rot });
+          const cv = document.createElement("canvas");
+          cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+          await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+          c.querySelector("img").src = cv.toDataURL("image/jpeg", 0.72);
+        } catch (e) {}
+      }
     }
+    function pvMarkThumb(n) {
+      document.querySelectorAll(".pv-th").forEach(t => t.classList.toggle("cur", parseInt(t.dataset.page, 10) === n));
+    }
+
+    /* ---------- scrolling, pager, chrome ---------- */
+    function pvUpdatePager() {
+      pvEl("pvPageBtn").textContent = `${PV.cur} / ${PV.total || 1}`;
+      pvEl("pvPillCur").textContent = PV.cur;
+      pvEl("pvPillTot").textContent = PV.total || 1;
+      pvEl("pvPrevPage").disabled = PV.cur <= 1;
+      pvEl("pvNextPage").disabled = PV.cur >= PV.total;
+      pvEl("pvPrevPage").style.opacity = PV.cur <= 1 ? 0.35 : 1;
+      pvEl("pvNextPage").style.opacity = PV.cur >= PV.total ? 0.35 : 1;
+    }
+    function pvUpdateZoomLabel() {
+      pvEl("pvZoomBtn").textContent = Math.round(PV.scale * 100) + "%";
+    }
+
+    let pvPillT = null;
+    pvStage.addEventListener("scroll", () => {
+      const st = pvStage.getBoundingClientRect();
+      const probe = st.top + st.height * 0.3;
+      let cur = PV.cur;
+      for (let i = 0; i < PV.slots.length; i++) {
+        const r = PV.slots[i].getBoundingClientRect();
+        if (r.bottom > probe) { cur = i + 1; break; }
+      }
+      if (cur !== PV.cur) {
+        PV.cur = cur;
+        pvUpdatePager();
+        pvMarkThumb(cur);
+        if (cur % 4 === 1 || PV.total < 14) pvRenderThumbs();
+      }
+      const y = pvStage.scrollTop;
+      const busy = PV.search.open || !pvEl("pvSheet").hidden || pvEl("pvDrawer").classList.contains("show");
+      const locked = Date.now() < (PV.chromeLock || 0);
+      if (!busy && !locked) {
+        if (y > PV.lastY + 24 && y > 120 && PV.chrome) pvShowChrome(false);
+        else if (y < PV.lastY - 18 && !PV.chrome) pvShowChrome(true);
+      }
+      PV.lastY = y;
+      pvEl("pvPill").classList.add("show");
+      clearTimeout(pvPillT);
+      pvPillT = setTimeout(() => pvEl("pvPill").classList.remove("show"), 1100);
+    }, { passive: true });
+
+    function pvShowChrome(show) {
+      PV.chrome = show;
+      pvViewer.classList.toggle("hide-chrome", !show);
+      if (show) PV.chromeLock = Date.now() + 1600;
+      if (!show) pvEl("pvPill").classList.add("show");
+    }
+    function pvToggleChrome() { pvShowChrome(!PV.chrome); }
+
+    pvStage.addEventListener("click", e => {
+      if (e.target.closest("canvas") || e.target.closest(".pv-text") || e.target.closest(".pv-page")) {
+        const sel = window.getSelection();
+        if (sel && String(sel).length) return;
+        pvToggleChrome();
+      }
+    });
+
+    /* ---------- zoom & rotate ---------- */
+    function pvSetZoom(scale, keepFit) {
+      PV.scale = Math.max(0.15, Math.min(scale, 6));
+      if (!keepFit) PV.fit = "custom";
+      pvUpdateZoomLabel();
+      pvLayoutSlots();
+      PV.rendered.forEach(n => { const s = PV.slots[n - 1]; if (s) { const c = s.querySelector("canvas"); if (c) c.remove(); s.classList.remove("rendered"); } });
+      PV.rendered.clear(); PV.textDone.clear();
+      PV.slots.forEach(s => { s.querySelector(".pv-text").innerHTML = ""; });
+      pvReRenderVisible();
+    }
+    function pvReRenderVisible() {
+      const st = pvStage.getBoundingClientRect();
+      PV.slots.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        if (r.bottom > st.top - 1200 && r.top < st.bottom + 1200) { pvRenderPage(i + 1); pvRenderText(i + 1); }
+      });
+    }
+    function pvRotate() {
+      PV.rot = (PV.rot + 90) % 360;
+      PV.rendered.clear(); PV.textDone.clear(); PV.thumbsDone.clear();
+      pvEl("pvThumbs").innerHTML = "";
+      const a = pvAnchorPage();
+      pvBuildSlots();
+      if (a) pvScrollToPage(a.page, a.offset);
+      pvToast("Rotated " + PV.rot + "°");
+    }
+
+
+    /* ---------- icon set (inline SVG, no emoji-font dependency) ---------- */
+    const PV_ICONS = {
+      annotate: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
+      sign: '<path d="M3 17c3 0 3-7 6-7s3 7 6 7 3-4 6-4"/>',
+      redact: '<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" stroke="none"/>',
+      organize: '<circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.4 6H20M8.4 18H20M8 8l8 8"/>',
+      compress: '<path d="M9 3v6H3M15 21v-6h6M3 9l6-6M21 15l-6 6"/>',
+      crop: '<path d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/>',
+      watermark: '<path d="M12 3s6 6.6 6 10a6 6 0 01-12 0c0-3.4 6-10 6-10z"/>',
+      pagenum: '<path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/>',
+      extract: '<path d="M4 6h16M4 12h10M4 18h7"/>',
+      pdf2img: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-9 9"/>',
+      metadata: '<path d="M20.6 13.4L12 22l-9-9V4h9z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+      flatten: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+      grayscale: '<path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><path d="M8 14h8v7H8z"/>',
+      merge: '<path d="M7 3h7l4 4v14H7z"/><path d="M10 3v5h5"/><path d="M10 12h6M10 16h6"/>',
+      download: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+      share: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 14v6h14v-6"/>',
+      rotate: '<path d="M20.5 12a8.5 8.5 0 11-2.8-6.3"/><path d="M21 4v5h-5"/>',
+      folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+      close: '<path d="M18 6L6 18M6 6l12 12"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'
+    };
+    function pvIco(name) {
+      return `<svg viewBox="0 0 24 24" class="pv-svg">${PV_ICONS[name] || ""}</svg>`;
+    }
+
+    /* ---------- sheets ---------- */
+    function pvOpenSheet(html) {
+      const sheet = pvEl("pvSheet"), scrim = pvEl("pvScrim");
+      sheet.innerHTML = `<div class="pv-grab"></div>` + html;
+      sheet.hidden = false; scrim.hidden = false;
+      requestAnimationFrame(() => { sheet.classList.add("show"); scrim.classList.add("show"); });
+  }
+    function pvCloseSheet() {
+      const sheet = pvEl("pvSheet"), scrim = pvEl("pvScrim");
+      sheet.classList.remove("show"); scrim.classList.remove("show");
+      setTimeout(() => { if (!sheet.classList.contains("show")) { sheet.hidden = true; scrim.hidden = true; } }, 260);
+    }
+    function pvOpenDrawer() {
+      pvEl("pvDrawer").classList.add("show");
+      pvEl("pvDrawer").setAttribute("aria-hidden", "false");
+      pvEl("pvScrim").hidden = false;
+      requestAnimationFrame(() => pvEl("pvScrim").classList.add("show"));
+      pvRenderThumbs();
+    }
+    function pvCloseDrawer() {
+      pvEl("pvDrawer").classList.remove("show");
+      pvEl("pvDrawer").setAttribute("aria-hidden", "true");
+      pvEl("pvScrim").classList.remove("show");
+      setTimeout(() => { if (!pvEl("pvDrawer").classList.contains("show") && pvEl("pvSheet").hidden) pvEl("pvScrim").hidden = true; }, 260);
+    }
+
+    function pvZoomSheet() {
+      const opts = [
+        { k: "width", label: "Fit to width", sub: PV.fit === "width" ? "On" : "" },
+        { k: "page", label: "Fit to page", sub: PV.fit === "page" ? "On" : "" },
+        { k: "1", label: "100%", sub: "" }, { k: "1.5", label: "150%", sub: "" }, { k: "2", label: "200%", sub: "" }
+      ];
+      pvOpenSheet(`<h4>Zoom</h4>` + opts.map(o =>
+        `<button type="button" class="pv-opt ${(PV.fit === o.k) ? "on" : ""}" data-zoom="${o.k}"><span class="ic">${o.k === "width" ? "↔" : o.k === "page" ? "⤢" : "⤢"}</span>${o.label}<span class="sub">${o.sub}</span></button>`
+      ).join("") + `<div class="pv-sep"></div>
+        <button type="button" class="pv-opt" data-zoom="in"><span class="ic">＋</span>Zoom in</button>
+        <button type="button" class="pv-opt" data-zoom="out"><span class="ic">－</span>Zoom out</button>`);
+      pvEl("pvSheet").querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.zoom;
+        if (k === "width" || k === "page") { PV.fit = k; pvApplyFit(true); pvSetZoom(pvFitScale(k), true); }
+        else if (k === "in") pvSetZoom(PV.scale * 1.25);
+        else if (k === "out") pvSetZoom(PV.scale / 1.25);
+        else pvSetZoom(parseFloat(k));
+        pvCloseSheet();
+      }));
+    }
+
+    function pvMoreSheet() {
+      pvOpenSheet(`<h4>Document</h4>
+        <button type="button" class="pv-opt" data-more="download"><span class="ic">${pvIco("download")}</span>Save a copy<span class="sub">${pvSize(PV.bytes)}</span></button>
+        <button type="button" class="pv-opt" data-more="share"><span class="ic">${pvIco("share")}</span>Share</button>
+        <button type="button" class="pv-opt" data-more="rotate"><span class="ic">${pvIco("rotate")}</span>Rotate view<span class="sub">${PV.rot}\u00b0</span></button>
+        <div class="pv-sep"></div>
+        <button type="button" class="pv-opt" data-more="edit"><span class="ic">${pvIco("edit")}</span>Open in editor</button>
+        <button type="button" class="pv-opt" data-more="another"><span class="ic">${pvIco("folder")}</span>Open another PDF</button>
+        <button type="button" class="pv-opt" data-more="close"><span class="ic">${pvIco("close")}</span>Close viewer</button>`);
+      pvEl("pvSheet").querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", async () => {
+        const k = b.dataset.more;
+        pvCloseSheet();
+        if (k === "download") { downloadBytes(PV.bytes, PV.name); pvToast("Saved " + PV.name); }
+        else if (k === "share") { shareSharedPdf(); }
+        else if (k === "rotate") { pvRotate(); }
+        else if (k === "edit") { pvEditSheet(); }
+        else if (k === "another") { pvEl("pvOpenInput").click(); }
+        else if (k === "close") { closePdfViewer(); }
+      }));
+    }
+
+    function pvEditSheet() {
+      const tools = [
+        ["annotate", "Annotate"], ["sign", "Sign"], ["redact", "Redact"],
+        ["organize", "Split / Rotate"], ["compress", "Compress"], ["crop", "Crop"],
+        ["watermark", "Watermark"], ["pagenum", "Page numbers"], ["extract", "Extract text"],
+        ["pdf2img", "To images"], ["metadata", "Metadata"], ["flatten", "Flatten"],
+        ["grayscale", "Grayscale"], ["merge", "Merge"]
+      ];
+      pvOpenSheet(`<h4>Edit this document</h4><div class="pv-tools">` +
+        tools.map(t => `<button type="button" class="pv-tool" data-tool="${t[0]}"><span class="e">${pvIco(t[0])}</span>${t[1]}</button>`).join("") +
+        `</div>`);
+      pvEl("pvSheet").querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => {
+        pvCloseSheet();
+        openToolFromViewer(b.dataset.tool);
+      }));
+    }
+
+    /* ---------- search ---------- */
+    async function pvPageItems(n) {
+      if (PV.search.items.has(n)) return PV.search.items.get(n);
+      const page = await PV.doc.getPage(n);
+      const tc = await page.getTextContent();
+      const items = tc.items.filter(it => typeof it.str === "string");
+      let text = ""; const map = [];
+      items.forEach((it, idx) => {
+        const start = text.length;
+        text += it.str;
+        map.push({ idx, start, end: text.length });
+        if (it.hasEOL) text += "\n";
+      });
+      const rec = { items, text, map };
+      PV.search.items.set(n, rec);
+      return rec;
+    }
+
+    async function pvRunSearch(q) {
+      PV.search.q = q; PV.search.hits = []; PV.search.i = -1;
+      document.querySelectorAll(".pv-hl").forEach(h => h.remove());
+      const needle = q.toLowerCase().replace(/\s+/g, " ");
+      if (!needle) { pvEl("pvHits").textContent = ""; pvEl("pvHits").classList.remove("none"); return; }
+      for (let n = 1; n <= PV.total; n++) {
+        const rec = await pvPageItems(n);
+        const hay = rec.text.toLowerCase();
+        let from = 0, at;
+        while ((at = hay.indexOf(needle, from)) !== -1) {
+          const end = at + needle.length;
+          const rects = [];
+          rec.map.forEach(m => {
+            const s = Math.max(m.start, at), e = Math.min(m.end, end);
+            if (e > s) rects.push({ idx: m.idx, from: s - m.start, to: e - m.start });
+          });
+          PV.search.hits.push({ page: n, rects });
+          from = at + Math.max(1, needle.length);
+          if (PV.search.hits.length > 400) break;
+        }
+      }
+      const hits = pvEl("pvHits");
+      if (!PV.search.hits.length) { hits.textContent = "No matches"; hits.classList.add("none"); return; }
+      hits.classList.remove("none");
+      PV.search.i = 0;
+      pvGoToHit(0);
+    }
+
+    async function pvGoToHit(i) {
+      if (!PV.search.hits.length) return;
+      PV.search.i = (i + PV.search.hits.length) % PV.search.hits.length;
+      const h = PV.search.hits[PV.search.i];
+      pvEl("pvHits").textContent = `${PV.search.i + 1} of ${PV.search.hits.length}`;
+      await pvRenderPage(h.page);
+      pvScrollToPage(h.page, 0.12);
+      document.querySelectorAll(".pv-hl").forEach(x => x.remove());
+      pvPaintHighlights(h.page, true);
+      // bring the current hit to a comfortable reading position
+      const cur = pvEl("pvPages").querySelector(".pv-hl.cur");
+      if (cur) {
+        const st = pvStage.getBoundingClientRect();
+        const r = cur.getBoundingClientRect();
+        const target = st.top + st.height * 0.38;
+        if (r.top < st.top + 90 || r.top > st.bottom - 140) pvStage.scrollTop += (r.top - target);
+      }
+      if (PV.chrome) pvShowChrome(true);
+    }
+
+    async function pvPaintHighlights(n, withCurrent) {
+      const slot = PV.slots[n - 1];
+      if (!slot) return;
+      slot.querySelectorAll(".pv-hl").forEach(x => x.remove());
+      if (!PV.search.q) return;
+      const pageHits = PV.search.hits.filter(h => h.page === n);
+      if (!pageHits.length) return;
+      const page = await PV.doc.getPage(n);
+      const vp = pvViewport(page);
+      const rec = await pvPageItems(n);
+      pageHits.forEach((h, hi) => {
+        h.rects.forEach(r => {
+          const it = rec.items[r.idx];
+          if (!it) return;
+          const t = pdfjsLib.Util.transform(vp.transform, it.transform);
+          const fh = Math.hypot(t[2], t[3]) || 10;
+          const fullW = (it.width || 0) * vp.scale;
+          const len = it.str.length || 1;
+          const x = t[4] + fullW * (r.from / len);
+          const w = Math.max(2, fullW * ((r.to - r.from) / len));
+          const d = document.createElement("div");
+          const isCur = withCurrent && PV.search.hits[PV.search.i] === h;
+          d.className = "pv-hl" + (isCur ? " cur" : "");
+          d.style.left = x + "px";
+          d.style.top = (t[5] - fh) + "px";
+          d.style.width = w + "px";
+          d.style.height = (fh * 1.18) + "px";
+          slot.appendChild(d);
+        });
+      });
+    }
+
+    /* ---------- gestures ---------- */
+    function pvTouchDist(t) { const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.hypot(dx, dy); }
+
+    pvStage.addEventListener("touchstart", e => {
+      if (e.touches.length === 2) {
+        const st = pvStage.getBoundingClientRect();
+        PV.pinch = { d0: pvTouchDist(e.touches), s0: PV.scale, midY: (e.touches[0].clientY + e.touches[1].clientY) / 2 - st.top, anchor: pvStage.scrollTop + ((e.touches[0].clientY + e.touches[1].clientY) / 2 - st.top) };
+        PV.chrome = PV.chrome;
+      }
+    }, { passive: true });
+
+    let pvPinchRaf = null;
+    pvStage.addEventListener("touchmove", e => {
+      if (e.touches.length !== 2 || !PV.pinch) return;
+      const k = pvTouchDist(e.touches) / Math.max(1, PV.pinch.d0);
+      const target = Math.max(0.15, Math.min(PV.pinch.s0 * k, 6));
+      if (pvPinchRaf) return;
+      pvPinchRaf = requestAnimationFrame(() => {
+        pvPinchRaf = null;
+        const ratio = target / PV.scale;
+        const st = pvStage.getBoundingClientRect();
+        const fy = PV.pinch.midY;
+        const anchorY = pvStage.scrollTop + fy;
+        PV.scale = target; PV.fit = "custom";
+        PV.slots.forEach((s, i) => { const r = pvRotated(i); s.style.width = Math.round(r.w * PV.scale) + "px"; s.style.height = Math.round(r.h * PV.scale) + "px"; });
+        pvStage.scrollTop = Math.max(0, anchorY * ratio - fy);
+        pvUpdateZoomLabel();
+      });
+      e.preventDefault();
+    }, { passive: false });
+
+    pvStage.addEventListener("touchend", e => {
+      if (PV.pinch && e.touches.length < 2) {
+        PV.pinch = null;
+        pvSetZoom(PV.scale);
+        PV.textDone.clear();
+        PV.slots.forEach(s => { s.querySelector(".pv-text").innerHTML = ""; });
+        pvReRenderVisible();
+      }
+    }, { passive: true });
+
+    let pvLastTap = 0;
+    pvStage.addEventListener("touchend", e => {
+      if (e.touches.length) return;
+      const now = Date.now();
+      if (now - pvLastTap < 320) {
+        const t = e.changedTouches[0];
+        const target = Math.abs(PV.scale - pvFitScale("width")) < 0.02 ? pvFitScale("width") * 2.2 : pvFitScale("width");
+        const st = pvStage.getBoundingClientRect();
+        const fy = t.clientY - st.top;
+        const anchorY = pvStage.scrollTop + fy;
+        const ratio = target / PV.scale;
+        PV.scale = target; PV.fit = "custom";
+        PV.slots.forEach((s, i) => { const r = pvRotated(i); s.style.width = Math.round(r.w * PV.scale) + "px"; s.style.height = Math.round(r.h * PV.scale) + "px"; });
+        pvStage.scrollTop = Math.max(0, anchorY * ratio - fy);
+        pvUpdateZoomLabel();
+        PV.rendered.clear(); PV.textDone.clear();
+        pvEl("pvPages").querySelectorAll("canvas").forEach(c => c.remove());
+        PV.slots.forEach(s => { s.classList.remove("rendered"); s.querySelector(".pv-text").innerHTML = ""; });
+        pvReRenderVisible();
+        pvLastTap = 0;
+      } else pvLastTap = now;
+    }, { passive: true });
+
+    pvStage.addEventListener("wheel", e => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      pvSetZoom(PV.scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+    }, { passive: false });
+
+    document.addEventListener("keydown", e => {
+      if (!pvViewer.classList.contains("open")) return;
+      const inField = /input|textarea/i.test((e.target.tagName || ""));
+      if (e.key === "Escape") { if (PV.search.open) { pvCloseSearch(); } else if (!pvEl("pvSheet").hidden) pvCloseSheet(); else closePdfViewer(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") { e.preventDefault(); pvOpenSearch(); return; }
+      if (inField) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") { pvScrollToPage(Math.min(PV.total, PV.cur + 1)); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { pvScrollToPage(Math.max(1, PV.cur - 1)); }
+      else if (e.key === "Home") { pvScrollToPage(1); }
+      else if (e.key === "End") { pvScrollToPage(PV.total); }
+      else if (e.key === "+" || e.key === "=") { pvSetZoom(PV.scale * 1.2); }
+      else if (e.key === "-") { pvSetZoom(PV.scale / 1.2); }
+    });
+
+    /* ---------- search bar wiring ---------- */
+    function pvOpenSearch() {
+      PV.search.open = true;
+      pvEl("pvSearch").hidden = false;
+      pvShowChrome(true);
+      setTimeout(() => pvEl("pvSearchInput").focus(), 40);
+    }
+    function pvCloseSearch() {
+      PV.search.open = false;
+      pvEl("pvSearch").hidden = true;
+      PV.search.q = ""; PV.search.hits = []; PV.search.i = -1;
+      document.querySelectorAll(".pv-hl").forEach(h => h.remove());
+      pvEl("pvSearchInput").value = "";
+      pvEl("pvHits").textContent = "";
+    }
+    let pvSearchT = null;
+    pvEl("pvSearchInput").addEventListener("input", e => {
+      clearTimeout(pvSearchT);
+      const v = e.target.value.trim();
+      pvSearchT = setTimeout(() => pvRunSearch(v), 220);
+    });
+    pvEl("pvSearchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); pvGoToHit(PV.search.i + (e.shiftKey ? -1 : 1)); }
+    });
+    pvEl("pvPrevHit").addEventListener("click", () => pvGoToHit(PV.search.i - 1));
+    pvEl("pvNextHit").addEventListener("click", () => pvGoToHit(PV.search.i + 1));
+    pvEl("pvCloseSearch").addEventListener("click", pvCloseSearch);
+
+    /* ---------- button wiring ---------- */
+    pvEl("pvBack").addEventListener("click", closePdfViewer);
+    pvEl("pvSearchBtn").addEventListener("click", () => { PV.search.open ? pvCloseSearch() : pvOpenSearch(); });
+    pvEl("pvEditBtn").addEventListener("click", pvEditSheet);
+    pvEl("pvMoreBtn").addEventListener("click", pvMoreSheet);
+    pvEl("pvThumbsBtn").addEventListener("click", () => { pvEl("pvDrawer").classList.contains("show") ? pvCloseDrawer() : pvOpenDrawer(); });
+    pvEl("pvDrawerClose").addEventListener("click", pvCloseDrawer);
+    pvEl("pvPrevPage").addEventListener("click", () => pvScrollToPage(Math.max(1, PV.cur - 1)));
+    pvEl("pvNextPage").addEventListener("click", () => pvScrollToPage(Math.min(PV.total, PV.cur + 1)));
+    pvEl("pvZoomBtn").addEventListener("click", pvZoomSheet);
+    pvEl("pvScrim").addEventListener("click", () => { pvCloseSheet(); pvCloseDrawer(); });
+    pvEl("pvPageBtn").addEventListener("click", () => {
+      const n = parseInt(prompt(`Go to page (1–${PV.total})`, String(PV.cur)), 10);
+      if (!isNaN(n) && n >= 1 && n <= PV.total) pvScrollToPage(n);
+    });
+
+    window.addEventListener("resize", () => {
+      if (!pvViewer.classList.contains("open") || !PV.doc) return;
+      if (PV.fit !== "custom") { PV.scale = pvFitScale(PV.fit); pvUpdateZoomLabel(); pvLayoutSlots(); }
+    });
+
+    /* ---------- public entry points ---------- */
+    function openToolFromViewer(tool) {
+      closePdfViewer();
+      const card = document.querySelector(`.sel-card[data-tool="${tool}"]`);
+      if (typeof openTool === "function") openTool(tool, card);
+      setTimeout(() => {
+        const panel = document.getElementById("tool-" + tool);
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+    window.openPdfViewer = openPdfViewer;
+    window.closePdfViewer = closePdfViewer;
+    window.openToolFromViewer = openToolFromViewer;
+    window.launchApkReader = function (buf, name, pw) { return openPdfViewer(buf, name, pw); };
+    window.exitReaderToStudio = closePdfViewer;
+    window.openCurrentInFullscreenReader = function () {
+      if (typeof sharedPdfBytes !== "undefined" && sharedPdfBytes) openPdfViewer(getSharedBuffer(), sharedPdfName);
+    };
 
     async function downloadSharedPdf(prefix = "") {
       if (!sharedPdfBytes) return;
@@ -1219,7 +2064,52 @@
     }
     function downloadBytes(bytes, filename) {
       downloadBlob(new Blob([bytes], { type: "application/pdf" }), filename);
+      adoptExport(bytes, filename);
     }
+    /* Every PDF a tool exports becomes the working document, so the next tool
+       starts from the result instead of asking for the file again. */
+    function adoptExport(bytes, filename) {
+      try {
+        if (!bytes || !bytes.byteLength || !/\.pdf$/i.test(filename || "")) return;
+        sharedPdfBytes = new Uint8Array(bytes.slice(0));
+        sharedPdfName = filename;
+        document.getElementById("loadedFileName").textContent = sharedPdfName;
+        document.getElementById("loadedBanner").classList.add("visible");
+        studioToast("Saved " + filename + " · now the working document");
+      } catch (e) {}
+    }
+    let studioToastT = null;
+    function studioToast(msg) {
+      let t = document.getElementById("studioToast");
+      if (!t) { t = document.createElement("div"); t.id = "studioToast"; t.className = "studio-toast"; document.body.appendChild(t); }
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(studioToastT);
+      studioToastT = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+    async function handleViewerOpenPick(inputEl) {
+      const f = inputEl.files && inputEl.files[0];
+      inputEl.value = "";
+      if (!f) return;
+      const buf = await f.arrayBuffer();
+      openPdfViewer(buf, f.name);
+    }
+    /* Drop a PDF anywhere on the studio to open it in the reader */
+    ["dragenter", "dragover"].forEach(ev => window.addEventListener(ev, e => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+        e.preventDefault(); document.body.classList.add("dropping");
+      }
+    }));
+    ["dragleave", "drop"].forEach(ev => window.addEventListener(ev, e => {
+      if (ev === "dragleave" && e.relatedTarget) return;
+      document.body.classList.remove("dropping");
+    }));
+    window.addEventListener("drop", async e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      e.preventDefault();
+      if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { studioToast("That is not a PDF"); return; }
+      openPdfViewer(await f.arrayBuffer(), f.name);
+    });
     function hexToRgbNorm(hex) {
       const n = parseInt(hex.slice(1), 16);
       return PDFLib.rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
@@ -1351,8 +2241,9 @@
     }
 
     /* 4. ANNOTATE & DRAW */
-    let annDoc = null, annBase = null, annItems = {}, annStroke = null;
+    let annDoc = null, annBase = null, annItems = {}, annStroke = null, annBytes = null;
     async function loadAnnotatePdf(buf) {
+      annBytes = buf.slice(0);
       annDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
       annItems = {};
       document.getElementById("ann-page-sel").innerHTML = Array.from({ length: annDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
@@ -1422,33 +2313,54 @@
     });
     function undoAnnotate() { const p = parseInt(document.getElementById("ann-page-sel").value, 10) || 1; if (annItems[p]) { annItems[p].pop(); drawAnnotateOverlay(); } }
     async function runAnnotateExport() {
-      const st = document.getElementById("ann-status"); st.textContent = "Saving annotated PDF...";
-      const out = await PDFLib.PDFDocument.create(), scale = 2.0;
-      for (let i = 1; i <= annDoc.numPages; i++) {
-        const page = await annDoc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
-        c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        (annItems[i] || []).forEach(item => {
-          ctx.save();
-          if (item.type === "text") { ctx.fillStyle = item.color; ctx.font = `700 ${18 * (scale / 1.05)}px Helvetica, sans-serif`; ctx.fillText(item.text, item.x * c.width, item.y * c.height); }
-          else {
-            ctx.strokeStyle = item.color; ctx.globalAlpha = item.type === "highlight" ? 0.35 : 1.0;
-            ctx.lineWidth = (item.type === "highlight" ? 18 : 3) * (scale / 1.05); ctx.lineCap = "round"; ctx.lineJoin = "round";
-            ctx.beginPath(); item.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x * c.width, pt.y * c.height) : ctx.lineTo(pt.x * c.width, pt.y * c.height)); ctx.stroke();
-          }
-          ctx.restore();
-        });
-        const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
-        const np = out.addPage([vp.width / scale, vp.height / scale]);
-        np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
+      const st = document.getElementById("ann-status"); st.className = "status-msg";
+      st.textContent = "Saving annotated PDF...";
+      try {
+        const pdf = await PDFLib.PDFDocument.load(annBytes.slice(0));
+        const font = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        const pages = pdf.getPages();
+        const refScale = 1.05; // preview canvas renders at this scale
+        for (let i = 1; i <= annDoc.numPages; i++) {
+          const items = annItems[i] || [];
+          if (!items.length) continue;
+          const p = pages[i - 1]; if (!p) continue;
+          const { width, height } = p.getSize();
+          items.forEach(item => {
+            const color = hexToRgbNorm(item.color);
+            if (item.type === "text") {
+              const size = 18 / refScale;
+              p.drawText(String(item.text || "Note"), {
+                x: item.x * width,
+                y: height - item.y * height - size * 0.2,
+                size, font, color, opacity: 0.95,
+                maxWidth: Math.max(40, width - item.x * width - 12)
+              });
+            } else {
+              const lw = (item.type === "highlight" ? 18 : 3) / refScale;
+              const op = item.type === "highlight" ? 0.35 : 1;
+              for (let k = 1; k < item.pts.length; k++) {
+                const a = item.pts[k - 1], b = item.pts[k];
+                p.drawLine({
+                  start: { x: a.x * width, y: height - a.y * height },
+                  end: { x: b.x * width, y: height - b.y * height },
+                  thickness: lw, color, opacity: op, lineCap: PDFLib.LineCapStyle.Round
+                });
+              }
+            }
+          });
+        }
+        downloadBytes(await pdf.save(), "annotated-document.pdf");
+        st.textContent = "Saved annotated-document.pdf - the original text stays selectable.";
+      } catch (e) {
+        st.className = "status-msg err";
+        st.textContent = "Could not save: " + (e && e.message ? e.message : "unknown error");
       }
-      downloadBytes(await out.save(), "annotated-document.pdf");
-      st.textContent = "Success! Annotated PDF downloaded.";
     }
 
     /* 5. REDACT / BLACKOUT */
-    let redDoc = null, redBoxes = {}, redBaseCanvas = null, redDrag = null;
+    let redDoc = null, redBoxes = {}, redBaseCanvas = null, redDrag = null, redBytes = null;
     async function loadRedactPdf(buf) {
+      redBytes = buf.slice(0);
       redDoc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
       redBoxes = {};
       document.getElementById("red-page-sel").innerHTML = Array.from({ length: redDoc.numPages }, (_, i) => `<option value="${i+1}">Page ${i+1}</option>`).join("");
@@ -1487,20 +2399,35 @@
     function undoRedactBox() { const p = parseInt(document.getElementById("red-page-sel").value, 10) || 1; if (redBoxes[p]) { redBoxes[p].pop(); drawRedactOverlay(); } }
     function clearRedactPage() { const p = parseInt(document.getElementById("red-page-sel").value, 10) || 1; redBoxes[p] = []; drawRedactOverlay(); }
     async function runRedactExport() {
-      const st = document.getElementById("red-status"); st.className = "status-msg"; st.textContent = "Flattening & redacting pages...";
-      const out = await PDFLib.PDFDocument.create(), scale = 2.0;
-      for (let i = 1; i <= redDoc.numPages; i++) {
-        const page = await redDoc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
-        c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        ctx.fillStyle = "#000000";
-        (redBoxes[i] || []).forEach(b => ctx.fillRect(b.x * c.width, b.y * c.height, b.w * c.width, b.h * c.height));
-        const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
-        const p = out.addPage([vp.width / scale, vp.height / scale]);
-        p.drawImage(img, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() });
+      const st = document.getElementById("red-status"); st.className = "status-msg";
+      st.textContent = "Redacting marked pages...";
+      try {
+        const src = await PDFLib.PDFDocument.load(redBytes.slice(0));
+        const out = await PDFLib.PDFDocument.create();
+        const scale = 2.0;
+        let marked = 0;
+        for (let i = 1; i <= redDoc.numPages; i++) {
+          const boxes = redBoxes[i] || [];
+          if (!boxes.length) { const [cp] = await out.copyPages(src, [i - 1]); out.addPage(cp); continue; }
+          marked++;
+          const page = await redDoc.getPage(i), vp = page.getViewport({ scale }), c = document.createElement("canvas");
+          c.width = vp.width; c.height = vp.height; const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, c.width, c.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          ctx.fillStyle = "#000000";
+          boxes.forEach(b => ctx.fillRect(b.x * c.width, b.y * c.height, b.w * c.width, b.h * c.height));
+          const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", 0.92))).arrayBuffer());
+          const p = out.addPage([vp.width / scale, vp.height / scale]);
+          p.drawImage(img, { x: 0, y: 0, width: p.getWidth(), height: p.getHeight() });
+        }
+        downloadBytes(await out.save(), "redacted-document.pdf");
+        st.textContent = marked
+          ? `Saved redacted-document.pdf - ${marked} page(s) flattened, the rest kept as-is.`
+          : "Saved a copy - no boxes were drawn.";
+      } catch (e) {
+        st.className = "status-msg err";
+        st.textContent = "Could not save: " + (e && e.message ? e.message : "unknown error");
       }
-      downloadBytes(await out.save(), "redacted-document.pdf");
-      st.textContent = "Success! Permanently redacted PDF downloaded.";
     }
 
     /* 6. COMPRESS */
@@ -1523,8 +2450,14 @@
         const img = await out.embedJpg(await (await fetch(c.toDataURL("image/jpeg", qual))).arrayBuffer());
         const np = out.addPage([vp.width / scale, vp.height / scale]); np.drawImage(img, { x: 0, y: 0, width: np.getWidth(), height: np.getHeight() });
       }
-      const saved = await out.save(); downloadBytes(saved, "compressed-document.pdf");
-      st.textContent = `Done! New size: ${(saved.length / 1024).toFixed(1)} KB (${Math.max(0, ((1 - saved.length / compBuffer.byteLength) * 100)).toFixed(1)}% smaller).`;
+      const saved = await out.save();
+      if (saved.length >= compBuffer.byteLength) {
+        downloadBytes(compBuffer, "compressed-document.pdf");
+        st.textContent = `This PDF is already smaller than any compressed copy (${(compBuffer.byteLength / 1024).toFixed(1)} KB), so the original was kept - text stays selectable.`;
+        return;
+      }
+      downloadBytes(saved, "compressed-document.pdf");
+      st.textContent = `Done! New size: ${(saved.length / 1024).toFixed(1)} KB (${((1 - saved.length / compBuffer.byteLength) * 100).toFixed(1)}% smaller).`;
     }
 
     /* 7. UNLOCK */
