@@ -1,5 +1,5 @@
 {
-  "last_updated": "24-Dec-26 · 03:18 PM IST",
+  "last_updated": "24-Dec-26 · 04:19 PM IST",
   "ipos": [
     {
       "name": "Supreet Chemicals",
@@ -24,7 +24,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 30.23,
+      "subscription": 43.36,
       "gmp_rs": 4.0,
       "gmp_pct": 2.8,
       "verdict": "WATCH",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "30.23×",
+          "value": "43.36×",
           "earned": 2.2,
           "weight": 2.5,
           "stage": "live"
@@ -137,7 +137,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 4.05,
+      "subscription": 6.1,
       "gmp_rs": 4.5,
       "gmp_pct": 3.3,
       "verdict": "AWAITING DATA",
@@ -171,8 +171,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "4.05×",
-          "earned": 1.0,
+          "value": "6.1×",
+          "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
         },
@@ -250,7 +250,7 @@
       "de": "TBD",
       "promoter_pre": "TBD",
       "promoter_post": "TBD",
-      "subscription": 1.5,
+      "subscription": 1.78,
       "gmp_rs": 1.0,
       "gmp_pct": 1.0,
       "verdict": "NO (AVOID)",
@@ -284,7 +284,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.5×",
+          "value": "1.78×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
