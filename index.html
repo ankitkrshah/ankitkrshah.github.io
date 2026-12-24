@@ -375,6 +375,7 @@
     .install-option-card p { font-size: 11px; color: #CBD5E1; line-height: 1.35; }
     .install-btn-primary { width: 100%; border: none; border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: #34D399; color: #0F172A; }
     .install-btn-secondary { width: 100%; border: 1px solid rgba(142, 173, 213, 0.3); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.08); color: #CBD5E1; }
+    .install-btn-link { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
     .install-disclaimer { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.5); font-size: 10.5px; color: #94A3B8; }
     .install-status-msg { margin-top: 6px; font-size: 11px; font-weight: 600; color: #6EE7B7; min-height: 14px; }
 
@@ -664,10 +665,10 @@
           <button type="button" class="install-btn-primary" id="webApkInstallBtn">Install WebAPK Now</button>
         </div>
         <div class="install-option-card">
-          <span class="install-pill">Coming Soon</span>
+          <span class="install-pill">Android</span>
           <h4>Android APK Download</h4>
-          <p>Planned signed build for native Android intents like default PDF viewing.</p>
-          <button type="button" class="install-btn-secondary" id="apkComingSoonBtn">APK Coming Soon</button>
+          <p>Signed app that opens this site full screen and saves studio exports to your phone.</p>
+          <a class="install-btn-secondary install-btn-link" href="/cma-ankit-hub-1.0.apk">Download APK (v1.0)</a>
         </div>
       </div>
       <div class="install-disclaimer">Chrome/Edge supports instant WebAPK; Safari uses Share → Add to Home Screen.</div>
@@ -794,11 +795,8 @@
       if (outcome === "accepted") deferredInstallPrompt = null;
     });
 
-    document.getElementById("apkComingSoonBtn")?.addEventListener("click", () => {
-      installStatusMsg.textContent = "Native APK is coming soon—use WebAPK today.";
-    });
-
     renderMostUsed();
   </script>
+  <script src="/app-prompt.js" defer></script>
 </body>
 </html>
