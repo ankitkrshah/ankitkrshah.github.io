@@ -96,6 +96,7 @@
     .r-meta { display: flex; flex-wrap: wrap; gap: 3px; font-size: 0.62rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
     .plat-pill { background: rgba(37,99,235,0.12); color: #2563eb; padding: 1px 5px; border-radius: 4px; }
     [data-theme="dark"] .plat-pill { background: rgba(96,165,250,0.16); color: #93c5fd; }
+    .r-sub { font-size: 0.57rem; color: var(--muted); font-weight: 600; }
     .r-syn { font-size: 0.66rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .r-foot { display: flex; gap: 5px; padding: 6px 9px; border-top: 1px solid var(--border); background: var(--bg); }
     .r-btn { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.64rem; font-weight: 700; padding: 4px 6px; border-radius: 7px; cursor: pointer; }
@@ -378,16 +379,17 @@
     function setRadarFormat(f, btn) { activeRadarFmt = f; document.querySelectorAll("#radar-fmt-toggle .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderRadar(); }
 
     function buildChips(flat) {
-      const plats = ["Netflix", "Prime Video", "Apple TV+", "JioHotstar", "ZEE5", "SonyLIV"];
-      const presentPlats = new Set(flat.map(i => (i.platform || "").trim()).filter(Boolean));
-      const pList = plats.filter(p => [...presentPlats].some(x => x.toLowerCase().includes(p.toLowerCase())));
+      const counts = (field) => {
+        const m = new Map();
+        flat.forEach(i => { const v = (i[field] || "").trim(); if (v) m.set(v, (m.get(v) || 0) + 1); });
+        return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(e => e[0]);
+      };
+      const pList = counts("platform").filter(p => p !== "Theatres").slice(0, 9);
       document.getElementById("platform-chips").innerHTML =
         `<button class="chip ${activePlatform==='all'?'active':''}" onclick="activePlatform='all';renderRadar()">All OTT</button>` +
         pList.map(p => `<button class="chip ${activePlatform===p?'active':''}" onclick="activePlatform='${escapeHTML(p)}';renderRadar()">${escapeHTML(p)}</button>`).join("");
 
-      const langs = ["Hindi", "English", "Bengali", "Tamil", "Telugu", "Malayalam"];
-      const presentLangs = new Set(flat.map(i => (i.language || "").trim()).filter(Boolean));
-      const lList = langs.filter(l => presentLangs.has(l));
+      const lList = counts("language").slice(0, 10);
       document.getElementById("language-chips").innerHTML =
         `<button class="chip ${activeLanguage==='all'?'active':''}" onclick="activeLanguage='all';renderRadar()">All Lang</button>` +
         lList.map(l => `<button class="chip ${activeLanguage===l?'active':''}" onclick="activeLanguage='${escapeHTML(l)}';renderRadar()">${escapeHTML(l)}</button>`).join("");
@@ -398,26 +400,22 @@
       if (!radarData?.windows) return;
       radarIndexMap.clear();
       const q = (document.getElementById("radar-search-input")?.value || "").trim().toLowerCase();
-      const { bounds } = getFridayWindowsIST();
-      const [winStart, winEnd] = bounds[activeRadarWin];
       const flat = [...(radarData.windows.previous_week||[]), ...(radarData.windows.current_week||[]), ...(radarData.windows.next_two_weeks||[])];
       buildChips(flat);
-
+      // Each title is filed into a week by the generator, from its India release
+      // date. Show that filing instead of re-deriving it from the browser clock,
+      // which used to hide every premiere whose cinema date sat outside the week.
+      const source = q.length >= 2 ? flat : (radarData.windows[activeRadarWin] || []);
       const pool = [], seen = new Set();
-      flat.forEach((item) => {
+      source.forEach((item) => {
         const key = normalizeKey(item.title) + "_" + (item.release_type || "");
         if (seen.has(key)) return;
-        const matchSearch = q.length >= 2 && `${item.title} ${item.platform} ${item.language} ${item.synopsis}`.toLowerCase().includes(q);
-        const d = item.release_date ? new Date(item.release_date + "T00:00:00") : null;
-        const inBucket = d && !isNaN(d.getTime()) ? (d >= winStart && d <= winEnd) : (radarData.windows[activeRadarWin] || []).includes(item);
-        const isSaved = savedSet.has(key);
-        if (matchSearch || (q.length < 2 && (inBucket || (savedOnly && isSaved)))) {
-          seen.add(key); radarIndexMap.set(key, item); pool.push({ ...item, _key: key });
-        }
+        if (q.length >= 2 && !`${item.title} ${item.platform} ${item.language} ${item.synopsis}`.toLowerCase().includes(q)) return;
+        if (savedOnly && !savedSet.has(key)) return;
+        seen.add(key); radarIndexMap.set(key, item); pool.push({ ...item, _key: key });
       });
 
       const list = pool.filter((i) =>
-        (!savedOnly || savedSet.has(i._key)) &&
         (activeRadarType === "all" || (i.release_type||"").toLowerCase() === activeRadarType.toLowerCase()) &&
         (activeRadarFmt === "all" || (i.format||"").toLowerCase().includes(activeRadarFmt.toLowerCase())) &&
         (activePlatform === "all" || (i.platform||"").toLowerCase().includes(activePlatform.toLowerCase())) &&
@@ -442,7 +440,9 @@
           ? `<img src="${escapeHTML(item.poster_url)}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="poster-fallback" style="display:none;">${escapeHTML(item.title)}</div>`
           : `<div class="poster-fallback">${escapeHTML(item.title)}</div>`;
         const link = item.imdb_url || `https://www.google.com/search?q=${encodeURIComponent(item.title + " " + (item.platform || "") + " watch online")}`;
-        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★':'☆'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${fmtDate(item.release_date)}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span>${item.language?`<span>${escapeHTML(item.language)}</span>`:''}</div>${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
+        const dateTxt = item.release_date ? fmtDate(item.release_date) : (radarData.date_ranges?.[activeRadarWin] || "This week");
+        const cinema = (!isTheatre && item.theatrical_date && item.theatrical_date !== item.release_date) ? `<span class="r-sub">In cinemas ${fmtDate(item.theatrical_date)}</span>` : "";
+        return `<article class="r-card"><div class="poster-box">${poster}<span class="badge-type ${isTheatre?'theatre':'ott'}">${isTheatre?'Theatre':'OTT'}</span>${imdb}<button class="save-btn ${isSaved?'saved':''}" onclick="toggleSavedItem('${escapeHTML(item._key)}')">${isSaved?'★':'☆'}</button></div><div class="r-body"><h3 class="r-title">${escapeHTML(item.title)}</h3><div class="r-meta"><span>${dateTxt}</span><span class="plat-pill">${escapeHTML(item.platform||'TBA')}</span>${item.language?`<span>${escapeHTML(item.language)}</span>`:''}</div>${cinema}${item.synopsis?`<p class="r-syn">${escapeHTML(item.synopsis)}</p>`:''}</div><div class="r-foot"><a class="r-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">${item.imdb_url?'IMDb ↗':'Check ↗'}</a><button class="r-btn" onclick="shareTitle('${escapeHTML(item._key)}')">Share</button></div></article>`;
       }).join("");
     }
 
