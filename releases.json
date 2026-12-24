@@ -1,37 +1,22 @@
 {
-  "updated_at_ist": "23 Dec 2026, 07:50 AM IST",
+  "updated_at_ist": "24 Dec 2026, 07:51 AM IST",
   "date_ranges": {
     "previous_week": "11 Dec–17 Dec",
     "current_week": "18 Dec–24 Dec",
     "next_two_weeks": "25 Dec–07 Jan"
   },
   "diagnostics": {
-    "tmdb": 77,
+    "tmdb": 74,
     "ott_provider": 302,
-    "rss": 109,
+    "rss": 76,
     "wiki": 42,
     "gemini": 0,
-    "dropped_legacy": 28,
+    "dropped_legacy": 24,
     "missing_poster": 2,
     "missing_rating": 76
   },
   "windows": {
     "previous_week": [
-      {
-        "title": "Avengers: Doomsday",
-        "release_date": "2026-12-16",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
-        "imdb_rating": "6.9",
-        "imdb_votes": "108,829",
-        "imdb_url": "https://www.imdb.com/title/tt21357150/",
-        "is_fresh_ott": true
-      },
       {
         "title": "Proxies",
         "release_date": "2026-12-11",
@@ -63,21 +48,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Bad Day",
-        "release_date": "2026-12-11",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt37593192/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Tantara",
         "release_date": "2026-12-11",
         "release_type": "OTT",
@@ -90,6 +60,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt35685457/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Bad Day",
+        "release_date": "2026-12-11",
+        "release_type": "OTT",
+        "platform": "Netflix",
+        "format": "Movie",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/73tLeWhmuXxpLvAIkhvy94h5HQ.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt37593192/",
         "is_fresh_ott": true
       },
       {
@@ -123,21 +108,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Chor Nikal Ke Bhaga 2",
-        "release_date": "2026-12-17",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt38354266/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Hide and See!",
         "release_date": "2026-12-17",
         "release_type": "OTT",
@@ -153,18 +123,33 @@
         "is_fresh_ott": true
       },
       {
-        "title": "ted: the animated series",
+        "title": "Chor Nikal Ke Bhaga 2",
         "release_date": "2026-12-17",
         "release_type": "OTT",
-        "platform": "JioHotstar",
-        "format": "Web Series",
-        "language": "English",
+        "platform": "Netflix",
+        "format": "Movie",
+        "language": "Hindi",
         "genre": "Drama",
-        "synopsis": "Now with families of their own, lovable stoners John and Ted continue enabling each other's bad ideas about marriage, parenting and adulthood.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
+        "synopsis": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt36881756/",
+        "imdb_url": "https://www.imdb.com/title/tt38354266/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Quiztopia",
+        "release_date": "2026-12-17",
+        "release_type": "OTT",
+        "platform": "Netflix",
+        "format": "Web Series",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "In an alternate Japan, a charismatic host runs a deadly quiz where winners get any wish and losers pay dearly. His world unravels when rebels target him.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/bxXkZhCj5CVLgkEP1Mh4mdy8wM6.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt35609216/",
         "is_fresh_ott": true
       },
       {
@@ -198,21 +183,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "The Champs",
-        "release_date": "2026-12-15",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "A stubborn and hotheaded minor league basketball coach is forced to train a Special Olympics team when he is sentenced to community service.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/dD3xCuVLUOTF1vy1PvZK3AsgZIX.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt39385923/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Drishyam: The Conclusion",
         "release_date": "2026-10-02",
         "release_type": "OTT",
@@ -225,6 +195,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt27050858/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "The Champs",
+        "release_date": "2026-12-15",
+        "release_type": "OTT",
+        "platform": "Netflix",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "A stubborn and hotheaded minor league basketball coach is forced to train a Special Olympics team when he is sentenced to community service.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/dD3xCuVLUOTF1vy1PvZK3AsgZIX.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt39385923/",
         "is_fresh_ott": true
       },
       {
@@ -273,36 +258,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Prahaar: The Untold Story of Ujjwal Nikam",
-        "release_date": "2026-10-16",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Public prosecutor Ujjwal Nikam takes on one of the most high-profile criminal cases in India’s history, leading the prosecution in the trial of Ajmal Kasab following the 26/11 Mumbai terror attacks. As he battles to uncover the truth and secure justice, Nikam must confront the immense personal and professional burden of a case that will define his legacy.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/xDmIlymL7XAmWQGlhppFlYhYGD8.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt28773062/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "A Deadly Affair: The Pamela Smart Story",
-        "release_date": "2026-12-16",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "When Pamela Smart's husband is murdered, her relationship with a teenage student becomes central to a case that grips the nation.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/4m2ZAKU3FBRHVjsjnDhZPF9FSZv.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51547873/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Yeh Prem Mol Liya",
         "release_date": "2026-11-27",
         "release_type": "OTT",
@@ -330,6 +285,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt34339725/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Prahaar: The Untold Story of Ujjwal Nikam",
+        "release_date": "2026-10-16",
+        "release_type": "OTT",
+        "platform": "Netflix",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Public prosecutor Ujjwal Nikam takes on one of the most high-profile criminal cases in India’s history, leading the prosecution in the trial of Ajmal Kasab following the 26/11 Mumbai terror attacks. As he battles to uncover the truth and secure justice, Nikam must confront the immense personal and professional burden of a case that will define his legacy.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/xDmIlymL7XAmWQGlhppFlYhYGD8.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt28773062/",
         "is_fresh_ott": true
       },
       {
@@ -372,24 +342,9 @@
         "genre": "Drama",
         "synopsis": "When a mother loses her eyesight and her daughter in a kidnapping, she takes matters into her own hands to hunt down those responsible.",
         "poster_url": "https://image.tmdb.org/t/p/w500/hCHei97aPYCCsh4vicz9X0wmdFV.jpg",
-        "imdb_rating": "5.3",
-        "imdb_votes": "8,543",
+        "imdb_rating": "5.1",
+        "imdb_votes": "9,622",
         "imdb_url": "https://www.imdb.com/title/tt33354945/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Parivarik ManuRanjan",
-        "release_date": "2026-11-12",
-        "release_type": "OTT",
-        "platform": "Sony Liv",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Ranjan Dubey, Lucknow's most eligible bachelor, finds his search for a bride taking an unexpected turn when Helen, his charming new househelp, walks into his life. With everyone having an opinion on this unlikely duo, will their companionship blossom into love?",
-        "poster_url": "https://image.tmdb.org/t/p/w500/2gKGkD0pN2Ss9LrHA6tv5hEjHOs.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt37200939/",
         "is_fresh_ott": true
       },
       {
@@ -408,21 +363,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Madam Police",
-        "release_date": "2026-12-14",
-        "release_type": "OTT",
-        "platform": "SonyLIV",
-        "format": "Web Series",
-        "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "",
-        "is_fresh_ott": true
-      },
-      {
         "title": "The Vvaan: Force of the Forrest",
         "release_date": "2026-09-25",
         "release_type": "OTT",
@@ -435,66 +375,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt34498564/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Bokshi",
-        "release_date": "2026-12-04",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Anahita, traumatised by the brutal disappearance of her mother, finds comfort in Shalini, her history teacher. On an unconventional school excursion to a mysterious prehistoric site, she confronts her terrifying destiny.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/iHYu4aCDIjnt6aa5WmKZvmDPJvh.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt12574330/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Jeevan Ya Bheema Con?",
-        "release_date": "2026-09-04",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Jeevan and Yojna are a couple drowning in debt who hatch an insurance scheme after crossing paths with Bheema, a stranger who bears a striking resemblance to Jeevan - but things spiral out of control when he turns out to be tangled up in a diamond smuggling racket.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/nl19sTioWY4IShvakjyRaB3r8tF.jpg",
-        "imdb_rating": "7.9",
-        "imdb_votes": "22",
-        "imdb_url": "https://www.imdb.com/title/tt19132352/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Kireedam",
-        "release_date": "2026-12-14",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Web Series",
-        "language": "Malayalam",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg",
-        "imdb_rating": "8.9",
-        "imdb_votes": "8,658",
-        "imdb_url": "https://www.imdb.com/title/tt0237376/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Love Lottery",
-        "release_date": "2026-09-25",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "When a young woman, Bharani Verma, is found dead under mysterious circumstances, the police quickly arrest Kartik Saxena, making him the prime suspect in a seemingly open-and-shut murder case. But as the courtroom battle begins, every testimony uncovers new questions instead of answers. Hidden relationships, conflicting statements, and buried secrets gradually transform a simple murder trial into a gripping mystery where nothing is as it appears. Beyond the suspense, the film also explores a thought-provoking question: Have marriage and legal battles become a silent punishment for some innocent men, or is the truth far more complex than it seems? With every hearing, the truth becomes more elusive, and just when the verdict seems certain, an unexpected twist changes the entire direction of the case. A taut courtroom suspense thriller that keeps the audience guessing until the very last moment.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/nDyZIYsg9aguRWWOUkR5x4OQxD1.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt40039371/",
         "is_fresh_ott": true
       },
       {
@@ -513,6 +393,66 @@
         "is_fresh_ott": true
       },
       {
+        "title": "Parivarik ManuRanjan",
+        "release_date": "2026-11-12",
+        "release_type": "OTT",
+        "platform": "Sony Liv",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Ranjan Dubey, Lucknow's most eligible bachelor, finds his search for a bride taking an unexpected turn when Helen, his charming new househelp, walks into his life. With everyone having an opinion on this unlikely duo, will their companionship blossom into love?",
+        "poster_url": "https://image.tmdb.org/t/p/w500/2gKGkD0pN2Ss9LrHA6tv5hEjHOs.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt37200939/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Love Lottery",
+        "release_date": "2026-09-25",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "When a young woman, Bharani Verma, is found dead under mysterious circumstances, the police quickly arrest Kartik Saxena, making him the prime suspect in a seemingly open-and-shut murder case. But as the courtroom battle begins, every testimony uncovers new questions instead of answers. Hidden relationships, conflicting statements, and buried secrets gradually transform a simple murder trial into a gripping mystery where nothing is as it appears. Beyond the suspense, the film also explores a thought-provoking question: Have marriage and legal battles become a silent punishment for some innocent men, or is the truth far more complex than it seems? With every hearing, the truth becomes more elusive, and just when the verdict seems certain, an unexpected twist changes the entire direction of the case. A taut courtroom suspense thriller that keeps the audience guessing until the very last moment.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nDyZIYsg9aguRWWOUkR5x4OQxD1.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt40039371/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Jeevan Ya Bheema Con?",
+        "release_date": "2026-09-04",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Jeevan and Yojna are a couple drowning in debt who hatch an insurance scheme after crossing paths with Bheema, a stranger who bears a striking resemblance to Jeevan - but things spiral out of control when he turns out to be tangled up in a diamond smuggling racket.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nl19sTioWY4IShvakjyRaB3r8tF.jpg",
+        "imdb_rating": "7.9",
+        "imdb_votes": "22",
+        "imdb_url": "https://www.imdb.com/title/tt19132352/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Bokshi",
+        "release_date": "2026-12-04",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Anahita, traumatised by the brutal disappearance of her mother, finds comfort in Shalini, her history teacher. On an unconventional school excursion to a mysterious prehistoric site, she confronts her terrifying destiny.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/iHYu4aCDIjnt6aa5WmKZvmDPJvh.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt12574330/",
+        "is_fresh_ott": true
+      },
+      {
         "title": "Kaali Kheti",
         "release_date": "2026-11-20",
         "release_type": "OTT",
@@ -525,6 +465,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt42854785/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Madam Police",
+        "release_date": "2026-12-14",
+        "release_type": "OTT",
+        "platform": "SonyLIV",
+        "format": "Web Series",
+        "language": "Tamil",
+        "genre": "Drama",
+        "synopsis": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "",
         "is_fresh_ott": true
       },
       {
@@ -543,18 +498,18 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Party Animals",
-        "release_date": "2026-11-20",
+        "title": "Daayra",
+        "release_date": "2026-09-18",
         "release_type": "OTT",
-        "platform": "OTT",
+        "platform": "Netflix",
         "format": "Movie",
         "language": "Hindi",
         "genre": "Drama",
-        "synopsis": "Childhood best friends Mann Patel and Armaan Khanna reunite in Mumbai for a night out that spirals into chaos with romantic complications, escalating fights, and every fix creating more problems.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/lDMqG2VsF0dqDRCJSgMk662QSfq.jpg",
+        "synopsis": "Raman, who has had a shady record with staged encounters and police brutality, finds himself cornered as Ajooni challenges him on every step.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/eAsR8oCZGCOqaxDVt0c0WrRFjrn.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt43636043/",
+        "imdb_url": "https://www.imdb.com/title/tt32634611/",
         "is_fresh_ott": true
       },
       {
@@ -573,33 +528,33 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Daayra",
-        "release_date": "2026-09-18",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Raman, who has had a shady record with staged encounters and police brutality, finds himself cornered as Ajooni challenges him on every step.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/eAsR8oCZGCOqaxDVt0c0WrRFjrn.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt32634611/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Tu Hai Meri Kiran",
-        "release_date": "2026-10-23",
+        "title": "Party Animals",
+        "release_date": "2026-11-20",
         "release_type": "OTT",
         "platform": "OTT",
         "format": "Movie",
         "language": "Hindi",
         "genre": "Drama",
-        "synopsis": "What starts as a real connection for her turns into his all-consuming obsession. As love darkens, the boundary between devotion and danger fades.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/jjlqHKzDTPJXDl0eb77Q20Aipuc.jpg",
+        "synopsis": "Childhood best friends Mann Patel and Armaan Khanna reunite in Mumbai for a night out that spirals into chaos with romantic complications, escalating fights, and every fix creating more problems.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/lDMqG2VsF0dqDRCJSgMk662QSfq.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt33321821/",
+        "imdb_url": "https://www.imdb.com/title/tt43636043/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Kireedam",
+        "release_date": "2026-12-14",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Web Series",
+        "language": "Malayalam",
+        "genre": "Drama",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/u4PzCIWiuGk8sKDVavJhZIaOwcE.jpg",
+        "imdb_rating": "8.9",
+        "imdb_votes": "8,658",
+        "imdb_url": "https://www.imdb.com/title/tt0237376/",
         "is_fresh_ott": true
       },
       {
@@ -615,6 +570,36 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt48767385/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Tu Hai Meri Kiran",
+        "release_date": "2026-10-23",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "What starts as a real connection for her turns into his all-consuming obsession. As love darkens, the boundary between devotion and danger fades.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/jjlqHKzDTPJXDl0eb77Q20Aipuc.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt33321821/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Don't Be Shy!",
+        "release_date": "2026-09-25",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Quintessential Mean Girl, Shyamili ‘Shy’ Das, finds herself suddenly relegated to Loser-ville when Mayank, her boyfriend of three years, suddenly dumps her. But Shy, all set to get her revenge, finds herself falling into friendship and compassion with someone unexpected… Mayank’s new girlfriend - Tara.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/lBeDq7KmZaQNnnIXgExCAmfLMqT.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt39528902/",
         "is_fresh_ott": true
       },
       {
@@ -645,21 +630,6 @@
         "imdb_rating": "6.3",
         "imdb_votes": "1,289",
         "imdb_url": "https://www.imdb.com/title/tt40915016/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Don't Be Shy!",
-        "release_date": "2026-09-25",
-        "release_type": "OTT",
-        "platform": "Prime Video",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Quintessential Mean Girl, Shyamili ‘Shy’ Das, finds herself suddenly relegated to Loser-ville when Mayank, her boyfriend of three years, suddenly dumps her. But Shy, all set to get her revenge, finds herself falling into friendship and compassion with someone unexpected… Mayank’s new girlfriend - Tara.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/lBeDq7KmZaQNnnIXgExCAmfLMqT.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt39528902/",
         "is_fresh_ott": true
       },
       {
@@ -736,24 +706,39 @@
         "imdb_votes": "73",
         "imdb_url": "https://www.imdb.com/title/tt43615888/",
         "is_fresh_ott": true
+      },
+      {
+        "title": "Pratap",
+        "release_date": "2026-11-20",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "A decorated encounter specialist is imprisoned for murder, leading to a journey of self-discovery revealing that his arrest is retribution tied to his past.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/Atmf4lldOmtzSPZw0KC6UAUYpTt.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt28023987/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Sumo Didi",
+        "release_date": "2026-10-23",
+        "release_type": "OTT",
+        "platform": "ZEE5",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Hetal, a talented wrestler, discovers sumo by chance, but her road to improvement is very steep. Unwilling to give up her dream, she goes to Japan and endures rigorous training. A unique Indian sumo girl movie!",
+        "poster_url": "https://image.tmdb.org/t/p/w500/qrDFJdUBAqdiwcd0e0ajGpWtUPo.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt24226306/",
+        "is_fresh_ott": true
       }
     ],
     "current_week": [
-      {
-        "title": "Tulsa King",
-        "release_date": "2022-11-13",
-        "release_type": "OTT",
-        "platform": "JioHotstar",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
-        "imdb_rating": "7.9",
-        "imdb_votes": "121,614",
-        "imdb_url": "https://www.imdb.com/title/tt16358384/",
-        "is_fresh_ott": true
-      },
       {
         "title": "O.M: Operation Mole",
         "release_date": "2026-12-18",
@@ -770,21 +755,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Scene",
-        "release_date": "2026-12-18",
-        "release_type": "OTT",
-        "platform": "Netflix",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt38192494/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Frisco King",
         "release_date": "2026-12-18",
         "release_type": "OTT",
@@ -797,6 +767,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt37196475/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Godzilla x Kong: The New Empire",
+        "release_date": "2026-12-18",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Movie",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "Following their explosive showdown, Godzilla and Kong must reunite against a colossal undiscovered threat hidden within our world, challenging their very existence – and our own.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg",
+        "imdb_rating": "6.0",
+        "imdb_votes": "140,945",
+        "imdb_url": "https://www.imdb.com/title/tt14539740/",
         "is_fresh_ott": true
       },
       {
@@ -830,6 +815,21 @@
         "is_fresh_ott": true
       },
       {
+        "title": "King",
+        "release_date": "2026-12-24",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Movie",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt28228084/",
+        "is_fresh_ott": true
+      },
+      {
         "title": "Crappy Birthday to You",
         "release_date": "2026-12-18",
         "release_type": "OTT",
@@ -842,36 +842,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt39379537/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "The King's Man",
-        "release_date": "2021-12-22",
-        "release_type": "OTT",
-        "platform": "JioHotstar",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "As a collection of history's worst tyrants and criminal masterminds gather to plot a war to wipe out millions, one man must race against time to stop them.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/iMjSfMUuCkCE7z5fzGtjeDusPD3.jpg",
-        "imdb_rating": "6.3",
-        "imdb_votes": "199,165",
-        "imdb_url": "https://www.imdb.com/title/tt6856242/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Gary Gulman: Grandiloquent",
-        "release_date": "2026-12-18",
-        "release_type": "OTT",
-        "platform": "JioHotstar",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "In his third HBO comedy special, Gary Gulman explores why he feels most comfortable in a room with thousands of strangers laughing at him.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/4TWZGrwEQJggoeIPMOpBG70TniD.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt51325377/",
         "is_fresh_ott": true
       },
       {
@@ -905,21 +875,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Pyaar Ka Pressure Cooker",
-        "release_date": "2026-12-21",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Web Series",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Ten couples share one house for seven weeks, testing their relationships under pressure as parents enter the picture. Will love survive the challenges or will tensions explode?",
-        "poster_url": "https://image.tmdb.org/t/p/w500/dZwhUMSJCuBldVVRlwWhGKaL51m.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt50981651/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Tera Hone Wala Hoon",
         "release_date": "2026-12-18",
         "release_type": "OTT",
@@ -932,6 +887,21 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt53511068/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Pyaar Ka Pressure Cooker",
+        "release_date": "2026-12-21",
+        "release_type": "OTT",
+        "platform": "OTT",
+        "format": "Web Series",
+        "language": "Hindi",
+        "genre": "Drama",
+        "synopsis": "Ten couples share one house for seven weeks, testing their relationships under pressure as parents enter the picture. Will love survive the challenges or will tensions explode?",
+        "poster_url": "https://image.tmdb.org/t/p/w500/dZwhUMSJCuBldVVRlwWhGKaL51m.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt50981651/",
         "is_fresh_ott": true
       },
       {
@@ -958,10 +928,25 @@
         "language": "Tamil",
         "genre": "Drama",
         "synopsis": "An ancient virus sparks a zombie outbreak in the village of Kadiyur, pushing everyday locals including Kathir and Amirtha into chaotic survival.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/66bVBd2XqsrYyuwdFnpIVDKMaT5.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/mgCiVla1zKYB7AUuBF0vZOtdNkc.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt42480032/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Moon Walk",
+        "release_date": "2026-12-24",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Tamil",
+        "genre": "Drama",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/r6tHsCtTnLJ7aK6B8yl25jY49Jq.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt31913088/",
         "is_fresh_ott": true
       },
       {
@@ -995,21 +980,6 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Moon Walk",
-        "release_date": "2026-12-24",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/r6tHsCtTnLJ7aK6B8yl25jY49Jq.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt31913088/",
-        "is_fresh_ott": true
-      },
-      {
         "title": "Adhure Hum Adhure Tum",
         "release_date": "2026-12-24",
         "release_type": "Theatre",
@@ -1022,21 +992,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt38866383/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Yadhbhavam Thadbhavathi",
-        "release_date": "2026-12-18",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Telugu",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "",
         "is_fresh_ott": true
       },
       {
@@ -1055,18 +1010,18 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Bike Ambulance Dada",
-        "release_date": "2026-12-24",
+        "title": "Yadhbhavam Thadbhavathi",
+        "release_date": "2026-12-18",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Bengali",
+        "language": "Telugu",
         "genre": "Drama",
-        "synopsis": "A tea garden worker in rural Bengal turns personal loss into action after his mother dies due to the lack of medical transport. He modifies his bike into a free ambulance service, going on to assist and save countless lives.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/nr5UlL48yCe8bsww0u0yJ1fDbdT.jpg",
+        "synopsis": "",
+        "poster_url": "",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt39263512/",
+        "imdb_url": "",
         "is_fresh_ott": true
       },
       {
@@ -1085,18 +1040,18 @@
         "is_fresh_ott": true
       },
       {
-        "title": "The Difficult Bride",
-        "release_date": "2026-12-20",
+        "title": "Bike Ambulance Dada",
+        "release_date": "2026-12-24",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
         "language": "Bengali",
         "genre": "Drama",
-        "synopsis": "Zai, a bride-to-be in present-day Dhaka, is in love with her groom and dreams of a fairytale wedding, but secretly struggles with her body’s resistance to wedding rituals. As stress and emotional pain intensify, a mysterious woman with long hair begins appearing in Novera’s imagination.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/y4HdnyUE13LgtMovP3nTaI4gJuR.jpg",
-        "imdb_rating": "4.6",
-        "imdb_votes": "18",
-        "imdb_url": "https://www.imdb.com/title/tt42827406/",
+        "synopsis": "A tea garden worker in rural Bengal turns personal loss into action after his mother dies due to the lack of medical transport. He modifies his bike into a free ambulance service, going on to assist and save countless lives.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nr5UlL48yCe8bsww0u0yJ1fDbdT.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt39263512/",
         "is_fresh_ott": true
       },
       {
@@ -1127,6 +1082,36 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "The Difficult Bride",
+        "release_date": "2026-12-20",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Bengali",
+        "genre": "Drama",
+        "synopsis": "Zai, a bride-to-be in present-day Dhaka, is in love with her groom and dreams of a fairytale wedding, but secretly struggles with her body’s resistance to wedding rituals. As stress and emotional pain intensify, a mysterious woman with long hair begins appearing in Novera’s imagination.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/y4HdnyUE13LgtMovP3nTaI4gJuR.jpg",
+        "imdb_rating": "4.6",
+        "imdb_votes": "18",
+        "imdb_url": "https://www.imdb.com/title/tt42827406/",
+        "is_fresh_ott": true
+      },
+      {
+        "title": "Navu Tumba Olleyavaru",
+        "release_date": "2026-12-18",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Kannada",
+        "genre": "Drama",
+        "synopsis": "Set against the rustic backdrop of North Karnataka, this heartwarming comedy-drama celebrates community, laughter, and human connections in a joyful ode to living life to the fullest.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/pE1eR5w2a3QzcEkiweAPHmFkdoS.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt50320282/",
         "is_fresh_ott": true
       },
       {
@@ -1175,6 +1160,21 @@
         "is_fresh_ott": false
       },
       {
+        "title": "Tulsa King",
+        "release_date": "2022-11-13",
+        "release_type": "OTT",
+        "platform": "JioHotstar",
+        "format": "Web Series",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+        "imdb_rating": "7.9",
+        "imdb_votes": "121,614",
+        "imdb_url": "https://www.imdb.com/title/tt16358384/",
+        "is_fresh_ott": false
+      },
+      {
         "title": "FROM",
         "release_date": "2022-02-20",
         "release_type": "OTT",
@@ -1187,21 +1187,6 @@
         "imdb_rating": "7.7",
         "imdb_votes": "215,480",
         "imdb_url": "https://www.imdb.com/title/tt9813792/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "The Odyssey",
-        "release_date": "2026-07-15",
-        "release_type": "OTT",
-        "platform": "ZEE5",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
-        "imdb_rating": "8.4",
-        "imdb_votes": "544,815",
-        "imdb_url": "https://www.imdb.com/title/tt33764258/",
         "is_fresh_ott": false
       },
       {
@@ -1220,18 +1205,18 @@
         "is_fresh_ott": false
       },
       {
-        "title": "Dune: Part Two",
-        "release_date": "2024-02-27",
+        "title": "The Odyssey",
+        "release_date": "2026-07-15",
         "release_type": "OTT",
-        "platform": "Netflix",
+        "platform": "ZEE5",
         "format": "Movie",
         "language": "English",
         "genre": "Drama",
-        "synopsis": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+        "synopsis": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
         "imdb_rating": "8.4",
-        "imdb_votes": "797,737",
-        "imdb_url": "https://www.imdb.com/title/tt15239678/",
+        "imdb_votes": "544,815",
+        "imdb_url": "https://www.imdb.com/title/tt33764258/",
         "is_fresh_ott": false
       },
       {
@@ -1250,18 +1235,18 @@
         "is_fresh_ott": false
       },
       {
-        "title": "Dune",
-        "release_date": "2021-09-15",
+        "title": "Dune: Part Two",
+        "release_date": "2024-02-27",
         "release_type": "OTT",
         "platform": "Netflix",
         "format": "Movie",
         "language": "English",
         "genre": "Drama",
-        "synopsis": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
-        "imdb_rating": "8.0",
-        "imdb_votes": "1,094,313",
-        "imdb_url": "https://www.imdb.com/title/tt1160419/",
+        "synopsis": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+        "imdb_rating": "8.4",
+        "imdb_votes": "797,737",
+        "imdb_url": "https://www.imdb.com/title/tt15239678/",
         "is_fresh_ott": false
       },
       {
@@ -1280,18 +1265,18 @@
         "is_fresh_ott": false
       },
       {
-        "title": "War of the Worlds",
-        "release_date": "2025-07-29",
+        "title": "Dune",
+        "release_date": "2021-09-15",
         "release_type": "OTT",
-        "platform": "Prime Video",
+        "platform": "Netflix",
         "format": "Movie",
         "language": "English",
         "genre": "Drama",
-        "synopsis": "Will Radford is a top analyst for Homeland Security who tracks potential threats through a mass surveillance program, until one day an attack by an unknown entity leads him to question whether the government is hiding something from him... and from the rest of the world.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/yvirUYrva23IudARHn3mMGVxWqM.jpg",
-        "imdb_rating": "2.5",
-        "imdb_votes": "34,881",
-        "imdb_url": "https://www.imdb.com/title/tt13186306/",
+        "synopsis": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+        "imdb_rating": "8.0",
+        "imdb_votes": "1,094,313",
+        "imdb_url": "https://www.imdb.com/title/tt1160419/",
         "is_fresh_ott": false
       },
       {
@@ -1307,6 +1292,36 @@
         "imdb_rating": "7.4",
         "imdb_votes": "30,720",
         "imdb_url": "https://www.imdb.com/title/tt15203646/",
+        "is_fresh_ott": false
+      },
+      {
+        "title": "War of the Worlds",
+        "release_date": "2025-07-29",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Movie",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "Will Radford is a top analyst for Homeland Security who tracks potential threats through a mass surveillance program, until one day an attack by an unknown entity leads him to question whether the government is hiding something from him... and from the rest of the world.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/yvirUYrva23IudARHn3mMGVxWqM.jpg",
+        "imdb_rating": "2.5",
+        "imdb_votes": "34,881",
+        "imdb_url": "https://www.imdb.com/title/tt13186306/",
+        "is_fresh_ott": false
+      },
+      {
+        "title": "The Lord of the Rings: The Rings of Power",
+        "release_date": "2022-09-01",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Web Series",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg",
+        "imdb_rating": "6.8",
+        "imdb_votes": "451,631",
+        "imdb_url": "https://www.imdb.com/title/tt7631058/",
         "is_fresh_ott": false
       },
       {
@@ -1340,6 +1355,21 @@
         "is_fresh_ott": false
       },
       {
+        "title": "The Cat in the Hat",
+        "release_date": "2026-10-31",
+        "release_type": "OTT",
+        "platform": "Apple TV+",
+        "format": "Movie",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+        "imdb_rating": "6.5",
+        "imdb_votes": "3,165",
+        "imdb_url": "https://www.imdb.com/title/tt2321555/",
+        "is_fresh_ott": false
+      },
+      {
         "title": "Interstellar",
         "release_date": "2014-11-04",
         "release_type": "OTT",
@@ -1352,6 +1382,21 @@
         "imdb_rating": "8.7",
         "imdb_votes": "2,617,722",
         "imdb_url": "https://www.imdb.com/title/tt0816692/",
+        "is_fresh_ott": false
+      },
+      {
+        "title": "Project Hail Mary",
+        "release_date": "2026-03-15",
+        "release_type": "OTT",
+        "platform": "Prime Video",
+        "format": "Movie",
+        "language": "English",
+        "genre": "Drama",
+        "synopsis": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg",
+        "imdb_rating": "8.2",
+        "imdb_votes": "634,199",
+        "imdb_url": "https://www.imdb.com/title/tt12042730/",
         "is_fresh_ott": false
       },
       {
@@ -1385,18 +1430,18 @@
         "is_fresh_ott": false
       },
       {
-        "title": "Project Hail Mary",
-        "release_date": "2026-03-15",
+        "title": "Nocturne",
+        "release_date": "2026-10-29",
         "release_type": "OTT",
-        "platform": "Prime Video",
-        "format": "Movie",
+        "platform": "Apple TV+",
+        "format": "Web Series",
         "language": "English",
         "genre": "Drama",
-        "synopsis": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg",
-        "imdb_rating": "8.2",
-        "imdb_votes": "600,141",
-        "imdb_url": "https://www.imdb.com/title/tt12042730/",
+        "synopsis": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes undercover to get answers from the killer himself.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt26598805/",
         "is_fresh_ott": false
       },
       {
@@ -1413,69 +1458,9 @@
         "imdb_votes": "1,103,487",
         "imdb_url": "https://www.imdb.com/title/tt15398776/",
         "is_fresh_ott": false
-      },
-      {
-        "title": "Slow Horses",
-        "release_date": "2022-04-01",
-        "release_type": "OTT",
-        "platform": "Apple TV+",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Follow a dysfunctional team of MI5 agents—and their obnoxious boss, the notorious Jackson Lamb—as they navigate the espionage world's smoke and mirrors to defend England from sinister forces.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
-        "imdb_rating": "8.4",
-        "imdb_votes": "162,097",
-        "imdb_url": "https://www.imdb.com/title/tt5875444/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "Resident Evil",
-        "release_date": "2026-09-16",
-        "release_type": "OTT",
-        "platform": "ZEE5",
-        "format": "Movie",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt35538033/",
-        "is_fresh_ott": false
-      },
-      {
-        "title": "Silo",
-        "release_date": "2023-05-04",
-        "release_type": "OTT",
-        "platform": "Apple TV+",
-        "format": "Web Series",
-        "language": "English",
-        "genre": "Drama",
-        "synopsis": "In a ruined and toxic future, thousands live in a giant silo deep underground. After its sheriff breaks a cardinal rule and residents die mysteriously, engineer Juliette starts to uncover shocking secrets and the truth about the silo.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
-        "imdb_rating": "8.1",
-        "imdb_votes": "247,661",
-        "imdb_url": "https://www.imdb.com/title/tt14688458/",
-        "is_fresh_ott": false
       }
     ],
     "next_two_weeks": [
-      {
-        "title": "King",
-        "release_date": "2026-12-25",
-        "release_type": "OTT",
-        "platform": "OTT",
-        "format": "Movie",
-        "language": "Hindi",
-        "genre": "Drama",
-        "synopsis": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt28228084/",
-        "is_fresh_ott": true
-      },
       {
         "title": "The 12 Dates of Christmas",
         "release_date": "2026-12-31",
@@ -1489,21 +1474,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt39219651/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Mysaa",
-        "release_date": "2026-12-31",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Telugu",
-        "genre": "Drama",
-        "synopsis": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt37454145/",
         "is_fresh_ott": true
       },
       {
@@ -1612,6 +1582,21 @@
         "is_fresh_ott": true
       },
       {
+        "title": "Mysaa",
+        "release_date": "2027-01-01",
+        "release_type": "Theatre",
+        "platform": "Theatres",
+        "format": "Movie",
+        "language": "Telugu",
+        "genre": "Drama",
+        "synopsis": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt37454145/",
+        "is_fresh_ott": true
+      },
+      {
         "title": "Reality",
         "release_date": "2026-12-25",
         "release_type": "Theatre",
@@ -1621,9 +1606,9 @@
         "genre": "Drama",
         "synopsis": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/1VrFikUySGShzuUauSqn3Y2yNQK.jpg",
-        "imdb_rating": "6.7",
-        "imdb_votes": "31,403",
-        "imdb_url": "https://www.imdb.com/title/tt24068064/",
+        "imdb_rating": "",
+        "imdb_votes": "",
+        "imdb_url": "https://www.imdb.com/title/tt52803199/",
         "is_fresh_ott": true
       },
       {
@@ -1639,21 +1624,6 @@
         "imdb_rating": "",
         "imdb_votes": "",
         "imdb_url": "https://www.imdb.com/title/tt43715290/",
-        "is_fresh_ott": true
-      },
-      {
-        "title": "Manikanda",
-        "release_date": "2027-01-01",
-        "release_type": "Theatre",
-        "platform": "Theatres",
-        "format": "Movie",
-        "language": "Tamil",
-        "genre": "Drama",
-        "synopsis": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/yLv1P8Er0KkQzyomlbRXNCjcFDj.jpg",
-        "imdb_rating": "3.7",
-        "imdb_votes": "52",
-        "imdb_url": "https://www.imdb.com/title/tt1821536/",
         "is_fresh_ott": true
       },
       {
@@ -1687,33 +1657,33 @@
         "is_fresh_ott": true
       },
       {
-        "title": "Chiranjeevi Hanuman: The Eternal",
-        "release_date": "2026-12-25",
+        "title": "VISA - Vintara Saradaga",
+        "release_date": "2027-01-01",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Hindi",
+        "language": "Telugu",
         "genre": "Drama",
-        "synopsis": "An AI-generated film about the Hindu god Hanuman; it will draw from the sacred texts of Indian epic 'Ramayana' and Puranic literature to create what producers describe as an “awe-inspiring, visual odyssey designed to be enjoyed as a shared experience in theaters.”",
-        "poster_url": "https://image.tmdb.org/t/p/w500/5PJNeckEmOcMVh8xT4YVjdUf5nj.jpg",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/xFtZJlvvdYn4sU7YyoxQNpLdpua.jpg",
         "imdb_rating": "",
         "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt37959966/",
+        "imdb_url": "https://www.imdb.com/title/tt32029049/",
         "is_fresh_ott": true
       },
       {
-        "title": "Sangeetha Bar & Restaurant",
-        "release_date": "2026-12-31",
+        "title": "Manikanda",
+        "release_date": "2027-01-01",
         "release_type": "Theatre",
         "platform": "Theatres",
         "format": "Movie",
-        "language": "Kannada",
+        "language": "Tamil",
         "genre": "Drama",
-        "synopsis": "An ancient king's invasion of a sacred Ganesha temple buries deep secrets across history. Centuries later, these hidden truths unexpectedly resurface inside a modern local bar, sparking a thrilling hunt for a lost heritage.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/sLJPottU7v9YHKL8TFolRd9opDO.jpg",
-        "imdb_rating": "",
-        "imdb_votes": "",
-        "imdb_url": "https://www.imdb.com/title/tt40598804/",
+        "synopsis": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/yLv1P8Er0KkQzyomlbRXNCjcFDj.jpg",
+        "imdb_rating": "3.7",
+        "imdb_votes": "52",
+        "imdb_url": "https://www.imdb.com/title/tt1821536/",
         "is_fresh_ott": true
       }
     ]
