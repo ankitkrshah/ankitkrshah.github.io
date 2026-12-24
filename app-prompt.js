@@ -87,37 +87,40 @@
     document.getElementById("cmaApBrowser").addEventListener("click", function () { close("browser"); });
     document.getElementById("cmaApClose").addEventListener("click", function () { close("browser"); });
 
-    // Never cover the hero: show the card only once there is room for it below the
-    // hero section on this screen, or as soon as the visitor scrolls that far.
+    // Never cover the hero: reveal only once the hero has a settled height and there
+    // is room for the card below it on this screen. Re-checks for a few seconds so a
+    // late webfont or image cannot leave the card sitting over the headline.
     var shown = false;
-    var started = false;
-    function revealIfRoom() {
-      if (shown) return;
+    var lastHeroBottom = -1;
+    var ticks = 0;
+    function tick() {
       var hero = document.querySelector(".hero");
-      var cardHeight = card.getBoundingClientRect().height || 150;
       var heroBottom = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
+      var cardHeight = card.getBoundingClientRect().height || 150;
       var viewportBottom = (window.pageYOffset || 0) + window.innerHeight;
-      if (viewportBottom >= heroBottom + cardHeight + 12) {
-        shown = true;
-        card.classList.add("show");
-        window.removeEventListener("scroll", revealIfRoom);
-        window.removeEventListener("resize", revealIfRoom);
+      var settled = Math.abs(heroBottom - lastHeroBottom) < 1;
+      lastHeroBottom = heroBottom;
+      var room = viewportBottom >= heroBottom + cardHeight + 12;
+      if (room && settled) {
+        if (!shown) { shown = true; card.classList.add("show"); }
+      } else if (shown) {
+        shown = false;
+        card.classList.remove("show");
       }
     }
+    var started = false;
     function begin() {
-      if (started || shown) return;
+      if (started) return;
       started = true;
-      setTimeout(revealIfRoom, 1500);
-      var checks = 0;
+      setTimeout(tick, 1500);
       var timer = setInterval(function () {
-        checks++;
-        if (shown || checks > 12) { clearInterval(timer); return; }
-        revealIfRoom();
-      }, 700);
+        ticks++;
+        tick();
+        if (ticks > 30) clearInterval(timer);
+      }, 500);
     }
-    window.addEventListener("scroll", revealIfRoom, { passive: true });
-    window.addEventListener("resize", revealIfRoom);
-    // Wait for fonts and images so the hero's real height is known before deciding.
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", tick);
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
     fontsReady.then(function () {
       if (document.readyState === "complete") { begin(); } else { window.addEventListener("load", begin); }
