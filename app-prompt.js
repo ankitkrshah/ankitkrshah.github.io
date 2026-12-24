@@ -87,7 +87,25 @@
     document.getElementById("cmaApBrowser").addEventListener("click", function () { close("browser"); });
     document.getElementById("cmaApClose").addEventListener("click", function () { close("browser"); });
 
-    setTimeout(function () { card.classList.add("show"); }, 1800);
+    // Never cover the hero: show the card only once there is room for it below the
+    // hero section on this screen, or as soon as the visitor scrolls that far.
+    var shown = false;
+    function revealIfRoom() {
+      if (shown) return;
+      var hero = document.querySelector(".hero");
+      var cardHeight = card.getBoundingClientRect().height || 150;
+      var heroBottom = hero ? hero.getBoundingClientRect().bottom + (window.pageYOffset || 0) : 0;
+      var viewportBottom = (window.pageYOffset || 0) + window.innerHeight;
+      if (viewportBottom >= heroBottom + cardHeight + 12) {
+        shown = true;
+        card.classList.add("show");
+        window.removeEventListener("scroll", revealIfRoom);
+        window.removeEventListener("resize", revealIfRoom);
+      }
+    }
+    window.addEventListener("scroll", revealIfRoom, { passive: true });
+    window.addEventListener("resize", revealIfRoom);
+    setTimeout(revealIfRoom, 1800);
   }
 
   if (document.readyState === "loading") {
