@@ -70,7 +70,7 @@
         '<div class="cma-ap-copy">' +
           '<span class="cma-ap-pill">Android app</span>' +
           '<h3 id="cmaApTitle">Get the CMA Ankit app</h3>' +
-          '<p>Same tools, own icon, opens full screen. No login, no ads.</p>' +
+          '<p>Also your PDF viewer: tap any PDF and it opens here. Full screen, no login, no ads.</p>' +
         '</div>' +
         '<button type="button" class="cma-ap-close" id="cmaApClose" aria-label="Continue in browser">&times;</button>' +
       '</div>' +
