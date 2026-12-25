@@ -1,5 +1,5 @@
 {
-  "last_updated": "25-Dec-26 · 08:16 AM IST",
+  "last_updated": "25-Dec-26 · 11:20 AM IST",
   "ipos": [
     {
       "name": "Transline Technologies",
@@ -25,21 +25,21 @@
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
       "subscription": null,
-      "gmp_rs": 18.0,
-      "gmp_pct": 6.8,
-      "verdict": "WATCH",
+      "gmp_rs": null,
+      "gmp_pct": null,
+      "verdict": "YES (APPLY)",
       "confidence": "N/A",
       "notes": "All offer-for-sale: 1.62 Cr shares, no fresh issue, so the company raises nothing. FY26 (year to Mar-2026): revenue ₹488.5 Cr, PAT ₹70.3 Cr, RoE 32.87%, D/E 0.44. Jun-2026 quarter: revenue ₹46.9 Cr, loss ₹2.3 Cr, RoE -0.92% (quarterly, not annual). P/E 33.8x at the ₹265 cap, computed from FY26 EPS ₹7.84. Source: RHP dated 17-Dec-2026 (cover, p121, p124); price band, lot and dates from exchange coverage.",
-      "score": "5.4/10",
-      "metrics_source": "ipomaster.net",
+      "score": "7.1/10",
+      "metrics_source": null,
       "data_quality": "partial",
       "missing": [
+        "GMP cushion",
         "Subscription demand",
         "Promoter holding after issue"
       ],
       "basis": "preliminary",
       "basis_fields": [
-        "GMP cushion",
         "Valuation (P/E)",
         "Issue structure (fresh vs OFS)",
         "Return ratios (RoE)",
@@ -50,8 +50,8 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+6.8%",
-          "earned": 0.68,
+          "value": "—",
+          "earned": null,
           "weight": 2.5,
           "stage": "live"
         },
