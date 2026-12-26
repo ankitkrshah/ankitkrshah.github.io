@@ -140,8 +140,8 @@
 
     <div class="filters">
       <input id="q" class="search" type="search" placeholder="Search IPO…" />
-      <button class="pill" data-market="ALL">All</button>
-      <button class="pill active" data-market="Mainboard">Mainboard</button>
+      <button class="pill active" data-market="ALL">All</button>
+      <button class="pill" data-market="Mainboard">Mainboard</button>
       <button class="pill" data-market="SME">SME</button>
       <button class="pill active" data-stage="LIVE">Live</button>
       <button class="pill" data-stage="Upcoming">Upcoming</button>
@@ -222,7 +222,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    let all = [], market = 'Mainboard', stage = 'LIVE', activeModalIpo = null;
+    let all = [], market = 'ALL', stage = 'LIVE', activeModalIpo = null;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent('Check live Indian IPO verdicts & GMP on IPO Pulse: ' + PAGE_URL)}`;
     shareBtn.onclick = () => doShare('Check live Indian IPO verdicts, subscription & GMP on IPO Pulse');
     copyBtn.onclick = () => navigator.clipboard?.writeText(PAGE_URL);
@@ -339,6 +339,15 @@
     fetch('./data/ipos.json?v=' + Date.now()).then(r => r.json()).then(d => {
       all = d.ipos || [];
       updBox.textContent = `Updated: ${d.last_updated || 'N/A'}`;
+      // Open on a tab that has something in it. A page that opens on an empty list reads as
+      // broken, so when nothing is live, start on Upcoming instead of Live.
+      const hasLive = all.some(r => ['Live', 'Closing Today'].includes(r.status));
+      if (!hasLive && all.some(r => r.status === 'Upcoming')) {
+        stage = 'Upcoming';
+        document.querySelectorAll('[data-stage]').forEach(x => {
+          x.classList.toggle('active', x.dataset.stage === 'Upcoming');
+        });
+      }
       render();
     }).catch(() => {
       updBox.textContent = 'Live data unavailable — reload to retry';
