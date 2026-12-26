@@ -49,6 +49,11 @@
     .search{flex:1;min-width:160px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.82rem}
     .pill{border:1px solid var(--border);background:var(--bg);color:var(--text);padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:700;cursor:pointer}
     .pill.active{background:var(--grad);color:#fff;border-color:transparent}
+    .upd-box.stale{background:#fef3c7;color:#92400e}
+    [data-theme="dark"] .upd-box.stale{background:#422006;color:#fcd34d}
+    .empty-box{grid-column:1/-1;background:var(--card);border:1px dashed #c7d2fe;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--muted);line-height:1.45}
+    .empty-box strong{color:var(--text);font-size:.92rem}
+    .empty-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
     .card-list{display:grid;grid-template-columns:1fr;gap:9px}
     @media(min-width:760px){.card-list{grid-template-columns:repeat(2,1fr)}}
     .ipo-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
@@ -140,13 +145,13 @@
 
     <div class="filters">
       <input id="q" class="search" type="search" placeholder="Search IPO…" />
-      <button class="pill active" data-market="ALL">All</button>
-      <button class="pill" data-market="Mainboard">Mainboard</button>
-      <button class="pill" data-market="SME">SME</button>
-      <button class="pill active" data-stage="LIVE">Live</button>
-      <button class="pill" data-stage="Upcoming">Upcoming</button>
-      <button class="pill" data-stage="YES">YES (APPLY)</button>
-      <button class="pill" data-stage="WATCH">WATCH</button>
+      <button class="pill" data-market="ALL" data-label="All">All</button>
+      <button class="pill active" data-market="Mainboard" data-label="Mainboard">Mainboard</button>
+      <button class="pill" data-market="SME" data-label="SME">SME</button>
+      <button class="pill active" data-stage="LIVE" data-label="Live">Live</button>
+      <button class="pill" data-stage="Upcoming" data-label="Upcoming">Upcoming</button>
+      <button class="pill" data-stage="YES" data-label="YES (APPLY)">YES (APPLY)</button>
+      <button class="pill" data-stage="WATCH" data-label="WATCH">WATCH</button>
     </div>
 
     <div class="card-list" id="activeList"></div>
@@ -222,7 +227,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    let all = [], market = 'ALL', stage = 'LIVE', activeModalIpo = null;
+    let all = [], market = 'Mainboard', stage = 'LIVE', activeModalIpo = null;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent('Check live Indian IPO verdicts & GMP on IPO Pulse: ' + PAGE_URL)}`;
     shareBtn.onclick = () => doShare('Check live Indian IPO verdicts, subscription & GMP on IPO Pulse');
     copyBtn.onclick = () => navigator.clipboard?.writeText(PAGE_URL);
@@ -297,20 +302,74 @@
     mClose.onclick = () => modalBg.classList.remove('open');
     modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove('open'); };
 
+    const inStage = (r, st) => st === 'LIVE' ? ['Live', 'Closing Today'].includes(r.status)
+      : st === 'YES' ? (r.verdict || '').includes('YES')
+      : st === 'WATCH' ? (r.verdict || '').includes('WATCH')
+      : r.status === st;
+    const STAGE_LABEL = { LIVE: 'Live', Upcoming: 'Upcoming', YES: 'YES (APPLY)', WATCH: 'WATCH' };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // An empty list must explain itself: which filter emptied it, and where the content actually is.
+    function emptyHTML(term) {
+      if (term) {
+        return `<div class="empty-box"><strong>No IPO matches “${esc(term)}”.</strong>
+          <span>Try part of the company name, or clear the search to see everything in this view.</span>
+          <div class="empty-actions"><button class="pill active" data-clear="1">Clear search</button></div></div>`;
+      }
+      const open = all.filter(r => r.status !== 'Closed');
+      const inMarket = m => open.filter(r => m === 'ALL' || r.type === m);
+      const mkName = market === 'ALL' ? '' : market + ' ';
+      const here = inMarket(market);
+      const n = {};
+      ['LIVE', 'Upcoming', 'YES', 'WATCH'].forEach(st => { n[st] = here.filter(r => inStage(r, st)).length; });
+      const best = ['Upcoming', 'LIVE', 'YES', 'WATCH'].filter(st => st !== stage && n[st] > 0).sort((a, b) => n[b] - n[a])[0];
+      const wider = market !== 'ALL' && open.some(r => inStage(r, stage) && r.type !== market);
+
+      let head;
+      if (stage === 'LIVE') head = `No ${mkName}IPO is taking bids right now.`;
+      else if (stage === 'Upcoming') head = `No ${mkName}IPO is listed as upcoming yet.`;
+      else head = `No ${mkName}IPO is rated ${STAGE_LABEL[stage]} right now.`;
+
+      const nextOpen = here.filter(r => inStage(r, 'Upcoming'))
+        .map(r => r.open_date).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort()[0];
+      const bits = [];
+      if (best === 'Upcoming') bits.push(`${n.Upcoming} ${mkName}issue${n.Upcoming > 1 ? 's are' : ' is'} opening for bidding${nextOpen ? ' on ' + fmtDate(nextOpen) : ''}.`);
+      else if (best === 'LIVE') bits.push(`${n.LIVE} ${mkName}issue${n.LIVE > 1 ? 's are' : ' is'} live right now.`);
+      else if (best) bits.push(`${n[best]} ${mkName}issue${n[best] > 1 ? 's are' : ' is'} rated ${STAGE_LABEL[best]}.`);
+      if (!best) bits.push('The hourly feed will add new issues as they are announced.');
+
+      const btns = [];
+      if (best) btns.push(`<button class="pill active" data-jump-stage="${best}">Show ${STAGE_LABEL[best]} (${n[best]})</button>`);
+      if (wider) btns.push(`<button class="pill" data-jump-market="ALL">All markets</button>`);
+
+      return `<div class="empty-box"><strong>${head}</strong><span>${bits.join(' ')}</span>
+        ${btns.length ? `<div class="empty-actions">${btns.join('')}</div>` : ''}</div>`;
+    }
+
+    // Counts go on the stage pills only: they answer "where is the content?" without a wall of zeros.
+    function updatePillCounts() {
+      const open = all.filter(r => r.status !== 'Closed');
+      document.querySelectorAll('[data-stage]').forEach(b => {
+        const c = open.filter(r => (market === 'ALL' || r.type === market) && inStage(r, b.dataset.stage)).length;
+        b.textContent = `${b.dataset.label} (${c})`;
+      });
+    }
+
     function render() {
       const term = q.value.trim().toLowerCase();
       const match = r => !term || `${r.name} ${r.type} ${r.notes}`.toLowerCase().includes(term);
-      const closed = all.filter(r => r.status === 'Closed' && match(r));
+      const rank = s => s === 'Closing Today' ? 0 : (s === 'Live' ? 1 : 2);
+      const closed = all.filter(r => r.status === 'Closed' && match(r))
+        .sort((a, b) => String(b.close_date || '').localeCompare(String(a.close_date || '')) || String(a.name).localeCompare(String(b.name)));
       const active = all.filter(r => r.status !== 'Closed' && match(r) &&
-        (market === 'ALL' || r.type === market) &&
-        (stage === 'LIVE' ? ['Live','Closing Today'].includes(r.status)
-          : stage === 'YES' ? (r.verdict||'').includes('YES')
-          : stage === 'WATCH' ? (r.verdict||'').includes('WATCH')
-          : r.status === stage)
-      );
-      activeList.innerHTML = active.map(cardHTML).join('') || '<div style="padding:14px;color:var(--muted)">No matching IPOs.</div>';
+        (market === 'ALL' || r.type === market) && inStage(r, stage))
+        .sort((a, b) => rank(a.status) - rank(b.status)
+          || String(a.open_date || '').localeCompare(String(b.open_date || ''))
+          || String(a.name).localeCompare(String(b.name)));
+      activeList.innerHTML = active.map(cardHTML).join('') || emptyHTML(term);
       closedSummary.textContent = `Closed IPOs (Past 2 Weeks: ${closed.length})`;
       closedList.innerHTML = closed.map(cardHTML).join('');
+      updatePillCounts();
       document.querySelectorAll('.ipo-card').forEach(el => {
         el.onclick = () => {
           const item = all.find(x => encodeURIComponent(x.name) === el.dataset.n);
@@ -324,34 +383,58 @@
           if (item) doShare(shareTextFor(item), item.name);
         };
       });
+      document.querySelectorAll('[data-jump-stage]').forEach(btn => {
+        btn.onclick = e => { e.stopPropagation(); setStage(btn.dataset.jumpStage); };
+      });
+      document.querySelectorAll('[data-jump-market]').forEach(btn => {
+        btn.onclick = e => { e.stopPropagation(); setMarket(btn.dataset.jumpMarket); };
+      });
+      document.querySelectorAll('[data-clear]').forEach(btn => {
+        btn.onclick = e => { e.stopPropagation(); q.value = ''; render(); };
+      });
     }
 
-    document.querySelectorAll('[data-market]').forEach(b => b.onclick = () => {
-      document.querySelectorAll('[data-market]').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); market = b.dataset.market; render();
-    });
-    document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => {
-      document.querySelectorAll('[data-stage]').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); stage = b.dataset.stage; render();
-    });
+    function setStage(st) {
+      stage = st;
+      document.querySelectorAll('[data-stage]').forEach(x => x.classList.toggle('active', x.dataset.stage === st));
+      render();
+    }
+    function setMarket(m) {
+      market = m;
+      document.querySelectorAll('[data-market]').forEach(x => x.classList.toggle('active', x.dataset.market === m));
+      render();
+    }
+
+    document.querySelectorAll('[data-market]').forEach(b => b.onclick = () => setMarket(b.dataset.market));
+    document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => setStage(b.dataset.stage));
     q.oninput = render;
+
+    // "26-Dec-26 · 02:09 PM IST" -> how long ago, so a stalled hourly job is visible instead of silent.
+    function updLabel(raw) {
+      if (!raw) return 'Updated: —';
+      const m = String(raw).match(/^(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*·\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*IST$/i);
+      if (!m) return `Updated: ${raw}`;
+      const mon = MONTHS.indexOf(m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase());
+      if (mon < 0) return `Updated: ${raw}`;
+      const hh = (Number(m[4]) % 12) + (/pm/i.test(m[6]) ? 12 : 0);
+      const ts = Date.UTC(2000 + Number(m[3]), mon, Number(m[1]), hh - 5, Number(m[5]) - 30);
+      const mins = Math.round((Date.now() - ts) / 60000);
+      if (!isFinite(mins) || mins < -5) return `Updated: ${raw}`;
+      const ago = mins < 1 ? 'just now' : (mins < 60 ? `${mins} min ago`
+        : (mins < 1440 ? `${Math.floor(mins / 60)} hr ${mins % 60} min ago` : `${Math.floor(mins / 1440)} d ago`));
+      const clock = `${m[4]}:${m[5]} ${m[6].toUpperCase()} IST`;
+      updBox.classList.toggle('stale', mins > 180);
+      updBox.title = `Data last refreshed ${clock} (${ago}). The feed updates hourly; this tag turns amber if it has been more than 3 hours.`;
+      return `Updated ${clock} · ${ago}`;
+    }
 
     fetch('./data/ipos.json?v=' + Date.now()).then(r => r.json()).then(d => {
       all = d.ipos || [];
-      updBox.textContent = `Updated: ${d.last_updated || 'N/A'}`;
-      // Open on a tab that has something in it. A page that opens on an empty list reads as
-      // broken, so when nothing is live, start on Upcoming instead of Live.
-      const hasLive = all.some(r => ['Live', 'Closing Today'].includes(r.status));
-      if (!hasLive && all.some(r => r.status === 'Upcoming')) {
-        stage = 'Upcoming';
-        document.querySelectorAll('[data-stage]').forEach(x => {
-          x.classList.toggle('active', x.dataset.stage === 'Upcoming');
-        });
-      }
+      updBox.textContent = updLabel(d.last_updated);
       render();
     }).catch(() => {
       updBox.textContent = 'Live data unavailable — reload to retry';
-      activeList.innerHTML = '<div style="padding:14px;color:var(--muted)">Live IPO data could not be loaded, so no ratings are shown. Showing nothing is better than showing stale scores.</div>';
+      activeList.innerHTML = '<div class="empty-box"><strong>Live IPO data could not be loaded, so no ratings are shown.</strong><span>Showing nothing is better than showing stale scores. Reload to retry.</span></div>';
     });
   </script>
 </body>
