@@ -1,4 +1,4 @@
-const CACHE_NAME = "cma-ankit-hub-v4";
+const CACHE_NAME = "cma-ankit-hub-v5";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
 const CORE_ASSETS = [
   "/",
@@ -75,4 +75,107 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() => caches.match(event.request))
   );
+});
+
+
+/* ---------- IPO Pulse last-day alerts ----------
+   The page keeps tracked IPOs in IndexedDB; Chrome's Periodic Background Sync
+   lets this worker check them with no tab open. It is best effort: Chrome
+   decides when, and whether, the check runs, so the page also offers a
+   calendar file for the reminder that has to fire on its own. */
+const ALERT_DB = "ipoPulseAlerts";
+
+function alertDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(ALERT_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("tracked")) db.createObjectStore("tracked", { keyPath: "name" });
+      if (!db.objectStoreNames.contains("prefs")) db.createObjectStore("prefs", { keyPath: "k" });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function readStore(db, store) {
+  return new Promise((resolve, reject) => {
+    const rq = db.transaction(store, "readonly").objectStore(store).getAll();
+    rq.onsuccess = () => resolve(rq.result || []);
+    rq.onerror = () => reject(rq.error);
+  });
+}
+
+function putTracked(db, item) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("tracked", "readwrite");
+    tx.objectStore("tracked").put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+const istToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const istHM = () => new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour12: false, hour: "2-digit", minute: "2-digit" });
+
+async function checkIpoAlerts() {
+  let db;
+  try { db = await alertDb(); } catch (e) { return; }
+  const tracked = await readStore(db, "tracked").catch(() => []);
+  if (!tracked.length) return;
+  const prefsRows = await readStore(db, "prefs").catch(() => []);
+  const prefs = prefsRows.find(p => p.k === "prefs") || { on: true, time: "09:30" };
+  if (prefs.on === false) return;
+  const today = istToday();
+  if (istHM() < (prefs.time || "09:30")) return;
+
+  // The feed owns the close date: an issue can be extended or pulled.
+  let feed = null;
+  try {
+    const res = await fetch("/data/ipos.json", { cache: "no-store" });
+    if (res.ok) feed = await res.json();
+  } catch (e) {}
+  const byName = new Map(((feed && feed.ipos) || []).map(x => [x.name, x]));
+
+  const due = tracked.filter(t => {
+    const live = byName.get(t.name);
+    const close = (live && live.close_date) || t.close_date || "";
+    return close === today && t.notified_on !== today;
+  });
+  if (!due.length) return;
+
+  const names = due.map(t => t.name);
+  const title = names.length === 1 ? "Last day to apply: " + names[0] : "Last day to apply: " + names.length + " IPOs";
+  const body = names.join(", ") + (names.length === 1 ? " closes today." : " close today.") + " Apply before the UPI cut-off.";
+  try {
+    await self.registration.showNotification(title, {
+      body: body,
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      tag: "ipo-last-day",
+      data: { url: "/ipo.html#alerts" }
+    });
+  } catch (e) { return; }
+
+  for (const t of due) {
+    try { await putTracked(db, Object.assign({}, t, { notified_on: today })); } catch (e) {}
+  }
+}
+
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag === "ipo-last-day-check") event.waitUntil(checkIpoAlerts());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/ipo.html";
+  event.waitUntil((async () => {
+    const tabs = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const tab of tabs) {
+      if (tab.url.indexOf("/ipo.html") !== -1) {
+        try { await tab.focus(); return; } catch (e) {}
+      }
+    }
+    await self.clients.openWindow(url);
+  })());
 });
