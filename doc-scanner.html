@@ -746,8 +746,25 @@
       gap: 6px;
     }
     .chip.on { background: rgba(59, 130, 246, 0.22); border-color: rgba(96, 165, 250, 0.6); color: #dbeafe; }
-    .icon-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .icon-row .btn { min-height: 48px; padding: 0 6px; font-size: 0.78rem; flex-direction: column; gap: 4px; }
+    .icon-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .icon-row .btn { min-height: 48px; padding: 0 3px; font-size: 0.73rem; flex-direction: column; gap: 4px; }
+    .icon-row .btn:disabled { opacity: 0.35; }
+    .sheet-head-tools { display: flex; align-items: center; gap: 6px; }
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line-2);
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--ink);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+    .mini-btn:active { background: rgba(56, 189, 248, 0.22); }
+    .mini-btn:disabled { opacity: 0.3; }
+    .apply-all { justify-self: start; padding: 4px 0; font-size: 0.78rem; }
 
     /* ---------- toast ---------- */
     #toast {
@@ -771,6 +788,20 @@
       box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
     }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; text-align: left; }
+    #toast .toast-act {
+      flex: none;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 750;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    #toast .toast-act:active { background: rgba(56, 189, 248, 0.32); }
 
     @media (min-width: 720px) {
       .wrap { padding: 34px 24px 8px; }
@@ -895,11 +926,14 @@
       border-radius: 8px;
       background: #0c1424;
     }
+    /* the canvas reaches past the photo so a handle sitting on the very edge
+       is still grabbable with a finger */
     .crop-frame canvas {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      max-width: none;
       touch-action: none;
       cursor: crosshair;
     }
@@ -911,6 +945,7 @@
     .crop-hint { text-align: center; color: var(--muted); font-size: 0.76rem; }
     .crop-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .crop-tools .btn { min-height: 46px; font-size: 0.79rem; padding: 0 4px; }
+    #cropScreen.trim-mode .crop-tools { grid-template-columns: repeat(2, 1fr); }
     .crop-apply { min-height: 54px; }
 
     /* ---------- document preview ---------- */
@@ -1218,7 +1253,11 @@
     <div class="sheet-in">
       <div class="sheet-head">
         <h3 id="edTitle">Page</h3>
-        <button type="button" class="link-btn" id="edClose">Done</button>
+        <div class="sheet-head-tools">
+          <button type="button" class="mini-btn" id="edMoveL" aria-label="Move this page earlier" title="Move earlier">&#8249;</button>
+          <button type="button" class="mini-btn" id="edMoveR" aria-label="Move this page later" title="Move later">&#8250;</button>
+          <button type="button" class="link-btn" id="edClose">Done</button>
+        </div>
       </div>
       <div class="sheet-preview"><img id="edImg" alt="Page preview" /></div>
       <div class="chip-row" id="edFilters">
@@ -1227,6 +1266,7 @@
         <button type="button" class="chip" data-f="bw">Black &amp; white</button>
         <button type="button" class="chip" data-f="bright">Brighten</button>
       </div>
+      <button type="button" class="link-btn apply-all" id="edApplyAll" hidden>Use this filter on every page</button>
       <div class="tilt-row">
         <button type="button" class="tilt-nudge" id="tiltDown" aria-label="Straighten left">−</button>
         <input type="range" id="tiltRange" min="-10" max="10" step="0.1" value="0" aria-label="Straighten" />
@@ -1245,6 +1285,10 @@
         <button type="button" class="btn btn-ghost" id="edAdjust">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8"/><path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8"/><path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg>
           Adjust
+        </button>
+        <button type="button" class="btn btn-ghost" id="edCrop">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg>
+          Crop
         </button>
         <button type="button" class="btn btn-ghost" id="edDelete">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2a1.8 1.8 0 0 0 1.8 1.7h5.6a1.8 1.8 0 0 0 1.8-1.7L17.5 7"/></svg>
@@ -1268,7 +1312,7 @@
       </div>
     </div>
     <div class="crop-foot">
-      <p class="crop-hint">Drag the four corners onto the page edges</p>
+      <p class="crop-hint" id="cropHint">Drag the four corners onto the page edges</p>
       <div class="crop-tools">
         <button type="button" class="btn btn-ghost" id="cropAuto">Auto edges</button>
         <button type="button" class="btn btn-ghost" id="cropFull">Full photo</button>
@@ -1371,13 +1415,28 @@
       el.classList.toggle('mid', media);
     }
 
-    function toast(msg) {
+    function toast(msg, action) {
       var el = $('toast');
       syncToastPos();
-      el.textContent = msg;
-      el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      el.innerHTML = '';
+      el.appendChild(document.createTextNode(msg));
+      var act = action && action.label;
+      el.classList.toggle('has-action', !!act);
+      if (act) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'toast-act';
+        b.textContent = action.label;
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          el.classList.remove('show');
+          try { action.fn(); } catch (e) {}
+        });
+        el.appendChild(b);
+      }
+      el.classList.add('show');
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, act ? 6000 : 2600);
     }
 
 
@@ -2286,6 +2345,7 @@
           tilt: 0,
           filter: 'color',
           rot: 0,
+          trim: null,
           kind: state.docKind,
           side: state.idSide,
           url: '',
@@ -2492,14 +2552,41 @@
       shareBtn.hidden = !(navigator.canShare && navigator.share);
     }
 
+    var lastDeleted = null;
+
+    // A deleted page is kept aside until the next delete, so a stray tap on the
+    // small x costs nothing: the toast offers it back.
+    function deletePages(ids) {
+      var gone = [], at = state.pages.length, i;
+      for (i = 0; i < state.pages.length; i++) {
+        if (ids.indexOf(state.pages[i].id) >= 0) {
+          if (i < at) at = i;
+          gone.push(state.pages[i]);
+        }
+      }
+      if (!gone.length) return;
+      state.pages = state.pages.filter(function (p) { return ids.indexOf(p.id) < 0; });
+      lastDeleted = { pages: gone, at: at };
+      renderDoc();
+      toast(gone.length > 1 ? gone.length + ' pages deleted' : 'Page deleted',
+        { label: 'Undo', fn: undoDelete });
+    }
+
+    function undoDelete() {
+      if (!lastDeleted) return;
+      var back = lastDeleted;
+      lastDeleted = null;
+      var at = Math.min(back.at, state.pages.length);
+      for (var i = 0; i < back.pages.length; i++) state.pages.splice(at + i, 0, back.pages[i]);
+      renderDoc();
+      toast(back.pages.length > 1 ? 'Pages restored' : 'Page restored');
+    }
+
     $('pagesGrid').addEventListener('click', function (e) {
       var del = e.target.closest('[data-del]');
       if (del) {
         e.stopPropagation();
-        var id = Number(del.getAttribute('data-del'));
-        state.pages = state.pages.filter(function (p) { return p.id !== id; });
-        renderDoc();
-        toast('Page deleted');
+        deletePages([Number(del.getAttribute('data-del'))]);
         return;
       }
       var card = e.target.closest('.page-card');
@@ -2508,10 +2595,12 @@
 
     $('clearAllBtn').addEventListener('click', function () {
       if (!state.pages.length) return;
+      var n = state.pages.length;
+      lastDeleted = { pages: state.pages.slice(), at: 0 };
       state.pages = [];
       state.idSheet = 'one';
       renderDoc();
-      toast('Document cleared');
+      toast(n + (n === 1 ? ' page cleared' : ' pages cleared'), { label: 'Undo', fn: undoDelete });
     });
 
     /* =====================================================================
@@ -2572,12 +2661,54 @@
       return out;
     }
 
+    function trimRectSet(t) {
+      if (!t) return false;
+      return t.x0 > 0.002 || t.y0 > 0.002 || t.x1 < 0.998 || t.y1 < 0.998;
+    }
+
+    function cloneRect(r) {
+      return r ? { x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1 } : null;
+    }
+
+    // Edge crop, applied last: the user trims what they can see, after the
+    // perspective fix, the straighten, the filter and the rotation.
+    function trimCanvas(c, t) {
+      if (!trimRectSet(t)) return c;
+      var x0 = clamp(t.x0, 0, 1), y0 = clamp(t.y0, 0, 1);
+      var x1 = clamp(t.x1, 0, 1), y1 = clamp(t.y1, 0, 1);
+      var sx = Math.round(x0 * c.width), sy = Math.round(y0 * c.height);
+      var sw = Math.max(24, Math.round((x1 - x0) * c.width));
+      var sh = Math.max(24, Math.round((y1 - y0) * c.height));
+      if (sx === 0 && sy === 0 && sw >= c.width && sh >= c.height) return c;
+      sw = Math.min(sw, c.width - sx);
+      sh = Math.min(sh, c.height - sy);
+      var out = newCanvas(sw, sh);
+      var ctx = out.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+      return out;
+    }
+
+    // A quarter turn moves the trim box with the pixels it was drawn over.
+    function rotateTrim(t, dir) {
+      if (!t) return t;
+      return dir > 0
+        ? { x0: 1 - t.y1, y0: t.x0, x1: 1 - t.y0, y1: t.x1 }
+        : { x0: t.y0, y0: 1 - t.x1, x1: t.y1, y1: 1 - t.x0 };
+    }
+
+    function processedCanvas(page, img, opts) {
+      var base = tiltCrop(baseForPage(page, img), page.tilt || 0);
+      var filtered = applyFilter(base, page.filter);
+      var rotated = rotateCanvas(filtered, page.rot || 0);
+      if (opts && opts.noTrim) return rotated;
+      return trimCanvas(rotated, page.trim);
+    }
+
     function rebuildPage(page) {
       return loadImage(page.frame).then(function (img) {
-        var base = tiltCrop(baseForPage(page, img), page.tilt || 0);
-        var filtered = applyFilter(base, page.filter);
-        var rotated = rotateCanvas(filtered, page.rot || 0);
-        page.url = rotated.toDataURL('image/jpeg', 0.9);
+        var out = processedCanvas(page, img);
+        page.url = out.toDataURL('image/jpeg', 0.9);
         return page;
       });
     }
@@ -2595,6 +2726,10 @@
         chips[i].classList.toggle('on', chips[i].getAttribute('data-f') === (page.filter || 'color'));
       }
       syncTilt(page);
+      var idx = state.pages.indexOf(page);
+      $('edMoveL').disabled = idx <= 0;
+      $('edMoveR').disabled = idx >= state.pages.length - 1;
+      $('edApplyAll').hidden = state.pages.length < 2;
       $('editor').hidden = false;
     }
 
@@ -2672,6 +2807,7 @@
       var page = findPage(editingId);
       if (!page) return;
       page.rot = ((page.rot || 0) + (dir > 0 ? 1 : 3)) % 4;
+      if (page.trim) page.trim = rotateTrim(page.trim, dir > 0 ? 1 : -1);
       rebuildPage(page).then(function (p) {
         if (editingId === p.id) $('edImg').src = p.url;
         renderDoc();
@@ -2679,6 +2815,44 @@
     }
 
     $('edAdjust').addEventListener('click', openCrop);
+    $('edCrop').addEventListener('click', openTrim);
+
+    /* ---------- page order ---------- */
+    function movePage(dir) {
+      if (editingId == null) return;
+      var page = findPage(editingId);
+      if (!page) return;
+      var i = state.pages.indexOf(page);
+      var j = i + dir;
+      if (j < 0 || j >= state.pages.length) return;
+      state.pages.splice(i, 1);
+      state.pages.splice(j, 0, page);
+      openEditor(editingId);
+      renderDoc();
+      toast('Moved to position ' + (j + 1));
+    }
+
+    $('edMoveL').addEventListener('click', function () { movePage(-1); });
+    $('edMoveR').addEventListener('click', function () { movePage(1); });
+
+    /* ---------- one filter across the whole document ---------- */
+    $('edApplyAll').addEventListener('click', function () {
+      if (editingId == null) return;
+      var page = findPage(editingId);
+      if (!page) return;
+      var f = page.filter || 'color';
+      var list = state.pages.slice();
+      list.forEach(function (p) { p.filter = f; });
+      toast('Applying to ' + list.length + ' pages');
+      var chain = Promise.resolve();
+      list.forEach(function (p) { chain = chain.then(function () { return rebuildPage(p); }); });
+      chain.then(function () {
+        var cur = editingId != null ? findPage(editingId) : null;
+        if (cur) $('edImg').src = cur.url;
+        renderDoc();
+        toast('Filter applied to ' + list.length + ' pages');
+      });
+    });
 
     /* =====================================================================
        Manual crop — draggable corners over the stored original frame
@@ -2688,13 +2862,19 @@
 
     var crop = {
       pageId: null,
+      mode: 'quad',    // 'quad' = corners on the photo, 'trim' = edges of the finished page
       quad: null,      // working quad, normalized to the frame
       start: null,     // the quad the page had when the screen opened
+      trim: null,      // working trim rect, normalized to the processed page
+      startTrim: null, // the trim rect the page had when the screen opened
       full: false,     // true when the crop is the whole photo
       dirty: false,
-      drag: -1,
+      drag: -1,        // corner or edge being dragged, or 'move' for the whole box
+      grab: null,      // where a whole-box drag started
       rect: { w: 0, h: 0 }
     };
+
+    function fullRect() { return { x0: 0, y0: 0, x1: 1, y1: 1 }; }
 
     function fullQuad(inset) {
       var i = inset == null ? 0 : inset;
@@ -2703,31 +2883,80 @@
       ];
     }
 
-    function openCrop() {
+    function setCropMode(mode) {
+      crop.mode = mode;
+      var trim = mode === 'trim';
+      $('cropScreen').classList.toggle('trim-mode', trim);
+      $('cropAuto').hidden = trim;
+      $('cropHint').textContent = trim
+        ? 'Drag an edge in to trim, or drag inside the box to move it'
+        : 'Drag the four corners onto the page edges';
+    }
+
+    function openCrop() { openCropScreen('quad'); }
+    function openTrim() { openCropScreen('trim'); }
+
+    function openCropScreen(mode) {
       if (editingId == null) return;
       var page = findPage(editingId);
       if (!page || !page.frame) { toast('Nothing to crop'); return; }
       crop.pageId = page.id;
-      crop.start = cloneQuad(page.quad);
-      crop.quad = page.quad ? cloneQuad(page.quad) : fullQuad(CROP_INSET);
-      crop.full = !page.quad;
       crop.dirty = false;
       crop.drag = -1;
-      $('cropTitle').textContent = page.kind === 'id'
-        ? (page.side === 'back' ? 'Adjust back of card' : 'Adjust front of card')
-        : 'Adjust page ' + (state.pages.indexOf(page) + 1);
+      crop.grab = null;
+      crop.ready = false;
+      setCropMode(mode);
+      var which = page.kind === 'id'
+        ? (page.side === 'back' ? 'back of card' : 'front of card')
+        : 'page ' + (state.pages.indexOf(page) + 1);
       var img = $('cropImg');
-      img.onload = function () { sizeCropCanvas(); drawCrop(); };
+      if (mode === 'trim') {
+        crop.start = null;
+        crop.quad = page.quad ? cloneQuad(page.quad) : fullQuad(CROP_INSET);
+        crop.startTrim = page.trim ? cloneRect(page.trim) : fullRect();
+        crop.trim = cloneRect(crop.startTrim);
+        $('cropTitle').textContent = 'Crop ' + which;
+        $('cropFull').textContent = 'Full page';
+        $('cropReset').textContent = 'Reset';
+        $('cropScreen').hidden = false;
+        // the box is drawn over the finished page, so what is trimmed is what is seen
+        loadImage(page.frame).then(function (frame) {
+          if (crop.pageId !== page.id || crop.mode !== 'trim') return;
+          var c = processedCanvas(page, frame, { noTrim: true });
+          img.onload = cropReady;
+          img.src = c.toDataURL('image/jpeg', 0.9);
+        });
+        return;
+      }
+      crop.start = cloneQuad(page.quad);
+      crop.quad = page.quad ? cloneQuad(page.quad) : fullQuad(CROP_INSET);
+      crop.startTrim = null;
+      crop.full = !page.quad;
+      $('cropTitle').textContent = 'Adjust ' + which;
+      $('cropFull').textContent = 'Full photo';
+      $('cropReset').textContent = 'Reset';
+      img.onload = cropReady;
       img.src = page.frame;
       $('cropScreen').hidden = false;
-      if (img.complete && img.clientWidth) { sizeCropCanvas(); drawCrop(); }
+      if (img.complete && img.clientWidth) cropReady();
+    }
+
+    function cropReady() {
+      sizeCropCanvas();
+      drawCrop();
+      crop.ready = true;
     }
 
     function closeCrop() {
+      crop.ready = false;
       $('cropScreen').hidden = true;
+      $('cropScreen').classList.remove('trim-mode');
       crop.pageId = null;
       crop.drag = -1;
+      crop.grab = null;
     }
+
+    var CROP_PAD = 14;
 
     function sizeCropCanvas() {
       var img = $('cropImg'), cv = $('cropCanvas');
@@ -2735,13 +2964,14 @@
       if (!w || !h) return;
       var dpr = Math.min(2.5, window.devicePixelRatio || 1);
       crop.rect = { w: w, h: h };
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-      cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      cv.width = Math.round((w + CROP_PAD * 2) * dpr);
+      cv.height = Math.round((h + CROP_PAD * 2) * dpr);
+      cv.getContext('2d').setTransform(dpr, 0, 0, dpr, CROP_PAD * dpr, CROP_PAD * dpr);
     }
 
+    // measured against the photo, so the pad around it maps to the edges
     function cropPoint(e) {
-      var r = $('cropCanvas').getBoundingClientRect();
+      var r = $('cropImg').getBoundingClientRect();
       return {
         x: clamp((e.clientX - r.left) / Math.max(1, r.width), 0, 1),
         y: clamp((e.clientY - r.top) / Math.max(1, r.height), 0, 1)
@@ -2765,14 +2995,138 @@
       return true;
     }
 
+    var TRIM_MIN = 0.1;
+
+    function trimHandles(r) {
+      var mx = (r.x0 + r.x1) / 2, my = (r.y0 + r.y1) / 2;
+      return [
+        { x: r.x0, y: r.y0 }, { x: r.x1, y: r.y0 }, { x: r.x1, y: r.y1 }, { x: r.x0, y: r.y1 },
+        { x: mx, y: r.y0 }, { x: r.x1, y: my }, { x: mx, y: r.y1 }, { x: r.x0, y: my }
+      ];
+    }
+
+    function drawTrim() {
+      var cv = $('cropCanvas');
+      if (!cv.width) return;
+      var w = crop.rect.w, h = crop.rect.h;
+      var ctx = cv.getContext('2d');
+      var r = crop.trim;
+      var hs = trimHandles(r);
+      var i, act, rad;
+      ctx.clearRect(-CROP_PAD, -CROP_PAD, w + CROP_PAD * 2, h + CROP_PAD * 2);
+
+      // dim what the crop will throw away
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.rect(r.x0 * w, r.y0 * h, (r.x1 - r.x0) * w, (r.y1 - r.y0) * h);
+      ctx.fillStyle = 'rgba(2, 6, 16, 0.62)';
+      ctx.fill('evenodd');
+      ctx.restore();
+
+      // thirds, so a trim can be judged by eye
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+      ctx.lineWidth = 1;
+      for (i = 1; i < 3; i++) {
+        var gx = (r.x0 + (r.x1 - r.x0) * i / 3) * w;
+        var gy = (r.y0 + (r.y1 - r.y0) * i / 3) * h;
+        ctx.beginPath(); ctx.moveTo(gx, r.y0 * h); ctx.lineTo(gx, r.y1 * h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r.x0 * w, gy); ctx.lineTo(r.x1 * w, gy); ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(r.x0 * w, r.y0 * h, (r.x1 - r.x0) * w, (r.y1 - r.y0) * h);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(2, 6, 16, 0.55)';
+      ctx.stroke();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.stroke();
+      for (i = 0; i < hs.length; i++) {
+        act = crop.drag === i;
+        rad = i < 4 ? 11 : 9;
+        ctx.beginPath();
+        ctx.arc(hs[i].x * w, hs[i].y * h, act ? rad + 2 : rad, 0, Math.PI * 2);
+        ctx.fillStyle = act ? '#38bdf8' : (i < 4 ? '#f8fafc' : '#dbeafe');
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = act ? '#f8fafc' : '#0ea5e9';
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function trimDown(e) {
+      var p = cropPoint(e);
+      var w = crop.rect.w, h = crop.rect.h;
+      var hs = trimHandles(crop.trim);
+      var best = -1, bestD = HIT_R, i, d;
+      for (i = 0; i < hs.length; i++) {
+        d = Math.hypot((hs[i].x - p.x) * w, (hs[i].y - p.y) * h);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best < 0) {
+        // anywhere along a border can be pulled, not only its midpoint
+        var r0 = crop.trim;
+        var edges = [
+          { i: 4, d: Math.abs(p.y - r0.y0) * h, in: p.x > r0.x0 - 0.06 && p.x < r0.x1 + 0.06 },
+          { i: 5, d: Math.abs(p.x - r0.x1) * w, in: p.y > r0.y0 - 0.06 && p.y < r0.y1 + 0.06 },
+          { i: 6, d: Math.abs(p.y - r0.y1) * h, in: p.x > r0.x0 - 0.06 && p.x < r0.x1 + 0.06 },
+          { i: 7, d: Math.abs(p.x - r0.x0) * w, in: p.y > r0.y0 - 0.06 && p.y < r0.y1 + 0.06 }
+        ];
+        var edgeBest = HIT_R;
+        for (i = 0; i < 4; i++) {
+          if (edges[i].in && edges[i].d < edgeBest) { edgeBest = edges[i].d; best = edges[i].i; }
+        }
+      }
+      if (best >= 0) {
+        crop.drag = best;
+      } else if (p.x > crop.trim.x0 && p.x < crop.trim.x1 && p.y > crop.trim.y0 && p.y < crop.trim.y1) {
+        crop.drag = 'move';
+        crop.grab = p;
+        crop.startTrim = cloneRect(crop.trim);
+      } else {
+        return;
+      }
+      crop.dirty = true;
+      try { cropCv.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+      drawCrop();
+    }
+
+    function trimMove(e) {
+      var p = cropPoint(e);
+      var r = cloneRect(crop.trim);
+      var d = crop.drag;
+      if (d === 'move') {
+        var st = crop.startTrim;
+        var bw = st.x1 - st.x0, bh = st.y1 - st.y0;
+        var nx = clamp(st.x0 + (p.x - crop.grab.x), 0, 1 - bw);
+        var ny = clamp(st.y0 + (p.y - crop.grab.y), 0, 1 - bh);
+        r = { x0: nx, y0: ny, x1: nx + bw, y1: ny + bh };
+      } else {
+        if (d === 0 || d === 3 || d === 7) r.x0 = clamp(p.x, 0, r.x1 - TRIM_MIN);
+        if (d === 1 || d === 2 || d === 5) r.x1 = clamp(p.x, r.x0 + TRIM_MIN, 1);
+        if (d === 0 || d === 1 || d === 4) r.y0 = clamp(p.y, 0, r.y1 - TRIM_MIN);
+        if (d === 2 || d === 3 || d === 6) r.y1 = clamp(p.y, r.y0 + TRIM_MIN, 1);
+      }
+      crop.trim = r;
+      crop.dirty = true;
+      drawCrop();
+    }
+
     function drawCrop() {
+      if (crop.mode === 'trim') { drawTrim(); return; }
       var cv = $('cropCanvas');
       if (!cv.width) return;
       var w = crop.rect.w, h = crop.rect.h;
       var ctx = cv.getContext('2d');
       var q = crop.quad;
       var i, x, y;
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(-CROP_PAD, -CROP_PAD, w + CROP_PAD * 2, h + CROP_PAD * 2);
 
       // dim everything outside the quad
       ctx.save();
@@ -2818,6 +3172,7 @@
 
     cropCv.addEventListener('pointerdown', function (e) {
       if (crop.pageId == null) return;
+      if (crop.mode === 'trim') { trimDown(e); return; }
       var p = cropPoint(e);
       var w = crop.rect.w, h = crop.rect.h;
       var best = -1, bestD = HIT_R;
@@ -2834,7 +3189,8 @@
     });
 
     cropCv.addEventListener('pointermove', function (e) {
-      if (crop.drag < 0) return;
+      if (crop.drag === -1) return;
+      if (crop.mode === 'trim') { trimMove(e); e.preventDefault(); return; }
       var next = cloneQuad(crop.quad);
       next[crop.drag] = cropPoint(e);
       if (quadConvex(next)) {
@@ -2864,7 +3220,7 @@
     $('cropCancel').addEventListener('click', closeCrop);
 
     $('cropAuto').addEventListener('click', function () {
-      if (crop.pageId == null) return;
+      if (crop.pageId == null || crop.mode !== 'quad') return;
       var page = findPage(crop.pageId);
       if (!page) return;
       toast('Looking for the page edges');
@@ -2879,13 +3235,25 @@
     });
 
     $('cropFull').addEventListener('click', function () {
+      crop.dirty = true;
+      if (crop.mode === 'trim') {
+        crop.trim = fullRect();
+        drawCrop();
+        return;
+      }
       crop.quad = fullQuad(CROP_INSET);
       crop.full = true;
-      crop.dirty = true;
       drawCrop();
     });
 
     $('cropReset').addEventListener('click', function () {
+      if (crop.mode === 'trim') {
+        crop.trim = cloneRect(crop.startTrim) || fullRect();
+        crop.dirty = true;
+        drawCrop();
+        toast('Back to how it was');
+        return;
+      }
       var page = crop.pageId != null ? findPage(crop.pageId) : null;
       var auto = page ? page.autoQuad : null;
       crop.quad = auto ? cloneQuad(auto) : fullQuad(CROP_INSET);
@@ -2900,6 +3268,16 @@
       var page = findPage(crop.pageId);
       if (!page) { closeCrop(); return; }
       if (!crop.dirty) { closeCrop(); return; }
+      if (crop.mode === 'trim') {
+        page.trim = trimRectSet(crop.trim) ? cloneRect(crop.trim) : null;
+        closeCrop();
+        rebuildPage(page).then(function (p) {
+          if (editingId === p.id) $('edImg').src = p.url;
+          renderDoc();
+          toast(page.trim ? 'Edges trimmed' : 'Trim cleared, whole page kept');
+        });
+        return;
+      }
       page.quad = crop.full ? null : cloneQuad(crop.quad);
       page.cropped = !!page.quad;
       page._cache = null;
@@ -2914,9 +3292,8 @@
     $('edDelete').addEventListener('click', function () {
       if (editingId == null) return;
       var id = editingId;
-      state.pages = state.pages.filter(function (p) { return p.id !== id; });
       closeEditor();
-      toast('Page deleted');
+      deletePages([id]);
     });
 
     /* =====================================================================
@@ -2950,6 +3327,7 @@
               tilt: 0,
               filter: 'color',
               rot: 0,
+              trim: null,
               url: '',
               kind: side ? 'id' : 'doc',
               side: side || null,
@@ -3503,9 +3881,11 @@
 
     // small debug handle, useful when tuning the detector from the console
     window.DocScanner = {
-      state: state, detect: Detector.detect, version: '3.0.0',
+      state: state, detect: Detector.detect, version: '3.1.0', renderDoc: renderDoc,
       rebuildPage: rebuildPage, buildDocumentCanvases: buildDocumentCanvases,
-      openEditor: openEditor, openCrop: openCrop, openPreview: openPreview,
+      openEditor: openEditor, openCrop: openCrop, openTrim: openTrim, openPreview: openPreview,
+      deletePages: deletePages, undoDelete: undoDelete, movePage: movePage,
+      trimRectSet: trimRectSet, processedCanvas: processedCanvas,
       setTilt: setTilt, styleOn: styleOn, crop: crop, pv: pv, toast: toast
     };
   })();
