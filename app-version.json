@@ -1,9 +1,9 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.3",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.4.3.apk",
-  "sha256": "bb46369dad61b99c9bc74e9f5cee76a02454f74216128ca260dc9f6fe2a260ef",
+  "versionCode": 9,
+  "versionName": "1.5",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.5.apk",
+  "sha256": "518dd05a89e2f91c21e71208d3caff2259547de5f00b46714f3e4a7c3b1be338",
   "sizeBytes": 503252,
-  "notes": "Updates check on every launch. Doc Scan widget opens the camera.",
+  "notes": "The date widget opens the calendar.",
   "published": "2026-12-26"
 }
