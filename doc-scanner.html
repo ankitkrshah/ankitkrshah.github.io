@@ -3510,5 +3510,26 @@
     };
   })();
   </script>
+  <script>
+  /* Arriving from the home screen widget, or from any link with ?autostart=1, opens the camera
+     on arrival: one tap from the home screen to a live scan instead of two. If the camera cannot
+     start, the page's own button is still there, which is what this click falls back to. */
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('autostart') !== '1') return;
+      var started = false;
+      function go() {
+        if (started) return;
+        var b = document.getElementById('openCameraBtn');
+        if (!b) return;
+        started = true;
+        try { b.click(); } catch (e) {}
+      }
+      if (document.readyState === 'complete') setTimeout(go, 350);
+      else window.addEventListener('load', function () { setTimeout(go, 350); });
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
