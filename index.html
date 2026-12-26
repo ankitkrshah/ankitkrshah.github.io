@@ -415,7 +415,7 @@
     .install-warn { margin-top: 10px; padding-left: 10px; border-left: 2px solid rgba(52, 211, 153, 0.45); }
     .install-warn:first-of-type { margin-top: 2px; }
     .install-warn h5 { margin: 0 0 3px; font-size: 11.8px; line-height: 1.35; font-weight: 600; color: #F8FAFC; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-    .install-warn h5 span { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #7C8DA6; }
+    .install-warn h5 span { display: block; margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #94A3B8; }
     .install-warn p { margin: 0; font-size: 11.2px; line-height: 1.5; color: #94A3B8; }
     .install-warn em { font-style: normal; font-weight: 600; color: #E2E8F0; }
     .install-link { display: inline-block; margin-top: 9px; font-size: 11.5px; font-weight: 600; color: #6EE7B7; text-decoration: none; }
@@ -733,7 +733,7 @@
       <div class="install-sec">
         <p class="install-label">Install it</p>
         <ol class="install-steps">
-          <li>Tap <strong>Download APK</strong> below. It is about 492 KB.</li>
+          <li>Tap <strong>Download APK</strong> below. It is about <span id="apkStepKb">492</span> KB.</li>
           <li>Open the file &mdash; from Chrome&rsquo;s downloads, or the notification that appears.</li>
           <li>Android asks to allow installs from this browser. Allow it, go back, tap <strong>Install</strong>.</li>
         </ol>
@@ -911,7 +911,12 @@
           btn.href = v.apkUrl;
           if (v.versionName) btn.textContent = "Download APK · v" + v.versionName;
         }
-        if (meta && v.sizeBytes) meta.textContent = "About " + Math.round(v.sizeBytes / 1024) + " KB · Android 7 and newer · free";
+        if (v.sizeBytes) {
+          const kb = Math.ceil(v.sizeBytes / 1024);
+          const stepKb = document.getElementById("apkStepKb");
+          if (stepKb) stepKb.textContent = kb;
+          if (meta) meta.textContent = "About " + kb + " KB · Android 7 and newer · free";
+        }
       } catch (e) {}
     })();
 
