@@ -4,10 +4,15 @@ A signed Android app that opens this site full-screen on a phone. It is a WebVie
 wrapper, not a Trusted Web Activity, so it needs no assetlinks.json and never shows
 a browser bar.
 
+Five home screen widgets ship with it: Date (1x1), QR Scan (1x1), Doc Scan (1x1),
+Watchlist (2x1) and IPO Pulse (2x1). The scan tiles open their tool directly; the two
+data tiles read releases.json and data/ipos.json, cache the last numbers, and repaint
+every 30 minutes.
+
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.3 (versionCode 4), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.3.apk` in the repository root
+- Version: 1.4 (versionCode 5), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.4.apk` in the repository root
 - Signing certificate SHA-256: `ea79e52912533066bf5d7bb2ce0dc37a2bec0b9ef04cd39c61cbd8eff2d090ad`
 
 ## Where the signing key lives
