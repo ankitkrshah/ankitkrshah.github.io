@@ -3,7 +3,7 @@
    never to someone who has already chosen, never on a non-Android device. */
 (function () {
   var STORAGE_KEY = "cma_app_prompt_v1";
-  var APK_URL = "/cma-ankit-hub-1.3.apk";
+  var APK_URL = "/cma-ankit-hub-1.5.apk";
   var ua = navigator.userAgent || "";
 
   // The Android app marks itself two ways: a user-agent token and a JS interface. Either one
@@ -70,7 +70,7 @@
         '<div class="cma-ap-copy">' +
           '<span class="cma-ap-pill">Android app</span>' +
           '<h3 id="cmaApTitle">Get the CMA Ankit app</h3>' +
-          '<p>Also your PDF viewer: tap any PDF and it opens here. Full screen, no login, no ads.</p>' +
+          '<p>Five widgets on your home screen - date, QR, Doc Scan, Watchlist, IPO - and it doubles as your PDF viewer. Free, no login.</p>' +
         '</div>' +
         '<button type="button" class="cma-ap-close" id="cmaApClose" aria-label="Continue in browser">&times;</button>' +
       '</div>' +
@@ -89,6 +89,19 @@
     }
 
     document.getElementById("cmaApGet").addEventListener("click", function () { close("apk"); });
+
+    // Point the download at whatever app-version.json currently serves, so this
+    // card cannot fall behind a release the way the hardcoded path did.
+    fetch("/app-version.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        var link = document.getElementById("cmaApGet");
+        if (link && v && v.apkUrl) {
+          link.href = v.apkUrl;
+          if (v.versionName) link.textContent = "Download v" + v.versionName;
+        }
+      })
+      .catch(function () {});
     document.getElementById("cmaApBrowser").addEventListener("click", function () { close("browser"); });
     document.getElementById("cmaApClose").addEventListener("click", function () { close("browser"); });
 
