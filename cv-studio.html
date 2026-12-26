@@ -863,7 +863,10 @@
     };
 
     const EMPTY_CV = { name:'', role:'', email:'', phone:'', location:'', link:'', photo:'', summary:'', exp:[], edu:[], skills:'', certs:'', interests:'', projects:[], unmapped:[], ...EMPTY_OPTIONALS };
-    let state = { ...structuredClone(EMPTY_CV), ...(JSON.parse(localStorage.getItem('cv_studio_v12') || 'null') || {}) };
+    let state = (() => {
+      Object.keys(PRESETS).forEach(k => { PRESETS[k] = { ...structuredClone(EMPTY_CV), ...PRESETS[k] }; });
+      return { ...structuredClone(EMPTY_CV), ...(JSON.parse(localStorage.getItem('cv_studio_v12') || 'null') || {}) };
+    })();
     ['exp', 'edu', 'projects', 'unmapped'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
     let activeTplId = 'sidebar';
     let activeColor = '#065f46', activeSoft = '#ecfdf5';
