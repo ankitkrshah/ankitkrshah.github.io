@@ -2183,7 +2183,14 @@
         '</defs>' +
         '<circle cx="50" cy="50" r="50" fill="url(#moonGlow)"/>' +
         '<circle cx="50" cy="50" r="' + r + '" fill="#141E36"/>' +
-        '<path d="' + d + '" fill="url(#moonLit)"/>';
+        '<path d="' + d + '" fill="url(#moonLit)"/>' +
+        // A little surface, clipped to the lit part, so it reads as a moon and not a ball.
+        '<clipPath id="moonClip"><path d="' + d + '"/></clipPath>' +
+        '<g clip-path="url(#moonClip)" fill="#6E6390" opacity="0.2">' +
+          '<circle cx="38" cy="36" r="6"/><circle cx="58" cy="58" r="9"/>' +
+          '<circle cx="44" cy="66" r="5"/><circle cx="62" cy="30" r="4"/>' +
+          '<circle cx="30" cy="54" r="4"/>' +
+        '</g>';
 
       var full = nextPhase(180, now);
       var newM = nextPhase(0, now);

@@ -157,7 +157,7 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. OTT Releases (DEFAULT COLLAPSED) -->
+    <!-- 1. OTT Releases (OPEN BY DEFAULT: it is what the page is for) -->
     <section class="sec-shell" id="radar">
       <div class="sec-head releases" data-toggle-head="body-radar">
         <div class="sec-head-left">
@@ -168,12 +168,12 @@
           </div>
           <span class="sec-hint">Tap to browse India OTT, English streams &amp; theatre drops.</span>
         </div>
-        <button type="button" class="chev-btn" id="btn-body-radar" data-collapse="body-radar" aria-expanded="false" aria-label="Toggle OTT Releases">
+        <button type="button" class="chev-btn" id="btn-body-radar" data-collapse="body-radar" aria-expanded="true" aria-label="Toggle OTT Releases">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
       </div>
 
-      <div id="body-radar" hidden>
+      <div id="body-radar">
         <div class="radar-tabs">
           <button class="r-tab active" data-win="recent_two_weeks" onclick="setRadarWindow('recent_two_weeks', this)"><strong>Last 2 Wks</strong><small id="range-recent_two_weeks">Fri–Thu</small></button>
           <button class="r-tab" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
@@ -262,12 +262,12 @@
           </div>
           <span class="sec-hint">Your recommendation will instant sync in above User's Pick section.</span>
         </div>
-        <button type="button" class="chev-btn" id="btn-body-rec" data-collapse="body-rec" aria-expanded="true" aria-label="Toggle Recommendations">
+        <button type="button" class="chev-btn" id="btn-body-rec" data-collapse="body-rec" aria-expanded="false" aria-label="Toggle Recommendations">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
       </div>
 
-      <div id="body-rec">
+      <div id="body-rec" hidden>
         <div class="rec-panel">
           <div class="rec-bar">
             <span>Inputs below— Takes only ~30 Sec | Instant sync into User's Pick above (tap Refresh).</span>
