@@ -5,8 +5,9 @@ OTT rows use the India digital release date, theatre rows use the India
 theatrical release date. Nothing is forced into a week to pad the list.
 
 Sources, all free: TMDB (API key already in repo secrets) for dates, posters,
-providers and IMDb ids; OMDB for ratings; Google News / Bing News headlines for
-premieres TMDB has not dated yet.
+providers and IMDb ids; IMDb's own daily title.ratings export for ratings
+(OMDB only as a fallback); Google News / Bing News headlines for premieres TMDB
+has not dated yet.
 """
 import gzip
 import html
@@ -606,7 +607,8 @@ def main():
         # Anything released before the first window is not part of a radar of
         # what is out now and next.
         rows[win] = [r for r in rows[win]
-                     if not r["release_date"] or parse_iso(r["release_date"]) >= oldest]
+                     if not r["release_date"]
+                     or (parse_iso(r["release_date"]) or oldest) >= oldest]
         rows[win].sort(key=lambda z: (0 if _rated(z) else 1,
                                       -float(z["imdb_rating"] or 0),
                                       -_votes(z),
