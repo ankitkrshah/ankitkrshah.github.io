@@ -358,7 +358,24 @@
     @media (prefers-reduced-motion: reduce) {
       .scan-frame::after { animation: none; }
     }
-  </style>
+  
+  /* ---------- Quick jump to a widget, and a visible arrival ---------- */
+  .wjump { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 2px; }
+  .wjump a { font-size: 12.5px; font-weight: 600; color: var(--navy); background: var(--surface);
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; text-decoration: none;
+    white-space: nowrap; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+  .wjump a:hover, .wjump a:focus-visible { background: var(--mint-soft); border-color: var(--mint-line);
+    color: var(--mint-ink); transform: translateY(-1px); }
+  .wjump a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .wjump { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; scrollbar-width: none; }
+    .wjump::-webkit-scrollbar { display: none; }
+  }
+  .now-tile { cursor: pointer; }
+  .now-tile:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+  .wcard.arrived { box-shadow: 0 0 0 3px rgba(52, 211, 153, .55), 0 14px 30px rgba(20, 41, 66, .14);
+    transition: box-shadow .3s ease; }
+</style>
 </head>
 <body>
   <nav class="top-nav" aria-label="Primary">
@@ -389,7 +406,7 @@
         </div>
       </div>
 
-      <div class="now-tile" aria-label="Today at a glance">
+      <div class="now-tile" id="nowTile" role="link" tabindex="0" aria-label="Today at a glance. Open the calendar.">
         <div class="now-wd" id="nowWd">—</div>
         <div class="now-day" id="nowDay">—</div>
         <div class="now-mon" id="nowMon">—</div>
@@ -404,6 +421,7 @@
       <span class="sec-label">Live Widgets</span>
       <span class="sec-note" id="widgetCount">10 widgets • all working</span>
     </div>
+    <nav class="wjump" id="wJump" aria-label="Jump to a widget"></nav>
 
     <section class="wgrid" aria-label="Smart widgets">
 
@@ -1789,5 +1807,85 @@
   })();
   </script>
 <script src="widgets-autostart.js"></script>
+
+  <script>
+  /* Jump straight to a widget, remember the small choices, and make an anchored arrival obvious. */
+  (function () {
+    var nav = document.getElementById('wJump');
+    if (nav) {
+      [].forEach.call(document.querySelectorAll('.wcard[id]'), function (card) {
+        var t = card.querySelector('.wtitle');
+        if (!t) return;
+        var a = document.createElement('a');
+        a.href = '#' + card.id;
+        a.textContent = t.textContent.trim();
+        nav.appendChild(a);
+      });
+    }
+
+    function flash() {
+      var id = (location.hash || '').replace('#', '');
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (!el || !el.classList || !el.classList.contains('wcard')) return;
+      el.classList.add('arrived');
+      setTimeout(function () { el.classList.remove('arrived'); }, 2400);
+    }
+    window.addEventListener('hashchange', flash);
+
+    var store = {
+      get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+
+    function boot() {
+      flash();
+      function restore(id, key, eventName) {
+        var el = document.getElementById(id);
+        var v = store.get(key);
+        if (!el || v === null) return;
+        el.value = v;
+        if (eventName) el.dispatchEvent(new Event(eventName, { bubbles: true }));
+      }
+      function watch(id, key, eventName) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener(eventName || 'input', function () { store.set(key, el.value); });
+      }
+      restore('sunCity', 'cma.sw.city', 'change'); watch('sunCity', 'cma.sw.city', 'change');
+      restore('txArea', 'cma.sw.text', 'input'); watch('txArea', 'cma.sw.text', 'input');
+      restore('cpPick', 'cma.sw.colour', 'input'); watch('cpPick', 'cma.sw.colour', 'input');
+
+      var tile = document.getElementById('nowTile');
+      if (tile) {
+        var openCal = function () {
+          location.hash = '#w-cal';
+          var cal = document.getElementById('w-cal');
+          if (cal && cal.scrollIntoView) cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        tile.addEventListener('click', openCal);
+        tile.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCal(); }
+        });
+      }
+
+      var savedMin = store.get('cma.sw.timer');
+      if (savedMin) {
+        var chip = document.querySelector('[data-min="' + savedMin + '"]');
+        if (chip) chip.click();
+      }
+      [].forEach.call(document.querySelectorAll('[data-min]'), function (b) {
+        b.addEventListener('click', function () { store.set('cma.sw.timer', b.getAttribute('data-min')); });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 80); });
+    } else {
+      setTimeout(boot, 80);
+    }
+  })();
+  </script>
 </body>
+
 </html>
