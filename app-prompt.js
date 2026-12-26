@@ -3,7 +3,7 @@
    never to someone who has already chosen, never on a non-Android device. */
 (function () {
   var STORAGE_KEY = "cma_app_prompt_v1";
-  var APK_URL = "/cma-ankit-hub-1.1.apk";
+  var APK_URL = "/cma-ankit-hub-1.2.apk";
   var ua = navigator.userAgent || "";
 
   // The Android app marks itself two ways: a user-agent token and a JS interface. Either one
