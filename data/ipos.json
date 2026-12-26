@@ -1,5 +1,5 @@
 {
-  "last_updated": "25-Dec-26 · 06:15 PM IST",
+  "last_updated": "26-Dec-26 · 08:12 AM IST",
   "ipos": [
     {
       "name": "Transline Technologies",
@@ -2092,118 +2092,6 @@
           "label": "Subscription demand",
           "value": "62.48×",
           "earned": 2.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "InCred Holdings",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-09",
-      "close_date": "2026-12-11",
-      "listing_date": "TBD",
-      "price_min": 0,
-      "price_max": 0,
-      "lot_size": 0,
-      "issue_size_cr": 0,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 0.0,
-      "gmp_rs": 0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "0×",
-          "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
         },
