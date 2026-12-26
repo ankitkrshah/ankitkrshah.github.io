@@ -1,9 +1,9 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4.1",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.4.1.apk",
-  "sha256": "32d3a3c0393c8f948df709ca9436759802e31651eb115b29ddeb9875e330164c",
+  "versionCode": 8,
+  "versionName": "1.4.3",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.4.3.apk",
+  "sha256": "bb46369dad61b99c9bc74e9f5cee76a02454f74216128ca260dc9f6fe2a260ef",
   "sizeBytes": 503252,
-  "notes": "Home screen widgets: QR Scan, Doc Scan, Watchlist and IPO Pulse.",
+  "notes": "Updates check on every launch. Doc Scan widget opens the camera.",
   "published": "2026-12-26"
 }
