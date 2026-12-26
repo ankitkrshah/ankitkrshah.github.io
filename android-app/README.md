@@ -6,8 +6,8 @@ a browser bar.
 
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.0 (versionCode 1), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.0.apk` in the repository root
+- Version: 1.3 (versionCode 4), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.3.apk` in the repository root
 - Signing certificate SHA-256: `ea79e52912533066bf5d7bb2ce0dc37a2bec0b9ef04cd39c61cbd8eff2d090ad`
 
 ## Where the signing key lives
@@ -32,3 +32,32 @@ treat it as a separate app, and phones refuse the update over the installed copy
 Raise `versionCode` and `versionName`, build, sign with the key above, and upload the
 new APK to the repository root. The source lives outside this repository; ask Instinct
 for it.
+
+From 1.3 the app updates itself, so a new APK is not enough on its own: the manifest
+below has to be updated in the same release, or no phone will ever be offered the build.
+
+## In-app updates (1.3 and newer)
+
+The app reads `https://ankitkrshah.github.io/app-version.json` at launch, at most once
+every six hours, and shows a small Update bar when the manifest's `versionCode` is higher
+than the installed one. The fields it uses:
+
+```json
+{
+  "versionCode": 4,
+  "versionName": "1.3",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.3.apk",
+  "sha256": "<sha256 of that exact APK>",
+  "notes": "Updates install from inside the app."
+}
+```
+
+- `apkUrl` must be `https` on `ankitkrshah.github.io`. A manifest pointing anywhere else
+  is ignored, so a bad or tampered manifest cannot send the app to another host.
+- `sha256` must be the hash of the exact bytes at `apkUrl`. The app checks it after
+  downloading and refuses to install a file that does not match.
+- A missing, malformed or non-200 manifest reads as "no update": no banner, no error, no
+  nag. Same for an offline phone.
+- One-time setup: the first in-app update sends the user to Settings to allow installs
+  from CMA Ankit. The grant sticks. Android still shows its own "Update app?" screen for
+  every update, because the app is sideloaded; that confirmation cannot be removed.
