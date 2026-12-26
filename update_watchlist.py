@@ -8,6 +8,7 @@ Sources, all free: TMDB (API key already in repo secrets) for dates, posters,
 providers and IMDb ids; OMDB for ratings; Google News / Bing News headlines for
 premieres TMDB has not dated yet.
 """
+import gzip
 import html
 import json
 import os
@@ -30,6 +31,7 @@ TMDB = "https://api.themoviedb.org/3"
 MAX_PER_WINDOW = 60
 MAX_ENRICH = 150          # per-run cap on TMDB detail calls
 MIN_TOTAL_ITEMS = 8       # refuse to publish a near-empty file
+IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
 LANG_MAP = {
     "hi": "Hindi", "ta": "Tamil", "te": "Telugu", "ml": "Malayalam",
@@ -124,6 +126,42 @@ def normalize_platform(raw):
         if alias in low:
             return canonical
     return cleaned
+
+
+def _rated(row):
+    return str(row.get("imdb_rating") or "").replace(".", "").isdigit()
+
+
+def _votes(row):
+    try:
+        return float(str(row.get("imdb_votes") or 0).replace(",", ""))
+    except ValueError:
+        return 0.0
+
+
+def load_imdb_ratings(stats):
+    """IMDb's own daily ratings export, as {tt_id: (rating, votes)}.
+
+    OMDB lags badly on new Indian releases - it returned nothing for most of
+    the list and a stale number for the rest - so IMDb's dataset is the source
+    of truth here and OMDB is only a fallback for ids it does not carry yet.
+    """
+    try:
+        res = requests.get(IMDB_RATINGS_URL, timeout=120)
+        if not res.ok:
+            return {}
+        text = gzip.decompress(res.content).decode("utf-8", "replace")
+    except Exception:
+        return {}
+    ratings = {}
+    for i, line in enumerate(text.splitlines()):
+        if i == 0:
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 3 and parts[0].startswith("tt"):
+            ratings[parts[0]] = (parts[1], parts[2])
+    stats["ratings_rows"] = len(ratings)
+    return ratings
 
 
 def tmdb_get(path, params, timeout=15):
@@ -245,7 +283,7 @@ def discover_tmdb(windows, providers, stats):
     return found
 
 
-def enrich(item, stats):
+def enrich(item, stats, ratings):
     """Poster, synopsis, IMDb id and the India platform for one title."""
     if not TMDB_API_KEY or not item.get("tmdb_id") or stats["enriched"] >= MAX_ENRICH:
         return item
@@ -291,19 +329,22 @@ def enrich(item, stats):
         item["platform"] = item.get("platform_hint") or ("Theatres" if item["release_type"] == "Theatre" else "")
 
     rating, votes = "", ""
-    if OMDB_API_KEY and (item.get("imdb_url") or item["title"]):
-        params = {"apikey": OMDB_API_KEY}
-        if item.get("imdb_url"):
-            params["i"] = re.search(r"tt\d+", item["imdb_url"]).group(0)
-        else:
-            params["t"] = item["title"]
+    imdb_match = re.search(r"tt\d+", item.get("imdb_url") or "")
+    if imdb_match and ratings.get(imdb_match.group(0)):
+        rating, votes = ratings[imdb_match.group(0)]
+    elif OMDB_API_KEY and imdb_match:
+        # Look up by id only. OMDB's title search happily returns a different
+        # film with the same name, which is how a 1991 film's rating ended up
+        # on a 2026 premiere.
         try:
-            omdb = requests.get("https://www.omdbapi.com/", params=params, timeout=10).json()
+            omdb = requests.get("https://www.omdbapi.com/",
+                                params={"apikey": OMDB_API_KEY, "i": imdb_match.group(0)},
+                                timeout=10).json()
             if omdb.get("Response") == "True":
                 if omdb.get("imdbRating") not in (None, "", "N/A"):
                     rating = omdb["imdbRating"].strip()
                 if omdb.get("imdbVotes") not in (None, "", "N/A"):
-                    votes = omdb["imdbVotes"].strip()
+                    votes = omdb["imdbVotes"].strip().replace(",", "")
                 if not item.get("poster_url") and omdb.get("Poster") not in (None, "", "N/A"):
                     item["poster_url"] = omdb["Poster"].strip()
         except Exception:
@@ -422,7 +463,12 @@ def fetch_news_candidates(windows, stats, known_keys):
             week_date = _week_from_headline(headline)
             win = classify_window(week_date, windows) if week_date else ""
             if not win:
-                win = classify_window(_pub_date(row.get("pub")), windows) or "current_week"
+                win = classify_window(_pub_date(row.get("pub")), windows)
+            if not win:
+                # A roundup from an older week is not evidence of a premiere
+                # this week. The old fallback to current_week is what kept
+                # already-released titles on the list for weeks.
+                continue
             for cand in headline_titles(headline):
                 key = norm_key(cand)
                 if key and key not in seen:
@@ -446,19 +492,25 @@ def fetch_news_candidates(windows, stats, known_keys):
             continue
         media = best["media_type"]
         date = (best.get("release_date") or best.get("first_air_date") or "")[:10]
-        item_win = classify_window(date, windows) or win
+        date_win = classify_window(date, windows)
+        if date and not date_win:
+            # TMDB knows a real date and it is outside these windows, so the
+            # title is already out or not out yet; a news mention does not move
+            # it into this week.
+            continue
+        item_win = date_win or win
         out.append({
             "title": (best.get("title") or best.get("name") or cand).strip(),
             "tmdb_id": best.get("id"),
             "media": media,
-            "release_date": date if classify_window(date, windows) else "",
+            "release_date": date if date_win else "",
             "release_type": "OTT",
             "platform_hint": "",
             "language": LANG_MAP.get(lang, ""),
             "synopsis": (best.get("overview") or "").strip(),
             "poster_url": ("https://image.tmdb.org/t/p/w500" + best["poster_path"]) if best.get("poster_path") else "",
             "popularity": float(best.get("popularity") or 0),
-            "date_basis": "ott_confirmed" if classify_window(date, windows) else "week",
+            "date_basis": "ott_confirmed" if date_win else "week",
             "from_news": True,
             "window": item_win,
         })
@@ -536,8 +588,9 @@ def main():
     items = merge_sources(tmdb_items, news_items, windows)
     items.sort(key=lambda z: float(z.get("popularity") or 0), reverse=True)
 
+    ratings = load_imdb_ratings(stats)
     for item in items:
-        enrich(item, stats)
+        enrich(item, stats, ratings)
         if not item.get("genre"):
             item["genre"] = "Drama"
 
@@ -548,10 +601,16 @@ def main():
             continue
         rows[win].append(final_row(item))
 
+    oldest = windows["previous_week"][0]
     for win in rows:
-        rows[win].sort(key=lambda z: (0 if z["release_type"] == "OTT" else 1,
-                                      z["release_date"] or "9999",
-                                      -float(z["imdb_rating"] or 0) if str(z["imdb_rating"]).replace(".", "").isdigit() else 0))
+        # Anything released before the first window is not part of a radar of
+        # what is out now and next.
+        rows[win] = [r for r in rows[win]
+                     if not r["release_date"] or parse_iso(r["release_date"]) >= oldest]
+        rows[win].sort(key=lambda z: (0 if _rated(z) else 1,
+                                      -float(z["imdb_rating"] or 0),
+                                      -_votes(z),
+                                      z["release_date"] or "9999-12-31"))
         rows[win] = rows[win][:MAX_PER_WINDOW]
 
     total = sum(len(v) for v in rows.values())
