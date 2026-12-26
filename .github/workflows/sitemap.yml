@@ -56,4 +56,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sitemap.xml robots.txt
           git diff --cached --quiet || git commit -m "Update sitemap.xml and robots.txt"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt}/3 failed; retrying after fetching main." >&2
+          done
+
+          echo "Failed to push sitemap changes after 3 attempts." >&2
+          exit 1
