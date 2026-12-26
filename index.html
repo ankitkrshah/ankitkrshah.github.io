@@ -169,7 +169,6 @@
       border-color: #34D399; background: rgba(52, 211, 153, 0.14); color: #6EE7B7; font-weight: 700;
     }
     .icon-action.install-btn:hover { background: rgba(52, 211, 153, 0.24); color: #FFFFFF; }
-    .icon-action.widgets-link { border-color: rgba(52, 211, 153, 0.55); color: #A7F3D0; font-weight: 700; }
 
     /* Hero */
     .hero {
@@ -455,7 +454,6 @@
         <span>CMA Ankit Shah</span>
       </a>
       <div class="nav-actions">
-        <a class="icon-action widgets-link" href="smart-widgets.html">Widgets</a>
         <button type="button" class="icon-action install-btn" id="installAppBtn" title="Get the CMA Ankit app" aria-label="Install App">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Install App</span>
@@ -713,16 +711,14 @@
 
       <div class="install-sec">
         <p class="install-label">Why it&rsquo;s worth installing</p>
-        <p class="install-opt-lead">The app is what puts the widgets on your home screen. Five of them, and each one opens straight into its tool:</p>
         <ul class="install-list">
-          <li><strong>Date</strong> &middot; today&rsquo;s date, flips at midnight on its own</li>
-          <li><strong>QR Scan</strong> &middot; the camera, from the home screen</li>
-          <li><strong>Doc Scan</strong> &middot; photo in, clean A4 PDF out</li>
-          <li><strong>Watchlist</strong> &middot; this week&rsquo;s OTT releases</li>
-          <li><strong>IPO</strong> &middot; live GMP and verdict</li>
+          <li><strong>Your PDF viewer</strong> &middot; tap any PDF and it opens in PDF Studio, name kept</li>
+          <li><strong>Date</strong> &middot; a 1&times;1 widget, flips at midnight on its own</li>
+          <li><strong>QR Scan</strong> &middot; a 1&times;1 widget straight into the camera</li>
+          <li><strong>Doc Scan</strong> &middot; a 1&times;1 widget, photo in, clean A4 PDF out</li>
         </ul>
-        <p class="install-note">It also takes over as your PDF viewer: tap any PDF and it opens in PDF Studio, name kept. And from then on it updates itself &mdash; when a new version is out a bar appears at the bottom, one tap installs it, no more downloading files.</p>
-        <a class="install-link" href="smart-widgets.html">Try all ten widgets in the browser first &rarr;</a>
+        <p class="install-note">Watchlist, IPO and the rest of the hub are in there too, each opening straight into its tool. It also keeps itself current: when a new version is out a bar appears at the bottom, one tap installs it, no more downloading files.</p>
+        <a class="install-link" href="smart-widgets.html">Try every widget in the browser first &rarr;</a>
       </div>
 
       <div class="install-sec">
@@ -786,7 +782,7 @@
 
     // Default order: QR, Quick Drop, Watchlist, IPO first
     const TOOL_DEFS = [
-      { id: "widgets",     name: "Smart Widgets", sub: "10 live widgets",   ico: "🧩", href: "smart-widgets.html", seed: 4.6 },
+      { id: "widgets",     name: "Smart Widgets", sub: "13 live widgets",   ico: "🧩", href: "smart-widgets.html", seed: 4.6 },
       { id: "qr",          name: "QR Studio",     sub: "Gen • Live Scan",   ico: "🔳", href: "qr-code.html",      seed: 4.4 },
       { id: "drop",        name: "Quick Drop",    sub: "Phone ↔ PC Share",  ico: "📲", href: "drop.html",         seed: 4.3 },
       { id: "watchlist",   name: "OTT Watchlist", sub: "Weekly Releases",   ico: "🎬", href: "watchlist.html",    seed: 4.2 },

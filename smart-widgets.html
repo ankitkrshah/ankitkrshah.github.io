@@ -144,6 +144,12 @@
     .sec-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
     .sec-note { font-size: 11.5px; font-weight: 600; color: var(--navy); }
 
+    /* ---------- Home-screen tip, shown only inside the Android app ---------- */
+    .a2hs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin: -4px 2px 11px;
+      font-size: 10.8px; color: var(--muted); line-height: 1.45; }
+    .a2hs[hidden] { display: none; }
+    .a2hs b { font-weight: 700; color: var(--mint-ink); }
+
     .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
     .wcard {
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
@@ -183,6 +189,50 @@
     .wlink { font-size: 11.5px; font-weight: 700; color: #2563EB; text-decoration: none; }
     .wlink:hover { text-decoration: underline; }
     .wfoot .spacer { flex: 1; }
+
+    /* ---------- Richer cards: world clock, moon, GST ---------- */
+    .wico.i-world { background: linear-gradient(135deg,#FFF7ED,#FFE4E6); border-color:#FDBA74; color:#C2410C; }
+    .wico.i-moon { background: linear-gradient(135deg,#EEF2FF,#E0E7FF); border-color:#A5B4FC; color:#3730A3; }
+    .wico.i-gst { background: linear-gradient(135deg,#FDF2F8,#FAE8FF); border-color:#F0ABFC; color:#86198F; }
+
+    /* World clock: four city tiles, each with its own light */
+    .wclock-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .wclock { position: relative; overflow: hidden; border-radius: 13px; padding: 10px 11px 9px; color: #FFFFFF;
+      background: linear-gradient(150deg, var(--a) 0%, var(--b) 100%);
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.16); }
+    .wclock::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 86% -14%, rgba(255,255,255,0.34), transparent 62%); }
+    .wclock.night { box-shadow: 0 7px 16px rgba(15, 23, 42, 0.3); }
+    .wc-city { position: relative; font-size: 10px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.94; }
+    .wc-time { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800;
+      line-height: 1.12; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; margin-top: 3px; }
+    .wc-meta { position: relative; font-size: 10px; font-weight: 600; opacity: 0.9; margin-top: 2px; white-space: nowrap; }
+    @media (max-width: 860px) { .wclock-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Moon: a night panel with the disc drawn from its real phase */
+    #w-moon .wbody { background: radial-gradient(circle at 16% 26%, #243049 0%, #0D1526 64%);
+      margin: 10px 12px 6px; border-radius: 14px; padding: 13px 14px; }
+    .moon-wrap { display: flex; align-items: center; gap: 15px; }
+    .moon-svg { width: 104px; height: 104px; flex: 0 0 auto; }
+    .moon-facts { min-width: 0; }
+    .moon-phase { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; color: #F8FAFC; line-height: 1.2; }
+    .moon-illum { font-size: 12.5px; font-weight: 700; color: #A5B4FC; margin-top: 3px; }
+    .moon-next { font-size: 11px; color: #94A3B8; margin-top: 6px; line-height: 1.45; }
+
+    /* GST: figure in, invoice split and words out */
+    .gst-amt { width: 100%; font-size: 15px; font-weight: 700; }
+    .gst-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .gst-chip { border: 1px solid var(--line); background: #FFFFFF; color: var(--navy); font-family: inherit;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .gst-chip.active { background: linear-gradient(135deg, #7C3AED, #DB2777); color: #FFFFFF; border-color: transparent; }
+    .gst-out { margin-top: 10px; border-radius: 13px; padding: 11px 13px; color: #FFFFFF;
+      background: linear-gradient(135deg, #B45309 0%, #DB2777 52%, #6D28D9 100%);
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22); }
+    .gst-total { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 800;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1.15; }
+    .gst-split { font-size: 10.8px; font-weight: 600; opacity: 0.95; margin-top: 3px; }
+    .gst-words { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.3);
+      font-size: 11.2px; line-height: 1.45; }
 
     /* ---------- Controls ---------- */
     .btn {
@@ -419,8 +469,9 @@
   <main class="container">
     <div class="sec-head">
       <span class="sec-label">Live Widgets</span>
-      <span class="sec-note" id="widgetCount">10 widgets • all working</span>
+      <span class="sec-note" id="widgetCount">13 widgets • all working</span>
     </div>
+    <p class="a2hs" id="a2hsHint" hidden><b>On your home screen:</b> long-press an empty spot &rarr; Widgets &rarr; CMA Ankit, to pin Date, QR Scan or Doc Scan.</p>
     <nav class="wjump" id="wJump" aria-label="Jump to a widget"></nav>
 
     <section class="wgrid" aria-label="Smart widgets">
@@ -755,6 +806,84 @@
         </div>
         <footer class="wfoot">
           <span class="hint" id="cpNote">Tap a recent swatch to copy it.</span>
+        </footer>
+      </article>
+
+      <!-- 11. World clock -->
+      <article class="wcard wide vivid" id="w-world">
+        <header class="whead">
+          <span class="wico i-world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
+          <div class="wmeta">
+            <div class="wtitle">World Clock</div>
+            <div class="wsub">The time right now in four places, with the offset from yours</div>
+          </div>
+          <span class="wtag">Live</span>
+        </header>
+        <div class="wbody">
+          <div class="wclock-row" id="wClockRow"></div>
+        </div>
+        <footer class="wfoot">
+          <span class="hint">Uses your device clock and each city&rsquo;s own daylight-saving rules.</span>
+        </footer>
+      </article>
+
+      <!-- 12. Moon -->
+      <article class="wcard vivid" id="w-moon">
+        <header class="whead">
+          <span class="wico i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg></span>
+          <div class="wmeta">
+            <div class="wtitle">Moon Tonight</div>
+            <div class="wsub">How lit it is, and when the next full one lands</div>
+          </div>
+          <span class="wtag">Live</span>
+        </header>
+        <div class="wbody">
+          <div class="moon-wrap">
+            <svg class="moon-svg" id="moonSvg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <div class="moon-facts">
+              <div class="moon-phase" id="moonPhase">&mdash;</div>
+              <div class="moon-illum" id="moonIllum">&mdash;</div>
+              <div class="moon-next" id="moonNext">&mdash;</div>
+            </div>
+          </div>
+        </div>
+        <footer class="wfoot">
+          <span class="hint">Worked out on your device from the moon&rsquo;s position, not looked up.</span>
+        </footer>
+      </article>
+
+      <!-- 13. GST and amount in words -->
+      <article class="wcard vivid" id="w-gst">
+        <header class="whead">
+          <span class="wico i-gst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <div class="wmeta">
+            <div class="wtitle">GST &amp; Amount in Words</div>
+            <div class="wsub">Add or strip GST, and the figure written out for an invoice</div>
+          </div>
+          <span class="wtag">Offline</span>
+        </header>
+        <div class="wbody">
+          <input class="field mono gst-amt" id="gstAmt" type="text" inputmode="decimal" value="10000" aria-label="Amount in rupees" autocomplete="off" />
+          <div class="btn-row" style="margin-top:8px">
+            <div class="gst-chips" id="gstRates">
+              <button type="button" class="gst-chip" data-rate="5">5%</button>
+              <button type="button" class="gst-chip" data-rate="12">12%</button>
+              <button type="button" class="gst-chip active" data-rate="18">18%</button>
+              <button type="button" class="gst-chip" data-rate="28">28%</button>
+            </div>
+            <div class="gst-chips" id="gstModes">
+              <button type="button" class="gst-chip active" data-mode="exclusive">+ GST</button>
+              <button type="button" class="gst-chip" data-mode="inclusive">GST inside</button>
+            </div>
+          </div>
+          <div class="gst-out">
+            <div class="gst-total" id="gstTotal">&mdash;</div>
+            <div class="gst-split" id="gstSplit">&mdash;</div>
+            <div class="gst-words" id="gstWords">&mdash;</div>
+          </div>
+        </div>
+        <footer class="wfoot">
+          <span class="hint">Split the way an invoice does it: CGST and SGST are half the rate each.</span>
         </footer>
       </article>
 
@@ -1884,6 +2013,271 @@
     } else {
       setTimeout(boot, 80);
     }
+  })();
+  </script>
+
+  <script>
+  /* Home-screen tip, only inside the Android app. The app marks every page it
+     loads with the cma-in-app class (and defines window.CMAApp), so that is the
+     signal, not the user agent. In a browser this line stays hidden: there the
+     site is already a page you can bookmark, and the tip would just be noise. */
+  (function () {
+    var hint = document.getElementById("a2hsHint");
+    if (!hint) return;
+    function inApp() {
+      try {
+        if (document.documentElement.classList.contains("cma-in-app")) return true;
+        if (typeof window.CMAApp !== "undefined") return true;
+        if (/CmaAnkitHub/i.test(navigator.userAgent || "")) return true;
+      } catch (e) {}
+      return false;
+    }
+    function apply() { if (inApp()) hint.hidden = false; }
+    apply();
+    document.addEventListener("DOMContentLoaded", apply);
+    // The app injects its marker at page start, but give it a second chance in
+    // case the WebView adds it after the document is parsed.
+    setTimeout(apply, 600);
+    setTimeout(apply, 2500);
+  })();
+  </script>
+  <script>
+  /* ---------- World clock, moon, GST ----------
+     Three widgets that share nothing with the ones above, so they get their own
+     small scope. No network, no key, nothing leaves the device. */
+  (function () {
+    "use strict";
+
+    /* ---- World clock ---- */
+    var CITIES = [
+      { name: "Kolkata",  tz: "Asia/Kolkata",    a: "#F59E0B", b: "#EA580C" },
+      { name: "London",   tz: "Europe/London",   a: "#6366F1", b: "#4338CA" },
+      { name: "New York", tz: "America/New_York", a: "#8B5CF6", b: "#6D28D9" },
+      { name: "Dubai",    tz: "Asia/Dubai",      a: "#06B6D4", b: "#0E7490" }
+    ];
+
+    function hhmm(tz) {
+      try {
+        return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      } catch (e) { return "--:--"; }
+    }
+    function hourIn(tz) {
+      try {
+        var p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(new Date());
+        return parseInt(p, 10);
+      } catch (e) { return 12; }
+    }
+    // Offset in minutes, worked out by comparing the zone's wall clock with this one.
+    function offsetMin(tz) {
+      try {
+        var now = new Date();
+        var wall = new Date(now.toLocaleString("en-US", { timeZone: tz }));
+        var here = new Date(now.toLocaleString("en-US"));
+        return Math.round((wall - here) / 60000);
+      } catch (e) { return 0; }
+    }
+    function offsetLabel(mins) {
+      if (!mins) return "same time as you";
+      var sign = mins < 0 ? "-" : "+";
+      var abs = Math.abs(mins);
+      var h = Math.floor(abs / 60), m = abs % 60;
+      return sign + h + (m ? ":" + (m < 10 ? "0" + m : m) : "") + "h vs you";
+    }
+
+    var row = document.getElementById("wClockRow");
+    function renderClock() {
+      if (!row) return;
+      row.innerHTML = CITIES.map(function (c) {
+        var h = hourIn(c.tz);
+        var night = (h < 6 || h >= 19);
+        return '<div class="wclock' + (night ? " night" : "") + '" style="--a:' + c.a + ';--b:' + c.b + '">' +
+          '<div class="wc-city">' + c.name + '</div>' +
+          '<div class="wc-time">' + hhmm(c.tz) + '</div>' +
+          '<div class="wc-meta">' + (night ? "\u263e" : "\u2600") + " " + offsetLabel(offsetMin(c.tz)) + '</div>' +
+        '</div>';
+      }).join("");
+    }
+    renderClock();
+    setInterval(renderClock, 20000);
+
+    /* ---- Moon ---- */
+    // Phase angle between moon and sun, in degrees (0 new, 90 first quarter,
+    // 180 full, 270 third quarter). Low-precision series from Meeus, accurate to
+    // a few hours - far tighter than the "days since a known new moon" shortcut,
+    // which drifts by half a day and can print the wrong date.
+    function phaseAngle(date) {
+      var jd = date.getTime() / 86400000 + 2440587.5;
+      var T = (jd - 2451545.0) / 36525.0;
+      var rad = Math.PI / 180;
+      var Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + Math.pow(T, 3) / 538841 - Math.pow(T, 4) / 65194000;
+      var D  = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + Math.pow(T, 3) / 545868 - Math.pow(T, 4) / 113065000;
+      var M  = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+      var Mp = 134.96298 + 477198.867398 * T + 0.0086972 * T * T + Math.pow(T, 3) / 56250;
+      var F  = 93.272095 + 483202.0175233 * T - 0.0036539 * T * T;
+      var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+      var moon = Lp + 6.289 * Math.sin(rad * Mp) + 1.274 * Math.sin(rad * (2 * D - Mp)) +
+                 0.658 * Math.sin(rad * 2 * D) + 0.214 * Math.sin(rad * 2 * Mp) -
+                 0.186 * Math.sin(rad * M) - 0.114 * Math.sin(rad * 2 * F);
+      var sun = L0 + 1.915 * Math.sin(rad * M) + 0.020 * Math.sin(rad * 2 * M);
+      var i = (moon - sun) % 360;
+      return i < 0 ? i + 360 : i;
+    }
+    // Next moment the phase angle reaches `target`, by scanning then bisecting.
+    function nextPhase(target, from) {
+      var step = 6 * 3600000, t = from.getTime(), max = 45 * 24 * 3600000;
+      var prev = (target - phaseAngle(new Date(t))) % 360; if (prev < 0) prev += 360;
+      for (var k = 0; k < max / step + 2; k++) {
+        var t2 = t + step;
+        var cur = (target - phaseAngle(new Date(t2))) % 360; if (cur < 0) cur += 360;
+        if (cur > prev + 180) {
+          var lo = t, hi = t2;
+          for (var b = 0; b < 40; b++) {
+            var mid = (lo + hi) / 2;
+            var dm = (target - phaseAngle(new Date(mid))) % 360; if (dm < 0) dm += 360;
+            if (dm > 180) hi = mid; else lo = mid;
+          }
+          return new Date(hi);
+        }
+        prev = cur; t = t2;
+      }
+      return null;
+    }
+    var PHASE_NAMES = [
+      [22.5, "New moon"], [67.5, "Waxing crescent"], [112.5, "First quarter"],
+      [157.5, "Waxing gibbous"], [202.5, "Full moon"], [247.5, "Waning gibbous"],
+      [292.5, "Third quarter"], [337.5, "Waning crescent"], [361, "New moon"]
+    ];
+    function phaseName(i) {
+      for (var k = 0; k < PHASE_NAMES.length; k++) if (i < PHASE_NAMES[k][0]) return PHASE_NAMES[k][1];
+      return "New moon";
+    }
+    function dayMonth(d) {
+      return d ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "\u2014";
+    }
+
+    var moonSvg = document.getElementById("moonSvg");
+    function renderMoon() {
+      if (!moonSvg) return;
+      var now = new Date();
+      var i = phaseAngle(now);
+      var illum = (1 - Math.cos(i * Math.PI / 180)) / 2;
+      var r = 45;
+      var rx = Math.max(0.02, r * Math.abs(Math.cos(i * Math.PI / 180)));
+      var d;
+      if (i < 180) {
+        // Waxing: lit limb on the right. Terminator bulges right when crescent.
+        d = "M50," + (50 - r) + " A" + r + "," + r + " 0 0 1 50," + (50 + r) +
+            " A" + rx.toFixed(2) + "," + r + " 0 0 " + (i < 90 ? 0 : 1) + " 50," + (50 - r);
+      } else {
+        d = "M50," + (50 - r) + " A" + r + "," + r + " 0 0 0 50," + (50 + r) +
+            " A" + rx.toFixed(2) + "," + r + " 0 0 " + (i < 270 ? 0 : 1) + " 50," + (50 - r);
+      }
+      moonSvg.innerHTML =
+        '<defs>' +
+          '<radialGradient id="moonLit" cx="36%" cy="30%" r="76%">' +
+            '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#BFB6DE"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="58%" stop-color="#A5B4FC" stop-opacity="0.32"/><stop offset="100%" stop-color="#A5B4FC" stop-opacity="0"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<circle cx="50" cy="50" r="50" fill="url(#moonGlow)"/>' +
+        '<circle cx="50" cy="50" r="' + r + '" fill="#141E36"/>' +
+        '<path d="' + d + '" fill="url(#moonLit)"/>';
+
+      var full = nextPhase(180, now);
+      var newM = nextPhase(0, now);
+      var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      set("moonPhase", phaseName(i));
+      set("moonIllum", Math.round(illum * 100) + "% lit" + (i < 180 ? " \u00b7 waxing" : " \u00b7 waning"));
+      set("moonNext", "Next full " + dayMonth(full) + " \u00b7 next new " + dayMonth(newM));
+    }
+    renderMoon();
+    setInterval(renderMoon, 1800000);
+
+    /* ---- GST and amount in words ---- */
+    var ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+                "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+    var TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+    function two(n) {
+      if (n < 20) return ONES[n];
+      var t = Math.floor(n / 10), o = n % 10;
+      return TENS[t] + (o ? " " + ONES[o] : "");
+    }
+    function three(n) {
+      var h = Math.floor(n / 100), r = n % 100, out = "";
+      if (h) out += ONES[h] + " Hundred";
+      if (r) out += (out ? " " : "") + two(r);
+      return out;
+    }
+    // Indian grouping: crore, lakh, thousand, hundred.
+    function inWords(value) {
+      var n = Math.round(Math.abs(value) * 100) / 100;
+      var rupees = Math.floor(n), paise = Math.round((n - rupees) * 100);
+      if (paise === 100) { rupees += 1; paise = 0; }
+      var crore = Math.floor(rupees / 10000000); rupees %= 10000000;
+      var lakh = Math.floor(rupees / 100000); rupees %= 100000;
+      var thousand = Math.floor(rupees / 1000); rupees %= 1000;
+      var parts = [];
+      if (crore) parts.push(three(crore) + " Crore");
+      if (lakh) parts.push(two(lakh) + " Lakh");
+      if (thousand) parts.push(two(thousand) + " Thousand");
+      if (rupees) parts.push(three(rupees));
+      var s = parts.length ? parts.join(" ") : "Zero";
+      s = "Rupees " + s;
+      if (paise) s += " and " + two(paise) + " Paise";
+      return s + " only";
+    }
+    function money(v) {
+      var fixed = (Math.round(v * 100) / 100);
+      var isWhole = Math.abs(fixed - Math.round(fixed)) < 0.005;
+      return "\u20b9" + fixed.toLocaleString("en-IN", { minimumFractionDigits: isWhole ? 0 : 2, maximumFractionDigits: 2 });
+    }
+
+    var gstRate = 18, gstMode = "exclusive";
+    var amtEl = document.getElementById("gstAmt");
+    function calcGst() {
+      if (!amtEl) return;
+      var raw = parseFloat((amtEl.value || "").replace(/[^0-9.]/g, ""));
+      var total = document.getElementById("gstTotal"),
+          split = document.getElementById("gstSplit"),
+          words = document.getElementById("gstWords");
+      if (!isFinite(raw) || raw <= 0) {
+        if (total) total.textContent = "\u2014";
+        if (split) split.textContent = "Type an amount to see the split.";
+        if (words) words.textContent = "\u2014";
+        return;
+      }
+      var base, gst, gross;
+      if (gstMode === "inclusive") { gross = raw; base = raw / (1 + gstRate / 100); gst = gross - base; }
+      else { base = raw; gst = raw * gstRate / 100; gross = base + gst; }
+      if (total) total.textContent = money(gross);
+      if (split) {
+        split.textContent = "Base " + money(base) + " \u00b7 GST " + money(gst) +
+          " \u00b7 CGST " + money(gst / 2) + " + SGST " + money(gst / 2);
+      }
+      if (words) words.textContent = inWords(gross);
+    }
+    var rateBox = document.getElementById("gstRates");
+    if (rateBox) rateBox.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".gst-chip") : null;
+      if (!b) return;
+      gstRate = parseFloat(b.getAttribute("data-rate")) || 18;
+      [].forEach.call(rateBox.querySelectorAll(".gst-chip"), function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      calcGst();
+    });
+    var modeBox = document.getElementById("gstModes");
+    if (modeBox) modeBox.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".gst-chip") : null;
+      if (!b) return;
+      gstMode = b.getAttribute("data-mode") || "exclusive";
+      [].forEach.call(modeBox.querySelectorAll(".gst-chip"), function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      calcGst();
+    });
+    if (amtEl) amtEl.addEventListener("input", calcGst);
+    calcGst();
   })();
   </script>
 </body>

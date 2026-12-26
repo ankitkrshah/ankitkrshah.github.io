@@ -175,8 +175,8 @@
 
       <div id="body-radar" hidden>
         <div class="radar-tabs">
-          <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Prev Week</strong><small id="range-previous_week">Fri–Thu</small></button>
-          <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
+          <button class="r-tab active" data-win="recent_two_weeks" onclick="setRadarWindow('recent_two_weeks', this)"><strong>Last 2 Wks</strong><small id="range-recent_two_weeks">Fri–Thu</small></button>
+          <button class="r-tab" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
           <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Wks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
         </div>
 
@@ -288,7 +288,7 @@
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
     const SAVED_KEY = "ankit_watchlist_saved_v1";
 
-    let radarData = null, activeRadarWin = "current_week", activeRadarType = "all", activeRadarFmt = "all", activeRadarSort = "rating";
+    let radarData = null, activeRadarWin = "recent_two_weeks", activeRadarType = "all", activeRadarFmt = "all", activeRadarSort = "rating";
     let activePlatform = "all", activeLanguage = "all", savedOnly = false, savedSet = new Set();
     let allItems = [], activeGenre = "all", activeFormat = "all";
     const radarIndexMap = new Map();
@@ -356,7 +356,7 @@
       const nextTwoThu = new Date(curFri); nextTwoThu.setDate(curFri.getDate() + 20);
       const fmt = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
       return {
-        ranges: { previous_week: `${fmt(prevFri)}–${fmt(prevThu)}`, current_week: `${fmt(curFri)}–${fmt(curThu)}`, next_two_weeks: `${fmt(nextFri)}–${fmt(nextTwoThu)}` },
+        ranges: { recent_two_weeks: `${fmt(prevFri)}–${fmt(curThu)}`, current_week: `${fmt(curFri)}–${fmt(curThu)}`, next_two_weeks: `${fmt(nextFri)}–${fmt(nextTwoThu)}` },
         bounds: { previous_week: [prevFri, prevThu], current_week: [curFri, curThu], next_two_weeks: [nextFri, nextTwoThu] }
       };
     }
@@ -443,6 +443,15 @@
         lList.map(l => `<button class="chip ${activeLanguage===l?'active':''}" onclick="activeLanguage='${escapeHTML(l)}';renderRadar()">${escapeHTML(l)}</button>`).join("");
     }
 
+    // "Last 2 Wks" is the default view: the previous week and this one, so what
+    // has just landed sits next to its current rating. The generator still files
+    // titles into three windows; this is only a view over two of them.
+    function windowItems(win) {
+      const w = radarData.windows;
+      if (win === "recent_two_weeks") return [...(w.previous_week || []), ...(w.current_week || [])];
+      return w[win] || [];
+    }
+
     function renderRadar() {
       const grid = document.getElementById("radar-grid");
       if (!radarData?.windows) return;
@@ -453,7 +462,7 @@
       // Each title is filed into a week by the generator, from its India release
       // date. Show that filing instead of re-deriving it from the browser clock,
       // which used to hide every premiere whose cinema date sat outside the week.
-      const source = q.length >= 2 ? flat : (radarData.windows[activeRadarWin] || []);
+      const source = q.length >= 2 ? flat : windowItems(activeRadarWin);
       const pool = [], seen = new Set();
       source.forEach((item) => {
         const key = normalizeKey(item.title) + "_" + (item.release_type || "");
@@ -499,7 +508,7 @@
 
     async function loadRadar() {
       const { ranges } = getFridayWindowsIST();
-      ["previous_week","current_week","next_two_weeks"].forEach((k) => { const el = document.getElementById("range-"+k); if (el) el.textContent = ranges[k]; });
+      ["recent_two_weeks","current_week","next_two_weeks"].forEach((k) => { const el = document.getElementById("range-"+k); if (el) el.textContent = ranges[k]; });
       try {
         radarData = await (await fetch("releases.json?t=" + Date.now())).json();
         document.getElementById("radar-updated-text").textContent = radarData.updated_at_ist || "Synced";
