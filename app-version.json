@@ -1,9 +1,9 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.3.apk",
-  "sha256": "37612eddc69d848e95f3dea0fa4babc3f095a150e22ec944ea431b3a19bcbce1",
-  "sizeBytes": 362712,
-  "notes": "Updates install from inside the app.",
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.4.apk",
+  "sha256": "df9812495ec9c5777d648025dc0f5f8375229ed63b27c0350dfbe0b36cc6a02f",
+  "sizeBytes": 490964,
+  "notes": "Home screen widgets: QR Scan, Doc Scan, Watchlist and IPO Pulse.",
   "published": "2026-12-26"
 }
