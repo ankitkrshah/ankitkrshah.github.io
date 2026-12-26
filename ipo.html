@@ -205,12 +205,14 @@
       return `${day}-${MONTHS[Number(m)-1]}-${y.slice(2)}`;
     };
     const lotAmt = r => (r.lot_size && r.price_max) ? `₹${(r.lot_size * r.price_max).toLocaleString('en-IN')}` : 'TBD';
+    // Some issues publish only the upper band; show that as one price, never as '₹null–₹84'.
+    const bandTxt = r => !r.price_max ? 'TBD' : (r.price_min ? `₹${r.price_min}–₹${r.price_max}` : `₹${r.price_max}`);
     const gmpClass = p => p >= 40 ? 'gmp-3' : (p >= 25 ? 'gmp-2' : (p >= 10 ? 'gmp-1' : 'gmp-0'));
     const subClass = s => s >= 50 ? 'sub-3' : (s >= 10 ? 'sub-2' : (s >= 2 ? 'sub-1' : 'sub-0'));
 
     function shareTextFor(r) {
       const vtxt = (!r.verdict || r.verdict === 'CLOSED') ? (r.verdict || 'AWAITING DATA') : r.verdict + (r.basis === 'preliminary' ? ' (preliminary)' : '');
-      return `📊 ${r.name} (${r.type} IPO)\nVerdict: ${vtxt} | Score: ${r.score || 'not rated yet'}\nBand: ${r.price_max ? `₹${r.price_min}–₹${r.price_max}` : 'TBD'} | 1 Lot: ${lotAmt(r)}\nSub: ${r.subscription || 0}× | GMP: ${r.gmp_pct ? `+${r.gmp_pct}%` : '—'}\nClose: ${fmtDate(r.close_date)}\n\nFull tracker: ${PAGE_URL}`;
+      return `📊 ${r.name} (${r.type} IPO)\nVerdict: ${vtxt} | Score: ${r.score || 'not rated yet'}\nBand: ${bandTxt(r)} | 1 Lot: ${lotAmt(r)}\nSub: ${r.subscription || 0}× | GMP: ${r.gmp_pct ? `+${r.gmp_pct}%` : '—'}\nClose: ${fmtDate(r.close_date)}\n\nFull tracker: ${PAGE_URL}`;
     }
 
     async function doShare(text, title='IPO Pulse') {
@@ -251,7 +253,7 @@
           <div class="front-rows">
             <div><small>Issue Size</small><strong>${r.issue_size_cr ? '₹'+r.issue_size_cr+' Cr' : 'TBD'}</strong></div>
             <div><small>Lot / 1-Lot Amt</small><strong>${r.lot_size||'—'} · ${lotAmt(r)}</strong></div>
-            <div><small>Price Band</small><strong>${r.price_max?`₹${r.price_min}–${r.price_max}`:'TBD'}</strong></div>
+            <div><small>Price Band</small><strong>${bandTxt(r)}</strong></div>
             <div><small>Subscription</small><span class="cf ${subClass(subVal)}">${subVal ? subVal+'×' : '—'}</span></div>
             <div><small>Indicative GMP</small><span class="cf ${gmpClass(gmpVal)}">${gmpVal ? '+'+gmpVal+'%' : '—'}</span></div>
             <div><small>Close Date</small><strong>${fmtDate(r.close_date)}</strong></div>
@@ -265,8 +267,8 @@
       mTitle.textContent = r.name;
       mSub.textContent = `${r.type} · ${r.status} · ${r.score ? 'Score ' + r.score + (r.data_quality === 'partial' ? '*' : '') : 'Not rated'} · Close ${fmtDate(r.close_date)}`;
       mGrid.innerHTML = `
-        <div class="m-tile"><small>Issue (Fresh / OFS)</small>₹${r.issue_size_cr||'TBD'} Cr (${r.fresh_cr||0} / ${r.ofs_cr||0})</div>
-        <div class="m-tile"><small>Price / 1-Lot Cost</small>${r.price_max?`₹${r.price_min}–₹${r.price_max}`:'TBD'} · ${lotAmt(r)}</div>
+        <div class="m-tile"><small>Issue (Fresh / OFS)</small>₹${r.issue_size_cr||'TBD'} Cr ${(r.fresh_cr==null && r.ofs_cr==null) ? '· split TBD' : `(${r.fresh_cr||0} / ${r.ofs_cr||0})`}</div>
+        <div class="m-tile"><small>Price / 1-Lot Cost</small>${bandTxt(r)} · ${lotAmt(r)}</div>
         <div class="m-tile"><small>Rev FY25 → FY26</small>${r.rev_fy25} → ${r.rev_fy26}</div>
         <div class="m-tile"><small>PAT FY25 → FY26</small>${r.pat_fy25} → ${r.pat_fy26}</div>
         <div class="m-tile"><small>P/E · RoE · RoCE · D/E</small>${r.pe} · ${r.roe} · ${r.roce||'N/A'} · ${r.de}</div>

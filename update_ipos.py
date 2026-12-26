@@ -1,9 +1,11 @@
+import difflib
 import json
 import os
 import re
+import sys
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 DATA_PATH = "data/ipos.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -306,7 +308,14 @@ def evaluate(item: dict) -> dict:
         return {"score": f"{score}/10", "verdict": "CLOSED", "data_quality": "closed", "basis": "closed", "basis_reason": None,
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
-    if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < MIN_LISTING_CRITERIA:
+    # An auto-discovered issue has no researched company facts yet, so it needs
+    # two listing-stage inputs, not one: otherwise a GMP plus the issue size
+    # alone would produce a confident-looking verdict about a company nobody
+    # has read the RHP of.
+    min_listing = 2 if item.get("research") == "auto" else MIN_LISTING_CRITERIA
+    if item.get("research") == "auto" and basis_reason is None:
+        basis_reason = "Auto-discovered; company financials not researched yet"
+    if known < MIN_CRITERIA or available < MIN_WEIGHT or listing_known < min_listing:
         return {"score": None, "verdict": "AWAITING DATA", "data_quality": "insufficient", "basis": "none", "basis_reason": basis_reason,
                 "basis_fields": basis_fields, "missing": missing, "breakdown": breakdown}
 
@@ -330,6 +339,308 @@ def evaluate(item: dict) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Discovery.
+#
+# This script used to only refresh the entries already sitting in
+# data/ipos.json: it classified their status, pulled live GMP/subscription and
+# re-scored them. Nothing in it could ever ADD an issue, so an IPO announced
+# after the file was last edited by hand could never appear however long it
+# ran. That is how the page ended up showing one upcoming issue while the
+# exchange had four.
+#
+# These two feeds are the source of truth for "what exists":
+#   * NSE's own upcoming-issues API - authoritative price band, dates, issue
+#     type (fresh vs OFS) and SME/mainboard for what is about to open.
+#   * investorgain's live IPO table - mainboard and SME, open, closed and
+#     listed, which is the only one of the two that carries the closed side.
+# Every issue they list that is not already in the file is added, then scored
+# like everything else. An auto-added issue carries research="auto" and gets
+# no verdict until someone adds the RHP figures, because a GMP alone is not a
+# rating.
+IG_URL = "https://www.investorgain.com/report/ipo-gmp-live/331/"
+NSE_UPCOMING_URL = "https://www.nseindia.com/api/all-upcoming-issues?category=ipo"
+NSE_REFERER = "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+KEEP_CLOSED_DAYS = 14
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
+          "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def http_get(url, accept="text/html", referer=None, timeout=20):
+    headers = dict(HEADERS)
+    headers["Accept"] = accept
+    headers["Accept-Language"] = "en-IN,en;q=0.9"
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def plain_text(html):
+    html = re.sub(r"<(script|style).*?</\1>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<[^>]+>", " ", html)
+    html = (html.replace("&#8377;", "\u20b9").replace("&amp;", "&")
+                .replace("&#160;", " ").replace("&nbsp;", " "))
+    return re.sub(r"\s+", " ", html).strip()
+
+
+def cf_decode(hexstr):
+    """investorgain hides the listing price behind Cloudflare email obfuscation."""
+    try:
+        raw = bytes.fromhex(hexstr)
+        return "".join(chr(b ^ raw[0]) for b in raw[1:])
+    except Exception:
+        return ""
+
+
+def name_key(name):
+    n = (name or "").lower()
+    n = re.sub(r"\b(ipo|limited|ltd|invit|trust|the)\b", " ", n)
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+def same_ipo(a, b):
+    """'Eco Fuel Systems' and 'Ecofuel Systems India' are the same issue."""
+    ka, kb = name_key(a), name_key(b)
+    if not ka or not kb:
+        return False
+    if ka == kb:
+        return True
+    if min(len(ka), len(kb)) >= 8 and (ka.startswith(kb) or kb.startswith(ka)):
+        return True
+    return difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.9
+
+
+def loose_num(text):
+    return num((text or "").replace(",", ""))
+
+
+def tidy_num(value):
+    """141.0 -> 141, so the file keeps reading like it did when it was hand-edited."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def short_date(text, today):
+    """'28-Dec' -> '2026-12-28'. A date long past rolls into next year, so a
+    January listing date read in December becomes 2027-01-04."""
+    m = re.match(r"\s*(\d{1,2})[-\s]([A-Za-z]{3})", text or "")
+    if not m or m.group(2).lower() not in MONTHS:
+        return None
+    day, mon = int(m.group(1)), MONTHS.index(m.group(2).lower()) + 1
+    for year in (today.year, today.year + 1):
+        try:
+            d = date(year, mon, day)
+        except ValueError:
+            return None
+        if d >= today - timedelta(days=60):
+            return d.isoformat()
+    return None
+
+
+def iso_date(text):
+    m = re.match(r"\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})", text or "")
+    if not m or m.group(2).lower() not in MONTHS:
+        return None
+    try:
+        return date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1,
+                    int(m.group(1))).isoformat()
+    except ValueError:
+        return None
+
+
+def parse_investorgain(html, today):
+    out = []
+    for row in re.findall(r"<tr[^>]*>.*?</tr>", html, re.S):
+        if "tbody-repeated-header" in row or "<th" in row:
+            continue
+        cells = re.findall(r'<td[^>]*data-label="[^"]*"[^>]*>(.*?)</td>', row, re.S)
+        if len(cells) < 10:
+            continue
+        name_cell = cells[0]
+        title = re.search(r'title="([^"]+)"', name_cell)
+        name = (title.group(1) if title else plain_text(name_cell)).strip()
+        if not name:
+            continue
+        badges = [plain_text(b) for b in
+                  re.findall(r'<span class="badge[^"]*">(.*?)</span>', name_cell, re.S)]
+        cf = re.search(r'data-cfemail="([0-9a-f]+)"', name_cell)
+        listing_price = None
+        if cf:
+            m = re.search(r"L@\s*([0-9]+(?:\.[0-9]+)?)", cf_decode(cf.group(1)))
+            if m:
+                listing_price = float(m.group(1))
+        gain = re.search(r"\((-?[0-9]+(?:\.[0-9]+)?)%\)", plain_text(name_cell))
+
+        def cell(i):
+            return plain_text(cells[i]) if i < len(cells) else ""
+
+        out.append({
+            "name": name,
+            "sme": any("SME" in b for b in badges),
+            "upcoming": any(b in ("U", "O", "CT") for b in badges),
+            "listing_price": listing_price,
+            "listing_gain": float(gain.group(1)) if gain else None,
+            "subscription": loose_num(cell(2)),
+            "price": loose_num(cell(3)),
+            "issue_size_cr": loose_num(cell(4)),
+            "lot_size": loose_num(cell(5)),
+            "open_date": short_date(cell(6), today),
+            "close_date": short_date(cell(7), today),
+            "listing_date": short_date(cell(9), today),
+            "sources": ["investorgain"],
+        })
+    return out
+
+
+def parse_nse(txt, today):
+    out = []
+    for d in json.loads(txt):
+        band = re.search(
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:to|\u2013|-)\s*(?:Rs\.?\s*)?([0-9]+(?:\.[0-9]+)?)",
+            d.get("issuePrice") or "")
+        # The exchange feed carries the legal name ("Oswal Cables Limited");
+        # the page and the GMP-page slug both use the trading name.
+        company = re.sub(r"\s+(limited|ltd)\.?$", "", (d.get("companyName") or "").strip(),
+                         flags=re.I)
+        out.append({
+            "name": company,
+            "sme": (d.get("segment") or d.get("series") or "").strip().upper() == "SME",
+            "upcoming": True,
+            "price_min": float(band.group(1)) if band else None,
+            "price_max": float(band.group(2)) if band else None,
+            "issue_type": (d.get("issueType") or "").strip() or None,
+            "open_date": iso_date(d.get("issueStartDate")),
+            "close_date": iso_date(d.get("issueEndDate")),
+            "lot_size": None,
+            "issue_size_cr": None,
+            "listing_date": None,
+            "listing_price": None,
+            "listing_gain": None,
+            "subscription": None,
+            "sources": ["NSE"],
+        })
+    return out
+
+
+def discover(existing, today):
+    """Return (new_items, expected_names, problems) for issues not in the file."""
+    records, problems = [], []
+    try:
+        nse = parse_nse(http_get(NSE_UPCOMING_URL, accept="application/json",
+                                 referer=NSE_REFERER), today)
+        records += nse
+        print(f"[DISCOVER] NSE upcoming-issues API: {len(nse)} issues")
+    except Exception as exc:
+        problems.append(f"NSE upcoming-issues API: {exc}")
+        print(f"[WARN] NSE upcoming-issues API unavailable: {exc}")
+    try:
+        ig = parse_investorgain(http_get(IG_URL), today)
+        records += ig
+        print(f"[DISCOVER] investorgain live table: {len(ig)} issues")
+    except Exception as exc:
+        problems.append(f"investorgain live table: {exc}")
+        print(f"[WARN] investorgain live table unavailable: {exc}")
+
+    if not records:
+        print("[ERROR] Every discovery source failed, so nothing new can be seen. "
+              "Refusing to publish a file that is only as complete as the last hand edit.")
+        sys.exit(1)
+
+    cutoff = (today - timedelta(days=KEEP_CLOSED_DAYS)).isoformat()
+
+    # Everything the feeds list inside the retention window is what the file has
+    # to contain afterwards, whether it was already there or is new. That makes
+    # the completeness check at the end a real assertion rather than a check on
+    # the items this particular run happened to add.
+    expected = []
+    for rec in records:
+        if not rec.get("name") or not (rec.get("open_date") or rec.get("close_date")):
+            continue
+        if rec.get("close_date") and rec["close_date"] < cutoff:
+            continue
+        if not any(same_ipo(rec["name"], e) for e in expected):
+            expected.append(rec["name"])
+
+    known = [i.get("name", "") for i in existing]
+    merged = []
+    for rec in records:
+        if not rec.get("name"):
+            continue
+        if any(same_ipo(rec["name"], k) for k in known):
+            continue
+        twin = next((m for m in merged if same_ipo(rec["name"], m["name"])), None)
+        if twin is None:
+            merged.append(dict(rec))
+            continue
+        for key in ("price_min", "price_max", "lot_size", "issue_size_cr", "open_date",
+                    "close_date", "listing_date", "listing_price", "listing_gain",
+                    "subscription", "issue_type"):
+            if twin.get(key) in (None, "") and rec.get(key) not in (None, ""):
+                twin[key] = rec[key]
+        if rec.get("sme"):
+            twin["sme"] = True
+        twin["sources"] = sorted(set(twin.get("sources") or []) | set(rec.get("sources") or []))
+
+    new_items = []
+    for rec in merged:
+        open_d, close_d = rec.get("open_date"), rec.get("close_date")
+        if not (open_d or close_d):
+            print(f"[WARN] {rec['name']}: no dates on the feed, skipped")
+            continue
+        if close_d and close_d < cutoff:
+            continue
+        src = " + ".join(rec.get("sources") or [])
+        gain = rec.get("listing_gain")
+        new_items.append({
+            "name": rec["name"],
+            "type": "SME" if rec.get("sme") else "Mainboard",
+            "status": None,
+            "open_date": open_d,
+            "close_date": close_d,
+            "listing_date": rec.get("listing_date"),
+            "price_min": tidy_num(rec.get("price_min")),
+            "price_max": tidy_num(rec.get("price_max") or rec.get("price")),
+            "lot_size": tidy_num(rec.get("lot_size")),
+            "issue_size_cr": tidy_num(rec.get("issue_size_cr")),
+            "fresh_cr": None,
+            "ofs_cr": None,
+            "rev_fy25": "TBD",
+            "rev_fy26": "TBD",
+            "pat_fy25": "TBD",
+            "pat_fy26": "TBD",
+            "pe": "TBD",
+            "roe": "TBD",
+            "roce": "TBD",
+            "de": "TBD",
+            "promoter_pre": "TBD",
+            "promoter_post": "TBD",
+            "subscription": rec.get("subscription"),
+            "gmp_rs": None,
+            "gmp_pct": None,
+            "verdict": None,
+            "confidence": "N/A",
+            "notes": (f"Added automatically from {src} on {today.isoformat()}. "
+                      f"Price band, lot, dates and issue size are the published figures; "
+                      f"the company financials behind a score have not been researched "
+                      f"yet, so this card carries no verdict until they are."),
+            "score": None,
+            "metrics_source": None,
+            "data_quality": None,
+            "missing": [],
+            "basis": None,
+            "basis_fields": [],
+            "breakdown": [],
+            "listing_price": tidy_num(rec.get("listing_price")),
+            "listing_gain": f"{gain:+.1f}%" if gain is not None else None,
+            "data_source": f"{src} ({today.isoformat()})",
+            "research": "auto",
+        })
+    return new_items, expected, problems
+
+
 def main():
     if not os.path.exists(DATA_PATH):
         raise FileNotFoundError(f"Missing {DATA_PATH}")
@@ -344,6 +655,18 @@ def main():
     now_ist = datetime.now(IST)
     today_str = now_ist.strftime("%Y-%m-%d")
     cutoff_14d = (now_ist - timedelta(days=14)).strftime("%Y-%m-%d")
+
+    # Anything the feeds list that the file has never seen is added before
+    # the status/enrichment pass, so a newly announced issue appears the same
+    # hour rather than whenever someone next edits the file by hand.
+    discovered, expected, problems = discover(data.get("ipos", []), now_ist.date())
+    if problems:
+        print(f"[WARN] {len(problems)} discovery source(s) unavailable this run: "
+              + "; ".join(problems))
+    if discovered:
+        data.setdefault("ipos", []).extend(discovered)
+        print(f"[DISCOVER] added {len(discovered)}: "
+              + ", ".join(i["name"] for i in discovered))
 
     kept = []
     dropped = 0
@@ -389,6 +712,19 @@ def main():
     # Closed IPOs read newest-first, so the list opens on what just finished.
     closed_items.sort(key=lambda x: (x.get("close_date") or ""), reverse=True)
     kept = open_items + closed_items
+
+    # Prove the file is complete before publishing it: every issue the feeds
+    # listed inside the retention window must be in the output. A gap means
+    # discovery dropped something, and publishing a subset is the exact bug
+    # this gate exists to prevent.
+    kept_names = [i.get("name", "") for i in kept]
+    gaps = [n for n in expected if not any(same_ipo(n, k) for k in kept_names)]
+    print(f"[CHECK] {len(expected) - len(gaps)}/{len(expected)} source issues present in the file")
+    for name in gaps:
+        print(f"[GAP] {name} was listed by a source but is missing from the output")
+    if gaps:
+        print("[ERROR] Refusing to publish an incomplete file.")
+        sys.exit(1)
 
     # Only rewrite the file when the data actually moved: the "Updated" stamp
     # stays honest and a frequent workflow run commits nothing when nothing changed.
