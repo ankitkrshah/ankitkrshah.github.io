@@ -144,11 +144,15 @@
     .sec-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
     .sec-note { font-size: 11.5px; font-weight: 600; color: var(--navy); }
 
-    /* ---------- Home-screen tip, shown only inside the Android app ---------- */
-    .a2hs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin: -4px 2px 11px;
+    /* ---------- Home-screen tip, shown on phones ---------- */
+    .a2hs { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px;
+      margin: -4px 2px 11px; padding-right: 16px;
       font-size: 10.8px; color: var(--muted); line-height: 1.45; }
     .a2hs[hidden] { display: none; }
     .a2hs b { font-weight: 700; color: var(--mint-ink); }
+    .a2hs-x { position: absolute; top: -1px; right: 0; border: 0; background: none; padding: 2px 3px;
+      cursor: pointer; font: inherit; font-size: 13px; line-height: 1; color: var(--muted); }
+    .a2hs-x:hover, .a2hs-x:focus-visible { color: var(--navy); }
 
     .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
     .wcard {
@@ -471,7 +475,7 @@
       <span class="sec-label">Live Widgets</span>
       <span class="sec-note" id="widgetCount">13 widgets • all working</span>
     </div>
-    <p class="a2hs" id="a2hsHint" hidden><b>On your home screen:</b> long-press an empty spot &rarr; Widgets &rarr; CMA Ankit, to pin Date, QR Scan or Doc Scan.</p>
+    <p class="a2hs" id="a2hsHint" hidden><b>On your phone:</b> add this page to your home screen for one tap (browser menu &rarr; Add to Home screen), or long-press your home screen &rarr; Widgets &rarr; CMA Ankit to pin Date, QR Scan or Doc Scan.<button type="button" class="a2hs-x" id="a2hsDismiss" aria-label="Dismiss this tip">&times;</button></p>
     <nav class="wjump" id="wJump" aria-label="Jump to a widget"></nav>
 
     <section class="wgrid" aria-label="Smart widgets">
@@ -2017,13 +2021,18 @@
   </script>
 
   <script>
-  /* Home-screen tip, only inside the Android app. The app marks every page it
-     loads with the cma-in-app class (and defines window.CMAApp), so that is the
-     signal, not the user agent. In a browser this line stays hidden: there the
-     site is already a page you can bookmark, and the tip would just be noise. */
+  /* Home-screen tip, shown on phones generally. It used to show only inside the
+     Android app, keyed on the cma-in-app class, window.CMAApp and a CmaAnkitHub
+     user-agent token. Every shipped build (1.2 to 1.5) does set all three, but a
+     tip that depends on a marker landing before this script's last check goes
+     missing whenever it does not, so phone width is the real signal now. The app
+     markers are still checked first, which also covers the app on a tablet. */
   (function () {
     var hint = document.getElementById("a2hsHint");
     if (!hint) return;
+    var OFF = "cma.sw.a2hsOff";
+    try { if (localStorage.getItem(OFF) === "1") return; } catch (e) {}
+
     function inApp() {
       try {
         if (document.documentElement.classList.contains("cma-in-app")) return true;
@@ -2032,13 +2041,31 @@
       } catch (e) {}
       return false;
     }
-    function apply() { if (inApp()) hint.hidden = false; }
+    function onPhone() {
+      try {
+        if (window.matchMedia && window.matchMedia("(max-width: 820px)").matches) return true;
+        if (/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent || "")) return true;
+      } catch (e) {}
+      return false;
+    }
+    var dismissed = false;
+    function apply() { if (dismissed) return; if (inApp() || onPhone()) hint.hidden = false; }
     apply();
     document.addEventListener("DOMContentLoaded", apply);
-    // The app injects its marker at page start, but give it a second chance in
-    // case the WebView adds it after the document is parsed.
+    // Give the WebView marker a second and third chance if it lands late.
     setTimeout(apply, 600);
     setTimeout(apply, 2500);
+    window.addEventListener("resize", apply);
+    window.addEventListener("orientationchange", apply);
+
+    var x = document.getElementById("a2hsDismiss");
+    if (x) {
+      x.addEventListener("click", function () {
+        dismissed = true;
+        hint.hidden = true;
+        try { localStorage.setItem(OFF, "1"); } catch (e) {}
+      });
+    }
   })();
   </script>
   <script>
