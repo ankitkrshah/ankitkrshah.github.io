@@ -91,9 +91,13 @@
   .note{font-size:11.5px;color:var(--muted);line-height:1.4}
   .crop-layer{position:absolute;inset:0;display:none;touch-action:none}
   .crop-layer.on{display:block}
-  .crop-rect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(10,20,35,.55);cursor:move}
-  .crop-rect .h{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
-  .crop-rect .h.tl{left:-13px;top:-13px}.crop-rect .h.tr{right:-13px;top:-13px}.crop-rect .h.bl{left:-13px;bottom:-13px}.crop-rect .h.br{right:-13px;bottom:-13px}
+  .crop-rect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(10,20,35,.55);cursor:move;touch-action:none}
+  .crop-rect .h{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--navy);touch-action:none}
+  .crop-rect .h::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+  .crop-rect .h.tl{left:-14px;top:-14px}.crop-rect .h.tr{right:-14px;top:-14px}.crop-rect .h.bl{left:-14px;bottom:-14px}.crop-rect .h.br{right:-14px;bottom:-14px}
+  .crop-rect .h.n{left:50%;top:-14px;margin-left:-14px}.crop-rect .h.s{left:50%;bottom:-14px;margin-left:-14px}
+  .crop-rect .h.w{top:50%;left:-14px;margin-top:-14px}.crop-rect .h.e{top:50%;right:-14px;margin-top:-14px}
+  .crop-rect.tight .h.n,.crop-rect.tight .h.s,.crop-rect.tight .h.w,.crop-rect.tight .h.e{display:none}
   .crop-rect .thirds{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:33.33% 33.33%}
   .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(12px);background:rgba(20,41,66,.96);color:#fff;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;opacity:0;transition:.2s;z-index:60;pointer-events:none;max-width:88vw;text-align:center}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -137,6 +141,8 @@
           <div class="thirds"></div>
           <div class="h tl" data-h="tl"></div><div class="h tr" data-h="tr"></div>
           <div class="h bl" data-h="bl"></div><div class="h br" data-h="br"></div>
+          <div class="h n" data-h="n"></div><div class="h s" data-h="s"></div>
+          <div class="h w" data-h="w"></div><div class="h e" data-h="e"></div>
         </div>
       </div>
     </div>
@@ -621,47 +627,77 @@
       if (!cv.width) return;
       const cr = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
       const left = cr.left - sr.left, top = cr.top - sr.top;
+      const pw = Math.max(24, cropState.w * cr.width), ph = Math.max(24, cropState.h * cr.height);
       cropRect.style.left = (left + cropState.x * cr.width) + "px";
       cropRect.style.top = (top + cropState.y * cr.height) + "px";
-      cropRect.style.width = Math.max(24, cropState.w * cr.width) + "px";
-      cropRect.style.height = Math.max(24, cropState.h * cr.height) + "px";
+      cropRect.style.width = pw + "px";
+      cropRect.style.height = ph + "px";
+      cropRect.classList.toggle("tight", pw < 96 || ph < 96);
     }
     let cropDrag = null;
+    const CROP_MIN = 0.06;
+    const CROP_DIR = { tl: [-1, -1], tr: [1, -1], bl: [-1, 1], br: [1, 1], n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] };
     function cropPoint(e) {
       const cr = cv.getBoundingClientRect();
       return { x: clamp((e.clientX - cr.left) / cr.width, 0, 1), y: clamp((e.clientY - cr.top) / cr.height, 0, 1) };
     }
     cropLayer.addEventListener("pointerdown", (e) => {
+      const hEl = e.target.closest ? e.target.closest(".h") : null;
+      const boxEl = e.target.closest ? e.target.closest(".crop-rect") : null;
+      const mode = hEl ? hEl.dataset.h : (boxEl ? "move" : null);
+      if (!mode) return;
       e.preventDefault();
-      const h = e.target.dataset && e.target.dataset.h;
-      cropDrag = { mode: h || "move", start: cropPoint(e), base: { x: cropState.x, y: cropState.y, w: cropState.w, h: cropState.h } };
-      cropLayer.setPointerCapture(e.pointerId);
+      cropDrag = { mode: mode, start: cropPoint(e), base: { x: cropState.x, y: cropState.y, w: cropState.w, h: cropState.h }, id: e.pointerId };
+      try { cropLayer.setPointerCapture(e.pointerId); } catch (err) {}
     });
     cropLayer.addEventListener("pointermove", (e) => {
       if (!cropDrag) return;
       const p = cropPoint(e), dx = p.x - cropDrag.start.x, dy = p.y - cropDrag.start.y, b = cropDrag.base;
-      const a = cropState.aspect, W = cv.width || 1, H = cv.height || 1;
+      const a = cropState.aspect || 0, W = cv.width || 1, H = cv.height || 1, MIN = CROP_MIN;
       let x = b.x, y = b.y, w = b.w, h = b.h;
       if (cropDrag.mode === "move") {
         x = clamp(b.x + dx, 0, 1 - b.w); y = clamp(b.y + dy, 0, 1 - b.h);
       } else {
-        const min = 0.06;
-        if (cropDrag.mode.indexOf("l") > -1) { const nx = clamp(b.x + dx, 0, b.x + b.w - min); w = b.w + (b.x - nx); x = nx; }
-        if (cropDrag.mode.indexOf("r") > -1) { w = clamp(b.w + dx, min, 1 - b.x); }
-        if (cropDrag.mode.indexOf("t") > -1) { const ny = clamp(b.y + dy, 0, b.y + b.h - min); h = b.h + (b.y - ny); y = ny; }
-        if (cropDrag.mode.indexOf("b") > -1) { h = clamp(b.h + dy, min, 1 - b.y); }
-        if (a) { const hh = (w * W) / (a * H); if (cropDrag.mode.indexOf("t") > -1) { const bottom = y + h; h = hh; y = bottom - h; } else { h = hh; } if (y < 0) { y = 0; } if (y + h > 1) { h = 1 - y; w = (h * a * H) / W; } if (x + w > 1) { w = 1 - x; h = (w * W) / (a * H); } }
+        const dir = CROP_DIR[cropDrag.mode] || [0, 0], hx = dir[0], hy = dir[1];
+        if (hx < 0) { const nx = clamp(b.x + dx, 0, b.x + b.w - MIN); w = b.x + b.w - nx; x = nx; }
+        else if (hx > 0) { w = clamp(b.w + dx, MIN, 1 - b.x); }
+        if (hy < 0) { const ny = clamp(b.y + dy, 0, b.y + b.h - MIN); h = b.y + b.h - ny; y = ny; }
+        else if (hy > 0) { h = clamp(b.h + dy, MIN, 1 - b.y); }
+        if (a) {
+          if (hx !== 0) {
+            const k = W / (a * H);
+            w = clamp(w, Math.min(1, Math.max(MIN, MIN / k)), Math.min(1, 1 / k));
+            h = w * k;
+            x = hx < 0 ? b.x + b.w - w : b.x;
+            y = hy < 0 ? b.y + b.h - h : (hy > 0 ? b.y : b.y + b.h / 2 - h / 2);
+          } else {
+            const k = (a * H) / W;
+            h = clamp(h, Math.min(1, Math.max(MIN, MIN / k)), Math.min(1, 1 / k));
+            w = h * k;
+            y = hy < 0 ? b.y + b.h - h : b.y;
+            x = b.x + b.w / 2 - w / 2;
+          }
+          x = clamp(x, 0, Math.max(0, 1 - w));
+          y = clamp(y, 0, Math.max(0, 1 - h));
+        }
       }
       cropState.x = x; cropState.y = y; cropState.w = w; cropState.h = h;
       placeCropRect();
     });
-    cropLayer.addEventListener("pointerup", () => { cropDrag = null; });
+    function cropEnd(e) {
+      if (!cropDrag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== cropDrag.id) return;
+      try { cropLayer.releasePointerCapture(cropDrag.id); } catch (err) {}
+      cropDrag = null;
+    }
+    cropLayer.addEventListener("pointerup", cropEnd);
+    cropLayer.addEventListener("pointercancel", cropEnd);
     window.addEventListener("resize", () => { if (curTool === "crop") placeCropRect(); });
 
     SHEETS.crop = {
       title: "Crop",
       html: () => `<div class="row">${CROP_ASPECTS.map((a) => `<button class="chip" data-a="${a[1]}" data-n="${a[0]}">${a[0]}</button>`).join("")}</div>
-        <p class="note">Drag the box or its corners. Tap a ratio to lock it.</p>
+        <p class="note">Drag any edge or corner to resize, or drag inside the box to move it. Tap a ratio to lock it.</p>
         <div class="row"><button class="btn" id="cropApply">Apply crop</button><button class="btn ghost" id="cropReset">Reset crop</button></div>`,
       init: () => {
         sheetBody.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
