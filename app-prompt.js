@@ -38,7 +38,7 @@
     "transition:opacity .28s ease,transform .28s ease,visibility .28s}",
     ".cma-ap.show{opacity:1;transform:none;visibility:visible;pointer-events:auto}",
     ".cma-ap-head{display:flex;align-items:flex-start;gap:9px}",
-    ".cma-ap-logo{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:0 0 auto}",
+    ".cma-ap-logo{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:0 0 auto}",
     ".cma-ap-copy{flex:1 1 auto;min-width:0}",
     ".cma-ap-pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;",
     "padding:2px 6px;border-radius:999px;background:rgba(52,211,153,.2);color:#6EE7B7;margin-bottom:4px}",
@@ -66,7 +66,7 @@
     card.setAttribute("aria-labelledby", "cmaApTitle");
     card.innerHTML =
       '<div class="cma-ap-head">' +
-        '<img class="cma-ap-logo" src="/icon-mark.png" alt="" width="30" height="30" />' +
+        '<img class="cma-ap-logo" src="/icon-mark.png" alt="" width="44" height="44" />' +
         '<div class="cma-ap-copy">' +
           '<span class="cma-ap-pill">Android app</span>' +
           '<h3 id="cmaApTitle">Get the CMA Ankit app</h3>' +
