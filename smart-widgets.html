@@ -366,12 +366,39 @@
     .txt-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 10.5px; color: var(--muted); font-weight: 600; }
     .txt-stats b { color: var(--navy); font-weight: 800; }
 
-    /* ---------- Colour ---------- */
-    .sw-row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-    .sw { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); cursor: pointer; padding: 0; }
-    .sw-hist { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
-    .sw-mini { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(15,23,42,0.12); cursor: pointer; padding: 0; }
-    .hex-out { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 800; color: var(--navy); }
+    /* ---------- Colour picker ---------- */
+    .cp-hero { position: relative; overflow: hidden; border-radius: 14px; padding: 13px 15px 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08); transition: background 0.18s ease, color 0.18s ease; }
+    .cp-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 88% -18%, rgba(255,255,255,0.28), transparent 62%); }
+    .cp-hex { position: relative; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 25px;
+      font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
+    .cp-codes { position: relative; font-size: 10.8px; font-weight: 600; margin-top: 4px; opacity: 0.86;
+      font-variant-numeric: tabular-nums; }
+    .cp-row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin-top: 9px; }
+    .cp-box { width: 42px; height: 34px; border-radius: 9px; border: 1px solid var(--line); padding: 0;
+      background: #FFFFFF; cursor: pointer; flex: 0 0 auto; }
+    .cp-box::-webkit-color-swatch-wrapper { padding: 0; }
+    .cp-box::-webkit-color-swatch { border: none; border-radius: 8px; }
+    .cp-box::-moz-color-swatch { border: none; border-radius: 8px; }
+    .cp-hexin { flex: 1; min-width: 96px; max-width: 132px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: lowercase; }
+    .cp-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .cp-sec-l { font-size: 9.8px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    .cp-chips { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .cp-cchip { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
+      border: 1px solid var(--line); background: #FFFFFF; color: #475569; font-variant-numeric: tabular-nums; }
+    .cp-cchip.pass { background: var(--mint-soft); border-color: var(--mint-line); color: var(--mint-ink); }
+    .cp-cchip.fail { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+    .cp-hist { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; align-items: center; }
+    .cp-sw { width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(15, 23, 42, 0.14); cursor: pointer; padding: 0;
+      transition: transform 0.12s ease; }
+    .cp-sw:hover { transform: translateY(-1px); }
+    .cp-photo { margin-top: 10px; }
+    .cp-photo[hidden] { display: none; }
+    .cp-canvas-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #F8FAFC; }
+    .cp-canvas-wrap canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
+    .cp-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
 
     /* ---------- Footer ---------- */
     .site-footer { background: var(--navy); color: #CBD5E1; padding: 28px 20px 22px; }
@@ -791,28 +818,47 @@
           <span class="wico i-colour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.6a2.2 2.2 0 0 0 0-4.4 1.8 1.8 0 0 1 0-3.6H17a4 4 0 0 0 4-4A9 9 0 0 0 12 3z"/><circle cx="8.2" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.2" cy="13.4" r="1.1" fill="currentColor" stroke="none"/></svg></span>
           <div class="wmeta">
             <div class="wtitle">Colour Picker</div>
-            <div class="wsub">Grab a colour from anywhere on screen</div>
+            <div class="wsub">Sample a colour, copy the code</div>
           </div>
           <span class="wtag" id="cpTag">Live</span>
         </header>
         <div class="wbody">
-          <div class="sw-row">
-            <button type="button" class="sw" id="cpSwatch" style="background:#142942" aria-label="Current colour"></button>
-            <input type="color" id="cpPick" value="#142942" class="sw" style="padding:0;border:none;background:none" aria-label="Choose a colour" />
-            <button type="button" class="btn ghost sm" id="cpEye">Pick from screen</button>
-            <button type="button" class="btn ghost sm" id="cpCopy">Copy</button>
+          <div class="cp-hero" id="cpHero">
+            <div class="cp-hex" id="cpHex">#142942</div>
+            <div class="cp-codes" id="cpCodes">rgb(20, 41, 66) &middot; hsl(213, 53%, 17%)</div>
           </div>
-          <div class="divider"></div>
-          <div class="hex-out" id="cpHex">#142942</div>
-          <div class="hint" id="cpRgb">rgb(20, 41, 66)</div>
-          <div class="hint" id="cpHsl">hsl(213, 53%, 17%)</div>
-          <div class="sw-hist" id="cpHist"></div>
+          <div class="cp-row">
+            <input type="color" id="cpPick" value="#142942" class="cp-box" aria-label="Colour box" />
+            <button type="button" class="btn ghost sm" id="cpEye">Pick from screen</button>
+            <button type="button" class="btn mint sm" id="cpCopy">Copy</button>
+          </div>
+          <div class="cp-row">
+            <input type="text" id="cpHexIn" class="field cp-hexin" value="#142942" spellcheck="false"
+              autocomplete="off" autocapitalize="off" placeholder="#142942" aria-label="Type or paste a hex code" />
+            <span class="hint">Type or paste a code</span>
+          </div>
+          <div class="cp-sec">
+            <span class="cp-sec-l">Contrast</span>
+            <span class="cp-chips" id="cpContrast"></span>
+          </div>
+          <div class="cp-sec">
+            <span class="cp-sec-l">Recent</span>
+            <span class="hint" id="cpNote">Tap a swatch to copy it.</span>
+          </div>
+          <div class="cp-hist" id="cpHist"></div>
+          <div class="cp-photo" id="cpPhotoWrap" hidden>
+            <div class="cp-canvas-wrap"><canvas id="cpPhoto"></canvas></div>
+            <div class="cp-row">
+              <span class="hint">Tap the colour you want in the picture.</span>
+              <button type="button" class="btn ghost sm" id="cpPhotoX">Close</button>
+            </div>
+          </div>
+          <input type="file" id="cpFile" accept="image/*" class="cp-file" tabindex="-1" aria-hidden="true" />
         </div>
         <footer class="wfoot">
-          <span class="hint" id="cpNote">Tap a recent swatch to copy it.</span>
+          <span class="hint" id="cpDevice">Pick from screen works in desktop Chrome and Edge.</span>
         </footer>
       </article>
-
       <!-- 11. World clock -->
       <article class="wcard wide vivid" id="w-world">
         <header class="whead">
@@ -1849,17 +1895,20 @@
       var pick = W.$('cpPick');
       if (!pick) return;
       var KEY = 'cma_widget_colours_v1';
+      var hexIn = W.$('cpHexIn');
+      var hero = W.$('cpHero');
       var hist = [];
 
       try { hist = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { hist = []; }
       if (!Array.isArray(hist)) hist = [];
+      hist = hist.filter(function (h) { return /^#[0-9a-f]{6}$/i.test(String(h)); }).slice(0, 8);
 
       function toHex(r, g, b) {
         return '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
       }
       function hexToRgb(hex) {
-        var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-        return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [0, 0, 0];
+        var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || ''));
+        return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : null;
       }
       function toHsl(r, g, b) {
         r /= 255; g /= 255; b /= 255;
@@ -1875,16 +1924,64 @@
         }
         return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
       }
+      function lum(rgb) {
+        var c = rgb.map(function (v) {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      }
+      function ratio(a, b) {
+        var hi = Math.max(a, b), lo = Math.min(a, b);
+        return (hi + 0.05) / (lo + 0.05);
+      }
+      function note(msg) { var n = W.$('cpNote'); if (n) n.textContent = msg; }
+      function chip(label, r) {
+        var pass = r >= 4.5;
+        var tip = label + ' ' + r.toFixed(1) + ':1, ' + (pass ? 'passes' : 'does not pass') + ' AA for body text (needs 4.5:1)';
+        return '<span class="' + (pass ? 'cp-cchip pass' : 'cp-cchip fail') + '" title="' + tip + '">' +
+          label + ' ' + r.toFixed(1) + ':1</span>';
+      }
+
+      function renderHist() {
+        var box = W.$('cpHist');
+        if (!box) return;
+        box.innerHTML = '';
+        if (!hist.length) {
+          box.innerHTML = '';
+          note('Nothing yet.');
+          return;
+        }
+        hist.forEach(function (h) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cp-sw';
+          b.style.background = h;
+          b.title = 'Copy ' + h;
+          b.setAttribute('aria-label', 'Copy ' + h);
+          b.addEventListener('click', function () { W.copy(h); note(h + ' copied.'); });
+          box.appendChild(b);
+        });
+      }
 
       function showColor(hex, remember) {
-        hex = hex.toLowerCase();
         var rgb = hexToRgb(hex);
+        if (!rgb) return;
+        hex = toHex(rgb[0], rgb[1], rgb[2]);
         var hsl = toHsl(rgb[0], rgb[1], rgb[2]);
+        var l = lum(rgb);
         pick.value = hex;
-        W.$('cpSwatch').style.background = hex;
+        if (hexIn && document.activeElement !== hexIn) hexIn.value = hex;
+        if (hero) {
+          hero.style.background = hex;
+          hero.style.color = l > 0.35 ? '#0F172A' : '#FFFFFF';
+          hero.style.boxShadow = '0 8px 20px rgba(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ', 0.24)';
+        }
         W.$('cpHex').textContent = hex;
-        W.$('cpRgb').textContent = 'rgb(' + rgb.join(', ') + ')';
-        W.$('cpHsl').textContent = 'hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)';
+        W.$('cpCodes').textContent = 'rgb(' + rgb.join(', ') + ') \u00b7 hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)';
+        var cw = ratio(l, lum([255, 255, 255]));
+        var cd = ratio(l, lum([15, 23, 42]));
+        W.$('cpContrast').innerHTML = chip('On white', cw) + chip('On dark', cd);
         if (remember !== false) {
           hist = [hex].concat(hist.filter(function (h) { return h !== hex; })).slice(0, 8);
           try { localStorage.setItem(KEY, JSON.stringify(hist)); } catch (e) {}
@@ -1892,38 +1989,83 @@
         renderHist();
       }
 
-      function renderHist() {
-        var box = W.$('cpHist');
-        box.innerHTML = '';
-        hist.forEach(function (h) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'sw-mini';
-          b.style.background = h;
-          b.title = h + ' — tap to copy';
-          b.setAttribute('aria-label', 'Copy ' + h);
-          b.addEventListener('click', function () { W.copy(h); W.$('cpNote').textContent = h + ' copied.'; });
-          box.appendChild(b);
+      pick.addEventListener('input', function () { showColor(pick.value); });
+
+      if (hexIn) {
+        hexIn.addEventListener('input', function () {
+          var v = hexIn.value.trim().replace(/^#/, '');
+          if (/^[0-9a-f]{6}$/i.test(v)) showColor('#' + v, false);
+        });
+        hexIn.addEventListener('change', function () {
+          var v = hexIn.value.trim().replace(/^#/, '');
+          if (/^[0-9a-f]{6}$/i.test(v)) {
+            showColor('#' + v, true);
+            note('Using #' + v.toLowerCase() + '.');
+          } else {
+            hexIn.value = W.$('cpHex').textContent;
+            note('A hex code is six characters, like 142942.');
+          }
         });
       }
 
-      pick.addEventListener('input', function () { showColor(pick.value); });
       W.$('cpCopy').addEventListener('click', function () { W.copy(W.$('cpHex').textContent, W.$('cpCopy')); });
 
       var eyeBtn = W.$('cpEye');
+      var device = W.$('cpDevice');
+      var fileIn = W.$('cpFile');
+      var photoWrap = W.$('cpPhotoWrap');
+      var canvas = W.$('cpPhoto');
+
       if ('EyeDropper' in window) {
+        eyeBtn.textContent = 'Pick from screen';
+        if (device) device.textContent = 'Pick from screen samples any pixel on a desktop screen. The colour box works everywhere.';
         eyeBtn.addEventListener('click', function () {
           new window.EyeDropper().open().then(function (res) {
             showColor(res.sRGBHex);
-            W.$('cpNote').textContent = 'Picked ' + res.sRGBHex + '.';
-          }).catch(function () {});
+            note('Picked ' + String(res.sRGBHex).toLowerCase() + ' from the screen.');
+          }).catch(function () {
+            note('Screen pick cancelled, nothing changed.');
+          });
         });
-      } else {
-        eyeBtn.textContent = 'Pick with the box';
-        eyeBtn.title = 'This browser has no screen eyedropper; use the colour box instead.';
-        W.$('cpTag').textContent = 'Manual';
-        W.$('cpTag').className = 'wtag off';
-        eyeBtn.addEventListener('click', function () { try { pick.click(); } catch (e) {} });
+      } else if (fileIn && photoWrap && canvas) {
+        eyeBtn.textContent = 'Pick from a photo';
+        if (device) device.textContent = 'This browser cannot sample the screen, so pick a colour from a photo or screenshot instead.';
+        eyeBtn.addEventListener('click', function () { fileIn.click(); });
+        fileIn.addEventListener('change', function () {
+          var f = fileIn.files && fileIn.files[0];
+          if (!f) return;
+          var url = URL.createObjectURL(f);
+          var img = new Image();
+          img.onload = function () {
+            var scale = Math.min(1, 1200 / img.naturalWidth);
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            photoWrap.hidden = false;
+            note('Tap the colour you want in the picture.');
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            note('That image could not be read. Try another.');
+          };
+          img.src = url;
+          fileIn.value = '';
+        });
+        canvas.addEventListener('click', function (ev) {
+          var r = canvas.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var x = Math.floor((ev.clientX - r.left) * (canvas.width / r.width));
+          var y = Math.floor((ev.clientY - r.top) * (canvas.height / r.height));
+          if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+          var d = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+          if (!d[3]) { note('That spot is see-through. Try another.'); return; }
+          var hex = toHex(d[0], d[1], d[2]);
+          showColor(hex);
+          note('Picked ' + hex + ' from the photo.');
+        });
+        var photoX = W.$('cpPhotoX');
+        if (photoX) photoX.addEventListener('click', function () { photoWrap.hidden = true; note('Photo closed.'); });
       }
 
       showColor(hist[0] || '#142942', false);
