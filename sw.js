@@ -1,4 +1,4 @@
-const CACHE_NAME = "cma-ankit-hub-v6";
+const CACHE_NAME = "cma-ankit-hub-v7";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
 const CORE_ASSETS = [
   "/",
