@@ -11,8 +11,10 @@ every 30 minutes.
 
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.4 (versionCode 5), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.4.apk` in the repository root
+- Version: 1.6 (versionCode 10), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.6.apk` in the repository root
+- Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
+  shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Signing certificate SHA-256: `ea79e52912533066bf5d7bb2ce0dc37a2bec0b9ef04cd39c61cbd8eff2d090ad`
 
 ## Where the signing key lives
@@ -51,7 +53,7 @@ than the installed one. The fields it uses:
 {
   "versionCode": 4,
   "versionName": "1.3",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.3.apk",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.6.apk",
   "sha256": "<sha256 of that exact APK>",
   "notes": "Updates install from inside the app."
 }

@@ -1,9 +1,9 @@
 {
-  "versionCode": 9,
-  "versionName": "1.5",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.5.apk",
-  "sha256": "518dd05a89e2f91c21e71208d3caff2259547de5f00b46714f3e4a7c3b1be338",
-  "sizeBytes": 503252,
-  "notes": "The date widget opens the calendar.",
-  "published": "2026-12-26"
+  "versionCode": 10,
+  "versionName": "1.6",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.6.apk",
+  "sha256": "9ddc0d1627054eb87b562c8c9428b8aab79fa1ab7c73147b62a52d469d51dd02",
+  "sizeBytes": 507310,
+  "notes": "Share a photo from Gallery straight into Image Studio.",
+  "published": "2026-12-27"
 }
