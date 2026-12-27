@@ -809,7 +809,7 @@
       const body = names.length === 1
         ? `${names[0]} closes today. Check GMP and subscription, then apply before the UPI cut-off.`
         : `${names.join(', ')} close today. Apply before the UPI cut-off.`;
-      const opts = { body, icon: '/icon-192.png', badge: '/icon-192.png', tag: 'ipo-last-day', data: { url: '/ipo.html#alerts' } };
+      const opts = { body, icon: '/icon-mark.png', badge: '/icon-mark.png', tag: 'ipo-last-day', data: { url: '/ipo.html#alerts' } };
       try {
         const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 2500))]);
         if (reg && reg.showNotification) await reg.showNotification(title, opts);

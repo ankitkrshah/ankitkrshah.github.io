@@ -1,4 +1,4 @@
-const CACHE_NAME = "cma-ankit-hub-v8";
+const CACHE_NAME = "cma-ankit-hub-v9";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
 const CORE_ASSETS = [
   "/",
@@ -150,8 +150,8 @@ async function checkIpoAlerts() {
   try {
     await self.registration.showNotification(title, {
       body: body,
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: "/icon-mark.png",
+      badge: "/icon-mark.png",
       tag: "ipo-last-day",
       data: { url: "/ipo.html#alerts" }
     });
