@@ -66,7 +66,7 @@
     card.setAttribute("aria-labelledby", "cmaApTitle");
     card.innerHTML =
       '<div class="cma-ap-head">' +
-        '<img class="cma-ap-logo" src="/icon-192.png" alt="" width="30" height="30" />' +
+        '<img class="cma-ap-logo" src="/icon-mark.png" alt="" width="30" height="30" />' +
         '<div class="cma-ap-copy">' +
           '<span class="cma-ap-pill">Android app</span>' +
           '<h3 id="cmaApTitle">Get the CMA Ankit app</h3>' +
