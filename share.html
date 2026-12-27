@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Opening your file | CMA Ankit Shah</title>
+<meta name="theme-color" content="#142942" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F5F7FA;color:#1E293B;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+  .card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:26px 22px;max-width:420px;text-align:center;box-shadow:0 12px 30px rgba(20,41,66,.08)}
+  h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;color:#142942;margin-bottom:8px}
+  p{font-size:13.5px;color:#64748B;line-height:1.5;margin-bottom:14px}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#142942;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;margin:4px}
+  a.ghost{background:#fff;color:#142942;border:1.5px solid #CBD5E1}
+  .spin{width:22px;height:22px;border:2.5px solid #CBD5E1;border-top-color:#142942;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 14px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="spin" id="spin"></div>
+    <h1 id="h">Handing your file over…</h1>
+    <p id="p">If nothing opens in a moment, your app is still installing its share support. Close this and share again, or open the studio below.</p>
+    <a class="btn" href="/image-studio.html">🎨 Image Studio</a>
+    <a class="btn ghost" href="/pdf-studio.html">📄 PDF Studio</a>
+  </div>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var h = document.getElementById("h"), p = document.getElementById("p"), spin = document.getElementById("spin");
+    function say(title, body) { h.textContent = title; p.textContent = body; spin.style.display = "none"; }
+    if (q.get("unsupported") === "1") { say("That file type isn't supported yet", "Share a photo or a PDF and the right studio opens. Other formats aren't handled yet."); return; }
+    if (q.get("empty") === "1") { say("Nothing came through", "The share didn't include a file. Try sharing the photo again from Gallery."); return; }
+    if (!("caches" in window)) { say("This browser can't hand files over", "Open the studio below and pick the file from there."); return; }
+    caches.open("cma-ankit-shared-files").then(function (c) {
+      return c.match("/shared-incoming").then(function (r) {
+        if (!r) { say("Nothing came through", "The share didn't include a file. Try sharing the photo again, or open a studio below."); return; }
+        var t = r.headers.get("Content-Type") || "";
+        var go = t.indexOf("application/pdf") === 0 ? "/pdf-studio.html?shared=1" : "/image-studio.html?shared=1";
+        location.replace(go);
+      });
+    }).catch(function () { say("Couldn't read the shared file", "Open the studio below and pick the file from there."); });
+  })();
+  </script>
+</body>
+</html>

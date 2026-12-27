@@ -1,9 +1,12 @@
-const CACHE_NAME = "cma-ankit-hub-v13";
+const CACHE_NAME = "cma-ankit-hub-v14";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
+const SHARE_FILES = "cma-ankit-shared-files";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/pdf-studio.html",
+  "/image-studio.html",
+  "/share.html",
   "/manifest.json",
   "/icon-192.png",
   "/icon-512.png"
@@ -29,32 +32,74 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+
+const absolute = (path) => new URL(path, self.location.origin).href;
+
+function looksLikeImage(file) {
+  const t = (file && file.type) || "";
+  if (t.indexOf("image/") === 0) return true;
+  return /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test((file && file.name) || "");
+}
+function looksLikePdf(file) {
+  const t = (file && file.type) || "";
+  if (t === "application/pdf") return true;
+  return /\.pdf$/i.test((file && file.name) || "");
+}
+
+async function handleSharedFile(request) {
+  let file = null;
+  try {
+    const formData = await request.formData();
+    for (const entry of formData.entries()) {
+      const v = entry[1];
+      if (v && typeof v === "object" && typeof v.name === "string" && typeof v.size === "number") {
+        file = v;
+        break;
+      }
+    }
+  } catch (err) {}
+
+  if (!file) return Response.redirect(absolute("/share.html?empty=1"), 303);
+
+  const isPdf = looksLikePdf(file);
+  const isImage = looksLikeImage(file);
+  const type = file.type || (isPdf ? "application/pdf" : "application/octet-stream");
+  const headers = {
+    "Content-Type": type,
+    "X-File-Name": encodeURIComponent(file.name || (isPdf ? "Shared-Document.pdf" : "shared-image"))
+  };
+
+  try {
+    const files = await caches.open(SHARE_FILES);
+    await files.put("/shared-incoming", new Response(file, { headers: headers }));
+    if (isPdf) {
+      const pdfCache = await caches.open(SHARE_CACHE);
+      await pdfCache.put("/shared-incoming.pdf", new Response(file, {
+        headers: { "Content-Type": "application/pdf", "X-File-Name": headers["X-File-Name"] }
+      }));
+    }
+  } catch (err) {
+    return Response.redirect(absolute("/share.html?empty=1"), 303);
+  }
+
+  if (isPdf) return Response.redirect(absolute("/pdf-studio.html?shared=1"), 303);
+  if (isImage) return Response.redirect(absolute("/image-studio.html?shared=1"), 303);
+  return Response.redirect(absolute("/share.html?unsupported=1"), 303);
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
-  // 1. Intercept Android "Share -> CMA Ankit" POST request for PDFs
-  if (event.request.method === "POST" && url.pathname.endsWith("/pdf-studio.html")) {
-    event.respondWith(
-      (async () => {
-        try {
-          const formData = await event.request.formData();
-          const pdfFile = formData.get("pdf_file");
-          if (pdfFile) {
-            const shareCache = await caches.open(SHARE_CACHE);
-            await shareCache.put(
-              "/shared-incoming.pdf",
-              new Response(pdfFile, {
-                headers: {
-                  "Content-Type": "application/pdf",
-                  "X-File-Name": encodeURIComponent(pdfFile.name || "Shared-Document.pdf")
-                }
-              })
-            );
-          }
-        } catch (err) {}
-        return Response.redirect("/pdf-studio.html?shared=1", 303);
-      })()
-    );
+  // 1. Android "Share -> CMA Ankit" POST: store the file, then route by type.
+  //    share.html is the share_target action; the two studios stay as entry
+  //    points for older installed manifests that still post straight to them.
+  const isSharePost = event.request.method === "POST" &&
+    (url.pathname.endsWith("/share.html") ||
+     url.pathname.endsWith("/pdf-studio.html") ||
+     url.pathname.endsWith("/image-studio.html"));
+
+  if (isSharePost) {
+    event.respondWith(handleSharedFile(event.request));
     return;
   }
 
