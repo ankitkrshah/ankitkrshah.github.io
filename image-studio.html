@@ -693,6 +693,10 @@
     cropLayer.addEventListener("pointerup", cropEnd);
     cropLayer.addEventListener("pointercancel", cropEnd);
     window.addEventListener("resize", () => { if (curTool === "crop") placeCropRect(); });
+    if (window.ResizeObserver) {
+      const cropRO = new ResizeObserver(() => { if (curTool === "crop") placeCropRect(); });
+      cropRO.observe(stage); cropRO.observe(cv);
+    }
 
     SHEETS.crop = {
       title: "Crop",
