@@ -26,6 +26,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # The retry loop below rebases onto origin/main, which needs history.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,4 +44,17 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add data/ipos.json
           git diff --staged --quiet || git commit -m "chore: auto-update IPO tracker data"
-          git push
+          # A scheduled run can lose the race against a site edit pushed while it
+          # was working, and a bare push then fails the whole run. Same bounded
+          # fetch-rebase-retry as sitemap.yml: three attempts, then give up.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt}/3 failed; retrying after fetching main." >&2
+          done
+
+          echo "Failed to push IPO data after 3 attempts." >&2
+          exit 1
