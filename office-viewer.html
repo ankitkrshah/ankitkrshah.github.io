@@ -751,7 +751,11 @@
         <h2 id="dzTitle">Drop a file here, or choose one</h2>
         <p class="dz-sub">Word (.docx), Excel (.xlsx, .xls, .csv) and PowerPoint (.pptx). Up to 20 MB.</p>
         <button type="button" class="btn-primary" id="pickBtn">Choose a file</button>
-        <input type="file" id="fileInput" accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.xls,.pptx,.pptm,.potx,.csv,.tsv" hidden />
+        <!-- Android's document picker filters on MIME type and ignores an
+             extension-only list, which is why every file on the phone used to
+             be offered. Both are given: MIME for the picker, extensions for
+             desktop dialogs. Only formats this page really opens are listed. -->
+        <input type="file" id="fileInput" accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.ms-word.document.macroEnabled.12,.docm,application/vnd.openxmlformats-officedocument.wordprocessingml.template,.dotx,application/vnd.ms-word.template.macroEnabled.12,.dotm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx,application/vnd.ms-excel.sheet.macroEnabled.12,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.template,.xltx,application/vnd.ms-excel.template.macroEnabled.12,.xltm,application/vnd.ms-excel,.xls,application/x-msexcel,.xls,application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx,application/vnd.ms-powerpoint.presentation.macroEnabled.12,.pptm,application/vnd.openxmlformats-officedocument.presentationml.template,.potx,text/csv,.csv,text/comma-separated-values,.csv,application/csv,.csv,text/tab-separated-values,.tsv" hidden />
         <div class="last-bar is-hidden" id="lastBar"></div>
         <p class="dz-privacy">The file never leaves this device. Nothing is uploaded, and a copy is kept on this device only so you can reopen it.</p>
       </div>
