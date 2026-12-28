@@ -1,4 +1,4 @@
-const CACHE_NAME = "cma-ankit-hub-v14";
+const CACHE_NAME = "cma-ankit-hub-v15";
 const SHARE_CACHE = "cma-ankit-shared-pdf";
 const SHARE_FILES = "cma-ankit-shared-files";
 const CORE_ASSETS = [
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "/pdf-studio.html",
   "/image-studio.html",
   "/share.html",
+  "/office-viewer.html",
   "/manifest.json",
   "/icon-192.png",
   "/icon-512.png"

@@ -84,7 +84,8 @@
           { "@type": "ListItem", "position": 9, "name": "Audio Studio", "url": "https://ankitkrshah.github.io/audio-studio.html" },
           { "@type": "ListItem", "position": 10, "name": "CV Studio", "url": "https://ankitkrshah.github.io/cv-studio.html" },
           { "@type": "ListItem", "position": 11, "name": "Calculators", "url": "https://ankitkrshah.github.io/calculators.html" },
-          { "@type": "ListItem", "position": 12, "name": "Card Perks", "url": "https://ankitkrshah.github.io/credit-cards.html" }
+          { "@type": "ListItem", "position": 12, "name": "Card Perks", "url": "https://ankitkrshah.github.io/credit-cards.html" },
+          { "@type": "ListItem", "position": 13, "name": "Office Viewer", "url": "https://ankitkrshah.github.io/office-viewer.html" }
         ]
       }
     ]
@@ -301,6 +302,7 @@
     .c-cv   { background: linear-gradient(135deg, #FDF4FF, #FAE8FF); border-color: #E879F9; color: #701A75; }
     .c-calc { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border-color: #93C5FD; color: #1E3A8A; }
     .c-card { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #064E3B; }
+    .c-doc  { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border-color: #7DD3FC; color: #075985; }
 
     /* Compact Collaborations Box */
     .collab-compact {
@@ -485,7 +487,7 @@
     <div class="hero-inner">
       <span class="badge">Everyday Utility Hub • Zero Ads • Browser-Local</span>
       <h1>QR Studio, Quick Drop, Watchlist &amp; IPO Pulse—Plus a Live Smart Widgets Hub.</h1>
-      <p class="hero-lead">Scan &amp; create QR codes, send files phone-to-PC instantly, track weekly OTT releases, and check IPO GMP verdicts—alongside a hub of small live widgets (date, QR scan, doc scan, OTT, IPO, sunrise) and private PDF, image, audio, CV and calculator tools. No login.</p>
+      <p class="hero-lead">Scan &amp; create QR codes, send files phone-to-PC instantly, track weekly OTT releases, and check IPO GMP verdicts—alongside a hub of small live widgets (date, QR scan, doc scan, OTT, IPO, sunrise) and private PDF, image, audio, CV, calculator and read-only Office viewer tools. No login.</p>
 
       <!-- Most Used (Defaults: QR, Quick Drop, Watchlist, IPO — then adapts by clicks) -->
       <section class="most-used-wrap" aria-label="Most Used Utilities">
@@ -514,7 +516,7 @@
   <main class="container">
     <div class="sec-head">
       <span class="sec-label">All Utilities</span>
-      <span class="filter-status" id="filterStatus" aria-live="polite">12 free tools ready</span>
+      <span class="filter-status" id="filterStatus" aria-live="polite">13 free tools ready</span>
     </div>
 
     <!-- Flat Colorful Utility Boxes (2 per row on mobile) -->
@@ -624,6 +626,15 @@
           <span class="tb-title">Card Perks</span>
           <span class="tb-desc">Compare Indian bank card benefits</span>
           <span class="tb-cap">25+ cards • Lounge • Dining</span>
+        </span>
+      </a>
+
+      <a class="tool-box c-doc filterable trackable" data-id="office" data-keywords="word excel powerpoint office viewer docx xlsx pptx csv document spreadsheet read only" href="office-viewer.html">
+        <span class="tb-icon" aria-hidden="true">📝</span>
+        <span class="tb-body">
+          <span class="tb-title">Office Viewer</span>
+          <span class="tb-desc">Read Word, Excel &amp; PowerPoint files</span>
+          <span class="tb-cap">.docx • .xlsx • .pptx • No upload</span>
         </span>
       </a>
     </section>
@@ -804,7 +815,8 @@
       { id: "audio",       name: "Audio Studio",  sub: "Trim • Ringtone",   ico: "🎵", href: "audio-studio.html", seed: 1.0 },
       { id: "cv",          name: "CV Studio",     sub: "50+ Templates",     ico: "🧾", href: "cv-studio.html",    seed: 1.0 },
       { id: "calculators", name: "Calculators",   sub: "SIP • EMI • Tax",   ico: "📊", href: "calculators.html",  seed: 1.0 },
-      { id: "cards",       name: "Card Perks",    sub: "25+ Bank Cards",    ico: "💳", href: "credit-cards.html", seed: 1.0 }
+      { id: "cards",       name: "Card Perks",    sub: "25+ Bank Cards",    ico: "💳", href: "credit-cards.html", seed: 1.0 },
+      { id: "office",      name: "Office Viewer", sub: "Docx • Xlsx • Pptx", ico: "📝", href: "office-viewer.html", seed: 1.0 }
     ];
 
     function getUsage() {
@@ -877,7 +889,7 @@
         el.classList.toggle("is-hidden", !match);
         if (match) visible += 1;
       });
-      filterStatus.textContent = q ? `${visible} match${visible === 1 ? "" : "es"}` : "12 free tools ready";
+      filterStatus.textContent = q ? `${visible} match${visible === 1 ? "" : "es"}` : "13 free tools ready";
     });
 
     if ("serviceWorker" in navigator) {
