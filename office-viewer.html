@@ -2095,9 +2095,11 @@
       if (isDateFormat(xf.numFmtId || 0, code)) put(r, c, xf, formatDate(num, code), true);
       else put(r, c, xf, formatNumber(num, code));
     }
+    var sawPivot = false;
     for (var i = start; i < recs.length; i++) {
       var rec = recs[i], d = rec.data, rw, col, xf, p;
       if (rec.id === 0x000A) break;
+      if (rec.id === 0x00B0) sawPivot = true;
       if (rec.id === 0x00FD) put(u16(d, 0), u16(d, 2), xfOf(u16(d, 4)), sst[u32(d, 6)] || "");
       else if (rec.id === 0x0204) put(u16(d, 0), u16(d, 2), xfOf(u16(d, 4)), biffString(d, 6, 2).text);
       else if (rec.id === 0x0203) { rw = u16(d, 0); col = u16(d, 2); numCell(rw, col, xfOf(u16(d, 4)), f64(d, 6)); }
@@ -2130,7 +2132,7 @@
     var rows = [], k;
     for (k in rowsMap) if (rowsMap.hasOwnProperty(k)) rows.push(rowsMap[k]);
     rows.sort(function (a, b) { return a.r - b.r; });
-    return { rows: rows, maxCol: maxCol, maxRow: maxRow, cols: cols, merges: merges };
+    return { rows: rows, maxCol: maxCol, maxRow: maxRow, cols: cols, merges: merges, pivot: sawPivot };
   }
 
   function parseXls(bytes) {
@@ -2172,6 +2174,155 @@
     return { kind: "xls", sheets: sheets };
   }
 
+  /* ---------- pivot tables: the cache holds the rows, the definition the layout ---------- */
+  function pivotCache(zip, path) {
+    var defXml = zip.text(path);
+    if (!defXml) return null;
+    var def = E.parseXml(defXml), root = kid(def, "pivotCacheDefinition") || def;
+    var fields = kids(kid(root, "cacheFields"), "cacheField").map(function (f) {
+      var items = kids(kid(f, "sharedItems"), "s").map(function (s) { return attr(s, "v", ""); });
+      return { name: attr(f, "name", ""), shared: items };
+    });
+    var rels = E.readRels(zip, path), recPath = null;
+    Object.keys(rels).forEach(function (id) {
+      if (/pivotCacheRecords/.test(rels[id].type || "")) recPath = rels[id].target;
+    });
+    var recs = [];
+    if (recPath && zip.text(recPath)) {
+      var rd = E.parseXml(zip.text(recPath)), rr = kid(rd, "pivotCacheRecords") || rd;
+      kids(rr, "r").forEach(function (rowEl) {
+        var vals = [];
+        for (var i = 0; i < rowEl.children.length; i++) {
+          var c = rowEl.children[i], v = attr(c, "v", null);
+          if (c.name === "m") vals.push(null);
+          else if (c.name === "x") vals.push({ shared: parseInt(v || "0", 10) });
+          else if (c.name === "n") vals.push(parseFloat(v || "0"));
+          else if (c.name === "b") vals.push(v === "1");
+          else vals.push(v);
+        }
+        recs.push(vals);
+      });
+    }
+    return { fields: fields, records: recs };
+  }
+
+  function pivotGrid(zip, partPath) {
+    var rels = E.readRels(zip, partPath), cachePath = null;
+    Object.keys(rels).forEach(function (id) { if (/pivotCacheDefinition/.test(rels[id].type || "")) cachePath = rels[id].target; });
+    var cache = cachePath ? pivotCache(zip, cachePath) : null;
+    var xml = zip.text(partPath);
+    if (!cache || !xml) return null;
+    var doc = E.parseXml(xml), root = kid(doc, "pivotTableDefinition") || doc;
+    var locEl = kid(root, "location"), ref = locEl ? attr(locEl, "ref", "") : "";
+    var rowFields = kids(kid(root, "rowFields"), "field").map(function (f) { return parseInt(attr(f, "x", "-1"), 10); });
+    var colFields = kids(kid(root, "colFields"), "field").map(function (f) { return parseInt(attr(f, "x", "-1"), 10); });
+    var dataFields = kids(kid(root, "dataFields"), "dataField").map(function (d) {
+      return { name: attr(d, "name", ""), fld: parseInt(attr(d, "fld", "0"), 10), subtotal: attr(d, "subtotal", "sum") };
+    });
+    if (!ref) return null;
+    if (rowFields.length !== 1 || colFields.length > 1 || dataFields.length !== 1 || !cache.records.length) {
+      var what = dataFields.length === 1 ? dataFields[0].name : dataFields.length + " values";
+      return { ref: ref, note: "Pivot table (" + what + ") - " + rowFields.length + " row field(s), " + colFields.length + " column field(s). This layout is not drawn here; open the file in Excel for the full pivot." };
+    }
+    var pf = kids(kid(root, "pivotFields"), "pivotField");
+    function labels(fieldIdx) {
+      var f = cache.fields[fieldIdx] || { shared: [] }, p = pf[fieldIdx], out = [];
+      if (p) kids(p, "item").forEach(function (it) {
+        if (attr(it, "t", "") === "default") return;
+        var x = parseInt(attr(it, "x", "-1"), 10);
+        out.push({ key: x, label: f.shared[x] !== undefined ? f.shared[x] : String(x) });
+      });
+      if (!out.length) f.shared.forEach(function (v, i) { out.push({ key: i, label: v }); });
+      return out;
+    }
+    function keyOf(v) { return v && typeof v === "object" ? v.shared : v; }
+    var rowF = rowFields[0], colF = colFields.length ? colFields[0] : -1, df = dataFields[0];
+    var rowItems = labels(rowF), colItems = colF >= 0 ? labels(colF) : [{ key: null, label: df.name }];
+    var acc = {};
+    cache.records.forEach(function (rec) {
+      var rk = keyOf(rec[rowF]), ck = colF >= 0 ? keyOf(rec[colF]) : null, raw = rec[df.fld];
+      var num = typeof raw === "number" ? raw : parseFloat(raw);
+      var k = rk + "\u0001" + ck;
+      if (!acc[k]) acc[k] = { sum: 0, n: 0, min: null, max: null };
+      if (!isNaN(num)) {
+        var a = acc[k];
+        a.sum += num; a.n++;
+        a.min = a.min === null ? num : Math.min(a.min, num);
+        a.max = a.max === null ? num : Math.max(a.max, num);
+      } else if (raw !== null && raw !== undefined) acc[k].n++;
+    });
+    function out(a) {
+      if (!a) return "";
+      if (df.subtotal === "count" || df.subtotal === "countNums") return String(a.n);
+      if (df.subtotal === "average") return a.n ? formatNumber(a.sum / a.n, "#,##0.00") : "";
+      if (df.subtotal === "min") return a.min === null ? "" : formatNumber(a.min, "#,##0.00");
+      if (df.subtotal === "max") return a.max === null ? "" : formatNumber(a.max, "#,##0.00");
+      return a.n ? formatNumber(a.sum, "#,##0.00") : "";
+    }
+    var corner = (cache.fields[rowF] ? cache.fields[rowF].name : "") + " \u00b7 " + df.name;
+    var grid = [], head = [{ text: corner, bold: true }];
+    colItems.forEach(function (ci) { head.push({ text: ci.label, bold: true }); });
+    if (colF >= 0) head.push({ text: "Total", bold: true });
+    grid.push(head);
+    rowItems.forEach(function (ri) {
+      var line = [{ text: ri.label, bold: false }], tot = { sum: 0, n: 0, min: null, max: null };
+      colItems.forEach(function (ci) {
+        var a = acc[ri.key + "\u0001" + (colF >= 0 ? ci.key : null)];
+        line.push({ text: out(a), bold: false });
+        if (a) { tot.sum += a.sum; tot.n += a.n; tot.min = tot.min === null ? a.min : Math.min(tot.min, a.min); tot.max = tot.max === null ? a.max : Math.max(tot.max, a.max); }
+      });
+      if (colF >= 0) line.push({ text: out(tot), bold: true });
+      grid.push(line);
+    });
+    var grand = [{ text: "Grand Total", bold: true }], all = { sum: 0, n: 0, min: null, max: null };
+    colItems.forEach(function (ci) {
+      var g = { sum: 0, n: 0, min: null, max: null };
+      rowItems.forEach(function (ri) {
+        var a = acc[ri.key + "\u0001" + (colF >= 0 ? ci.key : null)];
+        if (a) { g.sum += a.sum; g.n += a.n; g.min = g.min === null ? a.min : Math.min(g.min, a.min); g.max = g.max === null ? a.max : Math.max(g.max, a.max); }
+      });
+      all.sum += g.sum; all.n += g.n;
+      grand.push({ text: out(g), bold: true });
+    });
+    if (colF >= 0) grand.push({ text: out(all), bold: true });
+    grid.push(grand);
+    return { ref: ref, grid: grid };
+  }
+
+  function pivotInto(model, p) {
+    if (!p || !p.ref) return;
+    var start = colToIndex(p.ref.split(":")[0]);
+    if (start.col < 0 || start.row < 0) return;
+    var byRow = {}, i;
+    for (i = 0; i < model.rows.length; i++) byRow[model.rows[i].r] = model.rows[i];
+    /* Some writers store the pivot's output as ordinary cells; when the range
+       already carries it, leave the file's own values alone. */
+    var parts = p.ref.split(":"), end = colToIndex(parts[1] || parts[0]), filled = 0;
+    for (i = start.row; i <= end.row; i++) {
+      var rowObj = byRow[i];
+      if (!rowObj) continue;
+      for (var c = start.col; c <= end.col; c++) if (rowObj.cells[c] && rowObj.cells[c].text) filled++;
+    }
+    if (filled >= 3) return;
+    var cells = p.grid || [[{ text: p.note, bold: false }]];
+    cells.forEach(function (line, r) {
+      line.forEach(function (cell, c) {
+        if (!cell || !cell.text) return;
+        var rIdx = start.row + r, cIdx = start.col + c;
+        if (!byRow[rIdx]) byRow[rIdx] = { r: rIdx, cells: {} };
+        if (!p.grid && byRow[rIdx].cells[cIdx]) return;
+        byRow[rIdx].cells[cIdx] = { text: cell.text, xf: { numFmtId: 0, numFmtCode: "General", font: { bold: !!cell.bold } }, isDate: false, formula: false };
+        if (cIdx > model.maxCol) model.maxCol = cIdx;
+        if (rIdx > model.maxRow) model.maxRow = rIdx;
+      });
+    });
+    var rows = [];
+    for (var k in byRow) if (byRow.hasOwnProperty(k)) rows.push(byRow[k]);
+    rows.sort(function (a, b) { return a.r - b.r; });
+    model.rows = rows;
+    model.pivot = true;
+  }
+
   function parseXlsx(zip, urlFor) {
     var wbXml = zip.text("xl/workbook.xml");
     if (!wbXml) throw new Error("This file has no Excel workbook part (xl/workbook.xml).");
@@ -2190,6 +2341,12 @@
       var xml = zip.text(target);
       if (!xml) { sheets.push({ name: name, model: { rows: [], maxCol: 0, maxRow: 0, cols: {}, merges: [] }, empty: true }); return; }
       var model = parseSheetXml(xml, shared, styles);
+      var srels = E.readRels(zip, target);
+      Object.keys(srels).forEach(function (rid) {
+        if (!/pivotTable/.test(srels[rid].type || "")) return;
+        var pg = pivotGrid(zip, srels[rid].target);
+        if (pg) pivotInto(model, pg);
+      });
       sheets.push({ name: name, model: model, empty: model.rows.length === 0 });
     });
     return { kind: "xlsx", sheets: sheets };
@@ -2262,6 +2419,8 @@
 
   E.parseXlsx = parseXlsx;
   E.parseXls = parseXls;
+  E.pivotCache = pivotCache;
+  E.pivotGrid = pivotGrid;
   E.renderXlsxRows = renderRows;
   E.xlsxColgroup = colgroup;
   E.formatNumber = formatNumber;
@@ -2775,7 +2934,9 @@
     setMeta("Excel 97-2003 · " + res.sheets.length + (res.sheets.length === 1 ? " sheet" : " sheets") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
-    footNote("Read-only · old .xls format");
+    var hasPivot = false;
+    res.sheets.forEach(function (sh) { if (sh.model.pivot) hasPivot = true; });
+    footNote("Read-only · old .xls format" + (hasPivot ? " · pivot tables not drawn, open in Excel" : ""));
   }
 
   function buildTabs() {
