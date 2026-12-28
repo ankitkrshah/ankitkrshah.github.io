@@ -11,10 +11,13 @@ every 30 minutes.
 
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.6 (versionCode 10), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.6.apk` in the repository root
+- Version: 1.7 (versionCode 11), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.7.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
+- "Open with": `ACTION_VIEW` for Word, Excel, PowerPoint and CSV, by MIME type and by file extension
+  (`.OfficeOpenActivity`). It keeps the document, opens the shell on `office-viewer.html?cma=1` and the page pulls the
+  bytes through the `CMAOffice` bridge. PDFs stay on `MainActivity`.
 - Signing certificate SHA-256: `ea79e52912533066bf5d7bb2ce0dc37a2bec0b9ef04cd39c61cbd8eff2d090ad`
 
 ## Where the signing key lives

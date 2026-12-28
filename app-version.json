@@ -1,9 +1,9 @@
 {
-  "versionCode": 10,
-  "versionName": "1.6",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.6.apk",
-  "sha256": "9ddc0d1627054eb87b562c8c9428b8aab79fa1ab7c73147b62a52d469d51dd02",
-  "sizeBytes": 507310,
-  "notes": "Share a photo from Gallery straight into Image Studio.",
-  "published": "2026-12-27"
+  "versionCode": 11,
+  "versionName": "1.7",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.7.apk",
+  "sha256": "f60e5ac595ec436254c36938ea5a24ab0544bd02ceb0b2f35e8309878bd4c4e5",
+  "sizeBytes": 515560,
+  "notes": "Word, Excel, PowerPoint and CSV files open straight into the office viewer: tap one in Files, pick CMA Ankit, and it can be the default for them.",
+  "published": "2026-12-28"
 }
