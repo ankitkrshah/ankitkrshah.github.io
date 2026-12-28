@@ -29,8 +29,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 TMDB = "https://api.themoviedb.org/3"
 
-MAX_PER_WINDOW = 60
-MAX_ENRICH = 150          # per-run cap on TMDB detail calls
+MAX_PER_WINDOW = 400      # safety valve only; the window query is the real bound
+MAX_ENRICH = 350          # per-run cap on TMDB detail calls
+MAX_PAGES = 40            # hard ceiling on discover pagination (20 rows a page)
 MIN_TOTAL_ITEMS = 8       # refuse to publish a near-empty file
 IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
@@ -227,14 +228,26 @@ def _candidate(row, media, date_field, release_type, platform_hint, basis):
 
 
 def _collect(path, params, media, date_field, release_type, platform_hint, basis,
-             windows, stats, counter, pages):
+             windows, stats, counter, max_pages=MAX_PAGES):
+    """Every row the window query matches, page by page.
+
+    Membership is decided by the query itself - the release-date window plus
+    the region - so pagination walks the API's own total_pages instead of
+    stopping after a fixed number of pages. It used to stop at three pages of a
+    popularity-sorted list, which silently dropped whatever sat just past that
+    boundary: TMDB's popularity is recomputed continuously, so titles slid off
+    the list and back on later runs while their release dates never moved.
+    """
     out = []
-    for page in range(1, pages + 1):
+    page = 1
+    pages_read = 0
+    while page <= max_pages:
         data = tmdb_get(path, dict(params, page=page, include_adult="false",
                                    sort_by="popularity.desc"))
         rows = data.get("results") or []
         if not rows:
             break
+        pages_read += 1
         for row in rows:
             cand = _candidate(row, media, date_field, release_type, platform_hint, basis)
             if not cand:
@@ -243,8 +256,10 @@ def _collect(path, params, media, date_field, release_type, platform_hint, basis
                 continue
             out.append(cand)
             stats[counter] += 1
-        if page >= (data.get("total_pages") or 1):
+        if page >= int(data.get("total_pages") or 1):
             break
+        page += 1
+    print(f"[PAGES] {basis}: {pages_read} page(s), {len(out)} in window")
     return out
 
 
@@ -262,25 +277,25 @@ def discover_tmdb(windows, providers, stats):
         found += _collect("/discover/movie", dict(
             date_win, region="IN", with_release_type="4", watch_region="IN",
             with_watch_providers=provider_ids, with_watch_monetization_types="flatrate"),
-            "movie", "release_date", "OTT", "", "ott_provider", windows, stats, "tmdb_ott", 3)
+            "movie", "release_date", "OTT", "", "ott_provider", windows, stats, "tmdb_ott")
     # Same channel, without the provider filter, so a title whose platform
     # listing lags behind its premiere is still found.
     found += _collect("/discover/movie", dict(date_win, region="IN", with_release_type="4"),
-                      "movie", "release_date", "OTT", "", "ott_india", windows, stats, "tmdb_ott", 5)
+                      "movie", "release_date", "OTT", "", "ott_india", windows, stats, "tmdb_ott")
     # Theatrical releases in India.
     found += _collect("/discover/movie", dict(date_win, region="IN", with_release_type="3|2"),
                       "movie", "release_date", "Theatre", "Theatres", "theatre_india",
-                      windows, stats, "tmdb_theatre", 3)
+                      windows, stats, "tmdb_theatre")
     # Indian series premiering this week.
     found += _collect("/discover/tv", dict(air_win, with_origin_country="IN"),
                       "tv", "first_air_date", "OTT", "", "series_india",
-                      windows, stats, "tmdb_tv", 3)
+                      windows, stats, "tmdb_tv")
     # Series premiering worldwide on an Indian platform this week.
     if provider_ids:
         found += _collect("/discover/tv", dict(air_win, watch_region="IN",
                                                with_watch_providers=provider_ids),
                           "tv", "first_air_date", "OTT", "", "series_provider",
-                          windows, stats, "tmdb_tv", 2)
+                          windows, stats, "tmdb_tv")
     return found
 
 
