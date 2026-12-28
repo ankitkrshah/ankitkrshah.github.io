@@ -456,19 +456,33 @@
     transition: transform .22s ease, opacity .22s ease;
   }
   .ov-title.out { transform: translateY(-101%); opacity: 0; pointer-events: none; }
-  .ov-title { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding-top: env(safe-area-inset-top, 0px); }
-  .ov-trow { display: flex; align-items: center; gap: 4px; min-width: 0; }
-  .ov-title .ov-nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; font-size: 13px; }
-  .ov-meta { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 10px; font-weight: 600; color: #94A3B8; line-height: 1.15; margin-top: -1px; }
-  .ov-meta #ovNote { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ov-title .ov-pg { flex: 0 0 auto; font-size: 10px; font-weight: 700; color: #94A3B8; font-variant-numeric: tabular-nums; }
-  .ov-title .ov-ico {
-    flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
-    background: transparent; border: 0; border-radius: 8px; color: #94A3B8; cursor: pointer; padding: 0;
+  /* The same bar as the IPO page: light card, bordered round-square icon
+     buttons, a centred wordmark, a hairline underneath. Kept short so the
+     document gets the screen. */
+  .ov-title {
+    flex-direction: column; align-items: stretch; justify-content: center; gap: 0;
+    padding: env(safe-area-inset-top, 0px) 10px 0;
+    background: #FFFFFF; color: #0F172A;
+    border-bottom: 1px solid #E2E8F0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
   }
-  .ov-title .ov-ico:active { background: rgba(255, 255, 255, .14); }
-  .ov-title .ov-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  body:not(.has-file) .ov-meta, body:not(.has-file) .ov-title .ov-ico { display: none; }
+  .ov-trow { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .ov-title .ov-nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; font-size: 13px; font-weight: 800; color: #0F172A; }
+  body:not(.has-file) .ov-title .ov-nm { text-align: center; font-size: 15px; background: linear-gradient(135deg, #2563EB, #7C3AED); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .ov-meta { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 10px; font-weight: 700; color: #64748B; line-height: 1.15; }
+  .ov-meta #ovNote { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-title .ov-pg { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #475569; font-variant-numeric: tabular-nums; }
+  .ov-title .ov-ico, .ov-title .ov-eye {
+    flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    background: #F4F7FB; border: 1px solid #E2E8F0; border-radius: 10px; color: #0F172A; cursor: pointer; padding: 0;
+  }
+  .ov-title .ov-ico:active, .ov-title .ov-eye:active { border-color: #6366F1; }
+  .ov-title .ov-ico svg, .ov-title .ov-eye svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  body:not(.has-file) .ov-meta, body:not(.has-file) .ov-title .ov-ico, body:not(.has-file) .ov-title .ov-eye { display: none; }
+  .ov-home { display: none; flex: 0 0 auto; width: 30px; height: 30px; align-items: center; justify-content: center; background: #F4F7FB; border: 1px solid #E2E8F0; border-radius: 10px; color: #0F172A; }
+  body:not(.has-file) .ov-home { display: inline-flex; }
+  .ov-home svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  body:not(.has-file) .ov-title { height: calc(48px + env(safe-area-inset-top, 0px)); }
   .ov-title .ov-eye {
     flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
     background: transparent; border: 0; border-radius: 8px; color: #94A3B8; cursor: pointer; padding: 0;
@@ -651,6 +665,17 @@
     .doc-tbl-wrap, .xs-wrap { overflow: visible !important; }
     .sheet .doc img { max-width: 100% !important; }
   }
+  /* Keep the top of the start screen short so the drop zone is the first thing
+     he sees, the same way the IPO page keeps its header slim. */
+  @media (max-width: 480px) {
+    body:not(.has-file) .page-wrap { padding-top: calc(var(--ov-top) + env(safe-area-inset-top, 0px) + 8px); }
+    .hero-card { padding: 13px 14px; border-radius: 14px; }
+    .hero-card .eyebrow { display: none; }
+    .hero-card h1 { font-size: 16.5px; line-height: 1.26; margin-bottom: 5px; }
+    .hero-card p { font-size: 12px; line-height: 1.42; }
+    .hero-chips { margin-top: 7px; gap: 4px; }
+    .hero-chips span { font-size: 10px; padding: 3px 7px; }
+  }
 </style>
 </head>
 <body>
@@ -658,6 +683,9 @@
   <!-- slim document name bar (hides while reading) -->
   <div class="ov-title" id="ovTitle">
     <div class="ov-trow">
+      <a class="ov-home" href="index.html" aria-label="CMA Ankit home">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      </a>
       <span class="ov-nm" id="ovName">Office Viewer</span>
       <button type="button" class="ov-ico" id="topFind" aria-label="Find in this document">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
@@ -3099,6 +3127,7 @@
   function footNote(text) {
     els.ovNote.textContent = text;
     els.ovNote.title = text;
+    els.ovName.title = (state.name ? state.name + " - " : "") + text;
   }
 
   /* keeps the floating zoom chip clear of the note strip under the page */
