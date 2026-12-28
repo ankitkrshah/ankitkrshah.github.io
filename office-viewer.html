@@ -3345,6 +3345,46 @@
     }
   } catch (e) {}
 
+  /* The Android app's "Open with" for Word, Excel, PowerPoint and CSV. The app
+     keeps the document and loads this page with ?cma=1; the page pulls the
+     bytes through its bridge and opens them, so the viewer comes up on the
+     document itself instead of the picker. Retries while the bridge is still
+     being attached, and does nothing when there is no app or no document. */
+  (function () {
+    if (!/[?&]cma=1/.test(location.search) || window.__cmaOfficeIntake) return;
+    window.__cmaOfficeIntake = true;
+    var tries = 0;
+    function pull(B) {
+      try {
+        if (!B.has()) return false;
+        var name = B.name() || "document";
+        var type = B.type() || "";
+        var parts = [], i = 0, c;
+        while (i < 4000) {
+          c = B.chunk(i);
+          if (!c) break;
+          parts.push(c);
+          i++;
+        }
+        try { B.clear(); } catch (e) {}
+        if (!parts.length) return false;
+        var bin = atob(parts.join("")), u = new Uint8Array(bin.length);
+        for (var k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+        openFile(new File([u], name, { type: type }));
+        try { history.replaceState({}, "", "/office-viewer.html"); } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function go() {
+      var B = window.CMAOffice;
+      if (B && pull(B)) return;
+      if (tries++ < 60) setTimeout(go, 250);
+    }
+    go();
+  })();
+
   /* ============================================================
      Sheets, fit-to-width and pinch zoom.
      Every document renders onto fixed-size sheets: A4 for Word,
