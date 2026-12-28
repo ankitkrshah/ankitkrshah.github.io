@@ -179,35 +179,6 @@
   .dz-privacy { font-size: 11.5px; color: #94A3B8; margin-top: 14px; }
 
   /* Viewer */
-  .viewer-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    border-bottom: 1px solid #E2E8F0;
-    background: #F8FAFC;
-  }
-  .vb-file { min-width: 0; }
-  .vb-name {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #0F172A;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 46vw;
-  }
-  .vb-meta {
-    display: block;
-    font-size: 11px;
-    color: #64748B;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 46vw;
-  }
   .vb-actions { display: flex; gap: 7px; flex-shrink: 0; }
   .btn-ghost {
     background: #FFFFFF;
@@ -376,6 +347,7 @@
   .notice li { margin-bottom: 5px; }
   .notice a { color: #047857; font-weight: 600; }
   .notice .btn-primary { margin-top: 4px; }
+  .notice a.btn-primary { color: #FFFFFF; }
 
   /* Limits */
   .limits { padding: 20px 18px 22px; }
@@ -421,13 +393,13 @@
   .is-hidden { display: none !important; }
   body.has-file .hero-card { display: none; }
   body.has-file .limits { display: none; }
+  body.notice-open .hero-card, body.notice-open .limits, body.notice-open .site-footer { display: none; }
 
   @media (max-width: 720px) {
     .nav-brand { display: none; }
     .hero-card { padding: 24px 20px; }
     .hero-card h1 { font-size: 23px; }
     .limits-grid { grid-template-columns: 1fr; gap: 14px; }
-    .vb-name { max-width: 38vw; }
   }
   @media (max-width: 400px) {
     .page-wrap { padding: 0 10px; }
@@ -436,9 +408,7 @@
     .hero-card p { font-size: 13.5px; }
     .drop-zone { padding: 26px 14px 24px; margin: 10px; }
     .doc { padding: 16px 12px 22px; font-size: 14px; }
-    .viewer-bar { padding: 10px 11px; }
     .btn-ghost { padding: 6px 9px; font-size: 11.5px; }
-    .vb-name { max-width: 34vw; }
   }
 
 
@@ -474,6 +444,7 @@
   body:not(.has-file) .ov-title .ov-nm { text-align: center; font-size: 15px; background: linear-gradient(135deg, #2563EB, #7C3AED); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .ov-meta { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 9.5px; font-weight: 600; color: #7B8698; line-height: 1.15; letter-spacing: 0.005em; }
   .ov-meta #ovNote { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-title .ov-pg:empty { display: none; }
   .ov-title .ov-pg { flex: 0 0 auto; font-size: 9.5px; font-weight: 800; color: #334155; font-variant-numeric: tabular-nums; background: #EFF3F9; border-radius: 6px; padding: 1px 6px; }
   .ov-title .ov-ico, .ov-title .ov-eye {
     flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
@@ -541,7 +512,7 @@
   /* ---------- reader canvas ---------- */
   body:not(.has-file) .page-wrap {
     padding-top: calc(var(--ov-top) + env(safe-area-inset-top, 0px) + 18px);
-    padding-bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 22px);
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   }
   body:not(.has-file) .ov-title .ov-eye { display: none; }
   /* The desk colour runs to every edge, so nothing of the page background
@@ -582,7 +553,9 @@
     touch-action: pan-x pan-y;
     padding: 12px 0 calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 54px);
   }
-  #viewerCard .viewer-foot { flex: 0 0 auto; background: #FFFFFF; border-top: 1px solid #E2E8F0; }
+  /* Only ever the "load more rows" control now - no white band across the
+     bottom, and no second copy of the read-only note (that lives in the top). */
+  #viewerCard .viewer-foot { flex: 0 0 auto; background: transparent; border-top: 0; justify-content: center; padding: 2px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
   .zstage { position: relative; margin: 0 auto; }
   .zsheets { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
   .sheet {
@@ -624,6 +597,8 @@
   .read-doc .doc img { max-width: 100% !important; height: auto; }
   .read-doc .slides { padding: 0; }
   body.reading .ov-zoom { display: none; }
+  /* there are no pages to jump to in reading view */
+  body.reading .ov-pg, body.reading .ov-jump { display: none; }
   body.reading #viewerCard .viewer-body { background: #FFFFFF; }
   .ov-act.on { color: #93C5FD; }
   .ov-toast {
@@ -634,6 +609,8 @@
     opacity: 0; pointer-events: none; transition: opacity .2s ease;
   }
   .ov-toast.on { opacity: 1; }
+  /* keep the toast off the zoom chip */
+  body.has-file.zoomed .ov-toast { bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + var(--ov-foot, 0px) + 52px); }
 
   /* ---------- find in document ---------- */
   .ov-find {
@@ -649,6 +626,8 @@
     color: #F8FAFC; font-family: inherit; font-size: 15px; padding: 9px 10px; outline: none;
   }
   .ov-find input::placeholder { color: #94A3B8; }
+  /* the browser's own clear cross sat in the middle of our dark field */
+  .ov-find input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
   .ov-find .cnt { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #94A3B8; min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
   .ov-find button { flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #CBD5E1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
   .ov-find button:active { background: rgba(255, 255, 255, .16); }
@@ -762,10 +741,6 @@
     </section>
 
     <section class="card is-hidden" id="viewerCard">
-      <div class="viewer-bar is-hidden" aria-hidden="true">
-        <span class="vb-name" id="fileName">document.docx</span>
-        <span class="vb-meta" id="fileMeta"></span>
-      </div>
       <div class="sheet-tabs is-hidden" id="sheetTabs"></div>
       <div class="viewer-body" id="viewerBody"></div>
       <div class="viewer-foot is-hidden" id="viewerFoot"></div>
@@ -2640,8 +2615,6 @@
     pickBtn: document.getElementById("pickBtn"),
     fileInput: document.getElementById("fileInput"),
     viewerCard: document.getElementById("viewerCard"),
-    fileName: document.getElementById("fileName"),
-    fileMeta: document.getElementById("fileMeta"),
     printBtn: document.getElementById("printBtn"),
     changeBtn: document.getElementById("changeBtn"),
     sheetTabs: document.getElementById("sheetTabs"),
@@ -2677,7 +2650,7 @@
     findCnt: document.getElementById("findCnt")
   };
 
-  var state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
+  var state = { name: "", meta: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
   try { if (sessionStorage.getItem("ov-mode") === "read") state.mode = "read"; } catch (e) {}
   var objectUrls = [];
 
@@ -2705,11 +2678,15 @@
     show(els.viewerCard, false);
     show(els.noticeCard, false);
     document.body.classList.remove("has-file");
+    document.body.classList.remove("notice-open");
     document.body.classList.remove("ov-topless");
     clearTimeout(autoHideT);
     barHidden = false;
     chromeHidden = false;
     els.ovBar.classList.remove("out");
+    /* the name bar is hidden by a class, not only by the flag - without this
+       Home could land on a start screen with no header at all */
+    els.ovTitle.classList.remove("out");
     document.body.classList.remove("ov-clean");
     els.viewerBody.innerHTML = "";
     els.sheetTabs.innerHTML = "";
@@ -2723,23 +2700,23 @@
     document.body.classList.remove("reading");
     document.body.classList.remove("zoomed");
     updateReadBtn();
-    state = { name: "", file: state.file, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, mode: state.mode || "page" };
+    state = { name: "", meta: "", file: state.file, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, mode: state.mode || "page" };
   }
 
   function notice(html) {
     els.noticeBody.innerHTML = html;
     show(els.noticeCard, true);
-    document.body.classList.add("has-file");
+    /* Not the viewer layout: the page keeps its header space and its scroll,
+       so the notice is never tucked under the bar. */
+    document.body.classList.add("notice-open");
     window.scrollTo({ top: 0 });
   }
 
-  function setMeta(text) { els.fileMeta.textContent = text; }
+  function setMeta(text) { state.meta = text; }
 
   function startViewer(name) {
     resetView();
     state.name = name;
-    els.fileName.textContent = name;
-    els.fileName.title = name;
     els.ovName.textContent = name;
     els.ovName.title = name;
     els.ovPage.textContent = "";
@@ -2959,7 +2936,7 @@
     if (res.stats.tables) bits.push(res.stats.tables + (res.stats.tables === 1 ? " table" : " tables"));
     if (res.stats.images) bits.push(res.stats.images + (res.stats.images === 1 ? " image" : " images"));
     setMeta("Word · " + fmtBytes(file.size));
-    footNote("Read-only" + (bits.length ? " · " + bits.join(" · ") : "") + " · nothing uploaded");
+    footNote(bits.join(" · "));
   }
 
   function docFlow(res) {
@@ -2999,8 +2976,8 @@
     state.kind = "pptx";
     state.res = res;
     paintDeck();
-    setMeta("PowerPoint · " + res.slideCount + (res.slideCount === 1 ? " slide" : " slides") + " · " + fmtBytes(file.size));
-    footNote("Read-only · slide text and pictures only");
+    setMeta("PowerPoint · " + fmtBytes(file.size));
+    footNote("text and pictures only");
   }
 
   function deckCards(res) {
@@ -3072,7 +3049,7 @@
     selectSheet(0);
     var hasPivot = false;
     res.sheets.forEach(function (sh) { if (sh.model.pivot) hasPivot = true; });
-    footNote("Read-only · old .xls format" + (hasPivot ? " · pivot tables not drawn, open in Excel" : ""));
+    footNote("old .xls format" + (hasPivot ? " · pivot tables not drawn, open in Excel" : ""));
   }
 
   function buildTabs() {
@@ -3134,9 +3111,6 @@
       els.viewerFoot.appendChild(btn);
     } else {
       els.viewerFoot.innerHTML = "";
-      var done = document.createElement("span");
-      done.textContent = total + (total === 1 ? " row" : " rows") + " · read-only preview";
-      els.viewerFoot.appendChild(done);
     }
     if (model.maxCol + 1 > 60) notes.push("showing the first 60 columns");
     if (notes.length) {
@@ -3144,13 +3118,19 @@
       extra.textContent = " · " + notes.join(", ");
       els.viewerFoot.appendChild(extra);
     }
-    show(els.viewerFoot, true);
+    footNote(total + (total === 1 ? " row" : " rows"));
+    show(els.viewerFoot, els.viewerFoot.children.length > 0);
     if (zs.stage) { measure(); fitWidth(true); }
     refreshFind();
   }
 
   /* The read-only note lives in the slim top bar now, not a strip on every page. */
-  function footNote(text) {
+  function footNote(extra) {
+    var bits = [];
+    if (state.meta) bits.push(state.meta);
+    bits.push("read-only");
+    if (extra) bits.push(extra);
+    var text = bits.join(" · ");
     els.ovNote.textContent = text;
     els.ovNote.title = text;
     els.ovName.title = (state.name ? state.name + " - " : "") + text;
@@ -3183,7 +3163,7 @@
     setMeta("CSV · " + model.rows.length + (model.rows.length === 1 ? " row" : " rows") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
-    footNote("Read-only · plain sheet");
+    footNote("");
   }
 
   function csvModel(text) {
@@ -3442,7 +3422,9 @@
   }
 
   function paintPageNo() {
-    if (!zs.sheets) { els.ovPage.textContent = ""; return; }
+    /* pages are a Word and PowerPoint idea - a spreadsheet is one sheet, and
+       "1 page" over a 181-row grid says nothing true */
+    if (!zs.sheets || (state.kind !== "docx" && state.kind !== "pptx")) { els.ovPage.textContent = ""; return; }
     var n = zs.sheets.children.length;
     if (n < 2) { els.ovPage.textContent = n === 1 ? "1 page" : ""; return; }
     els.ovPage.textContent = pageAt() + "/" + n;
@@ -3452,7 +3434,12 @@
   function fitPage() {
     if (!zs.sheets) return;
     var body = els.viewerBody;
-    var kw = (body.clientWidth - 16) / zs.natW, kh = (body.clientHeight - 26) / zs.natH;
+    /* A Word or PowerPoint page is one page; a spreadsheet has no pages, so
+       there the whole grid is the thing to fit. Fitting the entire document
+       stack was a 12% view of everything at once. */
+    var paged = state.kind === "docx" || state.kind === "pptx";
+    var refH = (paged && zs.sheets.children.length) ? zs.sheets.children[0].offsetHeight : zs.natH;
+    var kw = (body.clientWidth - 16) / zs.natW, kh = (body.clientHeight - 26) / refH;
     applyK(Math.min(kw, kh));
     body.scrollTop = 0; body.scrollLeft = 0;
     els.zPage.classList.add("on");
@@ -3610,6 +3597,8 @@
     document.body.classList.remove("has-file");
     document.body.classList.remove("reading");
     setBars(false);
+    /* offer the file he just closed straight away, not only after a reload */
+    offerLast();
     window.scrollTo({ top: 0 });
   }
 
@@ -3728,6 +3717,7 @@
   function updateReadBtn() {
     var usable = state.kind === "docx" || state.kind === "pptx";
     els.barRead.style.display = usable ? "" : "none";
+
     var reading = state.mode === "read";
     els.barReadLbl.textContent = reading ? "Page" : "Reading";
     els.barRead.setAttribute("aria-pressed", reading ? "true" : "false");
@@ -3737,6 +3727,8 @@
   function toggleRead() {
     if (!(state.kind === "docx" || state.kind === "pptx")) return;
     state.mode = state.mode === "read" ? "page" : "read";
+    show(els.pgJump, false);
+    els.ovPage.classList.remove("is-hidden");
     try { sessionStorage.setItem("ov-mode", state.mode); } catch (e) {}
     setBars(false);
     armAutoHide();
