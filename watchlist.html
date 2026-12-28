@@ -532,6 +532,9 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
+    // encodeURIComponent leaves " ' ( ) ! * raw; reviews can contain quotes, so encode them too
+    const encodeWaText = (s) => encodeURIComponent(s).replace(/[!'()*"]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+
     function reviewShareText(i) {
       const where = [i.ott, i.dateLabel].filter(Boolean).join(", ");
       const film = i.title + (where ? ` (${where})` : "");
@@ -546,7 +549,7 @@
         try { await navigator.share({ text: msg }); return; }
         catch (err) { if (err && err.name === "AbortError") return; }
       }
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      window.open(`https://wa.me/?text=${encodeWaText(msg)}`, "_blank", "noopener");
     }
 
     document.getElementById("cards-grid").addEventListener("click", (e) => {
