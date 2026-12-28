@@ -535,15 +535,28 @@
     // encodeURIComponent leaves " ' ( ) ! * raw; reviews can contain quotes, so encode them too
     const encodeWaText = (s) => encodeURIComponent(s).replace(/[!'()*"]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 
-    /* One review, drawn as a shareable card image */
-    const RCARD = { W: 1080, M: 56, P: 64, R: 44, innerW: 1080 - 2 * 56 - 2 * 64 };
+    /* One review, drawn as a designed share card */
+    const RCARD = { W: 1080, PAD: 96, FRAME: 40, R: 44, innerW: 1080 - 2 * 96 };
     const rcFont = (size, weight, italic) => `${italic ? "italic " : ""}${weight} ${size}px "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif`;
+    const rcAccent = (rating) => {
+      if (rating >= 8) return { a: "#F7C948", b: "#FF9F43", ink: "#20160a" };
+      if (rating >= 6.5) return { a: "#34D399", b: "#22D3EE", ink: "#04241c" };
+      if (rating >= 5) return { a: "#60A5FA", b: "#A78BFA", ink: "#0b1030" };
+      return { a: "#F472B6", b: "#FB7185", ink: "#2a0713" };
+    };
 
     function rcWrap(ctx, text, maxW) {
       const words = String(text || "").split(/\s+/).filter(Boolean);
       const lines = [];
       let line = "";
-      for (const w of words) {
+      for (let w of words) {
+        while (ctx.measureText(w).width > maxW) {   // a long URL or run-on word must not overflow the frame
+          let i = w.length;
+          while (i > 1 && ctx.measureText(w.slice(0, i)).width > maxW) i--;
+          if (line) { lines.push(line); line = ""; }
+          lines.push(w.slice(0, i));
+          w = w.slice(i);
+        }
         const t = line ? line + " " + w : w;
         if (ctx.measureText(t).width <= maxW || !line) line = t;
         else { lines.push(line); line = w; }
@@ -553,23 +566,27 @@
     }
 
     function rcPlan(ctx, item) {
-      const plan = {};
+      const plan = { accent: rcAccent(item.rating || 0) };
       ctx.font = rcFont(32, 800);
-      plan.badge = item.rating > 0 ? { text: `\u2605 ${item.rating.toFixed(1)}`, w: ctx.measureText(`\u2605 ${item.rating.toFixed(1)}`).width + 44, h: 50 } : null;
+      const badgeText = item.rating > 0 ? `\u2605 ${item.rating.toFixed(1)}` : "";
+      plan.badge = item.rating > 0 ? { text: badgeText, w: ctx.measureText(badgeText).width + 46, h: 54 } : null;
       ctx.font = rcFont(56, 800);
-      plan.title = rcWrap(ctx, item.title, RCARD.innerW - (plan.badge ? plan.badge.w + 28 : 0)).slice(0, 3);
-      ctx.font = rcFont(28, 700);
+      const titleW = RCARD.innerW - (plan.badge ? plan.badge.w + 26 : 0);
+      let title = rcWrap(ctx, item.title, titleW);
+      if (title.length > 3) { title = title.slice(0, 3); title[2] = title[2].replace(/[\s,.;:]+$/, "") + " \u2026"; }
+      plan.title = title;
+      ctx.font = rcFont(27, 700);
       plan.platform = item.ott ? { text: item.ott, w: ctx.measureText(item.ott).width + 36, h: 46 } : null;
       ctx.font = rcFont(40, 500, true);
-      let rev = rcWrap(ctx, `\u201c${item.review}\u201d`, RCARD.innerW);
-      if (rev.length > 12) { rev = rev.slice(0, 12); rev[11] = rev[11].replace(/[\s,.;:]+$/, "") + " \u2026\u201d"; }
+      let rev = rcWrap(ctx, `\u201c${item.review}\u201d`, RCARD.innerW - 30);
+      if (rev.length > 14) { rev = rev.slice(0, 14); rev[13] = rev[13].replace(/[\s,.;:]+$/, "") + " \u2026\u201d"; }
       plan.review = rev;
-      plan.h =
-        RCARD.P + 30 + 26 +
-        plan.title.length * 56 * 1.2 + 20 +
-        46 + 30 +
-        plan.review.length * 40 * 1.55 + 36 +
-        2 + 32 + 38 + 38 + 28 + RCARD.P;
+      const contentH =
+        30 + 26 + plan.title.length * 56 * 1.2 + 22 + 46 + 34 +
+        plan.review.length * 40 * 1.55 + 40 + 2 + 32 + 58;
+      const footerZone = 70;
+      plan.h = Math.max(940, RCARD.PAD * 2 + contentH + footerZone);
+      plan.offset = Math.max(0, Math.round((plan.h - RCARD.PAD * 2 - footerZone - contentH) / 2));
       return plan;
     }
 
@@ -586,82 +603,120 @@
       const cv = document.createElement("canvas");
       const probe = cv.getContext("2d");
       const plan = rcPlan(probe, item);
+      const acc = plan.accent;
       const cardH = Math.round(plan.h);
       cv.width = RCARD.W;
-      cv.height = cardH + RCARD.M * 2;
+      cv.height = cardH;
       const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
 
-      const bg = ctx.createLinearGradient(0, 0, RCARD.W, cv.height);
-      bg.addColorStop(0, "#142942");
-      bg.addColorStop(1, "#1F3E63");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, cv.width, cv.height);
+      // base
+      const base = ctx.createLinearGradient(0, 0, W, H);
+      base.addColorStop(0, "#0B1524");
+      base.addColorStop(0.55, "#142942");
+      base.addColorStop(1, "#1B3A5C");
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, W, H);
 
-      const cx = RCARD.M, cy = RCARD.M, cw = RCARD.W - RCARD.M * 2;
-      ctx.save();
-      ctx.shadowColor = "rgba(3,10,22,0.38)";
-      ctx.shadowBlur = 46;
-      ctx.shadowOffsetY = 18;
-      ctx.fillStyle = "#ffffff";
-      rcRoundRect(ctx, cx, cy, cw, cardH, RCARD.R);
-      ctx.fill();
-      ctx.restore();
+      // colour wash, top right and bottom left
+      const glow = (cx, cy, r, color, alpha) => {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      };
+      glow(W * 0.86, H * 0.12, W * 0.78, acc.a, 0.5);
+      glow(W * 0.1, H * 0.95, W * 0.7, acc.b, 0.28);
 
-      const x = cx + RCARD.P;
-      const right = cx + cw - RCARD.P;
-      let y = cy + RCARD.P;
+      // frame: gradient ring + inner hairline
+      const frameGrad = ctx.createLinearGradient(0, 0, W, H);
+      frameGrad.addColorStop(0, acc.a);
+      frameGrad.addColorStop(1, acc.b);
+      ctx.strokeStyle = frameGrad;
+      ctx.lineWidth = 5;
+      ctx.globalAlpha = 0.85;
+      rcRoundRect(ctx, RCARD.FRAME, RCARD.FRAME, W - RCARD.FRAME * 2, H - RCARD.FRAME * 2, 56);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 2;
+      rcRoundRect(ctx, RCARD.FRAME + 16, RCARD.FRAME + 16, W - (RCARD.FRAME + 16) * 2, H - (RCARD.FRAME + 16) * 2, 44);
+      ctx.stroke();
 
-      ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#1F3E63";
+      const x = RCARD.PAD;
+      const right = W - RCARD.PAD;
+      let y = RCARD.PAD + plan.offset;
+
+      // eyebrow
+      ctx.fillStyle = acc.a;
       ctx.font = rcFont(26, 800);
       ctx.save();
-      if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
       ctx.fillText("COMMUNITY PICK", x, y + 22);
       ctx.restore();
       y += 30 + 26;
 
+      // rating badge
       if (plan.badge) {
         const bx = right - plan.badge.w;
-        ctx.fillStyle = "#0f172a";
-        rcRoundRect(ctx, bx, y - 6, plan.badge.w, plan.badge.h, plan.badge.h / 2);
+        const bg = ctx.createLinearGradient(bx, y, bx + plan.badge.w, y + plan.badge.h);
+        bg.addColorStop(0, acc.a);
+        bg.addColorStop(1, acc.b);
+        ctx.fillStyle = bg;
+        rcRoundRect(ctx, bx, y, plan.badge.w, plan.badge.h, plan.badge.h / 2);
         ctx.fill();
-        ctx.fillStyle = "#fde68a";
+        ctx.fillStyle = acc.ink;
         ctx.font = rcFont(32, 800);
         ctx.textAlign = "center";
-        ctx.fillText(plan.badge.text, bx + plan.badge.w / 2, y - 6 + plan.badge.h / 2 + 11);
+        ctx.fillText(plan.badge.text, bx + plan.badge.w / 2, y + plan.badge.h / 2 + 11);
         ctx.textAlign = "left";
       }
 
-      ctx.fillStyle = "#0f172a";
+      // title
+      ctx.fillStyle = "#ffffff";
       ctx.font = rcFont(56, 800);
       const titleLH = 56 * 1.2;
       plan.title.forEach((line, i) => ctx.fillText(line, x, y + 44 + i * titleLH));
-      y += plan.title.length * titleLH + 20;
+      y += plan.title.length * titleLH + 22;
 
+      // platform + date
       if (plan.platform) {
-        ctx.fillStyle = "#EEF2F7";
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
         rcRoundRect(ctx, x, y, plan.platform.w, plan.platform.h, plan.platform.h / 2);
         ctx.fill();
-        ctx.fillStyle = "#1F3E63";
-        ctx.font = rcFont(28, 700);
+        ctx.fillStyle = "#EAF1FB";
+        ctx.font = rcFont(27, 700);
         ctx.fillText(plan.platform.text, x + 18, y + plan.platform.h / 2 + 10);
       }
       if (item.dateLabel) {
-        ctx.fillStyle = "#64748b";
-        ctx.font = rcFont(28, 600);
+        ctx.fillStyle = "rgba(234,241,251,0.62)";
+        ctx.font = rcFont(27, 600);
         ctx.fillText(item.dateLabel, x + (plan.platform ? plan.platform.w + 18 : 0), y + 32);
       }
-      y += 46 + 30;
+      y += 46 + 34;
 
-      ctx.fillStyle = "#334155";
+      // review, with an accent rail
+      const railH = plan.review.length * 40 * 1.55 + 8;
+      const rail = ctx.createLinearGradient(x, y, x, y + railH);
+      rail.addColorStop(0, acc.a);
+      rail.addColorStop(1, acc.b);
+      ctx.fillStyle = rail;
+      rcRoundRect(ctx, x, y, 6, railH, 3);
+      ctx.fill();
+      ctx.fillStyle = "#EDF3FC";
       ctx.font = rcFont(40, 500, true);
       const revLH = 40 * 1.55;
-      plan.review.forEach((line, i) => ctx.fillText(line, x, y + 40 + i * revLH));
-      y += plan.review.length * revLH + 36;
+      plan.review.forEach((line, i) => ctx.fillText(line, x + 30, y + 40 + i * revLH));
+      y += plan.review.length * revLH + 40;
 
-      ctx.strokeStyle = "#e2e8f0";
+      // divider
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
       ctx.lineWidth = 2;
-      ctx.setLineDash([9, 9]);
+      ctx.setLineDash([8, 8]);
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(right, y);
@@ -669,44 +724,47 @@
       ctx.setLineDash([]);
       y += 32;
 
-      ctx.fillStyle = "#64748b";
-      ctx.font = rcFont(30, 600);
-      ctx.fillText("By ", x, y + 28);
-      const byW = ctx.measureText("By ").width;
-      ctx.fillStyle = "#142942";
-      ctx.font = rcFont(30, 800);
-      ctx.fillText(item.by || "Anonymous", x + byW, y + 28);
-      y += 38 + 38;
-
-      ctx.fillStyle = "#34D399";
+      // byline with initial badge
+      const by = item.by || "Anonymous";
+      const initial = (by.trim()[0] || "A").toUpperCase();
+      const av = 58;
+      const avGrad = ctx.createLinearGradient(x, y, x + av, y + av);
+      avGrad.addColorStop(0, acc.a);
+      avGrad.addColorStop(1, acc.b);
+      ctx.fillStyle = avGrad;
       ctx.beginPath();
-      ctx.arc(x + 8, y + 12, 8, 0, Math.PI * 2);
+      ctx.arc(x + av / 2, y + av / 2, av / 2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#142942";
+      ctx.fillStyle = acc.ink;
       ctx.font = rcFont(28, 800);
-      ctx.fillText("Watchlist Radar", x + 28, y + 22);
-      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "center";
+      ctx.fillText(initial, x + av / 2, y + av / 2 + 10);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "rgba(234,241,251,0.6)";
+      ctx.font = rcFont(27, 600);
+      ctx.fillText("Reviewed by ", x + av + 20, y + 38);
+      const rvW = ctx.measureText("Reviewed by ").width;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = rcFont(30, 800);
+      ctx.fillText(by, x + av + 20 + rvW, y + 38);
+
+      // brand, pinned to the foot of the card
+      const fy = H - RCARD.PAD - 2;
+      ctx.fillStyle = acc.a;
+      ctx.beginPath();
+      ctx.arc(x + 8, fy - 10, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = rcFont(28, 800);
+      ctx.fillText("Watchlist Radar", x + 28, fy);
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
       ctx.font = rcFont(24, 600);
       ctx.textAlign = "right";
-      ctx.fillText("ankitkrshah.github.io", right, y + 22);
+      ctx.fillText("ankitkrshah.github.io/watchlist.html", right, fy);
       ctx.textAlign = "left";
 
       return cv;
-    }
-
-    function reviewCardFile(item) {
-      return new Promise((resolve) => {
-        const cv = drawReviewCard(item);
-        const slug = normalizeKey(item.title).replace(/\s+/g, "-").slice(0, 60) || "pick";
-        const done = (blob) => resolve(new File([blob], `watchlist-review-${slug}.png`, { type: "image/png" }));
-        if (cv.toBlob) cv.toBlob(done, "image/png");
-        else {
-          const bin = atob(cv.toDataURL("image/png").split(",")[1]);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          done(new Blob([bytes], { type: "image/png" }));
-        }
-      });
     }
 
     async function shareReview(key) {
