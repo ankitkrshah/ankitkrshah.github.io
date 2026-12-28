@@ -789,6 +789,12 @@
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
       const file = await reviewCardFile(item);
       const linkText = `Watchlist Radar: ${PAGE_URL}`;
+      /* Inside the CMA Ankit app there is no Web Share API. The app's bridge
+         hands the card to Android's own chooser instead, image attached. */
+      if (typeof window.__cmaShareBlob === "function") {
+        try { await window.__cmaShareBlob(file, file.name, linkText); return; }
+        catch { }
+      }
       let canFiles = false;
       try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch { canFiles = false; }
       if (canFiles) {

@@ -3781,6 +3781,7 @@
      says what it will really do: share the file, or save a copy of it. */
   var shareMode = "save";
   function shareSupported() {
+    if (typeof window.__cmaShareBlob === "function") return true;
     if (typeof navigator.share !== "function") return false;
     try {
       if (typeof navigator.canShare === "function") {
@@ -3818,6 +3819,11 @@
   function shareFile() {
     var f = state.file;
     if (!f) { toast("Open a file first"); return; }
+    /* In the app the system share sheet comes from the app's own bridge. */
+    if (typeof window.__cmaShareBlob === "function") {
+      window.__cmaShareBlob(f, f.name, "").then(function () {}, function () { saveCopy(); });
+      return;
+    }
     if (shareMode !== "share") { saveCopy(); return; }
     try {
       var p = navigator.share({ files: [f], title: f.name });

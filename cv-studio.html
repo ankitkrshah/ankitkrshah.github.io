@@ -2612,6 +2612,9 @@
       try {
         const blob = await buildPdfBlob();
         const file = new File([blob], fname, { type: 'application/pdf' });
+        if (typeof window.__cmaShareBlob === 'function') {
+          try { await window.__cmaShareBlob(file, fname, msg); return; } catch {}
+        }
         if (navigator.canShare?.({ files: [file] })) { await navigator.share({ title: d.name, text: msg, files: [file] }); return; }
         saveAs(blob, fname);
         window.open(`https://wa.me/?text=${encodeURIComponent(msg + ' — PDF saved, please attach.')}`, '_blank', 'noopener');
