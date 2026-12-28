@@ -1,10 +1,10 @@
 {
-  "last_updated": "26-Dec-26 · 02:09 PM IST",
+  "last_updated": "28-Dec-26 · 08:28 AM IST",
   "ipos": [
     {
       "name": "Transline Technologies",
       "type": "Mainboard",
-      "status": "Upcoming",
+      "status": "Live",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -37,7 +37,7 @@
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "preliminary",
+      "basis": "live",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
@@ -113,12 +113,12 @@
         }
       ],
       "data_source": "RHP 17-Dec-2026 https://translineindia.com/documents/ipo-documents/rhp.pdf (cover, printed p121, p124); band/lot/dates: ET 23-Dec-2026 + zerodha.com/ipo/440628",
-      "basis_reason": "Bidding has not opened yet"
+      "basis_reason": null
     },
     {
       "name": "Oswal Cables",
       "type": "Mainboard",
-      "status": "Upcoming",
+      "status": "Live",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -151,7 +151,7 @@
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "preliminary",
+      "basis": "live",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
@@ -230,12 +230,12 @@
       "listing_gain": null,
       "data_source": "RHP 21-Dec-2026 (restated financials p.76-78, p.142-145; basis for offer price p.117-118) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
       "research": "rhp",
-      "basis_reason": "Bidding has not opened yet"
+      "basis_reason": null
     },
     {
       "name": "Shriram Food Industry",
       "type": "Mainboard",
-      "status": "Upcoming",
+      "status": "Live",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -268,7 +268,7 @@
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "preliminary",
+      "basis": "live",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
@@ -347,12 +347,12 @@
       "listing_gain": null,
       "data_source": "RHP 19-Dec-2026 (restated financials p.76-81, p.121-124; basis for offer price p.119-124) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
       "research": "rhp",
-      "basis_reason": "Bidding has not opened yet"
+      "basis_reason": null
     },
     {
       "name": "Conceptia Technologies",
       "type": "SME",
-      "status": "Upcoming",
+      "status": "Live",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -385,7 +385,7 @@
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "preliminary",
+      "basis": "live",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
@@ -464,7 +464,7 @@
       "listing_gain": null,
       "data_source": "RHP 19-Dec-2026 (restated financials p.S1-S3, p.93-96; basis for offer price p.93-96) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
       "research": "rhp",
-      "basis_reason": "Bidding has not opened yet"
+      "basis_reason": null
     },
     {
       "name": "Supreet Chemicals",
@@ -2980,8 +2980,8 @@
       "name": "Atomberg Technologies",
       "type": "Mainboard",
       "status": "Closed",
-      "open_date": "2026-12-10",
-      "close_date": "2026-12-14",
+      "open_date": "2026-12-11",
+      "close_date": "2026-12-15",
       "listing_date": "2026-12-17",
       "price_min": 120,
       "price_max": 127,
@@ -3206,8 +3206,8 @@
       "name": "Lalbaba Engineering",
       "type": "Mainboard",
       "status": "Closed",
-      "open_date": "2026-12-09",
-      "close_date": "2026-12-13",
+      "open_date": "2026-12-10",
+      "close_date": "2026-12-14",
       "listing_date": "2026-12-16",
       "price_min": 400,
       "price_max": 422,
