@@ -535,21 +535,202 @@
     // encodeURIComponent leaves " ' ( ) ! * raw; reviews can contain quotes, so encode them too
     const encodeWaText = (s) => encodeURIComponent(s).replace(/[!'()*"]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 
-    function reviewShareText(i) {
-      const where = [i.ott, i.dateLabel].filter(Boolean).join(", ");
-      const film = i.title + (where ? ` (${where})` : "");
-      return `“${i.review}”\n— ${i.by} on ${film}\n\nWatchlist Radar: ${PAGE_URL}`;
+    /* One review, drawn as a shareable card image */
+    const RCARD = { W: 1080, M: 56, P: 64, R: 44, innerW: 1080 - 2 * 56 - 2 * 64 };
+    const rcFont = (size, weight, italic) => `${italic ? "italic " : ""}${weight} ${size}px "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif`;
+
+    function rcWrap(ctx, text, maxW) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const t = line ? line + " " + w : w;
+        if (ctx.measureText(t).width <= maxW || !line) line = t;
+        else { lines.push(line); line = w; }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function rcPlan(ctx, item) {
+      const plan = {};
+      ctx.font = rcFont(32, 800);
+      plan.badge = item.rating > 0 ? { text: `\u2605 ${item.rating.toFixed(1)}`, w: ctx.measureText(`\u2605 ${item.rating.toFixed(1)}`).width + 44, h: 50 } : null;
+      ctx.font = rcFont(56, 800);
+      plan.title = rcWrap(ctx, item.title, RCARD.innerW - (plan.badge ? plan.badge.w + 28 : 0)).slice(0, 3);
+      ctx.font = rcFont(28, 700);
+      plan.platform = item.ott ? { text: item.ott, w: ctx.measureText(item.ott).width + 36, h: 46 } : null;
+      ctx.font = rcFont(40, 500, true);
+      let rev = rcWrap(ctx, `\u201c${item.review}\u201d`, RCARD.innerW);
+      if (rev.length > 12) { rev = rev.slice(0, 12); rev[11] = rev[11].replace(/[\s,.;:]+$/, "") + " \u2026\u201d"; }
+      plan.review = rev;
+      plan.h =
+        RCARD.P + 30 + 26 +
+        plan.title.length * 56 * 1.2 + 20 +
+        46 + 30 +
+        plan.review.length * 40 * 1.55 + 36 +
+        2 + 32 + 38 + 38 + 28 + RCARD.P;
+      return plan;
+    }
+
+    function rcRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+      else {
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      }
+    }
+
+    function drawReviewCard(item) {
+      const cv = document.createElement("canvas");
+      const probe = cv.getContext("2d");
+      const plan = rcPlan(probe, item);
+      const cardH = Math.round(plan.h);
+      cv.width = RCARD.W;
+      cv.height = cardH + RCARD.M * 2;
+      const ctx = cv.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, RCARD.W, cv.height);
+      bg.addColorStop(0, "#142942");
+      bg.addColorStop(1, "#1F3E63");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const cx = RCARD.M, cy = RCARD.M, cw = RCARD.W - RCARD.M * 2;
+      ctx.save();
+      ctx.shadowColor = "rgba(3,10,22,0.38)";
+      ctx.shadowBlur = 46;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = "#ffffff";
+      rcRoundRect(ctx, cx, cy, cw, cardH, RCARD.R);
+      ctx.fill();
+      ctx.restore();
+
+      const x = cx + RCARD.P;
+      const right = cx + cw - RCARD.P;
+      let y = cy + RCARD.P;
+
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#1F3E63";
+      ctx.font = rcFont(26, 800);
+      ctx.save();
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
+      ctx.fillText("COMMUNITY PICK", x, y + 22);
+      ctx.restore();
+      y += 30 + 26;
+
+      if (plan.badge) {
+        const bx = right - plan.badge.w;
+        ctx.fillStyle = "#0f172a";
+        rcRoundRect(ctx, bx, y - 6, plan.badge.w, plan.badge.h, plan.badge.h / 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = rcFont(32, 800);
+        ctx.textAlign = "center";
+        ctx.fillText(plan.badge.text, bx + plan.badge.w / 2, y - 6 + plan.badge.h / 2 + 11);
+        ctx.textAlign = "left";
+      }
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = rcFont(56, 800);
+      const titleLH = 56 * 1.2;
+      plan.title.forEach((line, i) => ctx.fillText(line, x, y + 44 + i * titleLH));
+      y += plan.title.length * titleLH + 20;
+
+      if (plan.platform) {
+        ctx.fillStyle = "#EEF2F7";
+        rcRoundRect(ctx, x, y, plan.platform.w, plan.platform.h, plan.platform.h / 2);
+        ctx.fill();
+        ctx.fillStyle = "#1F3E63";
+        ctx.font = rcFont(28, 700);
+        ctx.fillText(plan.platform.text, x + 18, y + plan.platform.h / 2 + 10);
+      }
+      if (item.dateLabel) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = rcFont(28, 600);
+        ctx.fillText(item.dateLabel, x + (plan.platform ? plan.platform.w + 18 : 0), y + 32);
+      }
+      y += 46 + 30;
+
+      ctx.fillStyle = "#334155";
+      ctx.font = rcFont(40, 500, true);
+      const revLH = 40 * 1.55;
+      plan.review.forEach((line, i) => ctx.fillText(line, x, y + 40 + i * revLH));
+      y += plan.review.length * revLH + 36;
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([9, 9]);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      y += 32;
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = rcFont(30, 600);
+      ctx.fillText("By ", x, y + 28);
+      const byW = ctx.measureText("By ").width;
+      ctx.fillStyle = "#142942";
+      ctx.font = rcFont(30, 800);
+      ctx.fillText(item.by || "Anonymous", x + byW, y + 28);
+      y += 38 + 38;
+
+      ctx.fillStyle = "#34D399";
+      ctx.beginPath();
+      ctx.arc(x + 8, y + 12, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#142942";
+      ctx.font = rcFont(28, 800);
+      ctx.fillText("Watchlist Radar", x + 28, y + 22);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = rcFont(24, 600);
+      ctx.textAlign = "right";
+      ctx.fillText("ankitkrshah.github.io", right, y + 22);
+      ctx.textAlign = "left";
+
+      return cv;
+    }
+
+    function reviewCardFile(item) {
+      return new Promise((resolve) => {
+        const cv = drawReviewCard(item);
+        const slug = normalizeKey(item.title).replace(/\s+/g, "-").slice(0, 60) || "pick";
+        const done = (blob) => resolve(new File([blob], `watchlist-review-${slug}.png`, { type: "image/png" }));
+        if (cv.toBlob) cv.toBlob(done, "image/png");
+        else {
+          const bin = atob(cv.toDataURL("image/png").split(",")[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          done(new Blob([bytes], { type: "image/png" }));
+        }
+      });
     }
 
     async function shareReview(key) {
       const item = allItems.find((i) => i._key === key);
       if (!item || !item.review) return;
-      const msg = reviewShareText(item);
-      if (navigator.share) {
-        try { await navigator.share({ text: msg }); return; }
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const file = await reviewCardFile(item);
+      const linkText = `Watchlist Radar: ${PAGE_URL}`;
+      let canFiles = false;
+      try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch { canFiles = false; }
+      if (canFiles) {
+        try { await navigator.share({ files: [file], text: linkText }); return; }
         catch (err) { if (err && err.name === "AbortError") return; }
       }
-      window.open(`https://wa.me/?text=${encodeWaText(msg)}`, "_blank", "noopener");
+      const url = URL.createObjectURL(file);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      window.open(`https://wa.me/?text=${encodeWaText(linkText)}`, "_blank", "noopener");
+      showToast("Review card saved \u2014 attach it in WhatsApp");
     }
 
     document.getElementById("cards-grid").addEventListener("click", (e) => {
