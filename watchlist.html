@@ -114,6 +114,9 @@
     .tag { font-size: 0.62rem; font-weight: 600; padding: 2px 5px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
     .review { font-size: 0.7rem; color: var(--muted); font-style: italic; }
     .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+    .by-r { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+    .rev-share { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 6px; cursor: pointer; transition: .12s; }
+    .rev-share:hover, .rev-share:focus-visible { color: var(--text); border-color: #6366f1; }
 
     /* Recommend Form Panel */
     .rec-panel { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -529,6 +532,28 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
+    function reviewShareText(i) {
+      const where = [i.ott, i.dateLabel].filter(Boolean).join(", ");
+      const film = i.title + (where ? ` (${where})` : "");
+      return `“${i.review}”\n— ${i.by} on ${film}\n\nWatchlist Radar: ${PAGE_URL}`;
+    }
+
+    async function shareReview(key) {
+      const item = allItems.find((i) => i._key === key);
+      if (!item || !item.review) return;
+      const msg = reviewShareText(item);
+      if (navigator.share) {
+        try { await navigator.share({ text: msg }); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    document.getElementById("cards-grid").addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".rev-share") : null;
+      if (btn) shareReview(btn.getAttribute("data-k"));
+    });
+
     async function loadRadar() {
       try {
         radarData = await (await fetch("releases.json?t=" + Date.now())).json();
@@ -575,7 +600,7 @@
       else list.sort((a,b) => a.title.localeCompare(b.title));
       document.getElementById("count-subtitle").textContent = `${list.length} picks`;
       document.getElementById("cards-grid").innerHTML = list.length
-        ? list.map((i) => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by"><span>By <strong>${escapeHTML(i.by)}</strong></span><span>${escapeHTML(i.dateLabel || "")}</span></div></div>`).join("")
+        ? list.map((i) => `<div class="m-card"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${i.ott?`<span class="tag">${escapeHTML(i.ott)}</span>`:''}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by"><span>By <strong>${escapeHTML(i.by)}</strong></span><span class="by-r"><span>${escapeHTML(i.dateLabel || "")}</span>${i.review ? `<button type="button" class="rev-share" data-k="${escapeHTML(i._key)}" title="Share this review" aria-label="Share review of ${escapeHTML(i.title)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>` : ""}</span></div></div>`).join("")
         : `<div class="status">No matching picks.</div>`;
     }
 
@@ -589,7 +614,7 @@
           const title = (r[1]||"").trim(); if (!title) return;
           const tsMs = parseSheetTimestamp(r[0]);
           const k = normalizeKey(title), rating = parseFloat((r[4]||"").match(/[\d.]+/)?.[0]||0);
-          if (!map.has(k)) map.set(k, { title, format:r[2]||"", genre:r[3]||"Other", ratingSum:rating>0?rating:0, ratingCount:rating>0?1:0, votes:1, ott:r[5]||"", review:r[6]||"", by:r[7]||"Anonymous", tsMs, idx });
+          if (!map.has(k)) map.set(k, { _key:k, title, format:r[2]||"", genre:r[3]||"Other", ratingSum:rating>0?rating:0, ratingCount:rating>0?1:0, votes:1, ott:r[5]||"", review:r[6]||"", by:r[7]||"Anonymous", tsMs, idx });
           else { const e = map.get(k); e.votes++; if (rating>0){e.ratingSum+=rating;e.ratingCount++;} if (r[5]) e.ott=r[5]; if (r[6]) e.review=r[6]; e.tsMs=Math.max(e.tsMs,tsMs); e.idx=Math.max(e.idx,idx); }
         });
         allItems = Array.from(map.values()).map((g) => ({
