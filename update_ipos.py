@@ -526,7 +526,12 @@ def parse_nse(txt, today):
 
 
 def discover(existing, today):
-    """Return (new_items, expected_names, problems) for issues not in the file."""
+    """Return (new_items, expected_names, problems, feed_records).
+
+    feed_records is everything the sources listed this run, in the file or not,
+    so main() can refresh the stored dates from the same place the completeness
+    check reads them.
+    """
     records, problems = [], []
     try:
         nse = parse_nse(http_get(NSE_UPCOMING_URL, accept="application/json",
@@ -559,7 +564,11 @@ def discover(existing, today):
     for rec in records:
         if not rec.get("name") or not (rec.get("open_date") or rec.get("close_date")):
             continue
-        if rec.get("close_date") and rec["close_date"] < cutoff:
+        # Judge the window on the latest date the feed gives. A row that carries
+        # an open date but no close date would otherwise be demanded long after
+        # it finished, while the retention pass below drops it as closed.
+        last_d = rec.get("close_date") or rec.get("open_date")
+        if last_d and last_d < cutoff:
             continue
         if not any(same_ipo(rec["name"], e) for e in expected):
             expected.append(rec["name"])
@@ -638,7 +647,34 @@ def discover(existing, today):
             "data_source": f"{src} ({today.isoformat()})",
             "research": "auto",
         })
-    return new_items, expected, problems
+    return new_items, expected, problems, records
+
+
+def apply_feed_dates(items, feed):
+    """Take open/close dates from the feeds for issues already in the file.
+
+    The retention pass below decides what to drop from the stored dates, while
+    the completeness gate decides what must be present from the feed's dates.
+    When the two disagree - a source revises a date by a day, say - the file
+    drops an issue at the window edge that the gate still expects, and the run
+    fails on a disagreement between two copies of the same fact rather than on
+    anything missing. Keeping the stored copy in step with the source removes
+    that whole class of failure, and keeps the dates the page shows right.
+    """
+    moved = []
+    for item in items:
+        rec = next((r for r in feed
+                    if r.get("name") and same_ipo(r["name"], item.get("name", ""))), None)
+        if rec is None:
+            continue
+        for key in ("open_date", "close_date"):
+            fresh = rec.get(key)
+            if fresh and fresh != item.get(key):
+                moved.append((item.get("name", ""), key, item.get(key), fresh))
+                item[key] = fresh
+    for name, key, old, new in moved:
+        print(f"[DATE] {name}: {key} {old} -> {new} (per the source)")
+    return moved
 
 
 def main():
@@ -659,7 +695,10 @@ def main():
     # Anything the feeds list that the file has never seen is added before
     # the status/enrichment pass, so a newly announced issue appears the same
     # hour rather than whenever someone next edits the file by hand.
-    discovered, expected, problems = discover(data.get("ipos", []), now_ist.date())
+    discovered, expected, problems, feed = discover(data.get("ipos", []), now_ist.date())
+    # Before anything reads the dates: the sources own them, and the gate below
+    # has to be judging the same dates the retention pass judges.
+    apply_feed_dates(data.get("ipos", []), feed)
     if problems:
         print(f"[WARN] {len(problems)} discovery source(s) unavailable this run: "
               + "; ".join(problems))
