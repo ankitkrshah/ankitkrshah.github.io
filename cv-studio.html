@@ -534,7 +534,7 @@
           <p class="tip-inline"><i class="fa-solid fa-arrow-right"></i> Column-aware extraction with an <strong>Unmapped Lines</strong> tray so nothing gets lost.</p>
           <label class="btn btn-primary btn-sm" style="margin-top:8px;cursor:pointer;">
             <i class="fa-solid fa-folder-open"></i> Pick File
-            <input type="file" id="cvFileInput" accept=".pdf,.docx,.txt" hidden />
+            <input type="file" id="cvFileInput" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,text/plain,.txt" hidden />
           </label>
           <div id="parseStatus" class="tip-inline" style="font-weight:700;color:var(--accent);"></div>
         </div>
@@ -1032,7 +1032,9 @@
           const joined = (a + b + c);
           return new RegExp('^' + a.slice(a.indexOf('@') + 1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '.*\\.(?:' + TLDS + ')$', 'i').test(joined) ? joined : m;
         });
-      t = t.replace(/((?:https?:\/\/|www\.)?(?:[a-z0-9-]+\.)*(?:linkedin|github|behance|dribbble)\.com\/[^\s]*)\s*\n\s*([A-Za-z0-9_%-]{2,})\b/gi,
+      // Only a line that is nothing but the tail of the URL is joined back on; a
+      // line that continues into words ("Professional Summary") is a new line.
+      t = t.replace(/((?:https?:\/\/|www\.)?(?:[a-z0-9-]+\.)*(?:linkedin|github|behance|dribbble)\.com\/[^\s]*)[ \t]*\n[ \t]*([A-Za-z0-9_%-]{2,})[ \t]*(?=\n|$)/gi,
         (m, a, b) => a + b);
       return t;
     }
@@ -1782,8 +1784,8 @@
 
     // ---- Main parser: starts from a blank CV, never from whatever was there before ----
     function parseCv(input) {
-      const isDoc = input && typeof input === 'object' && input.pages;
-      const pages = isDoc ? input.pages : null;
+      const isDoc = !!input && typeof input === 'object' && typeof input.text === 'string';
+      const pages = isDoc && Array.isArray(input.pages) && input.pages.length ? input.pages : null;
       const raw = isDoc ? input.text : String(input || '');
       const text = repairBrokenContacts(cleanText(raw));
       const { header, buckets } = collectSections(pages, text);
@@ -1869,6 +1871,10 @@
     }
 
     // ---------- DOCX ----------
+    // A .docx is a zip holding word/document.xml: paragraphs made of text runs,
+    // and tables. The parts are read here - zip plus XML, no library - and the
+    // document's shape is kept (paragraphs, table columns, blank lines) because
+    // CV extraction depends on where a line sits, not just what it says.
     async function readZip(buf) {
       const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
       let eocd = -1;
@@ -1906,89 +1912,205 @@
       return { names: Object.keys(entries), read };
     }
 
-    function docxXmlToText(xml) {
-      const doc = new DOMParser().parseFromString(xml, 'application/xml');
-      if (doc.getElementsByTagName('parsererror').length) return '';
-      const pText = (p) => {
-        let s = '';
-        const walk = (n) => {
-          for (const c of n.childNodes) {
-            if (c.nodeType !== 1) continue;
-            const ln = c.localName;
-            if (ln === 't') s += c.textContent;
-            else if (ln === 'tab') s += '  ';
-            else if (ln === 'br' || ln === 'cr') s += '\n';
-            else if (ln === 'delText' || ln === 'instrText') { /* skip deleted text and field codes */ }
-            else walk(c);
+    // Parts of the XML that hold no readable text, or that hold a second copy of
+    // it (mc:Fallback repeats every text box Word wrote in mc:Choice).
+    const DOCX_NO_TEXT = /^(pPr|rPr|tblPr|trPr|tcPr|sectPr|tblGrid|instrText|delText|del|moveFrom|footnoteReference|endnoteReference|commentReference|annotationRef|Fallback)$/;
+
+    function docxParagraphText(p) {
+      let s = '';
+      const walk = (n) => {
+        for (const c of n.children) {
+          const ln = c.localName;
+          if (ln === 't') s += c.textContent;
+          else if (ln === 'tab') s += ' ';
+          else if (ln === 'br' || ln === 'cr') s += '\n';
+          else if (DOCX_NO_TEXT.test(ln)) continue;
+          else walk(c);
+        }
+      };
+      walk(p);
+      return s.split('\n').map(x => x.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n');
+    }
+
+    function docxParaKind(p) {
+      const pPr = Array.from(p.children).find(c => c.localName === 'pPr');
+      if (!pPr) return { bullet: false, heading: 0 };
+      const st = Array.from(pPr.children).find(c => c.localName === 'pStyle');
+      const val = st ? (st.getAttribute('w:val') || st.getAttribute('val') || '') : '';
+      const bullet = Array.from(pPr.children).some(c => c.localName === 'numPr');
+      const hm = /^(?:heading|titre|titel|titolo|berschrift)\s*([1-9])/i.exec(val);
+      const heading = hm ? Number(hm[1]) : (/^title$/i.test(val) ? 1 : 0);
+      return { bullet, heading };
+    }
+
+    const DOCX_TABLE_HEAD = /^(year|years|date|dates|period|duration|qualification|qualifications|degree|institute|institution|school|college|university|board|percentage|marks|grade|cgpa|company|organisation|organization|role|designation|position|title|description|details?)$/i;
+
+    function docxTableRows(tbl) {
+      const rows = [];
+      for (const tr of Array.from(tbl.children).filter(c => c.localName === 'tr')) {
+        const cells = [];
+        for (const tc of Array.from(tr.children).filter(c => c.localName === 'tc')) {
+          const lines = [];
+          for (const c of tc.children) {
+            if (c.localName === 'p') {
+              const t = docxParagraphText(c);
+              if (t) lines.push(...t.split('\n'));
+            } else if (c.localName === 'tbl') {
+              docxTableRows(c).forEach(r => {
+                const j = r.filter(x => x.length).map(x => x.join(' ')).join('  |  ');
+                if (j) lines.push(j);
+              });
+            }
           }
-        };
-        walk(p);
-        return s;
-      };
-      const cellText = (tc) => {
-        const parts = [];
-        for (const c of tc.children) {
-          if (c.localName === 'p') { const t = pText(c).trim(); if (t) parts.push(t); }
-          else if (c.localName === 'tbl') parts.push(...tableRows(c));
+          cells.push(lines);
         }
-        return parts.join(' ');
-      };
-      const tableRows = (tbl) => {
-        const rows = [];
-        for (const tr of Array.from(tbl.children).filter(c => c.localName === 'tr')) {
-          const cells = Array.from(tr.children).filter(c => c.localName === 'tc').map(cellText).filter(Boolean);
-          if (cells.length) rows.push(cells.join('  |  '));
-        }
-        return rows;
-      };
-      const lines = [];
-      const walkBody = (el) => {
+        if (cells.some(c => c.length)) rows.push(cells);
+      }
+      if (rows.length > 1 && rows[0].length > 1 && rows[0].every(c => c.length === 1 && c[0].split(' ').length <= 3 && DOCX_TABLE_HEAD.test(c[0].trim()))) {
+        rows.shift();
+      }
+      return rows;
+    }
+
+    function docxBlocks(xml) {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      if (!doc || doc.getElementsByTagName('parsererror').length) return null;
+      const root = doc.documentElement && doc.documentElement.localName === 'body'
+        ? doc.documentElement
+        : (doc.documentElement && Array.from(doc.documentElement.children).find(c => c.localName === 'body')) || doc.documentElement;
+      const blocks = [];
+      const walkBlocks = (el) => {
         for (const c of el.children) {
-          if (c.localName === 'p') { const t = pText(c).trim(); if (t) lines.push(t); }
-          else if (c.localName === 'tbl') lines.push(...tableRows(c));
-          else if (c.localName === 'sectPr') { /* page setup only */ }
-          else walkBody(c);
+          const ln = c.localName;
+          if (ln === 'p') {
+            const text = docxParagraphText(c);
+            if (text) blocks.push({ t: 'p', text, bullet: docxParaKind(c).bullet });
+          } else if (ln === 'tbl') {
+            blocks.push({ t: 'tbl', rows: docxTableRows(c) });
+          } else if (ln === 'sectPr') {
+            /* page setup only */
+          } else {
+            walkBlocks(c);
+          }
         }
       };
-      walkBody(doc.documentElement);
-      return lines.join('\n');
+      walkBlocks(root);
+      return blocks;
     }
 
-    function xmlPlainText(xml) {
-      return String(xml || '')
-        .replace(/<w:p[ >][\s\S]*?<\/w:p>/g, (m) => m.replace(/<[^>]+>/g, '') + '\n')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-        .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+    function docxLineObj(t, i) {
+      return { text: t, page: 1, y: -10 * (i + 1), size: 10, x: 0, x2: 100 };
     }
 
-    async function extractDocxText(file) {
-      const buf = new Uint8Array(await file.arrayBuffer());
+    // Blocks -> lines. A two-column band (the sidebar CV layout Word users make
+    // with a single table row) keeps each column's lines together, and the first
+    // such band becomes the rail, so the existing column-aware parser sees it.
+    function docxToDoc(blocks) {
+      const flat = [], tail = [];
+      let pages = null;
+      blocks.forEach((b, bi) => {
+        if (b.t === 'p') { flat.push(b.text); tail.push(b.text); return; }
+        b.rows.forEach((row, ri) => {
+          const cells = row.filter(c => c.length);
+          if (!cells.length) return;
+          if (cells.length === 2 && cells[0].length >= 2 && cells[1].length >= 2) {
+            if (!pages && bi === 0 && ri === 0) {
+              cells[0].forEach(t => flat.push(t));
+              cells[1].forEach(t => flat.push(t));
+              pages = [{ rail: cells[0].map(docxLineObj), main: cells[1].map(docxLineObj) }];
+              return;
+            }
+            cells[0].forEach(t => { flat.push(t); tail.push(t); });
+            cells[1].forEach(t => { flat.push(t); tail.push(t); });
+            return;
+          }
+          const one = cells.map(c => c.join(' ')).join('  |  ');
+          flat.push(one); tail.push(one);
+        });
+      });
+      if (pages) pages[0].main = [...pages[0].main, ...tail.map(docxLineObj)];
+      return { pages, text: flat.join('\n') };
+    }
+
+    function blocksToLines(blocks) {
+      const out = [];
+      (blocks || []).forEach(b => {
+        if (b.t === 'p') { out.push(b.text); return; }
+        b.rows.forEach(row => {
+          const cells = row.filter(c => c.length);
+          if (cells.length) out.push(cells.map(c => c.join(' ')).join('  |  '));
+        });
+      });
+      return out;
+    }
+
+    async function extractDocxText(file, bytes) {
+      const buf = bytes || new Uint8Array(await file.arrayBuffer());
+      let blocks = null, head = [], foot = [];
       try {
         const zip = await readZip(buf);
         const bodyXml = await zip.read('word/document.xml');
-        const body = bodyXml ? docxXmlToText(bodyXml) : '';
-        if (body && body.trim()) {
-          const headerLines = [], footerLines = [];
+        if (bodyXml) blocks = docxBlocks(bodyXml);
+        if (blocks && blocks.length) {
           for (const name of zip.names) {
-            if (/^word\/header\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) headerLines.push(t); }
-            if (/^word\/footer\d*\.xml$/.test(name)) { const t = xmlPlainText(await zip.read(name)); if (t) footerLines.push(t); }
+            if (/^word\/header\d*\.xml$/.test(name)) { const b = docxBlocks(await zip.read(name)); if (b) head.push(...blocksToLines(b)); }
+            if (/^word\/footer\d*\.xml$/.test(name)) { const b = docxBlocks(await zip.read(name)); if (b) foot.push(...blocksToLines(b)); }
           }
-          const usefulFooter = footerLines.filter(t => /@|linkedin\.com|https?:\/\/|\+?\d[\d\s-]{8,}/i.test(t));
-          return { pages: null, text: [headerLines.join('\n'), body, usefulFooter.join('\n')].filter(Boolean).join('\n') };
         }
-      } catch (e) { /* fall through to mammoth */ }
-      if (!window.mammoth) throw new Error('Word reader not loaded');
+      } catch (e) { blocks = null; }
+      if (blocks && blocks.length) {
+        const useful = (t) => /@|linkedin\.com|https?:\/\/|\+?\d[\d\s-]{8,}/i.test(t);
+        const headLines = head.filter(useful);
+        const footLines = foot.filter(useful);
+        const doc = docxToDoc(blocks);
+        if (doc.pages) {
+          const extra = [...headLines, ...footLines];
+          if (extra.length) doc.pages[0].main = [...extra.map(docxLineObj), ...doc.pages[0].main];
+        }
+        const text = [headLines.join('\n'), doc.text, footLines.join('\n')].filter(Boolean).join('\n');
+        if (text.trim()) return { pages: doc.pages, text };
+      }
+      if (!window.mammoth) throw new Error('This Word file could not be read. Re-save it as .docx and try again, or paste the text below.');
       const r = await window.mammoth.extractRawText({ arrayBuffer: buf.buffer });
       return { pages: null, text: r.value || '' };
     }
 
+    // The format is decided by the bytes, not by the file name: an Android picker
+    // can hand back a file with no extension, or with a name that says nothing.
+    function sniffFormat(head, name) {
+      const b = head || [];
+      if (b.length >= 4) {
+        if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return 'pdf';
+        if (b[0] === 0x50 && b[1] === 0x4b && (b[2] === 3 || b[2] === 5)) return 'zip';
+        if (b[0] === 0xD0 && b[1] === 0xCF && b[2] === 0x11 && b[3] === 0xE0) return 'ole';
+      }
+      const n = String(name || '').toLowerCase();
+      if (n.endsWith('.pdf')) return 'pdf';
+      if (n.endsWith('.docx')) return 'docx';
+      if (n.endsWith('.doc')) return 'doc';
+      return 'text';
+    }
+
     async function extractDocument(file) {
-      const name = (file.name || '').toLowerCase();
-      if (name.endsWith('.pdf')) return extractPdfText(file);
-      if (name.endsWith('.docx')) return extractDocxText(file);
-      if (name.endsWith('.doc')) throw new Error('Old .doc files are not supported. Save as .docx or PDF, or paste the text below.');
-      return { pages: null, text: await file.text() };
+      const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+      const kind = sniffFormat(head, file.name);
+      if (kind === 'pdf') return extractPdfText(file);
+      if (kind === 'ole' || kind === 'doc') {
+        throw new Error('That is an old Word 97-2003 .doc file, which this page cannot read. Open it in Word and Save As .docx, or paste the text below.');
+      }
+      if (kind === 'zip' || kind === 'docx') {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const out = await extractDocxText(file, bytes);
+        if (!out.text || out.text.replace(/\s+/g, '').length < 40) {
+          throw new Error('No text could be read from that Word file. If it is a scan or a picture inside Word, paste the text below instead.');
+        }
+        return out;
+      }
+      const text = await file.text();
+      if (text.replace(/\s+/g, '').length < 40) {
+        throw new Error('No text could be read from that file. Paste the text below instead.');
+      }
+      return { pages: null, text };
     }
 
     function polishLine(b, tone = 'impact') {
