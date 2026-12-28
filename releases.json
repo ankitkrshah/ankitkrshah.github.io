@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "28 Dec 2026, 10:30 AM IST",
+  "updated_at_ist": "28 Dec 2026, 10:32 AM IST",
   "date_ranges": {
     "previous_week": "18 Dec–24 Dec",
     "current_week": "25 Dec–31 Dec",
@@ -9,7 +9,7 @@
     "tmdb_ott": 69,
     "tmdb_theatre": 76,
     "tmdb_tv": 24,
-    "news_headlines": 132,
+    "news_headlines": 92,
     "news_titles": 0,
     "enriched": 146,
     "missing_poster": 7,
