@@ -791,6 +791,9 @@
     <button type="button" class="ov-act only-file" id="barShare" aria-label="Share this file">
       <svg viewBox="0 0 24 24" id="barShareIcon"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span id="barShareLbl">Share</span>
     </button>
+    <button type="button" class="ov-act only-file" id="barSave" aria-label="Save a copy of this file with the name and folder you pick">
+      <svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 20h14"/></svg><span>Save as</span>
+    </button>
   </nav>
 
   <div class="ov-zoom" id="ovZoom">
@@ -2637,6 +2640,7 @@
     barShare: document.getElementById("barShare"),
     barShareLbl: document.getElementById("barShareLbl"),
     barShareIcon: document.getElementById("barShareIcon"),
+    barSave: document.getElementById("barSave"),
     zOut: document.getElementById("zOut"),
     zIn: document.getElementById("zIn"),
     zFit: document.getElementById("zFit"),
@@ -3212,6 +3216,7 @@
     window.print();
   });
   els.barShare.addEventListener("click", shareFile);
+  els.barSave.addEventListener("click", saveAs);
   els.barRead.addEventListener("click", toggleRead);
   els.topFind.addEventListener("click", openFind);
   els.barHome.addEventListener("click", goHome);
@@ -3739,13 +3744,13 @@
     els.barShare.setAttribute("aria-label", "Share this file");
     els.barShareIcon.innerHTML = '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/>';
   }
-  function saveCopy() {
+  function saveCopy(asName, note) {
     var f = state.file;
     if (!f) { toast("Open a file first"); return; }
     var url = URL.createObjectURL(f);
     var a = document.createElement("a");
     a.href = url;
-    a.download = f.name || "document";
+    a.download = asName || f.name || "document";
     a.rel = "noopener";
     a.style.display = "none";
     document.body.appendChild(a);
@@ -3754,7 +3759,7 @@
       if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
     }, 20000);
-    toast(shareMode === "share" ? "Saving a copy to your device" : "Saved a copy - share it from Files");
+    toast(note || (shareMode === "share" ? "Saving a copy to your device" : "Saved a copy - share it from Files"));
   }
   function shareFile() {
     var f = state.file;
@@ -3767,6 +3772,38 @@
         saveCopy();
       });
     } catch (e) { saveCopy(); }
+  }
+
+  /* Save as: the file's own bytes, under the name and folder he picks. Chrome
+     on a computer has the system file picker; Chrome on Android does not, so
+     there the same bytes go to Downloads under the same name. */
+  function saveAs() {
+    var f = state.file;
+    if (!f) { toast("Open a file first"); return; }
+    var name = f.name || state.name || "document";
+    if (typeof window.showSaveFilePicker !== "function") {
+      saveCopy(name, "Saved to Downloads as " + name);
+      return;
+    }
+    var ext = name.indexOf(".") > 0 ? name.split(".").pop().toLowerCase() : "";
+    var opts = { suggestedName: name };
+    if (f.type && /^[a-z0-9]{1,5}$/.test(ext)) {
+      var accept = {};
+      accept[f.type] = ["." + ext];
+      opts.types = [{ description: "Document", accept: accept }];
+    }
+    try {
+      window.showSaveFilePicker(opts).then(function (handle) {
+        return handle.createWritable().then(function (w) {
+          return w.write(f).then(function () { return w.close(); });
+        });
+      }).then(function () {
+        toast("Saved " + name);
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        saveCopy(name, "Saved to Downloads as " + name);
+      });
+    } catch (e) { saveCopy(name, "Saved to Downloads as " + name); }
   }
 
   offerLast();
