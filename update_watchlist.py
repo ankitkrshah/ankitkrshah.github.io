@@ -29,8 +29,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 TMDB = "https://api.themoviedb.org/3"
 
-MAX_PER_WINDOW = 400      # safety valve only; the window query is the real bound
-MAX_ENRICH = 350          # per-run cap on TMDB detail calls
+MAX_PER_WINDOW = 900      # safety valve only; the window query is the real bound
+MAX_ENRICH = 900          # per-run cap on TMDB detail calls
 MAX_PAGES = 40            # hard ceiling on discover pagination (20 rows a page)
 MIN_TOTAL_ITEMS = 8       # refuse to publish a near-empty file
 IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
@@ -89,10 +89,17 @@ NEWS_STOPWORDS = {
 
 # ---------------------------------------------------------------- helpers ---
 def get_friday_windows():
+    """Three consecutive, non-overlapping Friday-to-Thursday blocks.
+
+    The first block looks back four weeks, not one: a single week is too thin a
+    pool to browse, and the page opens on this block. The key stays
+    `previous_week` because the page and the daily watcher both read it by
+    name; only its start date moved, so the three blocks stay disjoint.
+    """
     now_ist = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
     cur_fri = now_ist - timedelta(days=(now_ist.weekday() - 4) % 7)
     return {
-        "previous_week": (cur_fri - timedelta(days=7), cur_fri - timedelta(days=1)),
+        "previous_week": (cur_fri - timedelta(days=28), cur_fri - timedelta(days=1)),
         "current_week": (cur_fri, cur_fri + timedelta(days=6)),
         "next_two_weeks": (cur_fri + timedelta(days=7), cur_fri + timedelta(days=20)),
     }
