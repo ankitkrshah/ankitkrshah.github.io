@@ -437,25 +437,166 @@
     .vb-name { max-width: 34vw; }
   }
 
+
+  /* ============================================================
+     Reader shell: slim document name bar on top (hideable),
+     icon bar along the bottom, the page filling everything between.
+     ============================================================ */
+  :root { --ov-top: 46px; --ov-bar: 60px; }
+  .ov-title {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+    display: flex; align-items: center; gap: 10px;
+    height: calc(var(--ov-top) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+    background: rgba(20, 41, 66, 0.96);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    color: #F1F5F9; font-size: 12.5px; font-weight: 600;
+    transform: translateY(0); opacity: 1;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .ov-title.out { transform: translateY(-101%); opacity: 0; pointer-events: none; }
+  .ov-title .ov-nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; }
+  .ov-title .ov-pg { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #94A3B8; }
+  .ov-title .ov-eye {
+    flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 8px; color: #94A3B8; cursor: pointer; padding: 0;
+  }
+  .ov-title .ov-eye svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .ov-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: stretch; justify-content: space-around; gap: 2px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: #142942;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.16);
+    transform: translateY(0); transition: transform .22s ease;
+  }
+  .ov-bar.out { transform: translateY(115%); }
+  .ov-act {
+    flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: transparent; border: 0; border-radius: 10px; padding: 5px 2px;
+    color: #CBD5E1; font-family: inherit; font-size: 10px; font-weight: 600; text-decoration: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .ov-act svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .ov-act:active { background: rgba(255, 255, 255, 0.14); }
+  .ov-act[aria-disabled="true"] { opacity: .38; }
+  body:not(.has-file) .ov-act.only-file { opacity: .38; }
+
+  /* zoom pill */
+  .ov-zoom {
+    position: fixed; z-index: 59; left: 50%; transform: translateX(-50%);
+    bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 10px);
+    display: none; align-items: center; gap: 2px;
+    background: rgba(20, 41, 66, 0.92); color: #E2E8F0;
+    border-radius: 999px; padding: 4px 6px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  body.has-file .ov-zoom { display: flex; }
+  .ov-zoom.out { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+  .ov-zoom button {
+    background: transparent; border: 0; color: inherit; font-family: inherit;
+    font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    min-width: 30px;
+  }
+  .ov-zoom button:active { background: rgba(255, 255, 255, 0.14); }
+  .ov-zoom .pct { min-width: 46px; font-variant-numeric: tabular-nums; }
+  .ov-zoom .fit.on { background: rgba(52, 211, 153, 0.22); color: #6EE7B7; }
+
+  /* ---------- reader canvas ---------- */
+  body:not(.has-file) .page-wrap {
+    padding-top: calc(var(--ov-top) + env(safe-area-inset-top, 0px) + 18px);
+    padding-bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 22px);
+  }
+  body:not(.has-file) .ov-title .ov-eye { display: none; }
+  body.has-file { overflow: hidden; }
+  body.has-file .page-wrap { margin: 0; padding: 0; gap: 0; max-width: none; display: block; }
+  body.has-file #viewerCard {
+    position: fixed; z-index: 40;
+    top: calc(var(--ov-top) + env(safe-area-inset-top, 0px));
+    left: 0; right: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    border: 0; border-radius: 0; box-shadow: none; background: #E7EBF1;
+  }
+  body.has-file .site-footer { display: none; }
+  #viewerCard .sheet-tabs { flex: 0 0 auto; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
+  #viewerCard .viewer-body {
+    flex: 1 1 auto; min-height: 0; overflow: auto; background: #E7EBF1;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    padding: 12px 0 calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 14px);
+  }
+  #viewerCard .viewer-foot { flex: 0 0 auto; background: #FFFFFF; border-top: 1px solid #E2E8F0; }
+  .zstage { position: relative; margin: 0 auto; }
+  .zsheets { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  .sheet {
+    background: #FFFFFF; position: relative; overflow: hidden;
+    border: 1px solid #DBE1EA;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14), 0 10px 26px rgba(15, 23, 42, 0.07);
+    margin-bottom: 14px;
+  }
+  .sheet .doc {
+    padding: 0; margin: 0; max-width: none; width: 100%;
+    font-size: 14.6px; line-height: 1.5; overflow-wrap: anywhere;
+  }
+  .sheet .doc img { max-width: 100% !important; height: auto; }
+  .sheet .doc-tbx { margin: 0 0 10px; }
+  .sheet .doc-tbx > *:last-child { margin-bottom: 0; }
+  .sheet .doc-hdr { padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid #E7EBF1; color: #475569; font-size: 13px; }
+  .sheet .doc-hdr p { margin: 0 0 3px; }
+  .sheet .doc-ftr { padding-top: 8px; margin-top: 16px; border-top: 1px solid #E7EBF1; color: #64748B; font-size: 12px; }
+  .sheet .doc-ftr p { margin: 0 0 3px; }
+  .sheet .doc-pb-mark { display: none; }
+  .sheet .doc-tbl-wrap { margin: 10px 0 12px; }
+  .sheet .doc-tbl { font-size: 12px; }
+  .sheet.slide-sheet { padding: 0; }
+  .sheet.slide-sheet .slide-card { border: 0; border-radius: 0; padding: 0; background: none; }
+  .sheet.slide-sheet .slide-inner { padding: 26px 30px; }
+  .sheet.grid-sheet { padding: 0; border-color: #D7DEE8; }
+  .sheet.grid-sheet .xs { border: 0; }
+  .sheet .xs-wrap { overflow: visible; }
+  .ov-toast {
+    position: fixed; z-index: 70; left: 50%; transform: translateX(-50%);
+    bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 62px);
+    background: #142942; color: #F8FAFC; font-size: 12px; font-weight: 600;
+    padding: 9px 15px; border-radius: 999px; box-shadow: 0 8px 22px rgba(15, 23, 42, .26);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .ov-toast.on { opacity: 1; }
+
   @media print {
+    @page { margin: 12mm; }
     body { background: #FFFFFF; }
-    .top-nav, .hero-card, #dropCard, .limits, .site-footer, .viewer-bar, .sheet-tabs, .viewer-foot { display: none !important; }
-    .page-wrap { margin: 0; padding: 0; }
-    .card { border: none; box-shadow: none; }
-    .viewer-body { padding: 0; }
-    .doc { max-width: none; }
-    .doc-tbl-wrap, .xs-wrap { overflow: visible; }
+    .ov-title, .ov-bar, .ov-zoom, .ov-toast, .hero-card, #dropCard, .limits, .site-footer,
+    .viewer-bar, .sheet-tabs, .viewer-foot { display: none !important; }
+    body.has-file { overflow: visible; }
+    body.has-file .page-wrap { display: block; }
+    body.has-file #viewerCard { position: static; display: block; background: #FFFFFF; }
+    #viewerCard .viewer-body { overflow: visible !important; background: #FFFFFF !important; padding: 0 !important; height: auto !important; }
+    .zstage { width: auto !important; height: auto !important; margin: 0 !important; }
+    .zsheets { position: static !important; transform: none !important; width: auto !important; }
+    .sheet {
+      width: auto !important; min-height: 0 !important; max-width: none !important;
+      border: 0 !important; box-shadow: none !important; margin: 0 !important;
+      padding: 0 !important; overflow: visible !important; break-after: page; page-break-after: always;
+    }
+    .sheet:last-child { break-after: auto; page-break-after: auto; }
+    .doc-tbl-wrap, .xs-wrap { overflow: visible !important; }
+    .sheet .doc img { max-width: 100% !important; }
   }
 </style>
 </head>
 <body>
-  <nav class="top-nav">
-    <div class="nav-inner">
-      <a class="back-link" href="index.html">← Back to Home</a>
-      <span class="nav-brand">CMA Ankit Shah • Office Viewer</span>
-      <a class="req-btn" href="contact.html">Suggest a Fix →</a>
-    </div>
-  </nav>
+
+  <!-- slim document name bar (hides while reading) -->
+  <div class="ov-title" id="ovTitle">
+    <span class="ov-nm" id="ovName">Office Viewer</span>
+    <span class="ov-pg" id="ovPage"></span>
+    <button type="button" class="ov-eye" id="ovHide" aria-label="Hide this bar">
+      <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+  </div>
 
   <main class="page-wrap">
     <section class="hero-card">
@@ -488,15 +629,9 @@
     </section>
 
     <section class="card is-hidden" id="viewerCard">
-      <div class="viewer-bar">
-        <div class="vb-file">
-          <span class="vb-name" id="fileName">document.docx</span>
-          <span class="vb-meta" id="fileMeta"></span>
-        </div>
-        <div class="vb-actions">
-          <button type="button" class="btn-ghost" id="printBtn">Print</button>
-          <button type="button" class="btn-ghost" id="changeBtn">Change file</button>
-        </div>
+      <div class="viewer-bar is-hidden" aria-hidden="true">
+        <span class="vb-name" id="fileName">document.docx</span>
+        <span class="vb-meta" id="fileMeta"></span>
       </div>
       <div class="sheet-tabs is-hidden" id="sheetTabs"></div>
       <div class="viewer-body" id="viewerBody"></div>
@@ -529,6 +664,31 @@
       </div>
     </section>
   </main>
+
+
+  <!-- bottom action bar -->
+  <nav class="ov-bar" id="ovBar" aria-label="Document actions">
+    <a class="ov-act" href="index.html" aria-label="Back to home">
+      <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg><span>Home</span>
+    </a>
+    <button type="button" class="ov-act" id="barOpen" aria-label="Open another file">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H12l2 2h5.5A2.5 2.5 0 0122 7.5v9A2.5 2.5 0 0119.5 19h-13A2.5 2.5 0 014 16.5z"/></svg><span>Open</span>
+    </button>
+    <button type="button" class="ov-act only-file" id="barPrint" aria-label="Print">
+      <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg><span>Print</span>
+    </button>
+    <button type="button" class="ov-act only-file" id="barShare" aria-label="Share">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span>Share</span>
+    </button>
+  </nav>
+
+  <div class="ov-zoom" id="ovZoom">
+    <button type="button" id="zOut" aria-label="Zoom out">−</button>
+    <button type="button" class="pct" id="zPct" aria-label="Zoom level">100%</button>
+    <button type="button" id="zIn" aria-label="Zoom in">+</button>
+    <button type="button" class="fit on" id="zFit" aria-label="Fit page to width">Fit</button>
+  </div>
+  <div class="ov-toast" id="ovToast"></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -890,8 +1050,9 @@
   }
   function findNode(node, name, depth) {
     if (!node || (depth || 0) > 40) return null;
-    for (var i = 0; i < node.children.length; i++) {
-      var c = node.children[i];
+    var nk = node.children || [];
+    for (var i = 0; i < nk.length; i++) {
+      var c = nk[i];
       if (c.name === name) return c;
       var hit = findNode(c, name, (depth || 0) + 1);
       if (hit) return hit;
@@ -1075,6 +1236,27 @@
     return '<span style="' + css.join(";") + '">' + html + "</span>";
   }
 
+  /* Text boxes (VML v:textbox and DrawingML wps:txbx) hold real document text in
+     CVs and letterheads. Collect them so the paragraph can emit them as flowing
+     blocks instead of dropping them. mc:AlternateContent carries the same shape
+     twice (Choice + Fallback), so only Choice is read. */
+  function textboxRoots(node, out) {
+    out = out || [];
+    if (!node) return out;
+    var nk = node.children || [];
+    for (var i = 0; i < nk.length; i++) {
+      var c = nk[i];
+      if (c.name === "w:txbxContent") { out.push(c); continue; }
+      if (c.name === "mc:AlternateContent") {
+        var ch = kid(c, "mc:Choice") || kid(c, "mc:Fallback");
+        if (ch) textboxRoots(ch, out);
+        continue;
+      }
+      textboxRoots(c, out);
+    }
+    return out;
+  }
+
   function imageHtml(rid, ctx, w) {
     var rel = rid ? ctx.rels[rid] : null;
     if (!rel || rel.external) return "";
@@ -1114,7 +1296,13 @@
       var c = r.children[i];
       if (c.name === "w:t") body += preserveSpaces(textOf(c));
       else if (c.name === "w:tab") body += "&nbsp;&nbsp;&nbsp;&nbsp;";
-      else if (c.name === "w:br" || c.name === "w:cr") body += "<br>";
+      else if (c.name === "w:br") {
+        var bt = attr(c, "w:type", "textWrapping");
+        if (bt === "page") body += '<span class="doc-pb-mark"></span>';
+        else body += "<br>";
+      }
+      else if (c.name === "w:cr") body += "<br>";
+      else if (c.name === "w:lastRenderedPageBreak") body += '<span class="doc-pb-mark"></span>';
       else if (c.name === "w:noBreakHyphen") body += "-";
       else if (c.name === "w:drawing") body += drawingToHtml(c, ctx);
       else if (c.name === "w:pict") body += pictToHtml(c, ctx);
@@ -1141,6 +1329,11 @@
         case "w:ins": case "w:smartTag": case "w:sdt": case "w:sdtContent":
         case "w:customXml": case "w:fldSimple": case "w:dir":
           out += renderInline(c, ctx, href); break;
+        case "mc:AlternateContent": {
+          var ch = kid(c, "mc:Choice") || kid(c, "mc:Fallback");
+          if (ch) out += renderInline(ch, ctx, href);
+          break;
+        }
         case "w:del": case "w:moveFrom": case "w:instrText": case "w:delText":
           break;
         default:
@@ -1214,6 +1407,18 @@
   }
 
   function renderParagraph(p, ctx, inCell) {
+    var out = renderParagraphCore(p, ctx, inCell);
+    var boxes = textboxRoots(p);
+    for (var bi = 0; bi < boxes.length; bi++) {
+      var inner = renderBlocks(boxes[bi].children || [], ctx);
+      if (inner.replace(/<[^>]*>/g, "").trim() || inner.indexOf("<img") >= 0) {
+        out += '<div class="doc-tbx">' + inner + "</div>";
+      }
+    }
+    return out;
+  }
+
+  function renderParagraphCore(p, ctx, inCell) {
     var pPr = kid(p, "w:pPr");
     var styleId = val(kid(pPr, "w:pStyle"));
     var lvl = headingLevel(styleId, ctx.styles);
@@ -1257,7 +1462,9 @@
     else if (jc === "right" || jc === "end") cls += " doc-right";
     else if (jc === "both" || jc === "distribute") cls += " doc-justify";
     ctx.paras++;
-    return '<p class="' + cls + '">' + inner + "</p>";
+    var before = kid(pPr, "w:pageBreakBefore");
+    var pb = (before && onOff(before)) ? '<span class="doc-pb-mark"></span>' : "";
+    return pb + '<p class="' + cls + '">' + inner + "</p>";
   }
 
   function renderBlocks(children, ctx) {
@@ -1267,9 +1474,64 @@
       if (c.name === "w:p") html += renderParagraph(c, ctx, false);
       else if (c.name === "w:tbl") html += renderTable(c, ctx);
       else if (c.name === "w:sdt") html += renderBlocks((kid(c, "w:sdtContent") || c).children, ctx);
+      else if (c.name === "mc:AlternateContent") {
+        var ch = kid(c, "mc:Choice") || kid(c, "mc:Fallback");
+        if (ch) html += renderBlocks(ch.children || [], ctx);
+      }
       else if (c.name === "w:customXml") html += renderBlocks(c.children, ctx);
     }
     return html;
+  }
+
+  function twipsPx(t, dflt) {
+    var n = parseInt(t, 10);
+    if (!isFinite(n) || n <= 0) return dflt;
+    return Math.round(n / 15 * 100) / 100;   // 1440 twips per inch, 96 px per inch
+  }
+
+  function readPartBlocks(zip, rels, node, tag, urlFor) {
+    if (!node) return "";
+    var ref = kid(node, "w:" + tag);
+    if (!ref) return "";
+    var rid = attr(ref, "r:id", null);
+    var rel = rid ? rels[rid] : null;
+    if (!rel || rel.external) return "";
+    var xml = zip.text(rel.target);
+    if (!xml) return "";
+    var doc = E.parseXml(xml);
+    var root = kid(doc, "w:" + (tag === "headerReference" ? "hdr" : "ftr")) || doc;
+    var ctx = { zip: zip, rels: readRels(zip, rel.target), styles: parseStyles(zip),
+      numbering: parseNumbering(zip), urlFor: urlFor, counters: {},
+      imgCount: 0, tables: 0, lists: 0, headings: 0, paras: 0, charts: 0 };
+    return renderBlocks(root.children || [], ctx);
+  }
+
+  function pageSetup(zip, bodyEl, rels, urlFor) {
+    var page = { w: 793.7, h: 1122.5, mt: 75.6, mr: 75.6, mb: 75.6, ml: 75.6, size: "A4" };
+    var sect = null;
+    var kids2 = bodyEl ? (bodyEl.children || []) : [];
+    for (var i = kids2.length - 1; i >= 0; i--) { if (kids2[i].name === "w:sectPr") { sect = kids2[i]; break; } }
+    if (!sect) return { page: page, header: "", footer: "" };
+    var sz = kid(sect, "w:pgSz");
+    if (sz) {
+      var w = twipsPx(attr(sz, "w:w"), 11906), h = twipsPx(attr(sz, "w:h"), 16838);
+      if (attr(sz, "w:orient") === "landscape" && w < h) { var t = w; w = h; h = t; }
+      page.w = w; page.h = h;
+    }
+    var mar = kid(sect, "w:pgMar");
+    if (mar) {
+      page.mt = twipsPx(attr(mar, "w:top"), 1134);
+      page.mb = twipsPx(attr(mar, "w:bottom"), 1134);
+      page.ml = twipsPx(attr(mar, "w:left"), 1134);
+      page.mr = twipsPx(attr(mar, "w:right"), 1134);
+      page.mh = twipsPx(attr(mar, "w:header"), 720);
+      page.mf = twipsPx(attr(mar, "w:footer"), 720);
+    }
+    return {
+      page: page,
+      header: readPartBlocks(zip, rels, sect, "headerReference", urlFor),
+      footer: readPartBlocks(zip, rels, sect, "footerReference", urlFor)
+    };
   }
 
   function parseDocx(zip, urlFor) {
@@ -1287,9 +1549,13 @@
       imgCount: 0, tables: 0, lists: 0, headings: 0, paras: 0, charts: 0
     };
     var html = renderBlocks(bodyEl ? bodyEl.children : [], ctx);
+    var setup = pageSetup(zip, bodyEl, ctx.rels, urlFor);
     return {
       kind: "docx",
       html: html,
+      page: setup.page,
+      header: setup.header,
+      footer: setup.footer,
       stats: { images: ctx.imgCount, tables: ctx.tables, lists: ctx.lists, headings: ctx.headings, paragraphs: ctx.paras, charts: ctx.charts }
     };
   }
@@ -1806,6 +2072,12 @@
       images += ctx.images;
       slides.push({ index: i + 1, title: ctx.title, html: html });
     });
+    var page = { w: 960, h: 540, mt: 0, mr: 0, mb: 0, ml: 0, size: "slide" };
+    var szEl = kid(rootEl, "p:sldSz");
+    if (szEl) {
+      var cx = parseInt(attr(szEl, "cx", "0"), 10), cy = parseInt(attr(szEl, "cy", "0"), 10);
+      if (cx > 0 && cy > 0) { page.w = Math.round(cx / 9525 * 100) / 100; page.h = Math.round(cy / 9525 * 100) / 100; }
+    }
     var out = "";
     slides.forEach(function (s) {
       out += '<section class="slide-card">' +
@@ -1814,7 +2086,7 @@
         (s.html || '<p class="slide-p slide-empty">No text on this slide.</p>') +
         "</section>";
     });
-    return { kind: "pptx", html: out, slideCount: slides.length, stats: { images: images } };
+    return { kind: "pptx", html: out, page: page, slideCount: slides.length, stats: { images: images } };
   }
 
   E.parsePptx = parsePptx;
@@ -1843,10 +2115,23 @@
     viewerBody: document.getElementById("viewerBody"),
     viewerFoot: document.getElementById("viewerFoot"),
     noticeCard: document.getElementById("noticeCard"),
-    noticeBody: document.getElementById("noticeBody")
+    noticeBody: document.getElementById("noticeBody"),
+    ovTitle: document.getElementById("ovTitle"),
+    ovName: document.getElementById("ovName"),
+    ovPage: document.getElementById("ovPage"),
+    ovBar: document.getElementById("ovBar"),
+    ovZoom: document.getElementById("ovZoom"),
+    ovToast: document.getElementById("ovToast"),
+    barOpen: document.getElementById("barOpen"),
+    barPrint: document.getElementById("barPrint"),
+    barShare: document.getElementById("barShare"),
+    zOut: document.getElementById("zOut"),
+    zIn: document.getElementById("zIn"),
+    zFit: document.getElementById("zFit"),
+    zPct: document.getElementById("zPct")
   };
 
-  var state = { name: "", sheets: null, sheetIndex: 0, rowsShown: 0, kind: null };
+  var state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null };
   var objectUrls = [];
 
   function show(el, on) { el.classList.toggle("is-hidden", !on); }
@@ -1878,7 +2163,9 @@
     els.viewerFoot.innerHTML = "";
     show(els.sheetTabs, false);
     show(els.viewerFoot, false);
-    state = { name: "", sheets: null, sheetIndex: 0, rowsShown: 0, kind: null };
+    els.ovName.textContent = "Office Viewer";
+    els.ovPage.textContent = "";
+    state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null };
   }
 
   function notice(html) {
@@ -1895,6 +2182,9 @@
     state.name = name;
     els.fileName.textContent = name;
     els.fileName.title = name;
+    els.ovName.textContent = name;
+    els.ovName.title = name;
+    els.ovPage.textContent = "";
     show(els.dropCard, false);
     show(els.viewerCard, true);
     document.body.classList.add("has-file");
@@ -1975,6 +2265,7 @@
   function openFile(file) {
     if (!file) return;
     if (file.size > MAX_BYTES) { resetView(); noticeTooBig(file.name, file.size); return; }
+    state.file = file;
     var reader = new FileReader();
     reader.onerror = function () { resetView(); noticeError(file.name, { message: "The file could not be read from this device." }); };
     reader.onload = function () {
@@ -2024,12 +2315,19 @@
     startViewer(file.name);
     var res = E.parseDocx(zip, urlFor);
     state.kind = "docx";
-    els.viewerBody.innerHTML = '<article class="doc">' + res.html + "</article>";
+    state.page = res.page;
+    var flow = "";
+    if (res.header) flow += '<div class="doc-hdr">' + res.header + "</div>";
+    flow += res.html;
+    if (res.footer) flow += '<div class="doc-ftr">' + res.footer + "</div>";
+    var sheets = paginate(flow, res.page);
+    renderSheets(sheets);
     var bits = [];
     if (res.stats.headings) bits.push(res.stats.headings + (res.stats.headings === 1 ? " heading" : " headings"));
     if (res.stats.tables) bits.push(res.stats.tables + (res.stats.tables === 1 ? " table" : " tables"));
     if (res.stats.images) bits.push(res.stats.images + (res.stats.images === 1 ? " image" : " images"));
     setMeta("Word · " + fmtBytes(file.size));
+    els.ovPage.textContent = sheets.length > 1 ? sheets.length + " pages" : "";
     footNote("Read-only preview" + (bits.length ? " · " + bits.join(" · ") : "") + ". Your file is unchanged and was never uploaded.");
   }
 
@@ -2037,8 +2335,30 @@
     startViewer(file.name);
     var res = E.parsePptx(zip, urlFor);
     state.kind = "pptx";
-    els.viewerBody.innerHTML = '<div class="slides">' + res.html + "</div>";
+    var host = document.createElement("div");
+    host.innerHTML = res.html;
+    var cards = Array.prototype.slice.call(host.children);
+    var sheets = [];
+    cards.forEach(function (card) {
+      var sheet = document.createElement("div");
+      sheet.className = "sheet slide-sheet";
+      sheet.style.cssText = "width:" + res.page.w + "px;min-height:" + res.page.h + "px;";
+      var inner = document.createElement("div");
+      inner.className = "slide-inner";
+      inner.appendChild(card);
+      sheet.appendChild(inner);
+      sheets.push(sheet);
+    });
+    if (!sheets.length) {
+      var blank = document.createElement("div");
+      blank.className = "sheet slide-sheet";
+      blank.style.cssText = "width:" + res.page.w + "px;min-height:" + res.page.h + "px;";
+      blank.innerHTML = '<div class="slide-inner"><p class="slide-p slide-empty">This deck has no slides.</p></div>';
+      sheets.push(blank);
+    }
+    renderSheets(sheets);
     setMeta("PowerPoint · " + res.slideCount + (res.slideCount === 1 ? " slide" : " slides") + " · " + fmtBytes(file.size));
+    els.ovPage.textContent = res.slideCount + (res.slideCount === 1 ? " slide" : " slides");
     footNote("Slide text and pictures only - layout, animations and charts are not shown.");
   }
 
@@ -2081,9 +2401,11 @@
       show(els.viewerFoot, false);
       return;
     }
-    els.viewerBody.innerHTML = '<div class="xs-wrap"><table class="xs">' +
-      E.xlsxColgroup(s.model) + "<tbody id=\"xsBody\"></tbody></table></div>";
+    var table = '<table class="xs">' + E.xlsxColgroup(s.model) + '<tbody id="xsBody"></tbody></table>';
+    buildStage('<div class="sheet grid-sheet"><div class="xs-wrap">' + table + "</div></div>");
     appendRows();
+    measure();
+    fitWidth();
   }
 
   function appendRows() {
@@ -2121,6 +2443,7 @@
       els.viewerFoot.appendChild(extra);
     }
     show(els.viewerFoot, true);
+    if (zs.stage) { measure(); fitWidth(true); }
   }
 
   function footNote(text) {
@@ -2192,8 +2515,59 @@
 
   /* ---------- wiring ---------- */
   els.pickBtn.addEventListener("click", function () { els.fileInput.click(); });
-  els.changeBtn.addEventListener("click", function () { els.fileInput.click(); });
-  els.printBtn.addEventListener("click", function () { window.print(); });
+  els.barOpen.addEventListener("click", function () { els.fileInput.click(); });
+  els.barPrint.addEventListener("click", function () {
+    if (!state.file) return;
+    setBars(false);
+    window.print();
+  });
+  els.barShare.addEventListener("click", shareFile);
+  els.zIn.addEventListener("click", function () { zoomStep(1.3); });
+  els.zOut.addEventListener("click", function () { zoomStep(1 / 1.3); });
+  els.zFit.addEventListener("click", function () { fitWidth(); });
+  els.zPct.addEventListener("click", function () { fitWidth(); });
+  document.getElementById("ovHide").addEventListener("click", function () { setBars(true); });
+
+  var vb = els.viewerBody;
+  vb.addEventListener("scroll", onBodyScroll, { passive: true });
+  vb.addEventListener("touchstart", onTouchStart, { passive: false });
+  vb.addEventListener("touchmove", onTouchMove, { passive: false });
+  vb.addEventListener("touchend", onTouchEnd, { passive: true });
+  vb.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  vb.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var r = vb.getBoundingClientRect();
+    applyK(zs.k * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  vb.addEventListener("pointerdown", function (e) { tapStart = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+  vb.addEventListener("pointerup", function (e) {
+    if (!tapStart) return;
+    var moved = Math.abs(e.clientX - tapStart.x) + Math.abs(e.clientY - tapStart.y);
+    var quick = Date.now() - tapStart.t < 400;
+    if (moved < 9 && quick && !pinch) setBars(!barHidden);
+    tapStart = null;
+  });
+
+  var rzT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rzT);
+    rzT = setTimeout(function () {
+      if (!zs.stage) return;
+      var wasFit = zs.atFit;
+      zs.fitK = fitK();
+      zs.minK = Math.min(zs.fitK, 0.12);
+      if (wasFit) fitWidth(true);
+      else applyK(zs.k);
+    }, 150);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!zs.stage) return;
+    if (e.key === "+" || e.key === "=") { zoomStep(1.2); e.preventDefault(); }
+    else if (e.key === "-") { zoomStep(1 / 1.2); e.preventDefault(); }
+    else if (e.key === "0") { fitWidth(); e.preventDefault(); }
+  });
 
   els.fileInput.addEventListener("change", function () {
     var f = els.fileInput.files && els.fileInput.files[0];
@@ -2241,6 +2615,209 @@
       });
     }
   } catch (e) {}
+
+  /* ============================================================
+     Sheets, fit-to-width and pinch zoom.
+     Every document renders onto fixed-size sheets: A4 for Word,
+     the deck's own slide size for PowerPoint, the grid for Excel.
+     The whole stack is scaled with one transform, so pinch is a
+     single number and panning stays the browser's own scrolling.
+     ============================================================ */
+  var zs = { stage: null, sheets: null, k: 1, fitK: 1, minK: 0.1, maxK: 4, natW: 0, natH: 0 };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  function buildStage(html) {
+    els.viewerBody.innerHTML = '<div class="zstage" id="zstage"><div class="zsheets" id="zsheets"></div></div>';
+    zs.stage = document.getElementById("zstage");
+    zs.sheets = document.getElementById("zsheets");
+    zs.sheets.innerHTML = html;
+  }
+
+  function measure() {
+    zs.sheets.style.width = "max-content";
+    var sheets = zs.sheets.children, w = 0, h = 0, i;
+    for (i = 0; i < sheets.length; i++) {
+      var sh = sheets[i];
+      var tbl = sh.querySelector("table.xs");
+      if (tbl && tbl.offsetWidth) sh.style.width = (tbl.offsetWidth + 2) + "px";
+      if (sh.offsetWidth > w) w = sh.offsetWidth;
+      h += sh.offsetHeight + 14;
+    }
+    h = Math.max(0, h - 14);
+    zs.natW = Math.max(1, Math.round(w * 100) / 100);
+    zs.natH = Math.max(1, Math.round(h * 100) / 100);
+    zs.sheets.style.width = zs.natW + "px";
+  }
+
+  function fitK() {
+    var pad = 16;
+    var avail = Math.max(120, els.viewerBody.clientWidth - pad);
+    return avail / zs.natW;
+  }
+
+  function applyK(k, fx, fy) {
+    var body = els.viewerBody;
+    var prevK = zs.k;
+    var cx, cy;
+    if (typeof fx === "number") {
+      cx = (body.scrollLeft + fx) / prevK;
+      cy = (body.scrollTop + fy) / prevK;
+    }
+    k = clamp(k, zs.minK, zs.maxK);
+    zs.k = k;
+    zs.stage.style.width = (zs.natW * k) + "px";
+    zs.stage.style.height = (zs.natH * k) + "px";
+    zs.sheets.style.transform = "scale(" + k + ")";
+    if (typeof fx === "number") {
+      body.scrollLeft = cx * k - fx;
+      body.scrollTop = cy * k - fy;
+    }
+    zs.atFit = Math.abs(k - zs.fitK) < 0.005;
+    var pct = Math.round(k * 100);
+    els.zPct.textContent = pct + "%";
+    els.zFit.classList.toggle("on", zs.atFit);
+  }
+
+  function fitWidth(keepScroll) {
+    var body = els.viewerBody;
+    zs.fitK = fitK();
+    zs.minK = Math.min(zs.fitK, 0.12);
+    zs.maxK = 4;
+    var top = keepScroll ? body.scrollTop : 0;
+    applyK(zs.fitK);
+    if (keepScroll) body.scrollTop = top; else { body.scrollTop = 0; body.scrollLeft = 0; }
+  }
+
+  /* ---- pagination: flow the document's blocks into A4 sheets ---- */
+  function paginate(flowHtml, page, wrapClass) {
+    var mt = page.mt, mr = page.mr, mb = page.mb, ml = page.ml;
+    var pageW = page.w, pageH = page.h;
+    var contentH = Math.max(80, pageH - mt - mb);
+    var probe = document.createElement("div");
+    probe.className = "sheet " + (wrapClass || "");
+    probe.style.cssText = "position:absolute;left:-20000px;top:0;width:" + pageW + "px;min-height:0;padding:" +
+      mt + "px " + mr + "px " + mb + "px " + ml + "px;visibility:hidden;";
+    probe.innerHTML = '<div class="doc" style="position:relative">' + flowHtml + "</div>";
+    document.body.appendChild(probe);
+    var flow = probe.firstChild;
+    var kids = Array.prototype.slice.call(flow.children);
+    var tops = [], i;
+    for (i = 0; i < kids.length; i++) tops.push(kids[i].offsetTop);
+    var pages = [], cur = [], pageStart = 0, j;
+    for (i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      var top = tops[i], bottom = top + el.offsetHeight;
+      var forced = !!el.querySelector(".doc-pb-mark") || el.classList.contains("doc-pb-mark");
+      if (forced && cur.length) { pages.push(cur); cur = []; pageStart = top; }
+      else if (cur.length && bottom - pageStart > contentH) { pages.push(cur); cur = []; pageStart = top; }
+      if (!el.querySelector(".doc-pb-mark")) cur.push(el);
+    }
+    if (cur.length) pages.push(cur);
+    if (!pages.length) pages.push([]);
+    var out = [];
+    for (j = 0; j < pages.length; j++) {
+      var sheet = document.createElement("div");
+      sheet.className = "sheet " + (wrapClass || "");
+      sheet.style.cssText = "width:" + pageW + "px;min-height:" + pageH + "px;padding:" +
+        mt + "px " + mr + "px " + mb + "px " + ml + "px;";
+      var doc = document.createElement("div");
+      doc.className = "doc";
+      for (i = 0; i < pages[j].length; i++) doc.appendChild(pages[j][i]);
+      sheet.appendChild(doc);
+      out.push(sheet);
+    }
+    probe.remove();
+    return out;
+  }
+
+  function renderSheets(sheets) {
+    var html = "";
+    sheets.forEach(function (s) { html += s.outerHTML; });
+    buildStage(html);
+    measure();
+    fitWidth();
+  }
+
+  /* ---- pinch, double tap, buttons ---- */
+  var pinch = null, lastTap = 0;
+  function touchDist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy) || 1;
+  }
+  function midOf(t) {
+    return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 };
+  }
+  function bodyPoint(cx, cy) {
+    var r = els.viewerBody.getBoundingClientRect();
+    return { x: cx - r.left, y: cy - r.top };
+  }
+  function onTouchStart(e) {
+    if (e.touches.length === 2) {
+      var m = midOf(e.touches), p = bodyPoint(m.x, m.y);
+      pinch = { d0: touchDist(e.touches), k0: zs.k, fx: p.x, fy: p.y };
+      e.preventDefault();
+    } else if (e.touches.length === 1 && !pinch) {
+      var now = Date.now();
+      if (now - lastTap < 300) {
+        var p2 = bodyPoint(e.touches[0].clientX, e.touches[0].clientY);
+        applyK(zs.atFit ? Math.min(1, zs.fitK * 2.6) : zs.fitK, p2.x, p2.y);
+        lastTap = 0;
+      } else lastTap = now;
+    }
+  }
+  function onTouchMove(e) {
+    if (!pinch || e.touches.length < 2) return;
+    e.preventDefault();
+    var d = touchDist(e.touches);
+    var m = midOf(e.touches), p = bodyPoint(m.x, m.y);
+    applyK(pinch.k0 * (d / pinch.d0), p.x, p.y);
+  }
+  function onTouchEnd(e) { if (e.touches.length < 2) pinch = null; }
+
+  function zoomStep(f) {
+    var b = els.viewerBody;
+    applyK(zs.k * f, b.clientWidth / 2, b.clientHeight / 2);
+  }
+
+  /* ---- bars: hide on scroll down, come back on scroll up or a tap ---- */
+  var barHidden = false, lastY = 0, tapStart = null;
+  function setBars(hidden) {
+    if (hidden === barHidden) return;
+    barHidden = hidden;
+    els.ovTitle.classList.toggle("out", hidden);
+    els.ovBar.classList.toggle("out", hidden);
+    els.ovZoom.classList.toggle("out", hidden);
+  }
+  function onBodyScroll() {
+    var y = els.viewerBody.scrollTop;
+    if (y > lastY + 6) setBars(true);
+    else if (y < lastY - 6) setBars(false);
+    lastY = y;
+  }
+
+  var toastT = 0;
+  function toast(msg) {
+    els.ovToast.textContent = msg;
+    els.ovToast.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { els.ovToast.classList.remove("on"); }, 1900);
+  }
+
+  function shareFile() {
+    var f = state.file;
+    if (!f) return;
+    var payload = { files: [f], title: f.name };
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share(payload).catch(function () {});
+      return;
+    }
+    if (navigator.share) { navigator.share({ title: "Office Viewer", url: location.href }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(function () { toast("Link copied"); }, function () { toast("Sharing is not available here"); });
+    } else toast("Sharing is not available here");
+  }
+
 })();
 
 </script>
