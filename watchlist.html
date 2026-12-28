@@ -767,6 +767,21 @@
       return cv;
     }
 
+    function reviewCardFile(item) {
+      return new Promise((resolve) => {
+        const cv = drawReviewCard(item);
+        const slug = normalizeKey(item.title).replace(/\s+/g, "-").slice(0, 60) || "pick";
+        const done = (blob) => resolve(new File([blob], `watchlist-review-${slug}.png`, { type: "image/png" }));
+        if (cv.toBlob) cv.toBlob(done, "image/png");
+        else {
+          const bin = atob(cv.toDataURL("image/png").split(",")[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          done(new Blob([bytes], { type: "image/png" }));
+        }
+      });
+    }
+
     async function shareReview(key) {
       const item = allItems.find((i) => i._key === key);
       if (!item || !item.review) return;
