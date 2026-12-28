@@ -538,7 +538,9 @@
     padding-bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 22px);
   }
   body:not(.has-file) .ov-title .ov-eye { display: none; }
-  body.has-file { overflow: hidden; }
+  /* The desk colour runs to every edge, so nothing of the page background
+     can show through as a band when the bars slide away. */
+  body.has-file { overflow: hidden; background: #E7EBF1; }
   body.has-file .page-wrap { margin: 0; padding: 0; gap: 0; max-width: none; display: block; }
   body.has-file #viewerCard {
     position: fixed; z-index: 40;
@@ -556,6 +558,14 @@
      bottom sits behind the bottom bar. */
   body.has-file.ov-topless #viewerCard {
     transform: translateY(calc(-1 * (var(--ov-top) + env(safe-area-inset-top, 0px))));
+    /* ...and it grows by the same amount at the bottom, so the slide leaves
+       no strip of background under the document. */
+    bottom: calc(-1 * (var(--ov-top) + env(safe-area-inset-top, 0px)));
+  }
+  /* With both bars away the page should end at the screen edge, not float
+     above a reserved 60px of nothing. */
+  body.has-file.ov-clean #viewerCard .viewer-body {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
   body.has-file .site-footer { display: none; }
   #viewerCard .sheet-tabs { flex: 0 0 auto; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
