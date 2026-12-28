@@ -592,6 +592,27 @@
   }
   .ov-toast.on { opacity: 1; }
 
+  /* ---------- find in document ---------- */
+  .ov-find {
+    position: fixed; z-index: 65; left: 8px; right: 8px;
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+    display: none; align-items: center; gap: 4px;
+    background: #142942; border-radius: 12px; padding: 5px 6px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .3);
+  }
+  .ov-find.on { display: flex; }
+  .ov-find input {
+    flex: 1 1 auto; min-width: 0; background: rgba(255, 255, 255, .12); border: 0; border-radius: 8px;
+    color: #F8FAFC; font-family: inherit; font-size: 15px; padding: 9px 10px; outline: none;
+  }
+  .ov-find input::placeholder { color: #94A3B8; }
+  .ov-find .cnt { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #94A3B8; min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+  .ov-find button { flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #CBD5E1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .ov-find button:active { background: rgba(255, 255, 255, .16); }
+  .ov-find button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  mark.ov-hit { background: #FDE68A; color: inherit; border-radius: 2px; padding: 0 1px; }
+  mark.ov-hit.cur { background: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, .4); }
+
   @media print {
     @page { margin: 12mm; }
     body { background: #FFFFFF; }
@@ -624,6 +645,14 @@
     <button type="button" class="ov-eye" id="ovHide" aria-label="Hide this bar">
       <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
     </button>
+  </div>
+
+  <div class="ov-find" id="ovFind" role="search">
+    <input type="search" id="findInput" placeholder="Find in document" autocomplete="off" spellcheck="false" aria-label="Find in document" />
+    <span class="cnt" id="findCnt"></span>
+    <button type="button" id="findPrev" aria-label="Previous match"><svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <button type="button" id="findNext" aria-label="Next match"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" id="findClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 
   <main class="page-wrap">
@@ -701,6 +730,9 @@
     </a>
     <button type="button" class="ov-act" id="barOpen" aria-label="Open another file">
       <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H12l2 2h5.5A2.5 2.5 0 0122 7.5v9A2.5 2.5 0 0119.5 19h-13A2.5 2.5 0 014 16.5z"/></svg><span>Open</span>
+    </button>
+    <button type="button" class="ov-act only-file" id="barFind" aria-label="Find in this document">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Find</span>
     </button>
     <button type="button" class="ov-act only-file" id="barPrint" aria-label="Print">
       <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg><span>Print</span>
@@ -2163,7 +2195,11 @@
     zFit: document.getElementById("zFit"),
     zPct: document.getElementById("zPct"),
     barRead: document.getElementById("barRead"),
-    barReadLbl: document.getElementById("barReadLbl")
+    barReadLbl: document.getElementById("barReadLbl"),
+    barFind: document.getElementById("barFind"),
+    ovFind: document.getElementById("ovFind"),
+    findInput: document.getElementById("findInput"),
+    findCnt: document.getElementById("findCnt")
   };
 
   var state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
@@ -2378,6 +2414,10 @@
     return flow;
   }
 
+  function refreshFind() {
+    if (findOpen && els.findInput.value.trim().length > 1) runFind(els.findInput.value);
+  }
+
   function paintDoc() {
     var res = state.res;
     if (!res) return;
@@ -2394,6 +2434,7 @@
     var sheets = paginate(docFlow(res), res.page);
     renderSheets(sheets);
     els.ovPage.textContent = sheets.length > 1 ? sheets.length + " pages" : "";
+    refreshFind();
   }
 
   function renderPptx(file, zip) {
@@ -2496,6 +2537,7 @@
     appendRows();
     measure();
     fitWidth();
+    refreshFind();
   }
 
   function appendRows() {
@@ -2534,6 +2576,7 @@
     }
     show(els.viewerFoot, true);
     if (zs.stage) { measure(); fitWidth(true); }
+    refreshFind();
   }
 
   function footNote(text) {
@@ -2625,6 +2668,24 @@
   });
   els.barShare.addEventListener("click", shareFile);
   els.barRead.addEventListener("click", toggleRead);
+  els.barFind.addEventListener("click", openFind);
+  els.findInput.addEventListener("input", function () {
+    clearTimeout(findT);
+    findT = setTimeout(function () { runFind(els.findInput.value); }, 260);
+  });
+  els.findInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); findStep(e.shiftKey ? -1 : 1); }
+    else if (e.key === "Escape") { e.preventDefault(); closeFind(); }
+  });
+  document.getElementById("findNext").addEventListener("click", function () { findStep(1); });
+  document.getElementById("findPrev").addEventListener("click", function () { findStep(-1); });
+  document.getElementById("findClose").addEventListener("click", closeFind);
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === "f" || e.key === "F")) {
+      if (!state.file) return;
+      e.preventDefault(); openFind();
+    } else if (e.key === "Escape" && findOpen) closeFind();
+  });
   els.zIn.addEventListener("click", function () { zoomStep(1.3); });
   els.zOut.addEventListener("click", function () { zoomStep(1 / 1.3); });
   els.zFit.addEventListener("click", function () { fitWidth(); });
@@ -2884,6 +2945,96 @@
     applyK(zs.k * f, b.clientWidth / 2, b.clientHeight / 2);
   }
 
+  /* ---------- find in document ---------- */
+  var findHits = [], findIdx = -1, findOpen = false, findT = 0;
+  function findRoot() { return els.viewerBody.querySelector(".read-doc") || els.viewerBody; }
+
+  function clearHits() {
+    var marks = els.viewerBody.querySelectorAll("mark.ov-hit"), parents = [], i;
+    for (i = 0; i < marks.length; i++) {
+      var m = marks[i], p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      if (parents.indexOf(p) < 0) parents.push(p);
+    }
+    for (i = 0; i < parents.length; i++) parents[i].normalize();
+    findHits = []; findIdx = -1;
+    els.findCnt.textContent = "";
+  }
+
+  function openFind() {
+    if (!state.file) { toast("Open a file first"); return; }
+    findOpen = true;
+    els.ovFind.classList.add("on");
+    setBars(false);
+    els.findInput.focus();
+    if (els.findInput.value.trim().length > 1) runFind(els.findInput.value);
+  }
+
+  function closeFind() {
+    findOpen = false;
+    els.ovFind.classList.remove("on");
+    els.findInput.blur();
+    clearHits();
+  }
+
+  function runFind(q) {
+    clearHits();
+    q = (q || "").trim();
+    if (q.length < 2) return;
+    var needle = q.toLowerCase();
+    var walker = document.createTreeWalker(findRoot(), NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentNode;
+      if (p.closest && p.closest("script,style,noscript,mark.ov-hit")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    } });
+    var nodes = [], n, i;
+    while ((n = walker.nextNode())) nodes.push(n);
+    for (i = 0; i < nodes.length; i++) {
+      var node = nodes[i], text = node.nodeValue, low = text.toLowerCase();
+      var at = low.indexOf(needle), last = 0;
+      if (at < 0) continue;
+      var frag = document.createDocumentFragment();
+      while (at >= 0) {
+        if (at > last) frag.appendChild(document.createTextNode(text.slice(last, at)));
+        var mk = document.createElement("mark");
+        mk.className = "ov-hit";
+        mk.textContent = text.slice(at, at + needle.length);
+        frag.appendChild(mk);
+        findHits.push(mk);
+        last = at + needle.length;
+        at = low.indexOf(needle, last);
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+    if (findHits.length) gotoHit(0); else els.findCnt.textContent = "0";
+  }
+
+  function gotoHit(i) {
+    if (!findHits.length) return;
+    findIdx = ((i % findHits.length) + findHits.length) % findHits.length;
+    var cur = els.viewerBody.querySelector("mark.ov-hit.cur");
+    if (cur) cur.classList.remove("cur");
+    var mk = findHits[findIdx];
+    mk.classList.add("cur");
+    els.findCnt.textContent = (findIdx + 1) + "/" + findHits.length;
+    if (zs.sheets) {
+      var x = 0, y = 0, el = mk, body = els.viewerBody, k = zs.k || 1;
+      while (el && el !== zs.sheets) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+      body.scrollTop = Math.max(0, y * k - body.clientHeight * 0.32);
+      body.scrollLeft = Math.max(0, x * k - body.clientWidth * 0.4);
+    } else {
+      mk.scrollIntoView({ block: "center", inline: "nearest" });
+    }
+  }
+
+  function findStep(d) {
+    if (!findHits.length) { runFind(els.findInput.value); return; }
+    gotoHit(findIdx + d);
+  }
+
   /* ---- bars: hide on scroll down, come back on scroll up or a tap ---- */
   var barHidden = false, lastY = 0, tapStart = null;
   function setBars(hidden) {
@@ -2929,6 +3080,7 @@
     setBars(false);
     armAutoHide();
     if (state.kind === "docx") paintDoc(); else paintDeck();
+    refreshFind();
     toast(state.mode === "read" ? "Reading view" : "Page view");
   }
 
