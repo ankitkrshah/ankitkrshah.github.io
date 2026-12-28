@@ -456,8 +456,19 @@
     transition: transform .22s ease, opacity .22s ease;
   }
   .ov-title.out { transform: translateY(-101%); opacity: 0; pointer-events: none; }
-  .ov-title .ov-nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; }
-  .ov-title .ov-pg { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #94A3B8; }
+  .ov-title { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding-top: env(safe-area-inset-top, 0px); }
+  .ov-trow { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .ov-title .ov-nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; font-size: 13px; }
+  .ov-meta { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 10px; font-weight: 600; color: #94A3B8; line-height: 1.15; margin-top: -1px; }
+  .ov-meta #ovNote { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-title .ov-pg { flex: 0 0 auto; font-size: 10px; font-weight: 700; color: #94A3B8; font-variant-numeric: tabular-nums; }
+  .ov-title .ov-ico {
+    flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 8px; color: #94A3B8; cursor: pointer; padding: 0;
+  }
+  .ov-title .ov-ico:active { background: rgba(255, 255, 255, .14); }
+  .ov-title .ov-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  body:not(.has-file) .ov-meta, body:not(.has-file) .ov-title .ov-ico { display: none; }
   .ov-title .ov-eye {
     flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
     background: transparent; border: 0; border-radius: 8px; color: #94A3B8; cursor: pointer; padding: 0;
@@ -640,11 +651,19 @@
 
   <!-- slim document name bar (hides while reading) -->
   <div class="ov-title" id="ovTitle">
-    <span class="ov-nm" id="ovName">Office Viewer</span>
-    <span class="ov-pg" id="ovPage"></span>
-    <button type="button" class="ov-eye" id="ovHide" aria-label="Hide this bar">
-      <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
-    </button>
+    <div class="ov-trow">
+      <span class="ov-nm" id="ovName">Office Viewer</span>
+      <button type="button" class="ov-ico" id="topFind" aria-label="Find in this document">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      </button>
+      <button type="button" class="ov-ico" id="topPrint" aria-label="Print or save as PDF">
+        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg>
+      </button>
+      <button type="button" class="ov-eye" id="ovHide" aria-label="Hide the bars for a clean read">
+        <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="ov-meta"><span class="ov-pg" id="ovPage"></span><span id="ovNote"></span></div>
   </div>
 
   <div class="ov-find" id="ovFind" role="search">
@@ -730,12 +749,6 @@
     </button>
     <button type="button" class="ov-act" id="barOpen" aria-label="Open another file">
       <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H12l2 2h5.5A2.5 2.5 0 0122 7.5v9A2.5 2.5 0 0119.5 19h-13A2.5 2.5 0 014 16.5z"/></svg><span>Open</span>
-    </button>
-    <button type="button" class="ov-act only-file" id="barFind" aria-label="Find in this document">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>Find</span>
-    </button>
-    <button type="button" class="ov-act only-file" id="barPrint" aria-label="Print">
-      <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg><span>Print</span>
     </button>
     <button type="button" class="ov-act only-file" id="barRead" aria-label="Switch between page view and reading view" aria-pressed="false">
       <svg viewBox="0 0 24 24" id="barReadIcon"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4z"/><path d="M20 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></svg><span id="barReadLbl">Reading</span>
@@ -2186,7 +2199,9 @@
     ovZoom: document.getElementById("ovZoom"),
     ovToast: document.getElementById("ovToast"),
     barOpen: document.getElementById("barOpen"),
-    barPrint: document.getElementById("barPrint"),
+    topPrint: document.getElementById("topPrint"),
+    topFind: document.getElementById("topFind"),
+    ovNote: document.getElementById("ovNote"),
     barShare: document.getElementById("barShare"),
     barShareLbl: document.getElementById("barShareLbl"),
     barShareIcon: document.getElementById("barShareIcon"),
@@ -2197,7 +2212,6 @@
     barHome: document.getElementById("barHome"),
     barRead: document.getElementById("barRead"),
     barReadLbl: document.getElementById("barReadLbl"),
-    barFind: document.getElementById("barFind"),
     ovFind: document.getElementById("ovFind"),
     findInput: document.getElementById("findInput"),
     findCnt: document.getElementById("findCnt")
@@ -2242,6 +2256,7 @@
     syncFootVar();
     els.ovName.textContent = "Office Viewer";
     els.ovPage.textContent = "";
+    els.ovNote.textContent = "";
     document.body.classList.remove("reading");
     document.body.classList.remove("zoomed");
     updateReadBtn();
@@ -2404,7 +2419,7 @@
     if (res.stats.tables) bits.push(res.stats.tables + (res.stats.tables === 1 ? " table" : " tables"));
     if (res.stats.images) bits.push(res.stats.images + (res.stats.images === 1 ? " image" : " images"));
     setMeta("Word · " + fmtBytes(file.size));
-    footNote("Read-only preview" + (bits.length ? " · " + bits.join(" · ") : "") + ". Your file is unchanged and was never uploaded.");
+    footNote("Read-only" + (bits.length ? " · " + bits.join(" · ") : "") + " · nothing uploaded");
   }
 
   function docFlow(res) {
@@ -2445,7 +2460,7 @@
     state.res = res;
     paintDeck();
     setMeta("PowerPoint · " + res.slideCount + (res.slideCount === 1 ? " slide" : " slides") + " · " + fmtBytes(file.size));
-    footNote("Slide text and pictures only - layout, animations and charts are not shown.");
+    footNote("Read-only · slide text and pictures only");
   }
 
   function deckCards(res) {
@@ -2580,10 +2595,10 @@
     refreshFind();
   }
 
+  /* The read-only note lives in the slim top bar now, not a strip on every page. */
   function footNote(text) {
-    els.viewerFoot.innerHTML = "<span>" + E.escapeHtml(text) + "</span>";
-    show(els.viewerFoot, true);
-    syncFootVar();
+    els.ovNote.textContent = text;
+    els.ovNote.title = text;
   }
 
   /* keeps the floating zoom chip clear of the note strip under the page */
@@ -2613,7 +2628,7 @@
     setMeta("CSV · " + model.rows.length + (model.rows.length === 1 ? " row" : " rows") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
-    footNote("Shown as a plain sheet. Nothing is recalculated or uploaded.");
+    footNote("Read-only · plain sheet");
   }
 
   function csvModel(text) {
@@ -2662,14 +2677,14 @@
   /* ---------- wiring ---------- */
   els.pickBtn.addEventListener("click", function () { els.fileInput.click(); });
   els.barOpen.addEventListener("click", function () { els.fileInput.click(); });
-  els.barPrint.addEventListener("click", function () {
+  els.topPrint.addEventListener("click", function () {
     if (!state.file) return;
     setBars(false);
     window.print();
   });
   els.barShare.addEventListener("click", shareFile);
   els.barRead.addEventListener("click", toggleRead);
-  els.barFind.addEventListener("click", openFind);
+  els.topFind.addEventListener("click", openFind);
   els.barHome.addEventListener("click", goHome);
   els.findInput.addEventListener("input", function () {
     clearTimeout(findT);
