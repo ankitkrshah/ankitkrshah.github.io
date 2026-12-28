@@ -196,8 +196,8 @@
 
       <div id="body-radar">
         <div class="radar-tabs">
-          <button class="r-tab" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Last Wk</strong><small id="range-previous_week">Fri–Thu</small></button>
-          <button class="r-tab active" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
+          <button class="r-tab active" data-win="previous_week" onclick="setRadarWindow('previous_week', this)"><strong>Last 4 Wks</strong><small id="range-previous_week">Fri–Thu</small></button>
+          <button class="r-tab" data-win="current_week" onclick="setRadarWindow('current_week', this)"><strong>This Week</strong><small id="range-current_week">Fri–Thu</small></button>
           <button class="r-tab" data-win="next_two_weeks" onclick="setRadarWindow('next_two_weeks', this)"><strong>Next 2 Wks</strong><small id="range-next_two_weeks">Fri–Thu</small></button>
         </div>
 
@@ -309,7 +309,7 @@
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZbW2Ou38IPMzj0-6KWdd3XOyXP17isSI7J-7SVX47ROahS2WjYZsuWNDj5GRWf3Z9IJveKSWJzKlk/pub?gid=2021049811&single=true&output=csv";
     const SAVED_KEY = "ankit_watchlist_saved_v1";
 
-    let radarData = null, activeRadarWin = "current_week", activeRadarType = "all", activeRadarFmt = "all", activeRadarSort = "rating";
+    let radarData = null, activeRadarWin = "previous_week", activeRadarType = "all", activeRadarFmt = "all", activeRadarSort = "rating";
     let activePlatform = "all", activeLanguage = "all", savedOnly = false, savedSet = new Set();
     let allItems = [], activeGenre = "all", activeFormat = "all";
     const radarIndexMap = new Map();
@@ -371,7 +371,7 @@
       ist.setHours(0,0,0,0);
       const curFri = new Date(ist); curFri.setDate(ist.getDate() - ((ist.getDay() + 2) % 7));
       const curThu = new Date(curFri); curThu.setDate(curFri.getDate() + 6);
-      const prevFri = new Date(curFri); prevFri.setDate(curFri.getDate() - 7);
+      const prevFri = new Date(curFri); prevFri.setDate(curFri.getDate() - 28);
       const prevThu = new Date(curFri); prevThu.setDate(curFri.getDate() - 1);
       const nextFri = new Date(curFri); nextFri.setDate(curFri.getDate() + 7);
       const nextTwoThu = new Date(curFri); nextTwoThu.setDate(curFri.getDate() + 20);
@@ -464,11 +464,13 @@
         lList.map(l => `<button class="chip ${activeLanguage===l?'active':''}" onclick="activeLanguage='${escapeHTML(l)}';renderRadar()">${escapeHTML(l)}</button>`).join("");
     }
 
-    // One tab per week, and each title sits in exactly one of them: the generator
-    // files every title by its India release date. There used to be a fourth view,
-    // "Last 2 Wks", that was the previous week plus this one - so every title in
-    // "This Week" also appeared under it, and a 31 Dec release showed up in a list
-    // labelled last two weeks. Tabs no longer overlap.
+    // One tab per period, and each title sits in exactly one of them: the generator
+    // files every title by its India release date into three consecutive blocks.
+    // The first block covers the last four weeks (a month of what is already out,
+    // so there is a real pool to browse by rating), then this week, then the next
+    // two. There used to be a fourth view, "Last 2 Wks", that was the previous
+    // week plus this one, so every "This Week" title appeared there too. Tabs no
+    // longer overlap.
     function windowItems(win) {
       return (radarData.windows && radarData.windows[win]) || [];
     }
