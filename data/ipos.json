@@ -1,5 +1,5 @@
 {
-  "last_updated": "28-Dec-26 · 02:27 PM IST",
+  "last_updated": "28-Dec-26 · 03:25 PM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -24,7 +24,7 @@
       "de": "0.20×",
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
-      "subscription": 20.91,
+      "subscription": 25.74,
       "gmp_rs": 50.0,
       "gmp_pct": 61.7,
       "verdict": "YES (APPLY)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "20.91×",
+          "value": "25.74×",
           "earned": 2.2,
           "weight": 2.5,
           "stage": "live"
@@ -141,13 +141,13 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 1.62,
+      "subscription": 2.24,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
-      "verdict": "NO (AVOID)",
+      "verdict": "WATCH",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. Rice exporter (buys from third-party processors, also processes at its own Nagpur and Kachchh plants). FY26 revenue ₹1,346.2 Cr (−1.0% on FY25), PAT ₹32.4 Cr (−24.4%), RoNW 20.02%, D/E 0.92. FY25 was the outlier year, with revenue up 104% and profit up 195%; FY26 gives some of that back, and the margin is thin (PAT 2.4% of revenue). Issue is ₹120.84 Cr fresh plus ₹29.64 Cr offer-for-sale. P/E 14.8x on FY26 EPS of ₹3.85 at the ₹57 cap (18.5x post-issue). Promoters and promoter group hold 100% before the issue. GMP is nil, so the grey market is pricing no listing pop at all. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "4.4/10",
+      "score": "5.0/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -175,8 +175,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.62×",
-          "earned": 0.5,
+          "value": "2.24×",
+          "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
         },
@@ -258,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 1.13,
+      "subscription": 1.25,
       "gmp_rs": 14.25,
       "gmp_pct": 5.4,
       "verdict": "WATCH",
@@ -292,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.13×",
+          "value": "1.25×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
@@ -372,7 +372,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 0.27,
+      "subscription": 0.33,
       "gmp_rs": 5.0,
       "gmp_pct": 4.7,
       "verdict": "NO (AVOID)",
@@ -406,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.27×",
+          "value": "0.33×",
           "earned": 0.0,
           "weight": 2.5,
           "stage": "live"
