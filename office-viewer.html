@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- office-viewer build 2026-12-28b: bottom bar always visible, no top band, share falls back to save -->
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
@@ -471,7 +472,7 @@
     box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.16);
     transform: translateY(0); transition: transform .22s ease;
   }
-  .ov-bar.out { transform: translateY(115%); }
+  .ov-bar.out { transform: translateY(115%); } /* unused: the bar stays put */
   .ov-act {
     flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     background: transparent; border: 0; border-radius: 10px; padding: 5px 2px;
@@ -485,16 +486,18 @@
 
   /* zoom pill */
   .ov-zoom {
-    position: fixed; z-index: 59; left: 50%; transform: translateX(-50%);
-    bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 10px);
+    position: fixed; z-index: 59; right: 10px;
+    bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + var(--ov-foot, 0px) + 10px);
     display: none; align-items: center; gap: 2px;
     background: rgba(20, 41, 66, 0.92); color: #E2E8F0;
     border-radius: 999px; padding: 4px 6px;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
     transition: opacity .22s ease, transform .22s ease;
   }
-  body.has-file .ov-zoom { display: flex; }
-  .ov-zoom.out { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+  body.has-file.zoomed .ov-zoom { display: flex; }
+  .ov-zoom.out { opacity: 0; pointer-events: none; transform: translateY(10px); }
+  /* the page slides up under the hidden name bar, so the chip rises with it */
+  body.ov-topless .ov-zoom { bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + var(--ov-foot, 0px) + 56px); }
   .ov-zoom button {
     background: transparent; border: 0; color: inherit; font-family: inherit;
     font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
@@ -518,6 +521,16 @@
     left: 0; right: 0; bottom: 0;
     display: flex; flex-direction: column;
     border: 0; border-radius: 0; box-shadow: none; background: #E7EBF1;
+    transition: transform .2s ease;
+    will-change: transform;
+  }
+  /* The name bar is the only thing that hides. The page slides up by exactly
+     its height, so the document takes that space instead of leaving a band of
+     empty background. A transform moves nothing in the layout, so the scroll
+     position cannot jump when the bar goes away. The strip it leaves at the
+     bottom sits behind the bottom bar. */
+  body.has-file.ov-topless #viewerCard {
+    transform: translateY(calc(-1 * (var(--ov-top) + env(safe-area-inset-top, 0px))));
   }
   body.has-file .site-footer { display: none; }
   #viewerCard .sheet-tabs { flex: 0 0 auto; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; }
@@ -525,7 +538,7 @@
     flex: 1 1 auto; min-height: 0; overflow: auto; background: #E7EBF1;
     -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
     touch-action: pan-x pan-y;
-    padding: 12px 0 calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 14px);
+    padding: 12px 0 calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 54px);
   }
   #viewerCard .viewer-foot { flex: 0 0 auto; background: #FFFFFF; border-top: 1px solid #E2E8F0; }
   .zstage { position: relative; margin: 0 auto; }
@@ -584,6 +597,7 @@
     body { background: #FFFFFF; }
     .ov-title, .ov-bar, .ov-zoom, .ov-toast, .hero-card, #dropCard, .limits, .site-footer,
     .viewer-bar, .sheet-tabs, .viewer-foot { display: none !important; }
+    #viewerCard { transform: none !important; }
     body.has-file { overflow: visible; }
     body.has-file .page-wrap { display: block; }
     body.has-file #viewerCard { position: static; display: block; background: #FFFFFF; }
@@ -668,7 +682,7 @@
         <div class="no">
           <h3>Not rendered</h3>
           <ul>
-            <li>Charts, SmartArt, shapes and text boxes in Word</li>
+            <li>Charts, SmartArt and drawn shapes in Word (text boxes and headers are shown)</li>
             <li>Excel charts, conditional formatting, pivot tables, comments, images</li>
             <li>Comments, tracked changes, footnotes and page numbering</li>
             <li>Columns, custom fonts, and text inside shapes, charts or SmartArt</li>
@@ -694,8 +708,8 @@
     <button type="button" class="ov-act only-file" id="barRead" aria-label="Switch between page view and reading view" aria-pressed="false">
       <svg viewBox="0 0 24 24" id="barReadIcon"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4z"/><path d="M20 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></svg><span id="barReadLbl">Reading</span>
     </button>
-    <button type="button" class="ov-act only-file" id="barShare" aria-label="Share">
-      <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span>Share</span>
+    <button type="button" class="ov-act only-file" id="barShare" aria-label="Share this file">
+      <svg viewBox="0 0 24 24" id="barShareIcon"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span id="barShareLbl">Share</span>
     </button>
   </nav>
 
@@ -2142,6 +2156,8 @@
     barOpen: document.getElementById("barOpen"),
     barPrint: document.getElementById("barPrint"),
     barShare: document.getElementById("barShare"),
+    barShareLbl: document.getElementById("barShareLbl"),
+    barShareIcon: document.getElementById("barShareIcon"),
     zOut: document.getElementById("zOut"),
     zIn: document.getElementById("zIn"),
     zFit: document.getElementById("zFit"),
@@ -2178,16 +2194,21 @@
     show(els.viewerCard, false);
     show(els.noticeCard, false);
     document.body.classList.remove("has-file");
+    document.body.classList.remove("ov-topless");
+    clearTimeout(autoHideT);
+    barHidden = false;
     els.viewerBody.innerHTML = "";
     els.sheetTabs.innerHTML = "";
     els.viewerFoot.innerHTML = "";
     show(els.sheetTabs, false);
     show(els.viewerFoot, false);
+    syncFootVar();
     els.ovName.textContent = "Office Viewer";
     els.ovPage.textContent = "";
     document.body.classList.remove("reading");
+    document.body.classList.remove("zoomed");
     updateReadBtn();
-    state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null };
+    state = { name: "", file: state.file, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, mode: state.mode || "page" };
   }
 
   function notice(html) {
@@ -2211,6 +2232,7 @@
     show(els.viewerCard, true);
     document.body.classList.add("has-file");
     window.scrollTo({ top: 0 });
+    armAutoHide();
   }
 
   /* ---------- notices ---------- */
@@ -2517,6 +2539,16 @@
   function footNote(text) {
     els.viewerFoot.innerHTML = "<span>" + E.escapeHtml(text) + "</span>";
     show(els.viewerFoot, true);
+    syncFootVar();
+  }
+
+  /* keeps the floating zoom chip clear of the note strip under the page */
+  function syncFootVar() {
+    var h = 0;
+    if (els.viewerFoot && !els.viewerFoot.classList.contains("is-hidden")) {
+      h = Math.round(els.viewerFoot.offsetHeight);
+    }
+    document.documentElement.style.setProperty("--ov-foot", h + "px");
   }
 
   /* ---------- CSV ---------- */
@@ -2748,6 +2780,7 @@
     var pct = Math.round(k * 100);
     els.zPct.textContent = pct + "%";
     els.zFit.classList.toggle("on", zs.atFit);
+    document.body.classList.toggle("zoomed", !zs.atFit);
   }
 
   function fitWidth(keepScroll) {
@@ -2857,8 +2890,7 @@
     if (hidden === barHidden) return;
     barHidden = hidden;
     els.ovTitle.classList.toggle("out", hidden);
-    els.ovBar.classList.toggle("out", hidden);
-    els.ovZoom.classList.toggle("out", hidden);
+    document.body.classList.toggle("ov-topless", hidden);
   }
   function onBodyScroll() {
     var y = els.viewerBody.scrollTop;
@@ -2868,6 +2900,12 @@
   }
 
   var toastT = 0;
+  var autoHideT = 0;
+  function armAutoHide() {
+    clearTimeout(autoHideT);
+    autoHideT = setTimeout(function () { if (state.file) setBars(true); }, 4000);
+  }
+
   function toast(msg) {
     els.ovToast.textContent = msg;
     els.ovToast.classList.add("on");
@@ -2889,22 +2927,73 @@
     state.mode = state.mode === "read" ? "page" : "read";
     try { sessionStorage.setItem("ov-mode", state.mode); } catch (e) {}
     setBars(false);
+    armAutoHide();
     if (state.kind === "docx") paintDoc(); else paintDeck();
     toast(state.mode === "read" ? "Reading view" : "Page view");
   }
 
+  /* The system share sheet is missing in many in-app WebViews, so the button
+     says what it will really do: share the file, or save a copy of it. */
+  var shareMode = "save";
+  function shareSupported() {
+    if (typeof navigator.share !== "function") return false;
+    try {
+      if (typeof navigator.canShare === "function") {
+        var probe = new File([new Blob(["x"], { type: "text/plain" })], "probe.txt", { type: "text/plain" });
+        return !!navigator.canShare({ files: [probe] });
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function applyShareMode() {
+    shareMode = shareSupported() ? "share" : "save";
+    var sharing = shareMode === "share";
+    els.barShareLbl.textContent = sharing ? "Share" : "Save";
+    els.barShare.setAttribute("aria-label", sharing ? "Share this file" : "Save a copy of this file");
+    els.barShareIcon.innerHTML = sharing
+      ? '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/>'
+      : '<path d="M12 4v12"/><path d="M8 12l4 4 4-4"/><path d="M4 20h16"/>';
+  }
+  function saveCopy() {
+    var f = state.file;
+    if (!f) { toast("Open a file first"); return; }
+    var url = URL.createObjectURL(f);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = f.name || "document";
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 20000);
+    toast("Saving a copy to your device");
+  }
   function shareFile() {
     var f = state.file;
-    if (!f) return;
-    var payload = { files: [f], title: f.name };
-    if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      navigator.share(payload).catch(function () {});
-      return;
-    }
-    if (navigator.share) { navigator.share({ title: "Office Viewer", url: location.href }).catch(function () {}); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(location.href).then(function () { toast("Link copied"); }, function () { toast("Sharing is not available here"); });
-    } else toast("Sharing is not available here");
+    if (!f) { toast("Open a file first"); return; }
+    if (shareMode !== "share") { saveCopy(); return; }
+    try {
+      var p = navigator.share({ files: [f], title: f.name });
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        saveCopy();
+      });
+    } catch (e) { saveCopy(); }
+  }
+
+  /* runs after shareMode is declared, so the label matches the device */
+  applyShareMode();
+
+  /* This page is often opened directly (app shortcut, shared link), not via
+     the hub, so it registers the worker itself: page loads then go
+     network-first and a deployed change shows up on the next load. */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
   }
 
 })();
