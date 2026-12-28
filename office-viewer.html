@@ -483,7 +483,7 @@
     box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.16);
     transform: translateY(0); transition: transform .22s ease;
   }
-  .ov-bar.out { transform: translateY(115%); } /* unused: the bar stays put */
+  .ov-bar.out { transform: translateY(115%); pointer-events: none; }
   .ov-act {
     flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
     background: transparent; border: 0; border-radius: 10px; padding: 5px 2px;
@@ -699,7 +699,7 @@
         <h2 id="dzTitle">Drop a file here, or choose one</h2>
         <p class="dz-sub">Word (.docx), Excel (.xlsx, .csv) and PowerPoint (.pptx). Up to 20 MB.</p>
         <button type="button" class="btn-primary" id="pickBtn">Choose a file</button>
-        <input type="file" id="fileInput" accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.pptx,.pptm,.potx,.csv,.tsv,.doc,.xls,.ppt" hidden />
+        <input type="file" id="fileInput" accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.pptx,.pptm,.potx,.csv,.tsv" hidden />
         <p class="dz-privacy">The file never leaves this device. Nothing is stored after you close the tab.</p>
       </div>
     </section>
@@ -2248,6 +2248,9 @@
     document.body.classList.remove("ov-topless");
     clearTimeout(autoHideT);
     barHidden = false;
+    chromeHidden = false;
+    els.ovBar.classList.remove("out");
+    document.body.classList.remove("ov-clean");
     els.viewerBody.innerHTML = "";
     els.sheetTabs.innerHTML = "";
     els.viewerFoot.innerHTML = "";
@@ -2707,7 +2710,7 @@
   els.zOut.addEventListener("click", function () { zoomStep(1 / 1.3); });
   els.zFit.addEventListener("click", function () { fitWidth(); });
   els.zPct.addEventListener("click", function () { fitWidth(); });
-  document.getElementById("ovHide").addEventListener("click", function () { setBars(true); });
+  document.getElementById("ovHide").addEventListener("click", function () { setChrome(true); });
 
   var vb = els.viewerBody;
   vb.addEventListener("scroll", onBodyScroll, { passive: true });
@@ -2726,7 +2729,9 @@
     if (!tapStart) return;
     var moved = Math.abs(e.clientX - tapStart.x) + Math.abs(e.clientY - tapStart.y);
     var quick = Date.now() - tapStart.t < 400;
-    if (moved < 9 && quick && !pinch) setBars(!barHidden);
+    var sel = "";
+    try { sel = window.getSelection ? String(window.getSelection()) : ""; } catch (e) {}
+    if (moved < 9 && quick && !pinch && !sel) setChrome(!chromeHidden);
     tapStart = null;
   });
 
@@ -3066,17 +3071,26 @@
   }
 
   /* ---- bars: hide on scroll down, come back on scroll up or a tap ---- */
-  var barHidden = false, lastY = 0, tapStart = null;
+  var barHidden = false, chromeHidden = false, lastY = 0, tapStart = null;
   function setBars(hidden) {
     if (hidden === barHidden) return;
     barHidden = hidden;
     els.ovTitle.classList.toggle("out", hidden);
     document.body.classList.toggle("ov-topless", hidden);
   }
+  /* A tap clears both bars for a clean read; the next tap always brings them
+     back, so the way out is never hidden from him. */
+  function setChrome(hidden) {
+    setBars(hidden);
+    if (hidden === chromeHidden) return;
+    chromeHidden = hidden;
+    els.ovBar.classList.toggle("out", hidden);
+    document.body.classList.toggle("ov-clean", hidden);
+  }
   function onBodyScroll() {
     var y = els.viewerBody.scrollTop;
     if (y > lastY + 6) setBars(true);
-    else if (y < lastY - 6) setBars(false);
+    else if (y < lastY - 6) { if (chromeHidden) setChrome(false); else setBars(false); }
     lastY = y;
   }
 
