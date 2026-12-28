@@ -697,9 +697,9 @@
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         </div>
         <h2 id="dzTitle">Drop a file here, or choose one</h2>
-        <p class="dz-sub">Word (.docx), Excel (.xlsx, .csv) and PowerPoint (.pptx). Up to 20 MB.</p>
+        <p class="dz-sub">Word (.docx), Excel (.xlsx, .xls, .csv) and PowerPoint (.pptx). Up to 20 MB.</p>
         <button type="button" class="btn-primary" id="pickBtn">Choose a file</button>
-        <input type="file" id="fileInput" accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.pptx,.pptm,.potx,.csv,.tsv" hidden />
+        <input type="file" id="fileInput" accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.xls,.pptx,.pptm,.potx,.csv,.tsv" hidden />
         <p class="dz-privacy">The file never leaves this device. Nothing is stored after you close the tab.</p>
       </div>
     </section>
@@ -722,7 +722,7 @@
           <h3>Rendered</h3>
           <ul>
             <li>Word: headings, paragraphs, bold/italic/underline, colour, highlight, lists, tables, images, links, text boxes, headers and footers</li>
-            <li>Excel: every sheet as a tab, cell values, currency, percentages, dates, bold and fills, merged cells, column widths, the saved result of formulas</li>
+            <li>Excel: every sheet as a tab, cell values, currency, percentages, dates, bold and fills, merged cells, column widths, the saved result of formulas - for both .xlsx and the older binary .xls</li>
             <li>PowerPoint: slide order, titles, body text, tables and pictures</li>
             <li>CSV: shown as a single sheet, delimiter detected</li>
           </ul>
@@ -970,6 +970,64 @@
   }
 
   /* ---------- 3. tiny XML parser ---------- */
+  /* ---------- old binary Office: OLE compound file reader ---------- */
+  function oleRead(bytes) {
+    if (!(bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0)) return null;
+    var secSize = 1 << u16(bytes, 0x1E), miniSize = 1 << u16(bytes, 0x20);
+    var dirStart = u32(bytes, 0x30), cutoff = u32(bytes, 0x38);
+    var miniFatStart = u32(bytes, 0x3C), nMiniFat = u32(bytes, 0x40);
+    var difatStart = u32(bytes, 0x44), nDifat = u32(bytes, 0x48), i, j, k;
+    function secOff(s) { return (s + 1) * secSize; }
+    var fatSecs = [];
+    for (i = 0; i < 109; i++) { var s0 = u32(bytes, 0x4C + i * 4); if (s0 < 0xFFFFFFFA) fatSecs.push(s0); }
+    var d = difatStart;
+    for (i = 0; i < nDifat && d < 0xFFFFFFFA; i++) {
+      var base = secOff(d), n = secSize / 4 - 1;
+      for (j = 0; j < n; j++) { var v = u32(bytes, base + j * 4); if (v < 0xFFFFFFFA) fatSecs.push(v); }
+      d = u32(bytes, base + n * 4);
+    }
+    var fat = [];
+    for (i = 0; i < fatSecs.length; i++) {
+      var b = secOff(fatSecs[i]);
+      for (k = 0; k < secSize / 4; k++) fat.push(u32(bytes, b + k * 4));
+    }
+    function chain(start, table) {
+      var out = [], s = start, guard = 0;
+      while (s < 0xFFFFFFFA && guard++ < 200000) { out.push(s); s = table[s]; }
+      return out;
+    }
+    function gather(start, size, table, unit, src, shift) {
+      var secs = chain(start, table), out = new Uint8Array(secs.length * unit), o = 0;
+      for (var q = 0; q < secs.length; q++) { var off = (secs[q] + (shift || 0)) * unit; out.set(src.subarray(off, off + unit), o); o += unit; }
+      return size ? out.subarray(0, size) : out;
+    }
+    var whole = new Uint8Array((bytes.length / secSize | 0) * secSize + secSize);
+    whole.set(bytes);
+    var dir = gather(dirStart, 0, fat, secSize, whole, 1), entries = [];
+    for (i = 0; i + 128 <= dir.length; i += 128) {
+      var nameLen = u16(dir, i + 0x40);
+      if (!nameLen) continue;
+      var name = "";
+      for (j = 0; j < nameLen - 2; j += 2) name += String.fromCharCode(u16(dir, i + j));
+      entries.push({ name: name, type: dir[i + 0x42], start: u32(dir, i + 0x74), size: u32(dir, i + 0x78) });
+    }
+    var rootEnt = null;
+    for (i = 0; i < entries.length; i++) if (entries[i].type === 5) rootEnt = entries[i];
+    var mini = rootEnt && rootEnt.size ? gather(rootEnt.start, rootEnt.size, fat, secSize, whole, 1) : new Uint8Array(0);
+    var miniFat = [];
+    if (nMiniFat) {
+      var mf = gather(miniFatStart, 0, fat, secSize, whole, 1);
+      for (i = 0; i < mf.length / 4; i++) miniFat.push(u32(mf, i * 4));
+    }
+    var streams = {};
+    for (i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e.type !== 2 || !e.size) continue;
+      streams[e.name] = e.size < cutoff ? gather(e.start, e.size, miniFat, miniSize, mini, 0) : gather(e.start, e.size, fat, secSize, whole, 1);
+    }
+    return streams;
+  }
+
   function decodeEntities(s) {
     if (s.indexOf("&") < 0) return s;
     return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, function (m, g) {
@@ -1079,6 +1137,7 @@
   root.OfficeEngine = {
     inflateRaw: inflateRaw,
     zipRead: zipRead,
+    oleRead: oleRead,
     parseXml: parseXml,
     escapeHtml: escapeHtml,
     helpers: { kids: kids, kid: kid, path: path, attr: attr, val: val, textOf: textOf, onOff: onOff }
@@ -1936,6 +1995,183 @@
     return { rows: rows, maxCol: maxCol, maxRow: maxRow, cols: cols, merges: merges };
   }
 
+  /* ---------- BIFF8 record stream (the inside of an .xls) ---------- */
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+
+  function biffRecords(stream) {
+    var out = [], p = 0, n = stream.length;
+    while (p + 4 <= n) {
+      var id = u16(stream, p), len = u16(stream, p + 2);
+      if (p + 4 + len > n) break;
+      out.push({ id: id, at: p, data: stream.subarray(p + 4, p + 4 + len) });
+      p += 4 + len;
+    }
+    return out;
+  }
+
+  /* one BIFF8 unicode string at off; cchLen is 1 for a short string, 2 otherwise */
+  function biffString(buf, off, cchLen) {
+    var cch = cchLen === 1 ? buf[off] : u16(buf, off);
+    var p = off + cchLen, flags = buf[p++];
+    var high = !!(flags & 1), rich = (flags & 8) ? u16(buf, p) : 0;
+    if (rich) p += 2;
+    var ext = (flags & 4) ? u32(buf, p) : 0;
+    if (ext) p += 4;
+    var text = "", i;
+    for (i = 0; i < cch; i++) {
+      text += high ? String.fromCharCode(u16(buf, p)) : String.fromCharCode(buf[p]);
+      p += high ? 2 : 1;
+    }
+    return { text: text, next: p + rich * 4 + ext };
+  }
+
+  /* the shared string table, which may be split over CONTINUE records */
+  function biffSst(chunks, count) {
+    var ci = 0, off = 0;
+    function byte() {
+      while (ci < chunks.length && off >= chunks[ci].length) { ci++; off = 0; }
+      return ci < chunks.length ? chunks[ci][off++] : -1;
+    }
+    function word() { var a = byte(), b = byte(); return a < 0 || b < 0 ? -1 : a | (b << 8); }
+    function chars(cch, high) {
+      var out = "";
+      for (var i = 0; i < cch; i++) {
+        if (ci >= chunks.length) return out;
+        if (off >= chunks[ci].length) {
+          ci++; off = 0;
+          if (ci >= chunks.length) return out;
+          high = !!(chunks[ci][off++] & 1);
+        }
+        if (high) { out += String.fromCharCode(chunks[ci][off] | ((chunks[ci][off + 1] || 0) << 8)); off += 2; }
+        else out += String.fromCharCode(chunks[ci][off++]);
+      }
+      return out;
+    }
+    var list = [], k, q;
+    for (k = 0; k < (count || 0); k++) {
+      var cch = word();
+      if (cch < 0) break;
+      var flags = byte();
+      if (flags < 0) break;
+      var rich = (flags & 8) ? word() : 0;
+      var ext = (flags & 4) ? (word() | (word() << 16)) : 0;
+      list.push(chars(cch, !!(flags & 1)));
+      for (q = 0; q < rich * 4 + ext; q++) byte();
+    }
+    return list;
+  }
+
+  var BIFF_FORMATS = { 0: "General", 1: "0", 2: "0.00", 3: "#,##0", 4: "#,##0.00", 9: "0%", 10: "0.00%", 11: "0.00E+00", 37: "#,##0 ;(#,##0)", 38: "#,##0 ;[Red](#,##0)", 39: "#,##0.00;(#,##0.00)", 40: "#,##0.00;[Red](#,##0.00)" };
+
+  /* ---------- .xls: workbook globals, then one substream per sheet ---------- */
+  function f64(buf, off) {
+    var dv = new DataView(buf.buffer, buf.byteOffset + off, 8);
+    return dv.getFloat64(0, true);
+  }
+
+  function rkValue(rk) {
+    var v;
+    if (rk & 2) v = rk >> 2;
+    else {
+      var dv = new DataView(new ArrayBuffer(8));
+      dv.setUint32(4, (rk & 0xFFFFFFFC) >>> 0, true);
+      v = dv.getFloat64(0, true);
+    }
+    return (rk & 1) ? v / 100 : v;
+  }
+
+  function parseXlsSheet(recs, start, sst, xfOf) {
+    var rowsMap = {}, maxCol = 0, maxRow = 0, cols = {}, merges = [], last = null;
+    function put(r, c, xf, text, isDate) {
+      if (text === "" || text === null || text === undefined) return;
+      if (!rowsMap[r]) rowsMap[r] = { r: r, cells: {} };
+      rowsMap[r].cells[c] = { text: String(text), xf: xf, isDate: !!isDate, formula: false };
+      if (c > maxCol) maxCol = c;
+      if (r > maxRow) maxRow = r;
+    }
+    function numCell(r, c, xf, num) {
+      var code = xf.numFmtCode || "General";
+      if (isDateFormat(xf.numFmtId || 0, code)) put(r, c, xf, formatDate(num, code), true);
+      else put(r, c, xf, formatNumber(num, code));
+    }
+    for (var i = start; i < recs.length; i++) {
+      var rec = recs[i], d = rec.data, rw, col, xf, p;
+      if (rec.id === 0x000A) break;
+      if (rec.id === 0x00FD) put(u16(d, 0), u16(d, 2), xfOf(u16(d, 4)), sst[u32(d, 6)] || "");
+      else if (rec.id === 0x0204) put(u16(d, 0), u16(d, 2), xfOf(u16(d, 4)), biffString(d, 6, 2).text);
+      else if (rec.id === 0x0203) { rw = u16(d, 0); col = u16(d, 2); numCell(rw, col, xfOf(u16(d, 4)), f64(d, 6)); }
+      else if (rec.id === 0x027E) { rw = u16(d, 0); col = u16(d, 2); numCell(rw, col, xfOf(u16(d, 4)), rkValue(u32(d, 6))); }
+      else if (rec.id === 0x00BD) {
+        rw = u16(d, 0);
+        for (p = 4; p + 6 <= d.length - 2; p += 6) numCell(rw, u16(d, 2) + (p - 4) / 6, xfOf(u16(d, p)), rkValue(u32(d, p + 2)));
+      } else if (rec.id === 0x0205) put(u16(d, 0), u16(d, 2), xfOf(u16(d, 4)), d[6] ? "TRUE" : "FALSE");
+      else if (rec.id === 0x0006) {
+        rw = u16(d, 0); col = u16(d, 2); xf = xfOf(u16(d, 4));
+        if (d[12] === 0xFF && d[13] === 0xFF) {
+          var kind = d[6];
+          if (kind === 1) put(rw, col, xf, d[8] ? "TRUE" : "FALSE");
+          else if (kind === 2) put(rw, col, xf, ["#NULL!", "#DIV/0!", "#VALUE!", "#REF!", "#NAME?", "#NUM!", "#N/A"][d[8]] || "#ERR");
+          else if (kind === 0) last = { r: rw, c: col, xf: xf };
+        } else numCell(rw, col, xf, f64(d, 6));
+      } else if (rec.id === 0x0207) {
+        if (last) { put(last.r, last.c, last.xf, biffString(d, 0, 2).text); last = null; }
+      } else if (rec.id === 0x00E5) {
+        var n = u16(d, 0), m;
+        for (m = 0; m < n; m++) {
+          var o = 2 + m * 8;
+          merges.push({ r: u16(d, o), c: u16(d, o + 4), rowspan: u16(d, o + 2) - u16(d, o) + 1, colspan: u16(d, o + 6) - u16(d, o + 4) + 1 });
+        }
+      } else if (rec.id === 0x007D) {
+        var w = u16(d, 4) / 256, cc;
+        if (w > 0) for (cc = u16(d, 0); cc <= u16(d, 2) && cc < 200; cc++) cols[cc] = Math.round(w * 7 + 5);
+      }
+    }
+    var rows = [], k;
+    for (k in rowsMap) if (rowsMap.hasOwnProperty(k)) rows.push(rowsMap[k]);
+    rows.sort(function (a, b) { return a.r - b.r; });
+    return { rows: rows, maxCol: maxCol, maxRow: maxRow, cols: cols, merges: merges };
+  }
+
+  function parseXls(bytes) {
+    var streams = E.oleRead(bytes);
+    if (!streams) return null;
+    var wb = streams.Workbook || streams.Book;
+    if (!wb) return null;
+    var recs = biffRecords(wb), i, index = {};
+    for (i = 0; i < recs.length; i++) index[recs[i].at] = i;
+    var sst = [], formats = {}, xfs = [], fonts = [], bounds = [], date1904 = false;
+    for (i = 0; i < recs.length; i++) {
+      var r = recs[i], d = r.data;
+      if (r.id === 0x0022) date1904 = u16(d, 0) === 1;
+      else if (r.id === 0x041E) formats[u16(d, 0)] = biffString(d, 2, 2).text;
+      else if (r.id === 0x0031) fonts.push({ bold: !!(u16(d, 2) & 1), italic: !!(u16(d, 2) & 2), underline: !!(u16(d, 2) & 4) });
+      else if (r.id === 0x00E0) xfs.push({ fontId: u16(d, 0), numFmtId: u16(d, 2) });
+      else if (r.id === 0x0085) bounds.push({ name: biffString(d, 6, 1).text, pos: u32(d, 0) });
+      else if (r.id === 0x00FC) {
+        var chunks = [d.subarray(8)], j = i + 1;
+        while (j < recs.length && recs[j].id === 0x003C) { chunks.push(recs[j].data); j++; }
+        sst = biffSst(chunks, u32(d, 4));
+        i = j - 1;
+      }
+    }
+    function xfOf(ixfe) {
+      var xf = xfs[ixfe] || {}, font = fonts[xf.fontId] || {};
+      var code = formats[xf.numFmtId] || BIFF_FORMATS[xf.numFmtId] || "General";
+      return {
+        numFmtId: xf.numFmtId || 0, numFmtCode: code,
+        font: { bold: !!font.bold, italic: !!font.italic, underline: !!font.underline, size: 11, color: null }
+      };
+    }
+    var sheets = [];
+    for (i = 0; i < bounds.length; i++) {
+      var b = bounds[i], start = index[b.pos];
+      var model = start === undefined ? { rows: [], maxCol: 0, maxRow: 0, cols: {}, merges: [] } : parseXlsSheet(recs, start, sst, xfOf, date1904);
+      sheets.push({ name: b.name, model: model, empty: model.rows.length === 0 });
+    }
+    return { kind: "xls", sheets: sheets };
+  }
+
   function parseXlsx(zip, urlFor) {
     var wbXml = zip.text("xl/workbook.xml");
     if (!wbXml) throw new Error("This file has no Excel workbook part (xl/workbook.xml).");
@@ -2025,6 +2261,7 @@
   }
 
   E.parseXlsx = parseXlsx;
+  E.parseXls = parseXls;
   E.renderXlsxRows = renderRows;
   E.xlsxColgroup = colgroup;
   E.formatNumber = formatNumber;
@@ -2381,7 +2618,12 @@
 
   function route(file, bytes) {
     var sig = sniff(bytes);
-    if (sig === "ole") { resetView(); noticeLegacy(file.name); return; }
+    if (sig === "ole") {
+      var old = null;
+      try { old = E.parseXls(bytes); } catch (e) { old = null; }
+      if (old && old.sheets.length) { renderXls(file, old); return; }
+      resetView(); noticeLegacy(file.name); return;
+    }
     if (sig === "pdf") { resetView(); noticePdf(file.name); return; }
     if (sig === "rtf") { resetView(); noticeOther(file.name); return; }
     if (sig === "zip") {
@@ -2522,6 +2764,18 @@
     setMeta("Excel · " + res.sheets.length + (res.sheets.length === 1 ? " sheet" : " sheets") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
+  }
+
+  function renderXls(file, res) {
+    startViewer(file.name);
+    state.kind = "xlsx";
+    state.sheets = res.sheets;
+    state.res = null;
+    updateReadBtn();
+    setMeta("Excel 97-2003 · " + res.sheets.length + (res.sheets.length === 1 ? " sheet" : " sheets") + " · " + fmtBytes(file.size));
+    buildTabs();
+    selectSheet(0);
+    footNote("Read-only · old .xls format");
   }
 
   function buildTabs() {
