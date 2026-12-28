@@ -107,48 +107,57 @@ jobs:
           print('VERIFY OK')
           PY
 
-      - name: Diagnose the two titles still missing
+      - name: Measure remaining discovery gaps
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, requests
+          import json, os, re, requests
           K = os.environ['TMDB_API_KEY']
           T = 'https://api.themoviedb.org/3'
+          WIN = {'release_date.gte': '2026-12-18', 'release_date.lte': '2027-01-14'}
 
           def get(path, **params):
               params['api_key'] = K
               r = requests.get(T + path, params=params, timeout=20)
               return r.status_code, (r.json() if r.content else {})
 
-          print('=== discover query bounds (theatre) ===')
-          st, d = get('/discover/movie', region='IN', with_release_type='3|2',
-                      **{'release_date.gte': '2026-12-18', 'release_date.lte': '2027-01-14',
-                         'sort_by': 'popularity.desc', 'include_adult': 'false', 'page': 1})
-          print('status', st, 'total_results', d.get('total_results'), 'total_pages', d.get('total_pages'))
+          def walk(path, **params):
+              ids, page, total = [], 1, None
+              while True:
+                  st, d = get(path, page=page, include_adult='false', sort_by='popularity.desc', **params)
+                  total = d.get('total_results')
+                  rows = d.get('results') or []
+                  if not rows:
+                      break
+                  ids += [(r.get('id'), (r.get('title') or r.get('name')), (r.get('release_date') or r.get('first_air_date') or '')[:10],
+                           r.get('original_language'), r.get('popularity')) for r in rows]
+                  if page >= (d.get('total_pages') or 1):
+                      break
+                  page += 1
+              return total, ids
 
-          for q in ['Chiranjeevi Hanuman', 'Baywatch']:
-              print('=== search:', q, '===')
-              for kind in ('movie', 'tv'):
-                  st, d = get(f'/search/{kind}', query=q, region='IN', include_adult='false')
-                  for r in (d.get('results') or [])[:5]:
-                      date = r.get('release_date') or r.get('first_air_date') or ''
-                      print(f'  {kind} id={r.get("id")} "{r.get("title") or r.get("name")}" date={date} '
-                            f'pop={r.get("popularity")} lang={r.get("original_language")} '
-                            f'countries={r.get("origin_country") or ""}')
-                      st, det = get(f'/{kind}/{r.get("id")}',
-                                    append_to_response='release_dates,watch/providers,external_ids')
-                      if kind == 'movie':
-                          for entry in ((det.get('release_dates') or {}).get('results') or []):
-                              if entry.get('iso_3166_1') == 'IN':
-                                  print('     IN release dates:',
-                                        [(x.get('type'), (x.get('release_date') or '')[:10], x.get('note')) for x in entry.get('release_dates') or []])
-                      else:
-                          inb = ((det.get('watch/providers') or {}).get('results') or {}).get('IN') or {}
-                          print('     first_air_date', det.get('first_air_date'),
-                                '| IN providers', [p.get('provider_name') for p in (inb.get('flatrate') or [])],
-                                '| status', det.get('status'))
-                          print('     seasons', [(s.get('season_number'), s.get('air_date')) for s in det.get('seasons') or []][:4])
+          def norm(t):
+              return re.sub(r'[^a-z0-9]', '', (t or '').lower())
+
+          cur = json.load(open('releases.json'))
+          in_file = {norm(r['title']) for rows in cur['windows'].values() for r in rows}
+
+          print('=== variant totals ===')
+          for label, params in [
+              ('theatre region=IN', dict(WIN, region='IN', with_release_type='3|2')),
+              ('theatre origin=IN (no region)', dict(WIN, with_origin_country='IN', with_release_type='3|2')),
+              ('ott region=IN type=4', dict(WIN, region='IN', with_release_type='4')),
+              ('ott origin=IN type=4', dict(WIN, with_origin_country='IN', with_release_type='4')),
+          ]:
+              st, d = get('/discover/movie', page=1, include_adult='false', sort_by='popularity.desc', **params)
+              print(f'{label}: status={st} total_results={d.get("total_results")} total_pages={d.get("total_pages")}')
+
+          total, rows = walk('/discover/movie', **dict(WIN, with_origin_country='IN', with_release_type='3|2'))
+          missing = [r for r in rows if norm(r[1]) not in in_file]
+          print('=== theatre by origin=IN not in the file:', len(missing), 'of', len(rows), '===')
+          for r in missing[:25]:
+              print('  ', r)
           PY
 
       - name: Commit and push releases.json
