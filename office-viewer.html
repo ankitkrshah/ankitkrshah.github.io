@@ -556,6 +556,20 @@
   .sheet.grid-sheet { padding: 0; border-color: #D7DEE8; }
   .sheet.grid-sheet .xs { border: 0; }
   .sheet .xs-wrap { overflow: visible; }
+  .read-doc {
+    padding: 18px 16px 44px; max-width: 860px; margin: 0 auto;
+    font-size: 15px; line-height: 1.62; background: #FFFFFF; min-height: 100%;
+  }
+  .read-doc .doc-hdr { padding-bottom: 9px; margin-bottom: 14px; border-bottom: 1px solid #E7EBF1; color: #475569; font-size: 13.5px; }
+  .read-doc .doc-ftr { padding-top: 9px; margin-top: 18px; border-top: 1px solid #E7EBF1; color: #64748B; font-size: 12.5px; }
+  .read-doc .doc-hdr p, .read-doc .doc-ftr p { margin: 0 0 3px; }
+  .read-doc .doc-pb-mark { display: none; }
+  .read-doc .doc-tbl-wrap { overflow-x: auto; }
+  .read-doc .doc img { max-width: 100% !important; height: auto; }
+  .read-doc .slides { padding: 0; }
+  body.reading .ov-zoom { display: none; }
+  body.reading #viewerCard .viewer-body { background: #FFFFFF; }
+  .ov-act.on { color: #6EE7B7; }
   .ov-toast {
     position: fixed; z-index: 70; left: 50%; transform: translateX(-50%);
     bottom: calc(var(--ov-bar) + env(safe-area-inset-bottom, 0px) + 62px);
@@ -676,6 +690,9 @@
     </button>
     <button type="button" class="ov-act only-file" id="barPrint" aria-label="Print">
       <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4v-7h16v7h-2"/><rect x="8" y="14" width="8" height="7" rx="1"/></svg><span>Print</span>
+    </button>
+    <button type="button" class="ov-act only-file" id="barRead" aria-label="Switch between page view and reading view" aria-pressed="false">
+      <svg viewBox="0 0 24 24" id="barReadIcon"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4z"/><path d="M20 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></svg><span id="barReadLbl">Reading</span>
     </button>
     <button type="button" class="ov-act only-file" id="barShare" aria-label="Share">
       <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span>Share</span>
@@ -2128,10 +2145,13 @@
     zOut: document.getElementById("zOut"),
     zIn: document.getElementById("zIn"),
     zFit: document.getElementById("zFit"),
-    zPct: document.getElementById("zPct")
+    zPct: document.getElementById("zPct"),
+    barRead: document.getElementById("barRead"),
+    barReadLbl: document.getElementById("barReadLbl")
   };
 
-  var state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null };
+  var state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
+  try { if (sessionStorage.getItem("ov-mode") === "read") state.mode = "read"; } catch (e) {}
   var objectUrls = [];
 
   function show(el, on) { el.classList.toggle("is-hidden", !on); }
@@ -2165,6 +2185,8 @@
     show(els.viewerFoot, false);
     els.ovName.textContent = "Office Viewer";
     els.ovPage.textContent = "";
+    document.body.classList.remove("reading");
+    updateReadBtn();
     state = { name: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null };
   }
 
@@ -2316,28 +2338,74 @@
     var res = E.parseDocx(zip, urlFor);
     state.kind = "docx";
     state.page = res.page;
-    var flow = "";
-    if (res.header) flow += '<div class="doc-hdr">' + res.header + "</div>";
-    flow += res.html;
-    if (res.footer) flow += '<div class="doc-ftr">' + res.footer + "</div>";
-    var sheets = paginate(flow, res.page);
-    renderSheets(sheets);
+    state.res = res;
+    paintDoc();
     var bits = [];
     if (res.stats.headings) bits.push(res.stats.headings + (res.stats.headings === 1 ? " heading" : " headings"));
     if (res.stats.tables) bits.push(res.stats.tables + (res.stats.tables === 1 ? " table" : " tables"));
     if (res.stats.images) bits.push(res.stats.images + (res.stats.images === 1 ? " image" : " images"));
     setMeta("Word · " + fmtBytes(file.size));
-    els.ovPage.textContent = sheets.length > 1 ? sheets.length + " pages" : "";
     footNote("Read-only preview" + (bits.length ? " · " + bits.join(" · ") : "") + ". Your file is unchanged and was never uploaded.");
+  }
+
+  function docFlow(res) {
+    var flow = "";
+    if (res.header) flow += '<div class="doc-hdr">' + res.header + "</div>";
+    flow += res.html;
+    if (res.footer) flow += '<div class="doc-ftr">' + res.footer + "</div>";
+    return flow;
+  }
+
+  function paintDoc() {
+    var res = state.res;
+    if (!res) return;
+    updateReadBtn();
+    if (state.mode === "read") {
+      document.body.classList.add("reading");
+      els.viewerBody.innerHTML = '<article class="doc read-doc">' + docFlow(res) + "</article>";
+      zs.stage = null; zs.sheets = null;
+      els.viewerBody.scrollTop = 0;
+      els.ovPage.textContent = "";
+      return;
+    }
+    document.body.classList.remove("reading");
+    var sheets = paginate(docFlow(res), res.page);
+    renderSheets(sheets);
+    els.ovPage.textContent = sheets.length > 1 ? sheets.length + " pages" : "";
   }
 
   function renderPptx(file, zip) {
     startViewer(file.name);
     var res = E.parsePptx(zip, urlFor);
     state.kind = "pptx";
+    state.res = res;
+    paintDeck();
+    setMeta("PowerPoint · " + res.slideCount + (res.slideCount === 1 ? " slide" : " slides") + " · " + fmtBytes(file.size));
+    footNote("Slide text and pictures only - layout, animations and charts are not shown.");
+  }
+
+  function deckCards(res) {
     var host = document.createElement("div");
     host.innerHTML = res.html;
-    var cards = Array.prototype.slice.call(host.children);
+    return Array.prototype.slice.call(host.children);
+  }
+
+  function paintDeck() {
+    var res = state.res;
+    if (!res) return;
+    updateReadBtn();
+    var cards = deckCards(res);
+    if (state.mode === "read") {
+      document.body.classList.add("reading");
+      els.viewerBody.innerHTML = '<article class="doc read-doc"><div class="slides"></div></article>';
+      var host = els.viewerBody.querySelector(".slides");
+      cards.forEach(function (c) { host.appendChild(c); });
+      zs.stage = null; zs.sheets = null;
+      els.viewerBody.scrollTop = 0;
+      els.ovPage.textContent = "";
+      return;
+    }
+    document.body.classList.remove("reading");
     var sheets = [];
     cards.forEach(function (card) {
       var sheet = document.createElement("div");
@@ -2357,9 +2425,7 @@
       sheets.push(blank);
     }
     renderSheets(sheets);
-    setMeta("PowerPoint · " + res.slideCount + (res.slideCount === 1 ? " slide" : " slides") + " · " + fmtBytes(file.size));
     els.ovPage.textContent = res.slideCount + (res.slideCount === 1 ? " slide" : " slides");
-    footNote("Slide text and pictures only - layout, animations and charts are not shown.");
   }
 
   function renderXlsx(file, zip) {
@@ -2369,6 +2435,8 @@
     state.sheets = res.sheets;
     var total = 0;
     res.sheets.forEach(function (s) { total += s.model.rows.length; });
+    state.res = null;
+    updateReadBtn();
     setMeta("Excel · " + res.sheets.length + (res.sheets.length === 1 ? " sheet" : " sheets") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
@@ -2464,6 +2532,8 @@
     startViewer(file.name);
     state.kind = "csv";
     state.sheets = [{ name: file.name.replace(/\.(csv|tsv)$/i, ""), model: model }];
+    state.res = null;
+    updateReadBtn();
     setMeta("CSV · " + model.rows.length + (model.rows.length === 1 ? " row" : " rows") + " · " + fmtBytes(file.size));
     buildTabs();
     selectSheet(0);
@@ -2522,6 +2592,7 @@
     window.print();
   });
   els.barShare.addEventListener("click", shareFile);
+  els.barRead.addEventListener("click", toggleRead);
   els.zIn.addEventListener("click", function () { zoomStep(1.3); });
   els.zOut.addEventListener("click", function () { zoomStep(1 / 1.3); });
   els.zFit.addEventListener("click", function () { fitWidth(); });
@@ -2802,6 +2873,24 @@
     els.ovToast.classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(function () { els.ovToast.classList.remove("on"); }, 1900);
+  }
+
+  function updateReadBtn() {
+    var usable = state.kind === "docx" || state.kind === "pptx";
+    els.barRead.style.display = usable ? "" : "none";
+    var reading = state.mode === "read";
+    els.barReadLbl.textContent = reading ? "Page" : "Reading";
+    els.barRead.setAttribute("aria-pressed", reading ? "true" : "false");
+    els.barRead.classList.toggle("on", reading);
+  }
+
+  function toggleRead() {
+    if (!(state.kind === "docx" || state.kind === "pptx")) return;
+    state.mode = state.mode === "read" ? "page" : "read";
+    try { sessionStorage.setItem("ov-mode", state.mode); } catch (e) {}
+    setBars(false);
+    if (state.kind === "docx") paintDoc(); else paintDeck();
+    toast(state.mode === "read" ? "Reading view" : "Page view");
   }
 
   function shareFile() {
