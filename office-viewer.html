@@ -725,9 +725,9 @@
 
   <!-- bottom action bar -->
   <nav class="ov-bar" id="ovBar" aria-label="Document actions">
-    <a class="ov-act" href="index.html" aria-label="Back to home">
+    <button type="button" class="ov-act" id="barHome" aria-label="Close this file and go to the viewer start screen">
       <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg><span>Home</span>
-    </a>
+    </button>
     <button type="button" class="ov-act" id="barOpen" aria-label="Open another file">
       <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H12l2 2h5.5A2.5 2.5 0 0122 7.5v9A2.5 2.5 0 0119.5 19h-13A2.5 2.5 0 014 16.5z"/></svg><span>Open</span>
     </button>
@@ -2194,6 +2194,7 @@
     zIn: document.getElementById("zIn"),
     zFit: document.getElementById("zFit"),
     zPct: document.getElementById("zPct"),
+    barHome: document.getElementById("barHome"),
     barRead: document.getElementById("barRead"),
     barReadLbl: document.getElementById("barReadLbl"),
     barFind: document.getElementById("barFind"),
@@ -2669,6 +2670,7 @@
   els.barShare.addEventListener("click", shareFile);
   els.barRead.addEventListener("click", toggleRead);
   els.barFind.addEventListener("click", openFind);
+  els.barHome.addEventListener("click", goHome);
   els.findInput.addEventListener("input", function () {
     clearTimeout(findT);
     findT = setTimeout(function () { runFind(els.findInput.value); }, 260);
@@ -2960,6 +2962,19 @@
     for (i = 0; i < parents.length; i++) parents[i].normalize();
     findHits = []; findIdx = -1;
     els.findCnt.textContent = "";
+  }
+
+  function goHome() {
+    closeFind();
+    resetView();
+    state.file = null;
+    state.kind = null;
+    state.res = null;
+    show(els.dropCard, true);
+    document.body.classList.remove("has-file");
+    document.body.classList.remove("reading");
+    setBars(false);
+    window.scrollTo({ top: 0 });
   }
 
   function openFind() {
