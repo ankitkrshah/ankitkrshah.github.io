@@ -286,6 +286,14 @@ def discover_tmdb(windows, providers, stats):
     found += _collect("/discover/movie", dict(date_win, region="IN", with_release_type="3|2"),
                       "movie", "release_date", "Theatre", "Theatres", "theatre_india",
                       windows, stats, "tmdb_theatre")
+    # The same, asked by country of origin instead of by India release date.
+    # TMDB has no India date registered for a good number of Indian films, and
+    # the region filter cannot see those at all: 18 titles inside this window
+    # were missing for that reason alone.
+    found += _collect("/discover/movie", dict(date_win, with_origin_country="IN",
+                                              with_release_type="3|2"),
+                      "movie", "release_date", "Theatre", "Theatres", "theatre_india_origin",
+                      windows, stats, "tmdb_theatre")
     # Indian series premiering this week.
     found += _collect("/discover/tv", dict(air_win, with_origin_country="IN"),
                       "tv", "first_air_date", "OTT", "", "series_india",
