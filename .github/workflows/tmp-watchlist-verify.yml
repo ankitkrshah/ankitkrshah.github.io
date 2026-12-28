@@ -1,9 +1,11 @@
 name: TEMP watchlist verify
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/tmp-watchlist-verify.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
@@ -33,6 +35,14 @@ jobs:
           rc = w.main()
           print(f"[VERIFY] rc={rc} http_requests={calls['n']} seconds={time.time()-t0:.1f}")
           PY
+      - name: Publish the result to a scratch branch
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git checkout -B verify/tmp
+          git add -f releases.json run.log
+          git commit -m "temp: watchlist four-week verification result"
+          git push -f origin verify/tmp
       - name: Upload result
         uses: actions/upload-artifact@v4
         with:
