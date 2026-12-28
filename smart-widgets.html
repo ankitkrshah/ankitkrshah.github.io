@@ -279,15 +279,24 @@
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
     .cal-dow { font-size: 9.2px; font-weight: 800; color: #94A3B8; text-align: center; text-transform: uppercase; padding-bottom: 2px; }
     .cal-day {
+      position: relative;
       height: 34px; display: grid; place-items: center; font-size: 11.8px; font-weight: 600;
       color: var(--ink); border-radius: 8px; border: 1px solid transparent; background: transparent;
       cursor: pointer; font-family: inherit; padding: 0;
     }
+    .cal-day.from::after {
+      content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px;
+      margin-left: -2px; border-radius: 50%; background: var(--navy);
+    }
+    .cal-day.today.from::after { background: var(--mint); }
     .cal-day:hover { background: #F1F5F9; }
     .cal-day.mute { color: #CBD5E1; cursor: default; background: transparent; }
     .cal-day.today { background: var(--navy); color: #FFFFFF; font-weight: 800; }
     .cal-day.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-ink); font-weight: 800; }
     .cal-day.today.sel { background: var(--navy); color: #FFFFFF; border-color: var(--mint); }
+    .cal-from { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .cal-from label { flex: 0 0 auto; font-size: 9.4px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .cal-from input { flex: 1 1 auto; min-width: 0; width: 100%; max-width: 260px; font-variant-numeric: tabular-nums; }
     .cal-picked { margin-top: 9px; font-size: 11.5px; color: var(--muted); }
     .cal-picked b { color: var(--navy); }
 
@@ -704,7 +713,7 @@
           </div>
           <div class="tile-txt">
             <h3>Date &amp; Calendar</h3>
-            <p>Today at a glance, and how far away any date is.</p>
+            <p>Today at a glance, and the days between any two dates.</p>
           </div>
           <div class="tile-acts">
             <button type="button" class="tile-open" data-open="w-cal">Open</button>
@@ -712,6 +721,10 @@
           </div>
           <div class="wbody">
             <div class="cal-now"><span id="nowTime">--:--:--</span> &middot; <span id="nowMeta">&mdash;</span></div>
+          <div class="cal-from">
+            <label for="calFrom">Count from</label>
+            <input type="date" id="calFrom" class="field" aria-label="Start date to count from">
+          </div>
 <div class="cal-head">
             <div class="cal-month" id="calMonth">—</div>
             <div class="cal-nav">
@@ -723,7 +736,7 @@
           <div class="cal-grid" id="calGrid" role="grid" aria-label="Month calendar"></div>
           <div class="cal-picked" id="calPicked">Pick a date to count the days.</div>
           </div>
-          <div class="wfoot tile-foot"><span class="hint">Dates follow your device clock.</span></div>
+          <div class="wfoot tile-foot"><span class="hint">Dates follow your device clock. Pick either end of the count.</span></div>
         </article>
         <article class="tile" id="w-timer" data-live>
           <div class="art art-timer">
@@ -1178,6 +1191,37 @@
     /* ---------- Calendar ---------- */
     var calView = new Date();
     var calSel = null;
+    var calFrom = todayStart();
+
+    function todayStart() {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function dateFieldValue(d) {
+      return d.getFullYear() + '-' + W.two(d.getMonth() + 1) + '-' + W.two(d.getDate());
+    }
+
+    function parseDateField(v) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+      if (!m) return null;
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+      return d;
+    }
+
+    function fmtDay(d) {
+      return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function sameDay(a, b) {
+      return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function daysBetween(a, b) {
+      return Math.round((b - a) / 86400000);
+    }
 
     function renderCal() {
       var grid = W.$('calGrid');
@@ -1193,31 +1237,62 @@
       for (var d = 1; d <= days; d++) {
         var isToday = d === today.getDate() && m === today.getMonth() && y === today.getFullYear();
         var isSel = calSel && d === calSel.getDate() && m === calSel.getMonth() && y === calSel.getFullYear();
-        html += '<button type="button" class="cal-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') + '" data-d="' + d + '">' + d + '</button>';
+        var isFrom = calFrom && d === calFrom.getDate() && m === calFrom.getMonth() && y === calFrom.getFullYear();
+        html += '<button type="button" class="cal-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') + (isFrom ? ' from' : '') + '" data-d="' + d + '">' + d + '</button>';
       }
       grid.innerHTML = html;
     }
 
     function showPicked() {
       var el = W.$('calPicked');
-      if (!el || !calSel) return;
-      var a = new Date();
-      a.setHours(0, 0, 0, 0);
-      var b = new Date(calSel.getFullYear(), calSel.getMonth(), calSel.getDate());
-      var diff = Math.round((b - a) / 86400000);
-      var label = calSel.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      if (!el) return;
+      var fromToday = sameDay(calFrom, todayStart());
+      if (!calSel) {
+        el.innerHTML = fromToday
+          ? 'Pick a date to count the days.'
+          : 'Counting from <b>' + fmtDay(calFrom) + '</b>. Pick a date.';
+        return;
+      }
+      var diff = daysBetween(calFrom, calSel);
+      var label = fmtDay(calSel);
       var when;
-      if (diff === 0) when = 'That is today.';
-      else if (diff === 1) when = 'Tomorrow.';
-      else if (diff === -1) when = 'Yesterday.';
-      else if (diff > 0) when = '<b>' + diff + '</b> days from today.';
-      else when = '<b>' + Math.abs(diff) + '</b> days ago.';
-      el.innerHTML = '<b>' + label + '</b> — ' + when;
+      if (diff === 0) {
+        when = fromToday ? 'That is today.' : 'Same day as your start date.';
+      } else if (fromToday) {
+        when = diff === 1 ? 'Tomorrow.'
+          : diff === -1 ? 'Yesterday.'
+          : diff > 0 ? '<b>' + diff + '</b> days from today.'
+          : '<b>' + Math.abs(diff) + '</b> days ago.';
+      } else if (diff > 0) {
+        when = '<b>' + diff + '</b> days after <b>' + fmtDay(calFrom) + '</b>.';
+      } else {
+        when = '<b>' + Math.abs(diff) + '</b> days before <b>' + fmtDay(calFrom) + '</b>.';
+      }
+      el.innerHTML = '<b>' + label + '</b> &middot; ' + when;
     }
 
     (function () {
       var grid = W.$('calGrid');
       if (!grid) return;
+      var fromField = W.$('calFrom');
+      if (fromField) {
+        fromField.value = dateFieldValue(calFrom);
+        fromField.addEventListener('input', function () {
+          var d = parseDateField(fromField.value);
+          if (!d) return;
+          calFrom = d;
+          renderCal();
+          showPicked();
+        });
+        fromField.addEventListener('change', function () {
+          var d = parseDateField(fromField.value);
+          if (!d) d = todayStart();
+          calFrom = d;
+          fromField.value = dateFieldValue(calFrom);
+          renderCal();
+          showPicked();
+        });
+      }
       grid.addEventListener('click', function (e) {
         var b = e.target.closest('.cal-day[data-d]');
         if (!b) return;
@@ -1230,6 +1305,8 @@
       W.$('calToday').addEventListener('click', function () {
         calView = new Date();
         calSel = new Date();
+        calFrom = todayStart();
+        if (fromField) fromField.value = dateFieldValue(calFrom);
         renderCal();
         showPicked();
       });
