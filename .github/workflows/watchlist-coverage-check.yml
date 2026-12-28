@@ -107,6 +107,50 @@ jobs:
           print('VERIFY OK')
           PY
 
+      - name: Diagnose the two titles still missing
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, requests
+          K = os.environ['TMDB_API_KEY']
+          T = 'https://api.themoviedb.org/3'
+
+          def get(path, **params):
+              params['api_key'] = K
+              r = requests.get(T + path, params=params, timeout=20)
+              return r.status_code, (r.json() if r.content else {})
+
+          print('=== discover query bounds (theatre) ===')
+          st, d = get('/discover/movie', region='IN', with_release_type='3|2',
+                      **{'release_date.gte': '2026-12-18', 'release_date.lte': '2027-01-14',
+                         'sort_by': 'popularity.desc', 'include_adult': 'false', 'page': 1})
+          print('status', st, 'total_results', d.get('total_results'), 'total_pages', d.get('total_pages'))
+
+          for q in ['Chiranjeevi Hanuman', 'Baywatch']:
+              print('=== search:', q, '===')
+              for kind in ('movie', 'tv'):
+                  st, d = get(f'/search/{kind}', query=q, region='IN', include_adult='false')
+                  for r in (d.get('results') or [])[:5]:
+                      date = r.get('release_date') or r.get('first_air_date') or ''
+                      print(f'  {kind} id={r.get("id")} "{r.get("title") or r.get("name")}" date={date} '
+                            f'pop={r.get("popularity")} lang={r.get("original_language")} '
+                            f'countries={r.get("origin_country") or ""}')
+                      st, det = get(f'/{kind}/{r.get("id")}',
+                                    append_to_response='release_dates,watch/providers,external_ids')
+                      if kind == 'movie':
+                          for entry in ((det.get('release_dates') or {}).get('results') or []):
+                              if entry.get('iso_3166_1') == 'IN':
+                                  print('     IN release dates:',
+                                        [(x.get('type'), (x.get('release_date') or '')[:10], x.get('note')) for x in entry.get('release_dates') or []])
+                      else:
+                          inb = ((det.get('watch/providers') or {}).get('results') or {}).get('IN') or {}
+                          print('     first_air_date', det.get('first_air_date'),
+                                '| IN providers', [p.get('provider_name') for p in (inb.get('flatrate') or [])],
+                                '| status', det.get('status'))
+                          print('     seasons', [(s.get('season_number'), s.get('air_date')) for s in det.get('seasons') or []][:4])
+          PY
+
       - name: Commit and push releases.json
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
