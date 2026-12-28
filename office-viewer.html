@@ -3097,14 +3097,13 @@
       return true;
     } catch (e) { return false; }
   }
+  /* The control always reads as Share, even where the system sheet is missing:
+     the fallback hands him the file to share from Files, which is still sharing. */
   function applyShareMode() {
     shareMode = shareSupported() ? "share" : "save";
-    var sharing = shareMode === "share";
-    els.barShareLbl.textContent = sharing ? "Share" : "Save";
-    els.barShare.setAttribute("aria-label", sharing ? "Share this file" : "Save a copy of this file");
-    els.barShareIcon.innerHTML = sharing
-      ? '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/>'
-      : '<path d="M12 4v12"/><path d="M8 12l4 4 4-4"/><path d="M4 20h16"/>';
+    els.barShareLbl.textContent = "Share";
+    els.barShare.setAttribute("aria-label", "Share this file");
+    els.barShareIcon.innerHTML = '<path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/>';
   }
   function saveCopy() {
     var f = state.file;
@@ -3121,7 +3120,7 @@
       if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
     }, 20000);
-    toast("Saving a copy to your device");
+    toast(shareMode === "share" ? "Saving a copy to your device" : "Saved a copy - share it from Files");
   }
   function shareFile() {
     var f = state.file;
