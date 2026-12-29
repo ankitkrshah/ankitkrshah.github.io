@@ -1,5 +1,5 @@
 {
-  "last_updated": "29-Dec-26 · 04:18 PM IST",
+  "last_updated": "29-Dec-26 · 05:12 PM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -24,7 +24,7 @@
       "de": "0.20×",
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
-      "subscription": 172.47,
+      "subscription": 194.33,
       "gmp_rs": 50.0,
       "gmp_pct": 61.7,
       "verdict": "YES (APPLY)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "172.47×",
+          "value": "194.33×",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -141,7 +141,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 5.25,
+      "subscription": 5.66,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -175,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "5.25×",
+          "value": "5.66×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -258,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 3.07,
+      "subscription": 3.3,
       "gmp_rs": 4.0,
       "gmp_pct": 1.5,
       "verdict": "WATCH",
@@ -292,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "3.07×",
+          "value": "3.3×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -372,7 +372,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 1.26,
+      "subscription": 1.37,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
@@ -406,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.26×",
+          "value": "1.37×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
