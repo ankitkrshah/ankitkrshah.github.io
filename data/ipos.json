@@ -1,5 +1,5 @@
 {
-  "last_updated": "29-Dec-26 · 02:21 PM IST",
+  "last_updated": "29-Dec-26 · 03:19 PM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -24,9 +24,9 @@
       "de": "0.20×",
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
-      "subscription": 134.93,
-      "gmp_rs": 47.5,
-      "gmp_pct": 58.6,
+      "subscription": 151.95,
+      "gmp_rs": 50.0,
+      "gmp_pct": 61.7,
       "verdict": "YES (APPLY)",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. NSE SME. Engineering services and software resale: SolidWorks support through C-Konnect, technical staffing through C-MPower, ship design through C-Marine, plus a solar-products subsidiary. FY26 revenue ₹91.8 Cr (+47.6% on FY25), PAT ₹6.0 Cr (+235% on a low base), RoNW 28.40%, D/E 0.20. The issue is entirely fresh at ₹21.07 Cr, so all of it reaches the company, mainly for working capital. P/E 9.5x on FY26 EPS of ₹8.57 at the ₹81 cap (12.95x post-issue). Promoters hold 54.50% before the issue. The 61.7% GMP is unofficial, and on a ₹21 Cr SME float with a ₹6 Cr profit base it can move a long way on very little money, so treat that cushion as thin. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
@@ -50,7 +50,7 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+58.6%",
+          "value": "+61.7%",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "134.93×",
+          "value": "151.95×",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -141,13 +141,13 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 4.79,
+      "subscription": 5.03,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. Rice exporter (buys from third-party processors, also processes at its own Nagpur and Kachchh plants). FY26 revenue ₹1,346.2 Cr (−1.0% on FY25), PAT ₹32.4 Cr (−24.4%), RoNW 20.02%, D/E 0.92. FY25 was the outlier year, with revenue up 104% and profit up 195%; FY26 gives some of that back, and the margin is thin (PAT 2.4% of revenue). Issue is ₹120.84 Cr fresh plus ₹29.64 Cr offer-for-sale. P/E 14.8x on FY26 EPS of ₹3.85 at the ₹57 cap (18.5x post-issue). Promoters and promoter group hold 100% before the issue. GMP is nil, so the grey market is pricing no listing pop at all. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "5.0/10",
+      "score": "5.7/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -175,8 +175,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "4.79×",
-          "earned": 1.0,
+          "value": "5.03×",
+          "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
         },
@@ -258,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 2.68,
+      "subscription": 2.87,
       "gmp_rs": 4.0,
       "gmp_pct": 1.5,
       "verdict": "WATCH",
@@ -292,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "2.68×",
+          "value": "2.87×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -372,9 +372,9 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 1.03,
-      "gmp_rs": 4.0,
-      "gmp_pct": 3.8,
+      "subscription": 1.12,
+      "gmp_rs": 2.0,
+      "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 21-Dec-2026. FY26 revenue ₹614.8 Cr (−2.5% on FY25), PAT ₹28.9 Cr (−2.8%), RoNW 21.05%, D/E 1.70 (borrowings ₹233.3 Cr against net worth ₹137.5 Cr). The issue is ₹300 Cr fresh plus ₹135 Cr offer-for-sale by four promoter-group sellers, whose proceeds do not go to the company; 59.6% of the fresh money is capex for a new Jaipur plant and 16% is debt repayment. P/E 69.3x on FY26 EPS of ₹1.53 at the ₹106 cap (79.6x on post-issue capital, the figure the aggregators quote). Promoter group holds 60.74% before the issue, 93.00% with the wider group. Exports were 40.6% of FY26 revenue. H1-FY27 revenue ₹646.8 Cr and profit ₹44.2 Cr, already above the whole of FY26. Source: RHP 21-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
@@ -398,7 +398,7 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+3.8%",
+          "value": "+1.9%",
           "earned": 0.68,
           "weight": 2.5,
           "stage": "live"
@@ -406,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.03×",
+          "value": "1.12×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
