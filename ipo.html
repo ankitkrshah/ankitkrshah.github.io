@@ -210,7 +210,7 @@
       <div class="alert-body">
         <div class="tracked-list" id="trackedList"></div>
         <div class="alert-line"><strong>Remind me at</strong><span id="timeChips" style="display:flex;gap:5px;flex-wrap:wrap"></span></div>
-        <div class="alert-line"><strong id="notifLabel">Browser alert</strong><button class="mini-btn" id="notifBtn">Turn on</button><span id="notifState"></span><button class="mini-btn" id="appSettingsBtn" hidden>Android settings</button></div>
+        <div class="alert-line"><strong id="notifLabel">Browser alert</strong><button class="mini-btn" id="notifBtn">Turn on</button><span id="notifState"></span><button class="mini-btn" id="appSettingsBtn" style="display:none">Android settings</button></div>
         <div class="alert-line"><strong id="bgLabel">Background check</strong><span id="bgState">checking…</span></div>
         <div class="alert-line">
           <button class="mini-btn" id="icsBtn">📅 Add last days to calendar</button>
@@ -816,7 +816,7 @@
             setTimeout(() => { renderAlertUI(); appSync(); }, 1400);
           }
         };
-        settingsBtn.hidden = on;
+        settingsBtn.style.display = on ? 'none' : '';   // .mini-btn sets display, so `hidden` alone would not hide it
         settingsBtn.onclick = () => { try { app.openSettings(); } catch (e) {} };
       } else {
         let st = '';
@@ -830,7 +830,7 @@
         nb.textContent = (!IN_APP && 'Notification' in window && Notification.permission === 'default') ? 'Turn on' : (st.indexOf('on') === 0 ? 'On' : '—');
         nb.disabled = nb.textContent !== 'Turn on';
         nb.onclick = () => { askNotify(); renderAlertUI(); };
-        settingsBtn.hidden = true;
+        settingsBtn.style.display = 'none';
       }
 
       // Background check state (Chrome + installed site only).
