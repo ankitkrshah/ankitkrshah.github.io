@@ -210,8 +210,8 @@
       <div class="alert-body">
         <div class="tracked-list" id="trackedList"></div>
         <div class="alert-line"><strong>Remind me at</strong><span id="timeChips" style="display:flex;gap:5px;flex-wrap:wrap"></span></div>
-        <div class="alert-line"><strong>Browser alert</strong><button class="mini-btn" id="notifBtn">Turn on</button><span id="notifState"></span></div>
-        <div class="alert-line"><strong>Background check</strong><span id="bgState">checking…</span></div>
+        <div class="alert-line"><strong id="notifLabel">Browser alert</strong><button class="mini-btn" id="notifBtn">Turn on</button><span id="notifState"></span><button class="mini-btn" id="appSettingsBtn" hidden>Android settings</button></div>
+        <div class="alert-line"><strong id="bgLabel">Background check</strong><span id="bgState">checking…</span></div>
         <div class="alert-line">
           <button class="mini-btn" id="icsBtn">📅 Add last days to calendar</button>
           <button class="mini-btn" id="expBtn">Export list</button>
@@ -532,6 +532,7 @@
       all = d.ipos || [];
       updBox.textContent = updLabel(d.last_updated);
       render();
+      appSync();   // the app re-reads the feed itself before firing, this is the early warning
     }).catch(() => {
       updBox.textContent = 'Live data unavailable — reload to retry';
       activeList.innerHTML = '<div class="empty-box"><strong>Live IPO data could not be loaded, so no ratings are shown.</strong><span>Showing nothing is better than showing stale scores. Reload to retry.</span></div>';
@@ -544,6 +545,46 @@
        revise - every alert re-reads the feed, so a moved close date is followed. */
     const A = id => document.getElementById(id);
     const IN_APP = (() => { try { return /CmaAnkitHub/i.test(navigator.userAgent) || typeof window.CMABridge !== 'undefined'; } catch (e) { return false; } })();
+
+    /* Inside the app the reminder belongs to the app: a WebView cannot post a
+       notification, so the tracked list is handed over and the app arms a real
+       alarm for each one. bridge.js arrives after the page has loaded, so the
+       panel looks for the bridge for a few seconds before falling back. */
+    function appBridge() {
+      try { return (window.CMARemind && window.CMARemind.ready()) ? window.CMARemind : null; } catch (e) { return null; }
+    }
+    function appStatus() {
+      const B = appBridge();
+      if (!B) return null;
+      try { return JSON.parse(B.status() || '{}'); } catch (e) { return null; }
+    }
+    function appSync() {
+      const B = appBridge();
+      if (!B) return;
+      try {
+        B.sync(JSON.stringify({
+          time: alertPrefs.time,
+          items: tracked.map(t => ({ name: t.name, close_date: closeOf(t) }))
+        }));
+      } catch (e) {}
+    }
+    function appAsk() {
+      const B = appBridge();
+      if (!B) return;
+      const st = appStatus();
+      if (st && st.permission === 'granted') return;
+      try { B.requestPermission(); } catch (e) {}
+      setTimeout(() => { renderAlertUI(); appSync(); }, 1400);
+    }
+    function appWatch() {
+      if (appBridge()) { appSync(); renderAlertUI(); return; }
+      let n = 0;
+      const timer = setInterval(() => {
+        n++;
+        if (appBridge()) { clearInterval(timer); appSync(); renderAlertUI(); }
+        else if (n > 24) clearInterval(timer);
+      }, 250);
+    }
     const ALERT_DB = 'ipoPulseAlerts';
     const ALERT_TIMES = [['09:30', '9:30 am'], ['12:00', '12 pm'], ['15:00', '3 pm'], ['17:00', '5 pm']];
     const istToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -644,6 +685,7 @@
         }
       } catch (e) { alertBroken = true; }
       trackedNames = new Set(tracked.map(t => t.name));
+      if (appBridge()) { appAsk(); appSync(); }
       renderAlertUI(); render(); scheduleToday();
     }
 
@@ -745,22 +787,51 @@
         btn.onclick = async () => {
           alertPrefs.time = btn.dataset.time;
           await prefsSave();
+          appSync();
           renderAlertUI(); scheduleToday();
         };
       });
 
-      // Permission state for browser alerts.
-      let st = '';
-      if (IN_APP) st = 'the Android app cannot raise system notifications - use the calendar file';
-      else if (!('Notification' in window)) st = 'this browser cannot show notifications';
-      else if (Notification.permission === 'granted') st = 'on';
-      else if (Notification.permission === 'denied') st = 'blocked - allow notifications for this site in your browser settings';
-      else st = 'off';
-      A('notifState').textContent = st;
+      // Where a reminder can actually come from. In the app it is a real Android
+      // notification, armed by the app; in a browser it can only fire while a tab is open.
+      const app = appBridge();
+      const appSt = app ? (appStatus() || {}) : null;
       const nb = A('notifBtn');
-      nb.textContent = (!IN_APP && 'Notification' in window && Notification.permission === 'default') ? 'Turn on' : (st === 'on' ? 'On' : '—');
-      nb.disabled = nb.textContent !== 'Turn on';
-      nb.onclick = () => { askNotify(); renderAlertUI(); };
+      const settingsBtn = A('appSettingsBtn');
+      if (app) {
+        const on = !!(appSt && appSt.permission === 'granted');
+        const armed = Number(appSt && appSt.scheduled) || 0;
+        A('notifLabel').textContent = 'App notification';
+        A('notifState').textContent = on
+          ? `on${armed ? ` - ${armed} reminder${armed === 1 ? '' : 's'} armed` : ' - nothing to arm yet'}`
+          : 'off - Android is blocking notifications for CMA Ankit';
+        nb.textContent = on ? 'Send test' : 'Turn on';
+        nb.disabled = false;
+        nb.onclick = () => {
+          if (on) {
+            try { app.test(); } catch (e) {}
+            A('notifState').textContent = 'test set - arrives in about 12 seconds, lock the phone to check';
+          } else {
+            try { app.requestPermission(); } catch (e) {}
+            setTimeout(() => { renderAlertUI(); appSync(); }, 1400);
+          }
+        };
+        settingsBtn.hidden = on;
+        settingsBtn.onclick = () => { try { app.openSettings(); } catch (e) {} };
+      } else {
+        let st = '';
+        if (IN_APP) st = 'this build of the app cannot raise notifications - update CMA Ankit to 1.9, or use the calendar file';
+        else if (!('Notification' in window)) st = 'this browser cannot show notifications';
+        else if (Notification.permission === 'granted') st = 'on - only while an IPO Pulse tab is open';
+        else if (Notification.permission === 'denied') st = 'blocked - allow notifications for this site in your browser settings';
+        else st = 'off';
+        A('notifLabel').textContent = 'Browser alert';
+        A('notifState').textContent = st;
+        nb.textContent = (!IN_APP && 'Notification' in window && Notification.permission === 'default') ? 'Turn on' : (st.indexOf('on') === 0 ? 'On' : '—');
+        nb.disabled = nb.textContent !== 'Turn on';
+        nb.onclick = () => { askNotify(); renderAlertUI(); };
+        settingsBtn.hidden = true;
+      }
 
       // Background check state (Chrome + installed site only).
       const bgText = {
@@ -771,7 +842,16 @@
         unsupported: 'not available in this browser',
         unavailable: 'not available here'
       }[bgState] || bgState;
-      A('bgState').textContent = bgText;
+      if (app) {
+        const armed = Number(appSt && appSt.scheduled) || 0;
+        A('bgLabel').textContent = 'Armed in app';
+        A('bgState').textContent = armed
+          ? `${armed} reminder${armed === 1 ? '' : 's'} - fires with the app closed`
+          : 'nothing armed yet';
+      } else {
+        A('bgLabel').textContent = 'Background check';
+        A('bgState').textContent = bgText;
+      }
 
       // The banner: today first, tomorrow as a quieter heads-up.
       const dueToday = tracked.filter(t => closeOf(t) === today);
@@ -791,12 +871,19 @@
       // One honest paragraph: what actually fires, and what does not.
       const n = list.length;
       const calPart = n ? 'a <b>calendar reminder</b> for the last day (works with the phone locked and this site closed)' : 'a <b>calendar reminder</b>';
-      const notePart = IN_APP
-        ? `${calPart} is the reliable one inside the app. A <b>notification</b> cannot come from the Android app yet - it has no notification support - so the app shows the banner above when you open IPO Pulse instead.`
-        : `${calPart}, a <b>notification</b> while an IPO Pulse tab is open, and a <b>background check</b> once the site is on your Home Screen in Chrome (best effort - Chrome decides when it runs).`;
-      A('alertNote').innerHTML = `${n ? `Reminder time is for the last day itself: ${ALERT_TIMES.find(t => t[0] === alertPrefs.time)[1]} IST. ` : ''}On that day you get ${notePart}
-        <br>Changing the time applies to browser alerts; re-download the calendar file to move its alarm.
-        <br>Tracked IPOs stay in this browser on this device - no account, nothing sent anywhere. Close dates follow the live feed, so a revised date is picked up.`;
+      const appOn = !!(app && appSt && appSt.permission === 'granted');
+      const notePart = app
+        ? (appOn
+          ? `${calPart}, or a <b>notification from the CMA Ankit app</b> at the time above on the last day - it arrives with the app closed and the phone locked.`
+          : `${calPart}. The <b>app notification</b> needs notifications allowed for CMA Ankit, and Android is blocking them right now - nothing from the app can reach you until you turn them on above.`)
+        : IN_APP
+          ? `${calPart}. This build of the app cannot raise a notification at all - update CMA Ankit to 1.9 for reminders that reach a locked phone, or use the calendar file, which works now.`
+          : `${calPart}. A <b>browser notification</b> fires while an IPO Pulse tab is open; the <b>background check</b> can fire with the tab closed only once the site is on your Home Screen in Chrome, and Chrome decides when it runs. For a reminder that always reaches a locked phone, <a href="/index.html#install"><b>install the CMA Ankit app</b></a> - or use the calendar file, which needs no app.`;
+      const timeLine = app
+        ? (n ? `Reminder time is for the last day itself: ${ALERT_TIMES.find(t => t[0] === alertPrefs.time)[1]} IST, and changing it re-arms the app straight away. ` : '')
+        : `${n ? `Reminder time is for the last day itself: ${ALERT_TIMES.find(t => t[0] === alertPrefs.time)[1]} IST. ` : ''}Changing the time applies to browser alerts; re-download the calendar file to move its alarm. `;
+      A('alertNote').innerHTML = `${timeLine}On that day you get ${notePart}
+        <br>Tracked IPOs stay on this device - no account, nothing sent anywhere. Close dates follow the live feed, so a revised date is picked up${appOn ? ', and the app re-reads the feed just before a reminder fires' : ''}.`;
     }
 
     async function enableBackgroundCheck() {
@@ -841,6 +928,7 @@
 
     function scheduleToday() {
       clearTimeout(alertTimer);
+      if (appBridge()) return;   // the app's own alarm is the reminder; nothing to time here
       if (!alertPrefs.on || !tracked.length) return;
       const today = istToday();
       const due = tracked.filter(t => closeOf(t) === today);
@@ -882,6 +970,7 @@
         }
         if (data.prefs && /^\d\d:\d\d$/.test(data.prefs.time || '')) { alertPrefs.time = data.prefs.time; await prefsSave(); }
         trackedNames = new Set(tracked.map(t => t.name));
+        appSync();
         renderAlertUI(); render(); scheduleToday();
         A('alertSec').open = true;
         A('alertNote').insertAdjacentHTML('afterbegin', `<b>Imported ${added} IPO${added === 1 ? '' : 's'} from ${esc(file.name)}.</b><br>`);
@@ -895,6 +984,7 @@
       try { tracked = await alertAll(); } catch (e) { alertBroken = true; tracked = []; }
       trackedNames = new Set(tracked.map(t => t.name));
       await prefsLoad();
+      appWatch();
       renderAlertUI();
       scheduleToday();
       enableBackgroundCheck().then(() => renderAlertUI());
@@ -915,8 +1005,8 @@
     };
     A('expBtn').onclick = exportList;
     A('impFile').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) importList(f); e.target.value = ''; };
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { scheduleToday(); } });
-    setInterval(scheduleToday, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { appSync(); renderAlertUI(); scheduleToday(); } });
+    setInterval(() => { appSync(); scheduleToday(); }, 15 * 60 * 1000);
 
     loadAlerts();
   </script>
