@@ -1,5 +1,5 @@
 {
-  "last_updated": "29-Dec-26 · 05:12 PM IST",
+  "last_updated": "29-Dec-26 · 06:20 PM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -141,7 +141,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 5.66,
+      "subscription": 5.71,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -175,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "5.66×",
+          "value": "5.71×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -372,7 +372,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 1.37,
+      "subscription": 1.39,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
@@ -406,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.37×",
+          "value": "1.39×",
           "earned": 0.5,
           "weight": 2.5,
           "stage": "live"
