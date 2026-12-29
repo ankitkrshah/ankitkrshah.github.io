@@ -69,6 +69,7 @@
     .front-rows div{background:var(--bg);border-radius:8px;padding:5px 7px}
     .front-rows small{display:block;font-size:.58rem;text-transform:uppercase;opacity:.8}
     .front-rows strong{color:var(--text);font-size:.74rem}
+    .front-rows strong.dt-range{font-size:.68rem;white-space:nowrap;letter-spacing:-.1px}
     /* Conditional highlight badges */
     .cf{display:inline-block;padding:1px 6px;border-radius:6px;font-weight:800;font-size:.72rem}
     .gmp-0{background:#f1f5f9;color:#475569}
@@ -277,6 +278,19 @@
       const [y,m,day] = d.split('-');
       return `${day}-${MONTHS[Number(m)-1]}-${y.slice(2)}`;
     };
+    const fmtDayMon = d => {
+      if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
+      const [, m, day] = d.split('-');
+      return `${Number(day)}-${MONTHS[Number(m)-1]}`;
+    };
+    // Both bidding dates on one line, dd-mmm to stay inside the card's third column.
+    const dateRange = r => {
+      const o = fmtDayMon(r.open_date), c = fmtDayMon(r.close_date);
+      if (o && c) return `${o} \u2013 ${c}`;
+      if (o) return `Opens ${o}`;
+      if (c) return `Closes ${c}`;
+      return 'TBD';
+    };
     const lotAmt = r => (r.lot_size && r.price_max) ? `₹${(r.lot_size * r.price_max).toLocaleString('en-IN')}` : 'TBD';
     // Some issues publish only the upper band; show that as one price, never as '₹null–₹84'.
     const bandTxt = r => !r.price_max ? 'TBD' : (r.price_min ? `₹${r.price_min}–₹${r.price_max}` : `₹${r.price_max}`);
@@ -330,7 +344,7 @@
             <div><small>Price Band</small><strong>${bandTxt(r)}</strong></div>
             <div><small>Subscription</small><span class="cf ${subClass(subVal)}">${subVal ? subVal+'×' : '—'}</span></div>
             <div><small>Indicative GMP</small><span class="cf ${gmpClass(gmpVal)}">${gmpVal ? '+'+gmpVal+'%' : '—'}</span></div>
-            <div><small>Close Date</small><strong>${fmtDate(r.close_date)}</strong></div>
+            <div><small>Open \u2013 Close</small><strong class="dt-range">${dateRange(r)}</strong></div>
           </div>
         </div>
       `;
