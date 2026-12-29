@@ -12,7 +12,7 @@ every 30 minutes.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
 - Version: 1.8 (versionCode 12), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.8.apk` in the repository root
+- Install file: `cma-ankit-hub-1.9.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the

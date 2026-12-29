@@ -1,9 +1,9 @@
 {
-  "versionCode": 12,
-  "versionName": "1.8",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.8.apk",
-  "sha256": "c9821feb3f202e421d10a2315d9ba9177700c7ba919aa1a794b3871a74e74367",
-  "sizeBytes": 519714,
-  "notes": "Sharing now opens Android's own share sheet inside the app: the Watchlist review card goes out as an image, with the link in the text, to WhatsApp, Gmail or anything else. CV Studio's PDF share and the office viewer's Share use the same path.",
-  "published": "2026-12-28"
+  "versionCode": 13,
+  "versionName": "1.9",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.9.apk",
+  "sha256": "f875b647930b21ced5a033fdb7c339c6a9fa0a31194a90c63e2a991358cf185c",
+  "sizeBytes": 532060,
+  "notes": "Reminders now reach you from the app itself: track an IPO on IPO Pulse and a real Android notification arrives on its last day to apply, at the time you chose, with the app closed and the phone locked. The app re-reads the live feed before it fires, so a moved close date is followed. Tap the notification to open IPO Pulse on the alert panel. IPO cards also show both bidding dates now.",
+  "published": "2026-12-29"
 }
