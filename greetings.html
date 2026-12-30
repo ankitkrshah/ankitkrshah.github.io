@@ -1095,6 +1095,45 @@
         if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(240,214,166,0.92)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(244,248,252,0.3)');
       }
+    },
+    {
+      id: 'countdown', name: 'Countdown',
+      draw: function (g, d) {
+        g.fillStyle = '#07070b'; g.fillRect(0, 0, W, H);
+        var glow = g.createRadialGradient(W * 0.5, 560, 40, W * 0.5, 560, 720);
+        glow.addColorStop(0, 'rgba(216,180,106,0.12)'); glow.addColorStop(1, 'rgba(216,180,106,0)');
+        g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+        g.strokeStyle = 'rgba(216,180,106,0.16)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(120, 300); g.lineTo(W - 120, 300); g.stroke();
+        g.beginPath(); g.moveTo(120, 736); g.lineTo(240, 736); g.stroke();
+        g.beginPath(); g.moveTo(W - 240, 736); g.lineTo(W - 120, 736); g.stroke();
+
+        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 240, 9, '500 23px ' + SANS, 'rgba(240,215,154,0.7)');
+
+        /* the year as four dials, because the page is a countdown to it */
+        var digits = String(d.year).split(''), i, cx;
+        for (i = 0; i < digits.length; i++) {
+          cx = W / 2 + (i - 1.5) * 194;
+          g.beginPath(); g.arc(cx, 560, 80, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(216,180,106,0.42)'; g.lineWidth = 1.8; g.stroke();
+          g.beginPath(); g.arc(cx, 560, 70, -Math.PI * 0.5, Math.PI * 1.15);
+          g.strokeStyle = 'rgba(216,180,106,0.16)'; g.lineWidth = 1; g.stroke();
+          g.textAlign = 'center'; g.fillStyle = 'rgba(247,230,184,0.95)';
+          g.font = '300 104px ' + SERIF;
+          g.fillText(digits[i], cx, 597);
+        }
+        tracked(g, 'DAYS  \u00b7  HRS  \u00b7  MIN  \u00b7  SEC', W / 2, 690, 6, '500 19px ' + SANS, 'rgba(240,215,154,0.42)');
+
+        bodyBlock(g, d, 760, 1120, {
+          toLabel: 'FOR ', toFont: '600 26px ' + SANS, toColor: 'rgba(247,244,238,0.86)', toSize: 26, toTrack: 6, gap: 56,
+          msgFont: '300 40px ' + SANS, msgColor: 'rgba(247,244,238,0.94)', msgSize: 40, lineH: 60, maxW: 700,
+          creditFont: '300 28px ' + SANS, creditSize: 28, creditColor: 'rgba(240,215,154,0.8)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(240,215,154,0.92)');
+        tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(247,244,238,0.3)');
+      }
     }
   ];
 
