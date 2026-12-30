@@ -396,11 +396,20 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-height: 620px) {
-      .display { min-height: 66px; }
-      .sci { grid-auto-rows: 34px; }
-      .sci.open { max-height: 116px; }
+    @media (max-height: 700px) {
+      .display { min-height: 66px; max-height: 28vh; }
+      .sci { grid-auto-rows: 33px; }
+      .sci.open { max-height: 112px; }
       .tools .tbtn { height: 34px; }
+    }
+    @media (max-height: 500px) {
+      .display { min-height: 52px; max-height: 24vh; }
+      .d-expr { font-size: 11px; min-height: 14px; }
+      .tools .tbtn { height: 30px; font-size: 11px; }
+      .pad { gap: 5px; }
+      .key { border-radius: 11px; font-size: clamp(15px, 4.4vw, 20px); }
+      .sci { grid-auto-rows: 28px; gap: 5px; }
+      .sci.open { max-height: 94px; }
     }
     @media (min-width: 560px) {
       .calc { padding: 12px 14px 16px; }
