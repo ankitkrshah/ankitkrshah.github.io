@@ -2,7 +2,7 @@
 <!-- office-viewer build 2026-12-28b: bottom bar always visible, no top band, share falls back to save -->
 <html lang="en">
 <head>
-<script src="/app-save.js?v=4"></script>
+<script src="/app-save.js?v=5"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -3809,7 +3809,7 @@
     /* In the app the bytes this page already holds go straight to its writer,
        so the app never has to read the file back to save it. */
     if (state.bytes && window.AppSave && window.AppSave.bytes(state.bytes, wantName, f.type)) {
-      toast(note || (shareMode === "share" ? "Saving a copy to your device" : "Saved a copy - share it from Files"));
+      toast("Choose where to save");
       return;
     }
     var url = URL.createObjectURL(f);

@@ -100,20 +100,37 @@
     });
   }
 
+  /* In the app a save goes out through the app's own share sheet: the bytes are
+     written into the app's cache and Android's ACTION_SEND chooser opens, so the
+     reader picks the folder himself. The app's own download writer is left alone
+     because it fails at the system write on at least one phone. */
+  function deliver(u8, name, mime) {
+    var A = bridge();
+    if (!A || !u8 || !u8.length) return false;
+    try {
+      if (typeof window.__cmaShareBlob === 'function') {
+        try { A.toastMsg('Choose where to save'); } catch (e) {}
+        window.__cmaShareBlob(new Blob([u8], { type: mime || 'application/octet-stream' }), name || 'file', '');
+        return true;
+      }
+    } catch (e) {}
+    return writeBytes(u8, name, mime);
+  }
+
   /* Save one blob or data URL. False means this script cannot take it, so the
      page's own save must run untouched. */
   function save(url, name, fallback) {
     if (!url || !bridge()) return false;
     if (url.indexOf('data:') === 0) {
       var direct = fromDataUrl(url);
-      if (direct && writeBytes(direct.bytes, name, direct.mime)) return true;
+      if (direct && deliver(direct.bytes, name, direct.mime)) return true;
       if (fallback) { try { fallback(); } catch (e) {} }
       return true;
     }
     var blob = blobs.get(url);
     if (!blob) return false;
     fromBlob(blob).then(function (got) {
-      var ok = got && writeBytes(got.bytes, name, got.mime || blob.type || '');
+      var ok = got && deliver(got.bytes, name, got.mime || blob.type || '');
       if (!ok && fallback) { try { fallback(); } catch (e) {} }
     });
     return true;
@@ -259,10 +276,10 @@
   /* For a page that would rather hand over the bytes it already has. */
   window.AppSave = {
     ready: function () { return !!bridge(); },
-    bytes: writeBytes,
+    bytes: deliver,
     blob: function (blob, name, mime) {
       return fromBlob(blob).then(function (got) {
-        return !!(got && writeBytes(got.bytes, name, mime || got.mime));
+        return !!(got && deliver(got.bytes, name, mime || got.mime));
       });
     }
   };
