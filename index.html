@@ -85,7 +85,8 @@
           { "@type": "ListItem", "position": 10, "name": "CV Studio", "url": "https://ankitkrshah.github.io/cv-studio.html" },
           { "@type": "ListItem", "position": 11, "name": "Calculators", "url": "https://ankitkrshah.github.io/calculators.html" },
           { "@type": "ListItem", "position": 12, "name": "Card Perks", "url": "https://ankitkrshah.github.io/credit-cards.html" },
-          { "@type": "ListItem", "position": 13, "name": "Office Viewer", "url": "https://ankitkrshah.github.io/office-viewer.html" }
+          { "@type": "ListItem", "position": 13, "name": "Office Viewer", "url": "https://ankitkrshah.github.io/office-viewer.html" },
+          { "@type": "ListItem", "position": 14, "name": "New Year Greetings", "url": "https://ankitkrshah.github.io/greetings.html" }
         ]
       }
     ]
@@ -303,6 +304,7 @@
     .c-calc { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border-color: #93C5FD; color: #1E3A8A; }
     .c-card { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border-color: #6EE7B7; color: #064E3B; }
     .c-doc  { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border-color: #7DD3FC; color: #075985; }
+    .c-greet { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-color: #FCD34D; color: #78350F; }
 
     /* Compact Collaborations Box */
     .collab-compact {
@@ -541,7 +543,7 @@
   <main class="container">
     <div class="sec-head">
       <span class="sec-label">All Utilities</span>
-      <span class="filter-status" id="filterStatus" aria-live="polite">13 free tools ready</span>
+      <span class="filter-status" id="filterStatus" aria-live="polite">14 free tools ready</span>
     </div>
 
     <!-- Flat Colorful Utility Boxes (2 per row on mobile) -->
@@ -552,6 +554,15 @@
           <span class="tb-title">Smart Widgets</span>
           <span class="tb-desc">Thirteen live widgets that actually work</span>
           <span class="tb-cap">Date • QR scan • Doc scan • Sun • More</span>
+        </span>
+      </a>
+
+      <a class="tool-box c-greet filterable trackable" data-id="greetings" data-keywords="new year greeting card maker wishes happy 2027 2028 share link image whatsapp festival invitation" href="greetings.html">
+        <span class="tb-icon" aria-hidden="true">🎊</span>
+        <span class="tb-body">
+          <span class="tb-title">New Year Greetings</span>
+          <span class="tb-desc">Make a premium card, send the link</span>
+          <span class="tb-cap">4 designs • Save image • No login</span>
         </span>
       </a>
 
@@ -892,6 +903,7 @@
       { id: "widgets",     name: "Smart Widgets", sub: "13 live widgets",   ico: "🧩", href: "smart-widgets.html", seed: 4.6 },
       { id: "qr",          name: "QR Studio",     sub: "Gen • Live Scan",   ico: "🔳", href: "qr-code.html",      seed: 4.4 },
       { id: "drop",        name: "Quick Drop",    sub: "Phone ↔ PC Share",  ico: "📲", href: "drop.html",         seed: 4.3 },
+      { id: "greetings",   name: "New Year Greetings", sub: "Card • Link • Image", ico: "🎊", href: "greetings.html", seed: 5.0 },
       { id: "watchlist",   name: "OTT Watchlist", sub: "Weekly Releases",   ico: "🎬", href: "watchlist.html",    seed: 4.2 },
       { id: "ipo",         name: "IPO Pulse",     sub: "GMP • Verdicts",    ico: "📈", href: "ipo.html",          seed: 4.1 },
       { id: "pdf",         name: "PDF Studio",    sub: "Merge • Split",     ico: "📄", href: "pdf-studio.html",   seed: 1.0 },
@@ -974,7 +986,7 @@
         el.classList.toggle("is-hidden", !match);
         if (match) visible += 1;
       });
-      filterStatus.textContent = q ? `${visible} match${visible === 1 ? "" : "es"}` : "13 free tools ready";
+      filterStatus.textContent = q ? `${visible} match${visible === 1 ? "" : "es"}` : "14 free tools ready";
     });
 
     if ("serviceWorker" in navigator) {
