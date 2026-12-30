@@ -109,8 +109,8 @@
       --key-b: #1F2F49;
       --key-ink: #EAF1FA;
       --key-press: #22344F;
-      --op-bg: #1B2C46;
-      --op-ink: #BFD6F0;
+      --op-bg: #1E3552;
+      --op-ink: #D3E4F8;
       --op-press: #24395A;
       --op-on-bg: #2F6FB8;
       --op-on-ink: #FFFFFF;
@@ -257,6 +257,9 @@
     .tbtn.on .count { background: rgba(255,255,255,0.18); color: #FFFFFF; border-color: transparent; }
     html[data-theme="dark"] .tbtn .count { color: #6EE7B7; }
     .spacer { flex: 1 1 auto; }
+    .fxbtn span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+    .fxbtn .chev { width: 13px; height: 13px; transition: transform 0.18s ease; }
+    .fxbtn.on .chev { transform: rotate(180deg); }
     .tbtn.del { width: 52px; padding: 0; }
     .tbtn.del svg { width: 20px; height: 20px; }
 
@@ -316,6 +319,7 @@
     .key.eq.pressed { transform: scale(0.962); box-shadow: none; }
     .key.util { color: var(--fn-ink); font-size: clamp(15px, 4.2vw, 18px); font-weight: 800; }
     .key.sci-key {
+      white-space: nowrap;
       border-radius: 11px;
       background: var(--fn-bg);
       color: var(--fn-ink);
@@ -435,9 +439,9 @@
         <span>Copy</span>
       </button>
       <span class="spacer"></span>
-      <button type="button" class="tbtn" id="sciBtn" aria-label="Show or hide the scientific keys" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12"/><path d="M6 20h12"/><path d="M8.5 8.5l7 7"/><path d="M15.5 8.5l-7 7"/></svg>
+      <button type="button" class="tbtn fxbtn" id="sciBtn" aria-label="Show or hide the scientific keys" aria-expanded="false">
         <span>fx</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
       </button>
       <button type="button" class="tbtn del" id="delBtn" data-k="DEL" aria-label="Backspace">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 5.5h10.1A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5H9.4a1.6 1.6 0 0 1-1.2-.5L3 12l5.2-6a1.6 1.6 0 0 1 1.2-.5z"/><path d="M12.5 9.6l4.4 4.8M16.9 9.6l-4.4 4.8"/></svg>
@@ -873,7 +877,7 @@
         html += '<button type="button" class="hrow" data-h="' + i + '">'
           + '<span class="hex">' + esc(groupExpr(h.e)) + '</span>'
           + '<span class="hres">' + esc(h.d) + '</span>'
-          + '<span class="hin">use</span></button>';
+          + '</button>';
       }
       box.innerHTML = html;
     }
