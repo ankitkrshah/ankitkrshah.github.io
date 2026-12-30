@@ -2,7 +2,7 @@
   "versionCode": 17,
   "versionName": "1.13",
   "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.13.apk",
-  "sha256": "4f316a67368945abcca4203499fcd961f09f7f2e65b498143e5478866555858f",
+  "sha256": "70435a69bd0855e15e662b6b2507683b2f3d600a906a90558e2724c3da77f7d1",
   "sizeBytes": 570017,
   "notes": "Saving a file no longer fails with \"Could not read the file\". The app used to read the file back out of the browser before writing it, and that read fails on some phones, so a save that worked reported an error. It now reads the same way the viewer already opens files. Everything from 1.12 - shortcuts, all six widgets, share to WhatsApp and Instagram - is unchanged.",
   "published": "2026-12-30"
