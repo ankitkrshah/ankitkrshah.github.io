@@ -337,6 +337,8 @@
   .rv-make b { color: var(--gold-2); font-weight: 650; }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 310; }
+  /* Paper falls over the card but never over the words he has to read and tap. */
+  .rv-count, .rv-hint, .rv-acts { position: relative; z-index: 315; }
 
   .designs.clipped .design:nth-child(n+4) { display: none; }
   .more {
@@ -346,8 +348,6 @@
     background: rgba(216,180,106,0.05);
   }
   .more:active { transform: scale(0.99); }
-  .qlist { display: flex; flex-direction: column; gap: 7px; max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
-  .qgroup { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 800; margin: 7px 0 0; }
   .qrow {
     text-align: left; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--line);
     background: rgba(255,255,255,0.04); font-size: 0.8rem; line-height: 1.4; color: #e8e2d6;
@@ -366,6 +366,31 @@
     .actions.split { grid-template-columns: 1fr 1fr; }
     .stage { max-width: 430px; margin-left: auto; margin-right: auto; }
   }
+  /* ---- wish tabs, gradual reveal, quick collapse ---- */
+  .wishbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.76rem; font-weight: 650; padding: 6px 11px; border-radius: 999px; }
+  .seg button[aria-pressed="true"] { background: rgba(216,180,106,0.16); color: var(--ink); }
+  .mini { margin-left: auto; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 0.72rem; padding: 6px 10px; border-radius: 999px; }
+  button.panel-h { width: 100%; border: 0; background: transparent; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .panel-h .chev { width: 16px; height: 16px; flex: 0 0 auto; align-self: center; color: var(--muted); transition: transform 0.2s var(--ease); }
+  .panel.collapsed .panel-h .chev { transform: rotate(-90deg); }
+  .panel-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.22s var(--ease); }
+  .panel-body > .panel-inner { overflow: hidden; min-height: 0; }
+  .panel.collapsed .panel-body { grid-template-rows: 0fr; }
+  .wishbox { margin-bottom: 8px; }
+  .wishbox.collapsed { display: none; }
+  .more[hidden] { display: none; }
+  .is-hidden { display: none !important; }
+  .pop-in { animation: popIn 0.3s var(--ease) both; }
+  @keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .rv-count { display: none; gap: 8px; justify-content: center; }
+  .rv-count.on { display: flex; }
+  .rv-count .cd { min-width: 54px; padding: 7px 6px 6px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); text-align: center; }
+  .rv-count .cd b { display: block; font-size: 1.08rem; font-weight: 700; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .rv-count .cd span { display: block; margin-top: 3px; font-size: 0.48rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.5); }
+  .rv-count.done { font-size: 0.8rem; color: var(--gold); }
+
   @media (max-width: 400px) {
     .designs { gap: 6px; }
     .design .dname { font-size: 0.5rem; letter-spacing: 0.02em; padding: 4px 3px 5px; }
@@ -395,7 +420,7 @@
       Free &middot; No login &middot; Nothing uploaded
     </span>
     <h1>A New Year greeting they will <em>actually</em> open.</h1>
-    <p class="lede">Six designs. Send a link that opens with a tap, or save the image for the family group.</p>
+    <p class="lede"><span id="designCount">Six</span> designs. Send a link that opens with a tap, or save the image for the family group.</p>
 
     <div class="stage">
       <div class="card-shell">
@@ -404,15 +429,31 @@
       </div>
     </div>
 
-    <div class="panel">
-      <div class="panel-h"><h2>Design</h2><span class="hint" id="designHint">Tap to switch</span></div>
-      <div class="designs clipped" id="designs" role="group" aria-label="Choose a design"></div>
-      <button type="button" class="more" id="designMore">Show all 6 designs</button>
+    <div class="panel" id="designPanel">
+      <button type="button" class="panel-h" id="designHead" aria-expanded="true" aria-controls="designBody">
+        <h2>Design</h2>
+        <span class="hint" id="designHint">Tap to switch</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="panel-body" id="designBody"><div class="panel-inner">
+        <div class="designs" id="designs" role="group" aria-label="Choose a design"></div>
+        <button type="button" class="more" id="designMore">Show 3 more designs</button>
+      </div></div>
     </div>
 
     <div class="panel">
       <div class="panel-h"><h2>Words</h2><span class="hint">Tap a line, or write your own</span></div>
-      <div class="presets" id="presets" role="group" aria-label="Message ideas"></div>
+      <div class="wishbar">
+        <div class="seg" id="wishTabs" role="group" aria-label="Wish set">
+          <button type="button" data-g="advance" aria-pressed="true">Advance</button>
+          <button type="button" data-g="newyear" aria-pressed="false">New Year</button>
+        </div>
+        <button type="button" class="mini" id="wishToggle" aria-expanded="true" aria-controls="wishBox">Hide</button>
+      </div>
+      <div class="wishbox" id="wishBox">
+        <div class="presets" id="presets" role="group" aria-label="Message ideas"></div>
+        <button type="button" class="more" id="wishMore">Show 4 more</button>
+      </div>
       <div class="row-2">
         <div class="field">
           <label for="fTo">To <span class="opt">Optional</span></label>
@@ -426,12 +467,7 @@
       <div class="field">
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
-        <div class="credit" id="msgCredit" hidden></div>
       </div>
-      <div class="panel-h" style="margin:14px 0 8px"><h2>Quotes</h2><span class="hint">Tap one to use it</span></div>
-      <div class="presets" id="quotes" role="group" aria-label="Quotes"></div>
-      <button type="button" class="more" id="quoteMore">Show all 20 quotes</button>
-      <div class="qlist" id="qlist" hidden></div>
       <div class="field">
         <label for="fFont">Typeface</label>
         <select id="fFont">
@@ -898,47 +934,61 @@
     for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-  var PRESETS = [
-    'Wishing you a year of quiet wins and loud celebrations.',
-    'May 2027 bring you full tables, long laughs and work that finally feels worth it.',
-    'New year, new pages. Wishing you the good kind of busy and the best kind of tired.',
-    'Here is to a year that treats you kindly: steady health, brave decisions, and people who show up for you.',
-    'May your year be bright. Small joys every week, one big adventure, and no news you did not ask for.',
-    'Wishing you good health, honest work, and evenings that end with everyone home safe.',
-    'May this be the year you finally start the thing you keep postponing.',
-    'Cheers to a year gentler than the last one, and kinder than you expect.',
-    'Happy New Year! May your days be full of light, your plate full of good food, and your phone full of good news.',
-    'A new year, a clean slate. Wishing you the confidence to write it your way.'
-  ];
-
-  var PRESET_LABELS = ['Quiet wins', 'Full tables', 'New pages', 'Kind year', 'Bright year',
-                       'Good health', 'Start it', 'Gentler', 'Festive', 'Clean slate'];
-
-  /* The quotes are his, kept exactly as he sent them: the quotation marks stay,
-     the attribution stays, and the two groups that came without a name carry no
-     dash on the card. */
-  var QUOTES = [
-    { g: 'Popular', t: '"Cheers to a new year and another chance for us to get it right."', a: 'Oprah Winfrey' },
-    { g: 'Popular', t: '"Tomorrow is the first blank page of a 365-page book. Write a good one."', a: 'Brad Paisley' },
-    { g: 'Popular', t: '"The best is yet to come."', a: 'Frank Sinatra' },
-    { g: 'Popular', t: '"Write it on your heart that every day is the best day in the year."', a: 'Ralph Waldo Emerson' },
-    { g: 'Popular', t: '"And now we welcome the new year. Full of things that have never been."', a: 'Rainer Maria Rilke' },
-    { g: 'Popular', t: '"For last year\'s words belong to last year\'s language, and next year\'s words await another voice."', a: 'T.S. Eliot' },
-    { g: 'Popular', t: '"Drop the last year into the silent limbo of the past. Let it go, for it was imperfect, and thank God that it can go."', a: 'Brooks Atkinson' },
-    { g: 'Professional', t: '"Wishing you a year of bold decisions, seamless execution, and meaningful growth."', a: '' },
-    { g: 'Professional', t: '"May the new year bring clear vision, strong partnerships, and rewarding milestones."', a: '' },
-    { g: 'Professional', t: '"Here\'s to turning last year\'s lessons into this year\'s leverage. Happy New Year."', a: '' },
-    { g: 'Professional', t: '"Wishing you resilience in challenges, clarity in strategy, and excellence in every endeavor."', a: '' },
-    { g: 'Professional', t: '"New year, sharper focus, bigger impact. Wishing you a prosperous year ahead."', a: '' },
-    { g: 'Professional', t: '"May your hard work compound into extraordinary results in the coming year."', a: '' },
-    { g: 'Professional', t: '"Cheers to continued collaboration, innovation, and shared success in the new year."', a: '' },
-    { g: 'Unique', t: '"Don\'t just carry old goals into a new calendar; audit your priorities and build fresh momentum."', a: '' },
-    { g: 'Unique', t: '"A new year isn\'t a magic reset button—it\'s a clean spreadsheet waiting for better inputs."', a: '' },
-    { g: 'Unique', t: '"May you have the courage to close tabs that no longer serve you and open ones that inspire you."', a: '' },
-    { g: 'Unique', t: '"Here\'s to 365 days of quiet consistency over loud resolutions."', a: '' },
-    { g: 'Unique', t: '"Leave behind the noise of last year and step into the signal of the next."', a: '' },
-    { g: 'Unique', t: '"Time moves forward either way; may this be the year you steer it with intention."', a: '' }
-  ];
+  /* Researched this week across the big greeting lists and WhatsApp-wish pages:
+     what actually gets sent is one short warm line, sized for a chat. These are
+     written fresh from those shapes, not copied from any source. Two sets,
+     because a message sent on the 30th is not the same as one sent at midnight. */
+  var WISHES = {
+    advance: [
+      'Happy New Year in advance. May the next twelve months bring you quiet luck and loud laughter.',
+      'Sending this early so it reaches you before the rush. May the new year treat you kindly.',
+      'Before the countdown and the noise: thank you for this year, and here is to a better one.',
+      'An advance wish, honestly meant. May the coming year be gentler than the one we are leaving.',
+      'Saying it before the calendar turns: may everything you are quietly hoping for find you.',
+      'I would rather say it now than lose you in the midnight rush. Happy New Year.',
+      'A day early, on purpose. Wishing you good health, easy days and people who show up.',
+      'Advance Happy New Year. Same you, fresh year, and I am glad about that.',
+      'Wishing you the new year before the parties start, so you have time to enjoy it.',
+      'Before the phone fills with forwards, this one is just for you. Happy New Year.'
+    ],
+    newyear: [
+      'Wishing you a year of quiet wins and loud celebrations.',
+      'May the new year bring you full tables, long laughs and work that feels worth it.',
+      'Here is to twelve months of good health, honest work and evenings that end with everyone home safe.',
+      'May this be the year you finally start the thing you keep postponing.',
+      'Cheers to a year gentler than the last, and kinder than you expect.',
+      'New year, new pages. Wishing you the good kind of busy and the best kind of tired.',
+      'May your year be bright: small joys every week, one big adventure, no bad news.',
+      'Happy New Year. May your phone only bring good news this year.',
+      'Here is to a year that gives back everything you quietly put in.',
+      'Wishing you courage for the big decisions and patience for the small ones.',
+      'May the new year find you healthy, rested, and surrounded by people who show up.',
+      'Happy New Year. Fewer things, better things, and more time for what matters.',
+      'Here is to a year of steady mornings and peaceful nights.',
+      'May you close the tabs that no longer serve you and open the ones that do.',
+      'Wishing you a year where the hard work finally pays, in money and in peace.',
+      'Happy New Year. May your plans outnumber your worries.',
+      'Here is to good food, better company, and no unnecessary drama.',
+      'May this be the year you are as kind to yourself as you are to everyone else.',
+      'Happy New Year. May the next 365 days bring you closer to the life you keep imagining.',
+      'Wishing you clear mornings, honest work, and people who text back.',
+      'May the year bring the whole family health, and more reasons to gather.',
+      'Here is to fewer meetings, better coffee, and work that makes you proud.',
+      'Happy New Year. May the year ahead be as generous with you as you are with everyone.',
+      'Wishing you a year that is boring in the best way: no crises, no losses, just steady good days.',
+      'May the new year hand you one good surprise after another.'
+    ]
+  };
+  var WISH_FLAT = WISHES.advance.concat(WISHES.newyear);
+  function wishOffset(g) { return g === 'newyear' ? WISHES.advance.length : 0; }
+  /* Which set a fresh visit opens on is the visitor's own clock, not a date
+     baked into the file: before local midnight on 1 January the page opens on
+     the advance set, after it opens on the New Year set. The receiver's
+     countdown runs off the same instant, so the two can never disagree. A
+     shared link always opens the greeting it carries and never the default. */
+  var NEW_YEAR_AT = new Date(YEAR, 0, 1, 0, 0, 0);
+  function defaultGroup() { return new Date() < NEW_YEAR_AT ? 'advance' : 'newyear'; }
+  function defaultWish(g) { return WISHES[g === 'newyear' ? 'newyear' : 'advance'][0]; }
 
   /* Option 0 keeps each design's own pairing: the serif designs stay serif and
      the two modern ones stay sans. The other three force one family everywhere. */
@@ -965,8 +1015,8 @@
   function pack(d) {
     var enc = new TextEncoder();
     var to = enc.encode(d.t || ''), fr = enc.encode(d.f || ''), msg = enc.encode(d.m || '');
-    var pi = PRESETS.indexOf(d.m || '');
-    var qi = (typeof d.q === 'number' && d.q >= 0 && QUOTES[d.q] && QUOTES[d.q].t === d.m) ? d.q : -1;
+    var pi = WISH_FLAT.indexOf(d.m || '');
+    var qi = (typeof d.q === 'number' && d.q >= 0 && WISH_FLAT[d.q] === d.m) ? d.q : -1;
     if (qi >= 0) pi = -1;
     var di = 0, i;
     for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
@@ -1006,16 +1056,19 @@
     if (flags & 1) { len = u8[i++]; d.t = dec.decode(u8.subarray(i, i + len)); i += len; }
     if (flags & 2) { len = u8[i++]; d.f = dec.decode(u8.subarray(i, i + len)); i += len; }
     if (flags & 32) {
-      var qi = u8[i++], q = QUOTES[qi];
-      if (q) { d.q = qi; d.m = q.t; d.cr = q.a || ''; }
+      var qi = u8[i++];
+      if (WISH_FLAT[qi]) { d.q = qi; d.m = WISH_FLAT[qi]; }
     }
-    else if (flags & 4) { d.m = PRESETS[u8[i++]] || ''; }
+    else if (flags & 4) { d.m = WISH_FLAT[u8[i++]] || ''; }
     else if (flags & 8) { len = u8[i++]; d.m = dec.decode(u8.subarray(i, i + len)); i += len; }
     d.t = d.t.slice(0, 34); d.f = d.f.slice(0, 34); d.m = d.m.slice(0, 200);
     return d;
   }
 
-  var state = { d: 'midnight', t: '', f: '', m: PRESETS[0], y: YEAR, fn: 0, q: -1, cr: '' };
+  var startGroup = defaultGroup();
+  var state = { d: 'midnight', t: '', f: '', m: defaultWish(startGroup), y: YEAR, fn: 0,
+                q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup };
+  var wishTouched = false;
   var fontsReady = false;
 
   /* ---------- fonts ---------- */
@@ -1070,87 +1123,80 @@
       frag.appendChild(b);
     });
     designsBox.appendChild(frag);
+    designShown = Math.min(DESIGN_STEP, DESIGNS.length);
+    applyDesignReveal(null);
     Array.prototype.forEach.call(designsBox.querySelectorAll('canvas'), function (c, i) {
       render(c, state, DESIGNS[i].id, 140 / W);
     });
   }
+  /* Three at a time, each one easing in, so the grid grows instead of jumping. */
+  var designShown = 0, DESIGN_STEP = 3;
+  function applyDesignReveal(from) {
+    var kids = designsBox.children, i, el, show, left;
+    for (i = 0; i < kids.length; i++) {
+      el = kids[i]; show = i < designShown;
+      el.classList.toggle('is-hidden', !show);
+      if (show && from != null && i >= from) {
+        el.classList.add('pop-in');
+        el.style.animationDelay = ((i - from) * 60) + 'ms';
+      }
+    }
+    left = kids.length - designShown;
+    var btn = $('designMore');
+    btn.hidden = left <= 0;
+    if (left > 0) {
+      var step = Math.min(DESIGN_STEP, left);
+      btn.textContent = 'Show ' + step + ' more design' + (step === 1 ? '' : 's');
+    }
+  }
 
-  function buildPresets() {
+  var wishShown = 0, WISH_STEP = 4;
+  function buildWishes(g) {
     var box = $('presets'), frag = document.createDocumentFragment();
-    PRESETS.forEach(function (text, i) {
+    WISHES[g].forEach(function (text, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-i', i);
-      b.setAttribute('aria-pressed', text === state.m ? 'true' : 'false');
-      b.setAttribute('aria-label', PRESET_LABELS[i] + ': ' + text);
-      var lb = document.createElement('b'); lb.textContent = PRESET_LABELS[i];
+      b.type = 'button'; b.className = 'chip wish';
+      b.setAttribute('data-i', i);
+      b.setAttribute('aria-label', text);
       var sn = document.createElement('span'); sn.className = 'snip'; sn.textContent = text;
-      b.appendChild(lb); b.appendChild(sn);
+      b.appendChild(sn);
       b.addEventListener('click', function () {
-        state.m = text; state.q = -1; state.cr = '';
+        wishTouched = true;
+        state.m = text; state.q = wishOffset(g) + i;
         $('fMsg').value = text; $('msgCount').textContent = text.length + '/200';
-        markPreset(); markQuotes(); updateCredit(); queuePaint();
+        markPreset(); queuePaint();
       });
       frag.appendChild(b);
     });
+    box.innerHTML = '';
     box.appendChild(frag);
+    wishShown = Math.min(WISH_STEP, WISHES[g].length);
+    applyWishReveal(null);
+    markPreset();
   }
-  function buildQuotes() {
-    var box = $('quotes'), frag = document.createDocumentFragment();
-    QUOTES.slice(0, 4).forEach(function (q, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-q', i);
-      b.setAttribute('aria-pressed', state.q === i ? 'true' : 'false');
-      b.setAttribute('aria-label', q.g + ': ' + q.t + (q.a ? ' ' + q.a : ''));
-      var lb = document.createElement('b'); lb.textContent = q.g;
-      var sn = document.createElement('span'); sn.className = 'snip'; sn.textContent = q.t;
-      b.appendChild(lb); b.appendChild(sn);
-      b.addEventListener('click', function () { selectQuote(i); });
-      frag.appendChild(b);
-    });
-    box.appendChild(frag);
-  }
-  function buildQuoteList() {
-    var box = $('qlist'), frag = document.createDocumentFragment(), last = '';
-    QUOTES.forEach(function (q, i) {
-      if (q.g !== last) {
-        var h = document.createElement('div'); h.className = 'qgroup'; h.textContent = q.g;
-        frag.appendChild(h); last = q.g;
+  function applyWishReveal(from) {
+    var kids = $('presets').children, i, el, show, left;
+    for (i = 0; i < kids.length; i++) {
+      el = kids[i]; show = i < wishShown;
+      el.classList.toggle('is-hidden', !show);
+      if (show && from != null && i >= from) {
+        el.classList.add('pop-in');
+        el.style.animationDelay = ((i - from) * 55) + 'ms';
       }
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'qrow'; b.setAttribute('data-q', i);
-      b.setAttribute('aria-pressed', state.q === i ? 'true' : 'false');
-      b.appendChild(document.createTextNode(q.t));
-      if (q.a) { var w = document.createElement('span'); w.className = 'who'; w.textContent = '\u2014 ' + q.a; b.appendChild(w); }
-      b.addEventListener('click', function () { selectQuote(i); });
-      frag.appendChild(b);
-    });
-    box.appendChild(frag);
-  }
-  function markQuotes() {
-    var all = document.querySelectorAll('#quotes .chip, #qlist .qrow'), i, el;
-    for (i = 0; i < all.length; i++) {
-      el = all[i];
-      el.setAttribute('aria-pressed', parseInt(el.getAttribute('data-q'), 10) === state.q ? 'true' : 'false');
     }
+    left = kids.length - wishShown;
+    var btn = $('wishMore');
+    btn.hidden = left <= 0;
+    if (left > 0) btn.textContent = 'Show ' + Math.min(WISH_STEP, left) + ' more';
   }
-  function updateCredit() {
-    var el = $('msgCredit');
-    if (state.cr) { el.hidden = false; el.textContent = 'On the card: \u2014 ' + state.cr; }
-    else el.hidden = true;
-  }
-  function selectQuote(i) {
-    var q = QUOTES[i]; if (!q) return;
-    state.q = i; state.cr = q.a || ''; state.m = q.t;
-    $('fMsg').value = q.t; $('msgCount').textContent = q.t.length + '/200';
-    markPreset(); markQuotes(); updateCredit(); queuePaint();
+  function markPreset() {
+    var kids = $('presets').children, i, el, i2;
+    for (i = 0; i < kids.length; i++) {
+      el = kids[i]; i2 = parseInt(el.getAttribute('data-i'), 10);
+      el.setAttribute('aria-pressed', WISHES[state.wg][i2] === state.m ? 'true' : 'false');
+    }
   }
 
-  function markPreset() {
-    var chips = $('presets').children;
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].setAttribute('aria-pressed', PRESETS[parseInt(chips[i].getAttribute('data-i'), 10)] === state.m ? 'true' : 'false');
-    }
-  }
   function syncInputs() {
     $('fTo').value = state.t; $('fFrom').value = state.f; $('fMsg').value = state.m;
     $('fFont').value = String(state.fn || 0);
@@ -1165,8 +1211,9 @@
       try { localStorage.setItem('ny_from', state.f); } catch (e) {}
     });
     $('fMsg').addEventListener('input', function () {
+      wishTouched = true;
       state.m = this.value.slice(0, 200); $('msgCount').textContent = state.m.length + '/200';
-      if (state.q >= 0 && state.m !== QUOTES[state.q].t) { state.q = -1; state.cr = ''; markQuotes(); updateCredit(); }
+      if (state.q >= 0 && state.m !== WISH_FLAT[state.q]) state.q = -1;
       markPreset(); queuePaint();
     });
     $('fFont').addEventListener('change', function () {
@@ -1259,6 +1306,7 @@
   }
   function closeReceiver() {
     stopCountdown();
+    stopPoppers();
     $('rvCount').classList.remove('on'); $('rvHint').classList.remove('on');
     rv.classList.remove('on');
     document.body.style.overflow = '';
@@ -1275,7 +1323,7 @@
     setTimeout(function () {
       $('rvCard').classList.add('on');
       $('rvActs').classList.add('on');
-      burst(rvData ? rvData.d : state.d);
+      showPoppers(rvData ? rvData.d : state.d);
       $('rvCount').classList.add('on');
       $('rvHint').classList.add('on');
       startCountdown();
@@ -1294,17 +1342,29 @@
       var y = (rvData && rvData.y) || YEAR;
       return { y: y, at: new Date(y, 0, 1, 0, 0, 0) };
     }
+    /* Days, hours, minutes and seconds at once, ticking every second, so the
+       countdown is something to watch rather than a line to read. */
+    el.classList.remove('done');
+    el.innerHTML = '<div class="cd"><b id="cdD">00</b><span>DAYS</span></div>' +
+                   '<div class="cd"><b id="cdH">00</b><span>HRS</span></div>' +
+                   '<div class="cd"><b id="cdM">00</b><span>MIN</span></div>' +
+                   '<div class="cd"><b id="cdS">00</b><span>SEC</span></div>';
+    var eD = $('cdD'), eH = $('cdH'), eM = $('cdM'), eS = $('cdS');
+    function two(n) { return n < 10 ? '0' + n : String(n); }
     function tick() {
       var t = target(), d = t.at - new Date();
-      if (d <= 0) { el.textContent = t.y + ' is here. Happy New Year.'; stopCountdown(); return; }
-      var days = Math.floor(d / 864e5), hrs = Math.floor(d / 36e5) % 24, min = Math.floor(d / 6e4) % 60;
-      if (days >= 2) el.textContent = t.y + ' begins in ' + days + ' days';
-      else if (days === 1) el.textContent = t.y + ' begins in 1 day, ' + hrs + ' hrs';
-      else if (hrs >= 1) el.textContent = t.y + ' begins in ' + hrs + ' hrs, ' + min + ' min';
-      else el.textContent = t.y + ' begins in ' + min + ' min';
+      if (d <= 0) {
+        el.classList.add('done');
+        el.textContent = t.y + ' is here. Happy New Year.';
+        stopCountdown(); return;
+      }
+      eD.textContent = two(Math.floor(d / 864e5));
+      eH.textContent = two(Math.floor(d / 36e5) % 24);
+      eM.textContent = two(Math.floor(d / 6e4) % 60);
+      eS.textContent = two(Math.floor(d / 1000) % 60);
     }
     tick();
-    countTimer = setInterval(tick, 30000);
+    countTimer = setInterval(tick, 1000);
   }
 
   /* ---------- chime ---------- */
@@ -1340,22 +1400,13 @@
     blush: ['#b9717f', '#d8a3a0', '#3a1f27', '#e8c9b8', '#f6dcc0']
   };
   function sizeConfetti() { cf.width = window.innerWidth; cf.height = window.innerHeight; }
-  function burst(designId) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    sizeConfetti();
-    var pal = PALETTES[designId] || PALETTES.midnight;
-    var w = cf.width, h = cf.height;
-    /* Two cannons at the bottom corners, firing up and inward. The burst frames
-       the card and leaves the year clear - it is the one thing the card is about. */
-    var guns = [
-      { x: 4, y: h - 4, dir: -Math.PI / 3 },
-      { x: w - 4, y: h - 4, dir: -Math.PI * 2 / 3 }
-    ];
-    var n = window.innerWidth < 420 ? 64 : 104, i;
+  /* One volley from the two bottom corners: it frames the card and leaves the
+     year clear, which is the one thing the card is about. */
+  function volleyFrom(designId, n) {
+    var pal = PALETTES[designId] || PALETTES.midnight, w = cf.width, h = cf.height, i;
+    var guns = [{ x: 4, y: h - 4, dir: -Math.PI / 3 }, { x: w - 4, y: h - 4, dir: -Math.PI * 2 / 3 }];
     for (i = 0; i < n; i++) {
-      var gun = guns[i % 2];
-      var a = gun.dir + (Math.random() - 0.5) * 0.95;
-      var sp = 13 + Math.random() * 9;
+      var gun = guns[i % 2], a = gun.dir + (Math.random() - 0.5) * 1.15, sp = 12 + Math.random() * 10;
       parts.push({
         x: gun.x + (Math.random() - 0.5) * 40,
         y: gun.y + (Math.random() - 0.5) * 26,
@@ -1366,6 +1417,39 @@
       });
     }
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }
+  function burst(designId) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sizeConfetti();
+    volleyFrom(designId, cf.width < 420 ? 64 : 104);
+  }
+  /* The poppers keep going for a full five seconds: a fresh volley every 140ms,
+     with a hard cap on live pieces so a cheap phone keeps its frame rate, and a
+     stop the moment the greeting closes or the tab is hidden. */
+  var popperTimer = 0, popperUntil = 0;
+  function stopPoppers() {
+    if (popperTimer) { clearInterval(popperTimer); popperTimer = 0; }
+    popperUntil = 0;
+  }
+  function showPoppers(designId) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stopPoppers();
+    sizeConfetti();
+    var cap = cf.width < 420 ? 210 : 340;
+    popperUntil = Date.now() + 5000;
+    function volley() {
+      if (!popperUntil) return;
+      if (Date.now() > popperUntil) { stopPoppers(); return; }
+      var room = cap - parts.length;
+      if (room > 0) volleyFrom(designId, Math.min(room, cf.width < 420 ? 16 : 24));
+    }
+    volley();
+    popperTimer = setInterval(volley, 140);
+    if (soundOn) {
+      popSound();
+      setTimeout(function () { if (popperUntil) popSound(); }, 1700);
+      setTimeout(function () { if (popperUntil) popSound(); }, 3400);
+    }
   }
   /* A short paper pop, fired with the cannon. Cheap: a noise buffer through a
      band-pass, gone in a fifth of a second. */
@@ -1420,6 +1504,9 @@
       p.vy += 0.16 * dt; p.vx *= 0.992; p.vy *= 0.995;
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       p.life -= 0.0055 * dt;
+      /* Pieces that reach the floor fade out instead of resting there: five
+         seconds of volleys would otherwise leave a pile in the corner. */
+      if (p.y > cf.height - 8) p.life -= 0.07 * dt;
       if (p.life <= 0 || p.y > cf.height + 40) continue;
       alive++;
       cg.save(); cg.translate(p.x, p.y); cg.rotate(p.rot);
@@ -1460,10 +1547,34 @@
 
   function bind() {
     $('designMore').addEventListener('click', function () {
-      designsBox.classList.remove('clipped'); this.hidden = true;
+      var from = designShown;
+      designShown = Math.min(DESIGNS.length, designShown + DESIGN_STEP);
+      applyDesignReveal(from);
     });
-    $('quoteMore').addEventListener('click', function () {
-      buildQuoteList(); $('qlist').hidden = false; $('quotes').hidden = true; this.hidden = true;
+    $('wishMore').addEventListener('click', function () {
+      var from = wishShown;
+      wishShown = Math.min(WISHES[state.wg].length, wishShown + WISH_STEP);
+      applyWishReveal(from);
+    });
+    Array.prototype.forEach.call($('wishTabs').children, function (b) {
+      b.addEventListener('click', function () {
+        state.wg = b.getAttribute('data-g');
+        Array.prototype.forEach.call($('wishTabs').children, function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        buildWishes(state.wg);
+      });
+    });
+    $('wishToggle').addEventListener('click', function () {
+      var box = $('wishBox'), nowCollapsed = !box.classList.contains('collapsed');
+      box.classList.toggle('collapsed', nowCollapsed);
+      this.setAttribute('aria-expanded', String(!nowCollapsed));
+      this.textContent = nowCollapsed ? 'Show' : 'Hide';
+    });
+    $('designHead').addEventListener('click', function () {
+      var p = $('designPanel'), nowCollapsed = !p.classList.contains('collapsed');
+      p.classList.toggle('collapsed', nowCollapsed);
+      this.setAttribute('aria-expanded', String(!nowCollapsed));
     });
     $('shareBtn').addEventListener('click', function () { shareLink(state); });
     $('saveBtn').addEventListener('click', function () { saveImage(card, state); });
@@ -1494,6 +1605,21 @@
       if (rv.classList.contains('on')) closeReceiver();
     });
     window.addEventListener('resize', sizeConfetti);
+    /* Midnight on the visitor's own clock flips the default set. A message he
+       picked himself is never overwritten, and a shared link is never touched. */
+    setInterval(function () {
+      if (wishTouched || location.hash.indexOf('#g=') === 0) return;
+      var g = defaultGroup();
+      if (g === state.wg) return;
+      state.wg = g;
+      state.m = defaultWish(g); state.q = WISH_FLAT.indexOf(state.m);
+      Array.prototype.forEach.call($('wishTabs').children, function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-g') === g ? 'true' : 'false');
+      });
+      $('fMsg').value = state.m; $('msgCount').textContent = state.m.length + '/200';
+      buildWishes(g); queuePaint();
+    }, 30000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stopPoppers(); });
     window.addEventListener('hashchange', function () {
       if (location.hash.indexOf('#g=') === 0) {
         var d = unpack(location.hash.slice(3));
@@ -1504,8 +1630,13 @@
 
   function init() {
     buildDesignChips();
-    buildPresets();
-    buildQuotes();
+    Array.prototype.forEach.call($('wishTabs').children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-g') === state.wg ? 'true' : 'false');
+    });
+    buildWishes(state.wg);
+    var cnt = $('designCount');
+    if (cnt) cnt.textContent = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+      'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen'][DESIGNS.length] || String(DESIGNS.length);
     bindInputs();
     bind();
     try { var lf = localStorage.getItem('ny_from'); if (lf) state.f = lf; } catch (e) {}
