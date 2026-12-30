@@ -1,0 +1,197 @@
+/* Saving a file from inside the CMA Ankit Android app.
+
+   The app injects its own bridge (assets/bridge.js in the APK). That bridge
+   saves a download by taking the blob URL the page has just made and reading
+   the blob back out of the browser. On some phones that read fails, so a file
+   that is perfectly fine ends with the page saying "Saved invoice.pdf" and the
+   app saying "Could not read the file" a moment later.
+
+   This script saves the same download with the bytes themselves, handed
+   straight to the app's own file writer, so nothing is read back. Pages need
+   no changes: it takes over the blob and data downloads they already make.
+   Outside the app it does nothing at all, and if any step fails the page's
+   original path runs exactly as before. */
+(function () {
+  'use strict';
+
+  /* The app's writer, once the app has attached it. */
+  function bridge() {
+    var b = window.CMABridge;
+    if (!b || typeof b.start !== 'function' || typeof b.chunk !== 'function' || typeof b.done !== 'function') return null;
+    return b;
+  }
+
+  var CHUNK = 96 * 1024;                    /* the size the app's bridge uses */
+  var MAX_BYTES = 24 * 1024 * 1024;
+  var blobs = new Map();
+
+  function toBase64(u8) {
+    var out = '', step = 0x8000;
+    for (var i = 0; i < u8.length; i += step) {
+      out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + step, u8.length)));
+    }
+    return btoa(out);
+  }
+
+  /* Hand bytes to the app's writer. True only when the app took them. */
+  function writeBytes(u8, name, mime) {
+    var A = bridge();
+    if (!A || !u8 || !u8.length) return false;
+    var id;
+    try { id = A.start(name || 'download', mime || 'application/octet-stream'); }
+    catch (e) { return false; }
+    if (!id || id < 0) return false;
+    try {
+      for (var i = 0; i < u8.length; i += CHUNK) {
+        A.chunk(id, toBase64(u8.subarray(i, Math.min(i + CHUNK, u8.length))));
+      }
+      A.done(id);
+      return true;
+    } catch (e) {
+      try { A.cancel(id); } catch (x) {}
+      return false;
+    }
+  }
+
+  function fromDataUrl(url) {
+    var comma = url.indexOf(',');
+    if (comma < 0) return null;
+    var meta = url.slice(5, comma);
+    var payload = url.slice(comma + 1);
+    var bin;
+    try {
+      if (/;base64/i.test(meta)) bin = atob(payload);
+      else bin = decodeURIComponent(payload);
+    } catch (e) { return null; }
+    var u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return { bytes: u, mime: (meta.split(';')[0] || 'application/octet-stream') };
+  }
+
+  /* FileReader rather than Blob.arrayBuffer: reading a file this way is what
+     already works in this app, and it is the read that was failing. */
+  function fromBlob(blob) {
+    return new Promise(function (resolve) {
+      if (!blob || !blob.size || blob.size > MAX_BYTES) { resolve(null); return; }
+      var settled = false, reader;
+      function done(v) { if (!settled) { settled = true; resolve(v); } }
+      try {
+        reader = new FileReader();
+        reader.onload = function () { done(fromDataUrl(String(reader.result || ''))); };
+        reader.onerror = function () { done(null); };
+        reader.onabort = function () { done(null); };
+        reader.readAsDataURL(blob);
+      } catch (e) { done(null); }
+    });
+  }
+
+  /* Save one blob or data URL. False means this script cannot take it, so the
+     page's own save must run untouched. */
+  function save(url, name, fallback) {
+    if (!url || !bridge()) return false;
+    if (url.indexOf('data:') === 0) {
+      var direct = fromDataUrl(url);
+      if (direct && writeBytes(direct.bytes, name, direct.mime)) return true;
+      if (fallback) { try { fallback(); } catch (e) {} }
+      return true;
+    }
+    var blob = blobs.get(url);
+    if (!blob) return false;
+    fromBlob(blob).then(function (got) {
+      var ok = got && writeBytes(got.bytes, name, got.mime || blob.type || '');
+      if (!ok && fallback) { try { fallback(); } catch (e) {} }
+    });
+    return true;
+  }
+
+  function downloadAnchor(node) {
+    var a = node && node.closest ? node.closest('a[download]') : null;
+    if (!a) return null;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('blob:') !== 0 && href.indexOf('data:') !== 0) return null;
+    return a;
+  }
+
+  function anchorName(a) {
+    return a.getAttribute('download') || 'download';
+  }
+
+  /* Keep every blob a page registers, so a blob URL can be turned back into
+     bytes without asking the browser to read it again. */
+  try {
+    var createUrl = URL.createObjectURL;
+    URL.createObjectURL = function (obj) {
+      var url = createUrl.apply(URL, arguments);
+      try { blobs.set(url, obj); } catch (e) {}
+      return url;
+    };
+  } catch (e) {}
+
+  /* Every page in this app saves by clicking a link it just built. Wrap that
+     click so the bytes go to the app instead. Installed again a few times,
+     because the app attaches its own bridge at its own moment and whichever
+     runs last owns the click. */
+  function takeOverClicks() {
+    var click = HTMLAnchorElement.prototype.click;
+    if (!click || click.__appSave) return;
+    var wrapped = function () {
+      var a = downloadAnchor(this);
+      if (a) {
+        var href = a.getAttribute('href') || '';
+        if (save(href, anchorName(a), function () { try { click.call(a); } catch (e) {} })) return;
+      }
+      return click.apply(this, arguments);
+    };
+    wrapped.__appSave = true;
+    HTMLAnchorElement.prototype.click = wrapped;
+  }
+
+  /* A link clicked as an event rather than through .click(), as some bundled
+     libraries do. Taken on the way down, before the app's own bridge. */
+  function onPointerClick(ev) {
+    if (!bridge()) return;
+    var a = downloadAnchor(ev.target);
+    if (!a) return;
+    if (save(a.getAttribute('href') || '', anchorName(a), null)) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+  }
+
+  /* Pages that call the app's own save directly (Smart Widgets does). */
+  function takeOverDirect() {
+    var direct = window.__appSaveUrl;
+    if (typeof direct !== 'function' || direct.__appSave) return;
+    var wrapped = function (url, name) {
+      if (save(url, name || 'download', function () { try { direct(url, name); } catch (e) {} })) return;
+      return direct(url, name);
+    };
+    wrapped.__appSave = true;
+    window.__appSaveUrl = wrapped;
+  }
+
+  function install() {
+    if (!bridge()) return;
+    takeOverClicks();
+    takeOverDirect();
+  }
+
+  try { window.addEventListener('click', onPointerClick, true); } catch (e) {}
+  install();
+  [0, 400, 1500, 4000].forEach(function (ms) { setTimeout(install, ms); });
+  try {
+    document.addEventListener('DOMContentLoaded', install);
+    window.addEventListener('load', install);
+  } catch (e) {}
+
+  /* For a page that would rather hand over the bytes it already has. */
+  window.AppSave = {
+    ready: function () { return !!bridge(); },
+    bytes: writeBytes,
+    blob: function (blob, name, mime) {
+      return fromBlob(blob).then(function (got) {
+        return !!(got && writeBytes(got.bytes, name, mime || got.mime));
+      });
+    }
+  };
+})();
