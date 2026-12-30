@@ -1,6 +1,123 @@
 {
-  "last_updated": "30-Dec-26 · 01:31 PM IST",
+  "last_updated": "30-Dec-26 · 02:21 PM IST",
   "ipos": [
+    {
+      "name": "Conceptia Technologies",
+      "type": "SME",
+      "status": "Closing Today",
+      "open_date": "2026-12-28",
+      "close_date": "2026-12-30",
+      "listing_date": "2027-01-04",
+      "price_min": 77,
+      "price_max": 81,
+      "lot_size": 1600,
+      "issue_size_cr": 21.07,
+      "fresh_cr": 21.07,
+      "ofs_cr": 0.0,
+      "rev_fy25": "₹62.2 Cr",
+      "rev_fy26": "₹91.8 Cr",
+      "pat_fy25": "₹1.8 Cr",
+      "pat_fy26": "₹6.0 Cr",
+      "pe": "~9.5×",
+      "roe": "28.40%",
+      "roce": "TBD",
+      "de": "0.20×",
+      "promoter_pre": "54.50%",
+      "promoter_post": "TBD",
+      "subscription": 667.25,
+      "gmp_rs": 45.0,
+      "gmp_pct": 55.6,
+      "verdict": "YES (APPLY)",
+      "confidence": "N/A",
+      "notes": "Figures from the RHP dated 19-Dec-2026. NSE SME. Engineering services and software resale: SolidWorks support through C-Konnect, technical staffing through C-MPower, ship design through C-Marine, plus a solar-products subsidiary. FY26 revenue ₹91.8 Cr (+47.6% on FY25), PAT ₹6.0 Cr (+235% on a low base), RoNW 28.40%, D/E 0.20. The issue is entirely fresh at ₹21.07 Cr, so all of it reaches the company, mainly for working capital. P/E 9.5x on FY26 EPS of ₹8.57 at the ₹81 cap (12.95x post-issue). Promoters hold 54.50% before the issue. The 61.7% GMP is unofficial, and on a ₹21 Cr SME float with a ₹6 Cr profit base it can move a long way on very little money, so treat that cushion as thin. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
+      "score": "9.6/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Promoter holding after issue"
+      ],
+      "basis": "live",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+55.6%",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "667.25×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "9.5×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "28.4%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.2×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹21.07 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "RHP 19-Dec-2026 (restated financials p.S1-S3, p.93-96; basis for offer price p.93-96) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
+      "research": "rhp",
+      "basis_reason": null
+    },
     {
       "name": "Shriram Food Industry",
       "type": "Mainboard",
@@ -24,7 +141,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 8.68,
+      "subscription": 9.57,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -58,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "8.68×",
+          "value": "9.57×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -141,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 6.47,
+      "subscription": 7.4,
       "gmp_rs": 2.75,
       "gmp_pct": 1.0,
       "verdict": "WATCH",
@@ -175,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "6.47×",
+          "value": "7.4×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -255,7 +372,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 2.95,
+      "subscription": 3.48,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
@@ -289,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "2.95×",
+          "value": "3.48×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -348,123 +465,6 @@
       "data_source": "RHP 21-Dec-2026 (restated financials p.76-78, p.142-145; basis for offer price p.117-118) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
       "research": "rhp",
       "basis_reason": null
-    },
-    {
-      "name": "Conceptia Technologies",
-      "type": "SME",
-      "status": "Closing Today",
-      "open_date": "2026-12-28",
-      "close_date": "2026-12-30",
-      "listing_date": "2027-01-04",
-      "price_min": 77,
-      "price_max": 81,
-      "lot_size": 1600,
-      "issue_size_cr": 21.07,
-      "fresh_cr": 21.07,
-      "ofs_cr": 0.0,
-      "rev_fy25": "₹62.2 Cr",
-      "rev_fy26": "₹91.8 Cr",
-      "pat_fy25": "₹1.8 Cr",
-      "pat_fy26": "₹6.0 Cr",
-      "pe": "~9.5×",
-      "roe": "28.40%",
-      "roce": "TBD",
-      "de": "0.20×",
-      "promoter_pre": "54.50%",
-      "promoter_post": "TBD",
-      "subscription": null,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "YES (APPLY)",
-      "confidence": "N/A",
-      "notes": "Figures from the RHP dated 19-Dec-2026. NSE SME. Engineering services and software resale: SolidWorks support through C-Konnect, technical staffing through C-MPower, ship design through C-Marine, plus a solar-products subsidiary. FY26 revenue ₹91.8 Cr (+47.6% on FY25), PAT ₹6.0 Cr (+235% on a low base), RoNW 28.40%, D/E 0.20. The issue is entirely fresh at ₹21.07 Cr, so all of it reaches the company, mainly for working capital. P/E 9.5x on FY26 EPS of ₹8.57 at the ₹81 cap (12.95x post-issue). Promoters hold 54.50% before the issue. The 61.7% GMP is unofficial, and on a ₹21 Cr SME float with a ₹6 Cr profit base it can move a long way on very little money, so treat that cushion as thin. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "9.2/10",
-      "metrics_source": null,
-      "data_quality": "partial",
-      "missing": [
-        "GMP cushion",
-        "Subscription demand",
-        "Promoter holding after issue"
-      ],
-      "basis": "preliminary",
-      "basis_fields": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "9.5×",
-          "earned": 1.5,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "100% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "28.4%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.2×",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹21.07 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": null,
-      "listing_gain": null,
-      "data_source": "RHP 19-Dec-2026 (restated financials p.S1-S3, p.93-96; basis for offer price p.93-96) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
-      "research": "rhp",
-      "basis_reason": "No GMP or subscription yet"
     },
     {
       "name": "Supreet Chemicals",
