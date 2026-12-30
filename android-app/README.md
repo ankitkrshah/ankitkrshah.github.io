@@ -21,10 +21,15 @@ every 30 minutes.
   update and the process being killed. Tapping the display opens `calculator.html` in the app.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.13 (versionCode 17), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.13.apk` in the repository root
-- Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
-  shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
+- Version: 1.14 (versionCode 18), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.14.apk` in the repository root
+- Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE`, and `application/pdf`
+  through `ACTION_SEND` (`.ShareActivity`), copies the
+  shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`.
+  A shared PDF is forwarded as `ACTION_VIEW` to `MainActivity`, the same intake "Open with" already uses.
+- Save as: `CMABridge.saveAsStart(name, mime)` and `saveAsDone(id)` in `DownloadBridge` stage the bytes in the
+  cache and then start `ACTION_CREATE_DOCUMENT`, so the user picks the folder and the file name. Share keeps
+  its own `CMAShareOut` button. `MainActivity.onBackPressed` goes back in the WebView history before it leaves the app.
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the
   other bridges. The page hands it bytes in chunks through `window.__cmaShareBlob(blob, name, text)` in
   `assets/bridge.js`; the app writes them to its cache and opens Android's share chooser with `ACTION_SEND`, the

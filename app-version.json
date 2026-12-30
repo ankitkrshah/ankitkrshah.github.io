@@ -1,9 +1,9 @@
 {
-  "versionCode": 17,
-  "versionName": "1.13",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.13.apk",
-  "sha256": "70435a69bd0855e15e662b6b2507683b2f3d600a906a90558e2724c3da77f7d1",
-  "sizeBytes": 570017,
-  "notes": "Saving a file no longer fails with \"Could not read the file\". The app used to read the file back out of the browser before writing it, and that read fails on some phones, so a save that worked reported an error. It now reads the same way the viewer already opens files. Everything from 1.12 - shortcuts, all six widgets, share to WhatsApp and Instagram - is unchanged.",
+  "versionCode": 18,
+  "versionName": "1.14",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.14.apk",
+  "sha256": "81a82bf132554bd642c216f9c96788ca24fa97432f2425aeed923dc58744e4c9",
+  "sizeBytes": 557538,
+  "notes": "Save asks where to save: Android's own save screen opens with the file name filled in and a folder to pick, instead of the share sheet. PDFs now show up in the phone's share sheet and open in the PDF viewer. Back goes one page back inside the app instead of closing it. This build is made from the app's real source again, and a save that fails now says why.",
   "published": "2026-12-30"
 }
