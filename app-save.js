@@ -100,13 +100,41 @@
     });
   }
 
-  /* In the app a save goes out through the app's own share sheet: the bytes are
-     written into the app's cache and Android's ACTION_SEND chooser opens, so the
-     reader picks the folder himself. The app's own download writer is left alone
-     because it fails at the system write on at least one phone. */
+  /* The app's own save screen, from 1.14: the bytes go to the app, and Android's
+     ACTION_CREATE_DOCUMENT opens with the file name filled in and a folder to
+     pick. That is the dialog a save should give, and it is not the share sheet. */
+  function dialogBridge() {
+    var A = bridge();
+    if (!A || typeof A.saveAsStart !== 'function' || typeof A.saveAsDone !== 'function') return null;
+    return A;
+  }
+
+  function saveWithDialog(u8, name, mime) {
+    var A = dialogBridge();
+    if (!A || !u8 || !u8.length) return false;
+    var id;
+    try { id = A.saveAsStart(name || 'file', mime || 'application/octet-stream'); } catch (e) { return false; }
+    if (typeof id !== 'number' || id < 0) return false;
+    try {
+      for (var i = 0; i < u8.length; i += CHUNK) {
+        A.chunk(id, toBase64(u8.subarray(i, Math.min(i + CHUNK, u8.length))));
+      }
+      try { A.toastMsg('Choose where to save'); } catch (e) {}
+      A.saveAsDone(id);
+      return true;
+    } catch (e) {
+      try { A.cancel(id); } catch (x) {}
+      return false;
+    }
+  }
+
+  /* In the app a save asks where it should go. On a 1.13 or older app, which has
+     no save dialog, it falls back to the share sheet, and on an older one still
+     to the app's own writer. A plain browser never reaches here. */
   function deliver(u8, name, mime) {
     var A = bridge();
     if (!A || !u8 || !u8.length) return false;
+    if (saveWithDialog(u8, name, mime)) return true;
     try {
       if (typeof window.__cmaShareBlob === 'function') {
         try { A.toastMsg('Choose where to save'); } catch (e) {}
@@ -276,6 +304,7 @@
   /* For a page that would rather hand over the bytes it already has. */
   window.AppSave = {
     ready: function () { return !!bridge(); },
+    dialog: function () { return !!dialogBridge(); },
     bytes: deliver,
     blob: function (blob, name, mime) {
       return fromBlob(blob).then(function (got) {
