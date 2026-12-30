@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
 <title>New Year Greetings Maker · Premium Cards, Shareable Link &amp; Image | CMA Ankit Shah</title>
-<!-- No meta description on purpose: a link preview in WhatsApp shows the image and
-     the title only, and an empty og:description would fall back to this tag. The
-     description search engines read lives in the JSON-LD block below. -->
+<!-- The link preview carries two lines only: the title, then the sub header. The
+     description is set on purpose so an unfurler that wants one prints the sub
+     header rather than a paragraph of body text. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"New Year Greetings Maker",
 "url":"https://ankitkrshah.github.io/greetings.html",
@@ -21,12 +21,14 @@
 </script>
 <meta name="keywords" content="new year greetings maker, happy new year card maker, new year 2027 wishes image, free greeting card generator, shareable new year link, whatsapp new year image, no login greeting maker" />
 <meta name="author" content="CMA Ankit Shah (ankitkrshah)" />
+<meta name="description" content="~ takes 30 sec to create" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://ankitkrshah.github.io/greetings.html" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ankitkrshah.github.io/greetings.html" />
-<meta property="og:title" content="New Year Greetings · Premium card in 30 seconds" />
+<meta property="og:title" content="New Year Greetings" />
+<meta property="og:description" content="~ takes 30 sec to create" />
 <meta property="og:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -34,7 +36,8 @@
 <meta property="og:image:alt" content="A gold envelope on a dark card, opening to say Happy New Year 2027" />
 <meta property="og:site_name" content="CMA Ankit Shah" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="New Year Greetings · Premium card maker" />
+<meta name="twitter:title" content="New Year Greetings" />
+<meta name="twitter:description" content="~ takes 30 sec to create" />
 <meta name="twitter:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -1803,8 +1806,11 @@
   }
 
   /* ---------- share + save ---------- */
+  /* /g is a one-line stub that forwards to this page with the fragment intact,
+     so the shared link reads as a short address instead of a long filename. */
   function linkFor(d) {
-    return location.origin + location.pathname + '#g=' + pack(d);
+    var live = location.protocol === 'http:' || location.protocol === 'https:';
+    return (live ? location.origin + '/g' : location.origin + location.pathname) + '#g=' + pack(d);
   }
   function saveName(d) {
     var who = (d.f || 'you').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1832,11 +1838,11 @@
       toast('Saved ' + name);
     }
   }
-  /* The message that travels with the link: three short lines, then the link on
-     its own. Kept this compact so it lands in WhatsApp as a small, tidy card of
-     text rather than a paragraph. */
+  /* The message that travels with the link: one line, then the link on its own.
+     The heading and the "30 sec" line live in the link preview card instead, so
+     the chat bubble stays short. */
   function shareText(d) {
-    return 'New Year Greetings\n~ takes 30 sec to create\nHappy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:';
+    return 'Happy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:';
   }
   function shareLink(d) {
     var url = linkFor(d), text = shareText(d), msg = text + '\n' + url;
