@@ -25,17 +25,32 @@
   var MAX_BYTES = 24 * 1024 * 1024;
   var blobs = new Map();
 
+  /* Base64 by hand, not String.fromCharCode.apply: passing a whole chunk as
+     arguments blows the call stack on some WebView builds, and that failure
+     looked exactly like the one this file is here to fix. */
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
   function toBase64(u8) {
-    var out = '', step = 0x8000;
-    for (var i = 0; i < u8.length; i += step) {
-      out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + step, u8.length)));
+    var out = '', i = 0, n = u8.length, a, b, c;
+    for (; i + 2 < n; i += 3) {
+      a = u8[i]; b = u8[i + 1]; c = u8[i + 2];
+      out += B64[a >> 2] + B64[((a & 3) << 4) | (b >> 4)] + B64[((b & 15) << 2) | (c >> 6)] + B64[c & 63];
     }
-    return btoa(out);
+    var left = n - i;
+    if (left === 1) {
+      a = u8[i];
+      out += B64[a >> 2] + B64[(a & 3) << 4] + '==';
+    } else if (left === 2) {
+      a = u8[i]; b = u8[i + 1];
+      out += B64[a >> 2] + B64[((a & 3) << 4) | (b >> 4)] + B64[(b & 15) << 2] + '=';
+    }
+    return out;
   }
 
   /* Hand bytes to the app's writer. True only when the app took them. */
   function writeBytes(u8, name, mime) {
     var A = bridge();
+    if (u8 && typeof u8.length !== 'number' && u8.byteLength !== undefined) u8 = new Uint8Array(u8);  /* an ArrayBuffer */
     if (!A || !u8 || !u8.length) return false;
     var id;
     try { id = A.start(name || 'download', mime || 'application/octet-stream'); }

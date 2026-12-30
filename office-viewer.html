@@ -2,7 +2,7 @@
 <!-- office-viewer build 2026-12-28b: bottom bar always visible, no top band, share falls back to save -->
 <html lang="en">
 <head>
-<script src="/app-save.js"></script>
+<script src="/app-save.js?v=2"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -2651,7 +2651,7 @@
     findCnt: document.getElementById("findCnt")
   };
 
-  var state = { name: "", meta: "", file: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
+  var state = { name: "", meta: "", file: null, bytes: null, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, res: null, mode: "page" };
   try { if (sessionStorage.getItem("ov-mode") === "read") state.mode = "read"; } catch (e) {}
   var objectUrls = [];
 
@@ -2701,7 +2701,7 @@
     document.body.classList.remove("reading");
     document.body.classList.remove("zoomed");
     updateReadBtn();
-    state = { name: "", meta: "", file: state.file, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, mode: state.mode || "page" };
+    state = { name: "", meta: "", file: state.file, bytes: state.bytes, sheets: null, sheetIndex: 0, rowsShown: 0, kind: null, page: null, mode: state.mode || "page" };
   }
 
   function notice(html) {
@@ -2878,6 +2878,7 @@
     reader.onerror = function () { resetView(); noticeError(file.name, { message: "The file could not be read from this device." }); };
     reader.onload = function () {
       var bytes = new Uint8Array(reader.result);
+      state.bytes = bytes;   /* kept so a save hands these bytes over, not a blob */
       rememberLast(file, bytes);
       try {
         route(file, bytes);
@@ -3632,6 +3633,7 @@
     closeFind();
     resetView();
     state.file = null;
+    state.bytes = null;
     state.kind = null;
     state.res = null;
     show(els.dropCard, true);
@@ -3803,6 +3805,13 @@
   function saveCopy(asName, note) {
     var f = state.file;
     if (!f) { toast("Open a file first"); return; }
+    var wantName = asName || f.name || "document";
+    /* In the app the bytes this page already holds go straight to its writer,
+       so the app never has to read the file back to save it. */
+    if (state.bytes && window.AppSave && window.AppSave.bytes(state.bytes, wantName, f.type)) {
+      toast(note || (shareMode === "share" ? "Saving a copy to your device" : "Saved a copy - share it from Files"));
+      return;
+    }
     var url = URL.createObjectURL(f);
     var a = document.createElement("a");
     a.href = url;
