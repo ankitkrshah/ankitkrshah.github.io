@@ -2031,8 +2031,9 @@
       colour: 'Colour Picker', world: 'World Clock', moon: 'Moon Tonight', ipo: 'IPO Pulse',
       calc: 'Calculator'
     };
-    /* The widgets the Android app really ships, from the 1.5 APK's providers. */
-    var NATIVE = { qr: 1, doc: 1, cal: 1, ipo: 1 };
+    /* The six widgets the Android app really ships (1.10): Date, QR Scan, Doc Scan,
+       Watchlist, IPO Pulse and Calculator. Only the ones with a + Screen button need an entry. */
+    var NATIVE = { qr: 1, doc: 1, cal: 1, ipo: 1, calc: 1 };
     var PAGE = { qr: 'qr-code.html?autostart=1', doc: 'doc-scanner.html?autostart=1', calc: 'calculator.html' };
     var KEY = '';
     var sheet = $('addSheet');
@@ -2059,7 +2060,7 @@
             + '<li>Tap <b>Widgets</b>.</li>'
             + '<li>Find <b>CMA Ankit</b> and drag <b>' + name + '</b> out.</li></ol>';
         } else {
-          html = '<p>The app ships home-screen widgets for Date, QR Scan, Doc Scan and IPO Pulse. '
+          html = '<p>The app ships home-screen widgets for Date, QR Scan, Doc Scan, Watchlist, IPO Pulse and Calculator. '
             + '<b>' + name + '</b> does not have one, so add the web shortcut instead:</p>'
             + '<ol><li>Tap <b>Copy the link</b> below.</li><li>Open the link in Chrome.</li>'
             + '<li>Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>.</li></ol>';
