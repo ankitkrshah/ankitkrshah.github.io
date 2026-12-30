@@ -108,7 +108,7 @@
     .picks-grid { padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .m-card { background: var(--bg); background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pa, #64748B) 10%, transparent), transparent 62%), var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .m-top { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
-    .m-title { font-size: 0.8rem; font-weight: 800; }
+    .m-title { font-size: 0.8rem; font-weight: 800; flex: 1 1 auto; min-width: 0; }
     /* Rating badge carries the same four accent pairs the share card frames with,
        so a card and its shared image read as one design. */
     .rating-badge { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; color: #20160a; background: linear-gradient(135deg,#F7C948,#FF9F43); }
@@ -128,11 +128,48 @@
     [data-theme="dark"] .pchip { color: var(--pid); background: color-mix(in srgb, var(--pa) 20%, var(--card)); border-color: color-mix(in srgb, var(--pa) 42%, var(--border)); }
     .review { font-size: 0.72rem; color: #475569; font-style: italic; }
     [data-theme="dark"] .review { color: #cbd5e1; }
-    .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
-    .by-r { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+    .by { font-size: 0.63rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 5px; margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; row-gap: 4px; font-variant-numeric: tabular-nums; }
+    .by-r { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 5px; margin-left: auto; }
     .rev-share { position: relative; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 6px; cursor: pointer; transition: .12s; touch-action: manipulation; }
     .rev-share::after { content: ""; position: absolute; inset: -10px; }
     .rev-share:hover, .rev-share:focus-visible { color: var(--text); border-color: #6366f1; }
+
+    /* Platform actions: two 20px tiles beside the share icon, in each service's
+       own colour, so a review can go straight to WhatsApp or Instagram instead
+       of through the generic sheet. Same size and radius as .rev-share so the
+       row still reads as one set. */
+    .rev-act { position: relative; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; border: 0; border-radius: 6px; color: #fff; cursor: pointer; transition: .12s; touch-action: manipulation; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+    .rev-act::after { content: ""; position: absolute; inset: -10px; }
+    .rev-act svg { width: 12px; height: 12px; display: block; }
+    .rev-act.wa { background: linear-gradient(135deg, #3DDC84, #128C4A); }
+    .rev-act.ig { background: linear-gradient(135deg, #FF6B81, #E11D48); }
+    .rev-act:hover, .rev-act:focus-visible { filter: brightness(1.12); }
+    .rev-act:active { transform: translateY(1px); }
+
+    /* Select mode: pick several reviews, share them as one image */
+    .sel-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: .12s; touch-action: manipulation; white-space: nowrap; }
+    .sel-btn.on { border-color: #6366f1; color: #6366f1; background: color-mix(in srgb, #6366f1 10%, var(--card)); }
+    .m-card { position: relative; }
+    .picks-grid.sel .m-card { cursor: pointer; }
+    .picks-grid.sel .m-card .rev-act, .picks-grid.sel .m-card .rev-share { display: none; }
+    .tick { display: none; }
+    .picks-grid.sel .tick { display: inline-flex; width: 17px; height: 17px; flex: none; margin-top: 1px; align-items: center; justify-content: center; border-radius: 5px; border: 1.5px solid var(--border); background: var(--card); color: transparent; }
+    .picks-grid.sel .m-card.on { box-shadow: 0 0 0 2px #6366f1; border-color: #6366f1; }
+    .picks-grid.sel .m-card.on .tick { background: #6366f1; border-color: #6366f1; color: #fff; }
+    .tick svg { width: 11px; height: 11px; display: block; }
+    .selbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: flex; align-items: center; gap: 7px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -10px 26px rgba(15,23,42,0.16); }
+    .selbar[hidden] { display: none; }
+    .selbar .sb-x { width: 30px; height: 30px; flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 9px; cursor: pointer; }
+    .selbar .sb-cnt { font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+    .selbar .sb-cnt b { font-variant-numeric: tabular-nums; }
+    .selbar .sb-sp { flex: 1; }
+    .selbar .sb-mini { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.66rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .selbar .sb-go { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9px; border: 0; background: var(--grad); color: #fff; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .selbar .sb-go:disabled { opacity: .45; cursor: default; }
+    .selbar .rev-act { width: 30px; height: 30px; border-radius: 9px; }
+    .selbar .rev-act svg { width: 15px; height: 15px; }
+    body.selopen .toast { bottom: 76px; }
+    body.selopen .wrap { padding-bottom: 66px; }
 
     /* Recommend Form Panel */
     .rec-panel { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -351,6 +388,10 @@
             <button type="button" class="sync-btn" id="syncBtn" onclick="loadData()" title="Refresh Picks" aria-label="Refresh Picks">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
             </button>
+            <button type="button" class="sel-btn" id="btnSelect" aria-pressed="false" title="Select several reviews and share them as one image">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg>
+              Select
+            </button>
           </div>
           <div class="chip-row">
             <div id="genre-pills" class="chip-row"><button class="chip active" onclick="setGenre('all', this)">All</button></div>
@@ -395,6 +436,28 @@
   </main>
 
   <div class="toast" id="toast">Copied!</div>
+
+  <!-- Select mode: appears only while picking reviews, and carries the same
+       three ways out as a single card - sheet, WhatsApp, Instagram. -->
+  <div class="selbar" id="selbar" hidden role="toolbar" aria-label="Share selected reviews">
+    <button type="button" class="sb-x" id="selDone" title="Done selecting" aria-label="Done selecting">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="sb-cnt" id="selCount"><b>0</b> selected</span>
+    <button type="button" class="sb-mini" id="selAll">All</button>
+    <button type="button" class="sb-mini" id="selClear">Clear</button>
+    <span class="sb-sp"></span>
+    <button type="button" class="rev-act wa" id="selWa" title="Share to WhatsApp" aria-label="Share the selected cards to WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.3c-5.32 0-9.64 4.32-9.64 9.64 0 1.7.45 3.36 1.3 4.82L2.4 21.7l5.06-1.32c1.4.76 3 1.16 4.58 1.16 5.32 0 9.64-4.32 9.64-9.64S17.36 2.3 12.04 2.3zm0 17.62c-1.44 0-2.86-.39-4.1-1.12l-.29-.17-3 .78.8-2.93-.19-.3a8 8 0 0 1-1.23-4.24c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.02-8.02 8.02zm4.4-6c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+    </button>
+    <button type="button" class="rev-act ig" id="selIg" title="Share to Instagram" aria-label="Share the selected cards to Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.25" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button type="button" class="sb-go" id="selShare" disabled>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      Share
+    </button>
+  </div>
 
   <script>
     const PAGE_URL = "https://ankitkrshah.github.io/watchlist.html";
@@ -1005,24 +1068,11 @@
       });
     }
 
-    async function shareReview(key) {
-      const item = allItems.find((i) => i._key === key);
-      if (!item || !item.review) return;
-      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
-      const file = await reviewCardFile(item);
-      const linkText = `Watchlist Radar: ${PAGE_URL}`;
-      /* Inside the CMA Ankit app there is no Web Share API. The app's bridge
-         hands the card to Android's own chooser instead, image attached. */
-      if (typeof window.__cmaShareBlob === "function") {
-        try { await window.__cmaShareBlob(file, file.name, linkText); return; }
-        catch { }
-      }
-      let canFiles = false;
-      try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch { canFiles = false; }
-      if (canFiles) {
-        try { await navigator.share({ files: [file], text: linkText }); return; }
-        catch (err) { if (err && err.name === "AbortError") return; }
-      }
+    /* ---- Delivering an image ---------------------------------------------
+       One path for a single card and for a collage. Inside the CMA Ankit app
+       there is no Web Share API, so the app's bridge hands the file to
+       Android; everywhere else the page keeps a real web path. */
+    function downloadFile(file) {
       const url = URL.createObjectURL(file);
       const a = document.createElement("a");
       a.href = url;
@@ -1031,15 +1081,456 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }
+
+    function canShareFiles(file) {
+      try { return !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch { return false; }
+    }
+
+    async function shareCard(file, linkText) {
+      if (typeof window.__cmaShareBlob === "function") {
+        try { await window.__cmaShareBlob(file, file.name, linkText); return; }
+        catch { }
+      }
+      if (canShareFiles(file)) {
+        try { await navigator.share({ files: [file], text: linkText }); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      downloadFile(file);
       window.open(`https://wa.me/?text=${encodeWaText(linkText)}`, "_blank", "noopener");
       showToast("Review card saved \u2014 attach it in WhatsApp");
     }
 
+    async function shareReview(key) {
+      const item = allItems.find((i) => i._key === key);
+      if (!item || !item.review) return;
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const file = await reviewCardFile(item);
+      await shareCard(file, `Watchlist Radar: ${PAGE_URL}`);
+    }
+
+    /* ---- Straight to WhatsApp or Instagram --------------------------------
+       wa.me cannot carry an image and Instagram has no web composer, so a
+       one-tap share has to be Android handing the picture to that one app.
+       App 1.11's bridge does that when the page names a package; older apps
+       still get the chooser. Outside the app: the share sheet where it can
+       carry a file, wa.me text for WhatsApp, and for Instagram a plain
+       "needs the app" instead of a tap that does nothing. */
+    const APP_TARGETS = {
+      whatsapp:  { pkg: "com.whatsapp", name: "WhatsApp" },
+      instagram: { pkg: "com.instagram.android", name: "Instagram" }
+    };
+
+    function appHasApp(pkg) {
+      try {
+        if (window.CMAShareOut && typeof window.CMAShareOut.hasApp === "function") return !!window.CMAShareOut.hasApp(pkg);
+      } catch {}
+      return null;   /* older app: unknown, so try it and let it fall through */
+    }
+
+    async function shareToPlatform(file, linkText, kind) {
+      const t = APP_TARGETS[kind];
+      if (!t) { await shareCard(file, linkText); return; }
+      if (typeof window.__cmaShareBlobTo === "function") {
+        if (appHasApp(t.pkg) === false) { showToast(`${t.name} isn't installed on this phone`); return; }
+        try { await window.__cmaShareBlobTo(file, file.name, linkText, t.pkg); return; }
+        catch { }
+      }
+      if (typeof window.__cmaShareBlob === "function") {
+        try { await window.__cmaShareBlob(file, file.name, linkText); showToast(`Choose ${t.name} in the list`); return; }
+        catch { }
+      }
+      if (kind === "instagram") {
+        if (canShareFiles(file)) {
+          try { await navigator.share({ files: [file], text: linkText }); return; }
+          catch (err) { if (err && err.name === "AbortError") return; }
+        }
+        downloadFile(file);
+        showToast("Instagram needs the CMA Ankit app for one tap \u2014 card saved, post it from your gallery");
+        return;
+      }
+      if (canShareFiles(file)) {
+        try { await navigator.share({ files: [file], text: linkText }); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      downloadFile(file);
+      window.open(`https://wa.me/?text=${encodeWaText(linkText)}`, "_blank", "noopener");
+      showToast("Card saved \u2014 attach it in WhatsApp");
+    }
+
+    async function shareReviewTo(key, kind) {
+      const item = allItems.find((i) => i._key === key);
+      if (!item || !item.review) return;
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const file = await reviewCardFile(item);
+      await shareToPlatform(file, `Watchlist Radar: ${PAGE_URL}`, kind);
+    }
+
+    /* ---- Several reviews, one image ---------------------------------------
+       A poster of compact cards, two per row on a dark ground, each keeping
+       its rating-coloured frame, its platform chip and its reviewer - the
+       single card's design, tightened so four or six fit without becoming a
+       wall of text. Six is the cap: past that the review line stops being
+       readable at the size a chat app shows a picture. */
+    const COLLAGE = { W: 1440, M: 72, GAP: 40, CW: 628, CAP: 6 };
+
+    /* Measured first, drawn second: every card in a collage shares one height,
+       taken from the tallest, so a short review does not leave a hole in the
+       middle of the poster. */
+    function miniMeasure(ctx, item, w) {
+      const pad = 34;
+      const plan = {};
+      ctx.font = rcFont(44, 800);
+      let tl = rcWrap(ctx, item.title, w - pad * 2);
+      if (tl.length > 2) { tl = tl.slice(0, 2); tl[1] = tl[1].replace(/[\s,.;:]+$/, "") + " \u2026"; }
+      plan.title = tl;
+      ctx.font = rcFont(32, 500, true);
+      let rl = rcWrap(ctx, `\u201c${item.review}\u201d`, w - pad * 2 - 26);
+      if (rl.length > 3) { rl = rl.slice(0, 3); rl[2] = rl[2].replace(/[\s,.;:]+$/, "") + " \u2026\u201d"; }
+      plan.review = rl;
+      /* eyebrow + title + chip row + quote + divider/byline block + footer, plus both pads */
+      plan.h = pad + 36 + tl.length * 54 + 4 + 52 + rl.length * 44 + 12 + 52 + 22 + 20 + pad;
+      return plan;
+    }
+
+    function miniCard(ctx, x, y, w, h, item, plan) {
+      const acc = rcAccent(item.rating || 0);
+      const pad = 34;
+      const right = x + w - pad;
+
+      ctx.save();
+      rcRoundRect(ctx, x, y, w, h, 34);
+      ctx.clip();
+      const base = ctx.createLinearGradient(x, y, x + w, y + h);
+      base.addColorStop(0, "#0B1524");
+      base.addColorStop(0.55, "#142942");
+      base.addColorStop(1, "#1B3A5C");
+      ctx.fillStyle = base;
+      ctx.fillRect(x, y, w, h);
+      const glow = (cx, cy, r, color, alpha) => {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+        ctx.restore();
+      };
+      glow(x + w * 0.88, y + h * 0.1, w * 0.8, acc.a, 0.42);
+      glow(x + w * 0.08, y + h * 0.97, w * 0.72, acc.b, 0.24);
+      ctx.restore();
+
+      // frame: gradient ring + inner hairline, the single card's frame at this size
+      const ring = ctx.createLinearGradient(x, y, x + w, y + h);
+      ring.addColorStop(0, acc.a);
+      ring.addColorStop(1, acc.b);
+      ctx.strokeStyle = ring;
+      ctx.lineWidth = 4;
+      ctx.globalAlpha = 0.9;
+      rcRoundRect(ctx, x + 12, y + 12, w - 24, h - 24, 26);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 1.6;
+      rcRoundRect(ctx, x + 20, y + 20, w - 40, h - 40, 20);
+      ctx.stroke();
+
+      let cy = y + pad;
+
+      // eyebrow, and the rating pill on the same line
+      ctx.fillStyle = acc.a;
+      ctx.font = rcFont(18, 800);
+      ctx.save();
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "3.6px";
+      ctx.fillText("COMMUNITY PICK", x + pad, cy + 15);
+      ctx.restore();
+
+      if (item.rating > 0) {
+        const label = `\u2605 ${item.rating.toFixed(1)}`;
+        ctx.font = rcFont(23, 800);
+        const bw = ctx.measureText(label).width + 36, bh = 38;
+        const bx = right - bw, by = cy - 6;
+        const bg = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+        bg.addColorStop(0, acc.a);
+        bg.addColorStop(1, acc.b);
+        ctx.fillStyle = bg;
+        rcRoundRect(ctx, bx, by, bw, bh, bh / 2);
+        ctx.fill();
+        ctx.fillStyle = acc.ink;
+        ctx.textAlign = "center";
+        ctx.fillText(label, bx + bw / 2, by + bh / 2 + 8);
+        ctx.textAlign = "left";
+      }
+      cy += 36;
+
+      // title, two lines at most
+      ctx.fillStyle = "#ffffff";
+      ctx.font = rcFont(44, 800);
+      plan.title.forEach((line, i) => ctx.fillText(line, x + pad, cy + 36 + i * 54));
+      cy += plan.title.length * 54 + 4;
+
+      // platform chip + date
+      let dx = x + pad;
+      if (item.ott) {
+        const pb = platformBrand(item.ott);
+        ctx.font = rcFont(21, 700);
+        const cw = 6 + 24 + 10 + ctx.measureText(item.ott).width + 18, ch = 34;
+        ctx.fillStyle = hexA(pb.a, 0.16);
+        rcRoundRect(ctx, dx, cy, cw, ch, ch / 2);
+        ctx.fill();
+        ctx.strokeStyle = hexA(pb.a, 0.55);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        const tile = 24, tx = dx + 6, ty = cy + 5;
+        const tg = ctx.createLinearGradient(tx, ty, tx + tile, ty + tile);
+        tg.addColorStop(0, pb.a);
+        tg.addColorStop(1, pb.b);
+        ctx.fillStyle = tg;
+        rcRoundRect(ctx, tx, ty, tile, tile, 6);
+        ctx.fill();
+        rcMarkGlyph(ctx, pb, tx + tile / 2, ty + tile / 2);
+        ctx.fillStyle = "#EAF1FB";
+        ctx.fillText(item.ott, tx + tile + 10, cy + 23);
+        dx += cw + 12;
+      }
+      if (item.dateLabel) {
+        ctx.fillStyle = "rgba(234,241,251,0.62)";
+        ctx.font = rcFont(21, 600);
+        ctx.fillText(item.dateLabel, dx, cy + 23);
+      }
+      cy += 34 + 18;
+
+      // the review, with the accent rail; three lines, then an honest ellipsis
+      ctx.font = rcFont(32, 500, true);
+      const railH = plan.review.length * 44 + 4;
+      const rail = ctx.createLinearGradient(x + pad, cy, x + pad, cy + railH);
+      rail.addColorStop(0, acc.a);
+      rail.addColorStop(1, acc.b);
+      ctx.fillStyle = rail;
+      rcRoundRect(ctx, x + pad, cy, 4, railH, 2);
+      ctx.fill();
+      ctx.fillStyle = "#EDF3FC";
+      plan.review.forEach((line, i) => ctx.fillText(line, x + pad + 26, cy + 32 + i * 44));
+      cy += plan.review.length * 44 + 12;
+
+      // a card shorter than the tallest in the poster gives its spare room to the
+      // gap above the divider, so every byline sits the same distance off the foot
+      cy += Math.max(0, h - plan.h);
+
+      // divider, then the reviewer right under it; the brand stays on the foot
+      ctx.strokeStyle = "rgba(255,255,255,0.13)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x + pad, cy + 6);
+      ctx.lineTo(right, cy + 6);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const byY = cy + 22;
+      const by = item.by || "Anonymous";
+      const initial = (by.trim()[0] || "A").toUpperCase();
+      const av = 32;
+      const avGrad = ctx.createLinearGradient(x + pad, byY, x + pad + av, byY + av);
+      avGrad.addColorStop(0, acc.a);
+      avGrad.addColorStop(1, acc.b);
+      ctx.fillStyle = avGrad;
+      ctx.beginPath();
+      ctx.arc(x + pad + av / 2, byY + av / 2, av / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = acc.ink;
+      ctx.font = rcFont(17, 800);
+      ctx.textAlign = "center";
+      ctx.fillText(initial, x + pad + av / 2, byY + av / 2 + 6);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "rgba(234,241,251,0.58)";
+      ctx.font = rcFont(20, 600);
+      ctx.fillText("Reviewed by", x + pad + av + 12, byY + 22);
+      const rvW = ctx.measureText("Reviewed by").width;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = rcFont(22, 800);
+      const nameMax = right - (x + pad + av + 12 + rvW + 8);
+      let name = by;
+      while (name.length > 1 && ctx.measureText(name).width > nameMax) name = name.slice(0, -1);
+      if (name !== by) name = name.replace(/[\s,.;:]+$/, "") + "\u2026";
+      ctx.fillText(name, x + pad + av + 12 + rvW + 8, byY + 22);
+
+      const fy = y + h - pad;
+      ctx.fillStyle = acc.a;
+      ctx.beginPath();
+      ctx.arc(x + pad + 4, fy - 6, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = rcFont(20, 800);
+      ctx.fillText("Watchlist Radar", x + pad + 16, fy);
+      ctx.fillStyle = "rgba(255,255,255,0.42)";
+      ctx.font = rcFont(16, 600);
+      ctx.textAlign = "right";
+      ctx.fillText("ankitkrshah.github.io/watchlist.html", right, fy);
+      ctx.textAlign = "left";
+    }
+
+    function drawCollage(items) {
+      const n = items.length;
+      const rows = Math.ceil(n / 2);
+      const W = COLLAGE.W;
+      const probe = document.createElement("canvas").getContext("2d");
+      const plans = items.map((it) => miniMeasure(probe, it, COLLAGE.CW));
+      // one height per row, not one for the whole poster: a row of short reviews
+      // stays compact instead of borrowing the tallest card's empty space
+      const rowH = [];
+      for (let r = 0; r < rows; r++) {
+        const pair = plans.slice(r * 2, r * 2 + 2).map((p) => Math.min(620, Math.ceil(p.h)));
+        rowH.push(Math.max(...pair));
+      }
+      const H = COLLAGE.M * 2 + rowH.reduce((a, b) => a + b, 0) + (rows - 1) * COLLAGE.GAP;
+
+      const cv = document.createElement("canvas");
+      cv.width = W;
+      cv.height = H;
+      const ctx = cv.getContext("2d");
+
+      const ground = ctx.createLinearGradient(0, 0, W * 0.65, H);
+      ground.addColorStop(0, "#080F1B");
+      ground.addColorStop(0.45, "#111B2D");
+      ground.addColorStop(1, "#0A1421");
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 0, W, H);
+
+      // the ground carries a little of the cards' colour, so it reads as one poster
+      items.slice(0, 4).forEach((it, i) => {
+        const acc = rcAccent(it.rating || 0);
+        const cx = i % 2 ? W * 0.86 : W * 0.14;
+        const cy = i < 2 ? H * 0.1 : H * 0.9;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.42);
+        g.addColorStop(0, acc.a);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save();
+        ctx.globalAlpha = 0.14;
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      });
+
+      items.forEach((it, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const alone = i === n - 1 && n % 2 === 1;
+        const x = alone ? (W - COLLAGE.CW) / 2 : COLLAGE.M + col * (COLLAGE.CW + COLLAGE.GAP);
+        const y = COLLAGE.M + rowH.slice(0, row).reduce((a, b) => a + b + COLLAGE.GAP, 0);
+        miniCard(ctx, x, y, COLLAGE.CW, rowH[row], it, plans[i]);
+      });
+
+      ctx.fillStyle = "rgba(255,255,255,0.4)";
+      ctx.font = rcFont(20, 600);
+      ctx.textAlign = "center";
+      ctx.fillText(`${n} community picks \u00b7 ankitkrshah.github.io/watchlist.html`, W / 2, H - 30);
+      ctx.textAlign = "left";
+      return cv;
+    }
+
+    function canvasFile(cv, name) {
+      return new Promise((resolve) => {
+        const done = (blob) => resolve(new File([blob], name, { type: "image/png" }));
+        if (cv.toBlob) cv.toBlob(done, "image/png");
+        else {
+          const bin = atob(cv.toDataURL("image/png").split(",")[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          done(new Blob([bytes], { type: "image/png" }));
+        }
+      });
+    }
+
+    async function collageFile(items) {
+      const n = items.length;
+      const name = n === 2 ? "watchlist-picks-2.png" : `watchlist-picks-${n}.png`;
+      return canvasFile(drawCollage(items), name);
+    }
+
+    /* ---- Select mode ------------------------------------------------------ */
+    let selMode = false;
+    let lastList = [];
+    const selSet = new Set();
+
+    function setSelectMode(on) {
+      selMode = !!on;
+      if (!selMode) selSet.clear();
+      document.getElementById("btnSelect").classList.toggle("on", selMode);
+      document.getElementById("btnSelect").setAttribute("aria-pressed", String(selMode));
+      document.getElementById("cards-grid").classList.toggle("sel", selMode);
+      renderCards();
+      updateSelBar();
+    }
+
+    function updateSelBar() {
+      const bar = document.getElementById("selbar");
+      const n = selSet.size;
+      bar.hidden = !selMode;
+      document.body.classList.toggle("selopen", selMode);
+      document.getElementById("selCount").innerHTML = n ? `<b>${n}</b> selected` : `Tap a card to pick it`;
+      ["selShare", "selWa", "selIg"].forEach((id) => { document.getElementById(id).disabled = n === 0; });
+    }
+
+    function toggleSel(key) {
+      if (!key) return;
+      if (selSet.has(key)) selSet.delete(key);
+      else if (selSet.size >= COLLAGE.CAP) { showToast(`Up to ${COLLAGE.CAP} cards in one image`); return; }
+      else selSet.add(key);
+      const card = document.querySelector(`#cards-grid .m-card[data-k="${key.replace(/"/g, '\\"')}"]`);
+      if (card) card.classList.toggle("on", selSet.has(key));
+      updateSelBar();
+    }
+
+    function selectAllVisible() {
+      lastList.forEach((i) => { if (selSet.size < COLLAGE.CAP) selSet.add(i._key); });
+      renderCards();
+      updateSelBar();
+      if (lastList.length > COLLAGE.CAP) showToast(`First ${COLLAGE.CAP} selected \u2014 that is the limit for one image`);
+    }
+
+    async function shareSelected(kind) {
+      const items = lastList.filter((i) => selSet.has(i._key));
+      if (!items.length) return;
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+      const text = `Watchlist Radar: ${PAGE_URL}`;
+      if (items.length === 1) {
+        const file = await reviewCardFile(items[0]);
+        if (kind) await shareToPlatform(file, text, kind); else await shareCard(file, text);
+        return;
+      }
+      const file = await collageFile(items);
+      if (kind) await shareToPlatform(file, text, kind); else await shareCard(file, text);
+    }
+
     document.getElementById("cards-grid").addEventListener("click", (e) => {
-      const btn = e.target && e.target.closest ? e.target.closest(".rev-share") : null;
-      if (btn) shareReview(btn.getAttribute("data-k"));
+      const card = e.target && e.target.closest ? e.target.closest(".m-card") : null;
+      const btn = e.target && e.target.closest ? e.target.closest(".rev-share, .rev-act") : null;
+      if (btn && !selMode) {
+        const k = btn.getAttribute("data-k");
+        const kind = btn.getAttribute("data-t");
+        if (kind) shareReviewTo(k, kind); else shareReview(k);
+        return;
+      }
+      if (selMode && card) toggleSel(card.getAttribute("data-k"));
     });
 
+    document.getElementById("cards-grid").addEventListener("keydown", (e) => {
+      if (!selMode || (e.key !== "Enter" && e.key !== " ")) return;
+      const card = e.target.closest ? e.target.closest(".m-card") : null;
+      if (!card) return;
+      e.preventDefault();
+      toggleSel(card.getAttribute("data-k"));
+    });
+
+    document.getElementById("btnSelect").addEventListener("click", () => setSelectMode(!selMode));
+    document.getElementById("selDone").addEventListener("click", () => setSelectMode(false));
+    document.getElementById("selAll").addEventListener("click", selectAllVisible);
+    document.getElementById("selClear").addEventListener("click", () => { selSet.clear(); renderCards(); updateSelBar(); });
+    document.getElementById("selShare").addEventListener("click", () => shareSelected(""));
+    document.getElementById("selWa").addEventListener("click", () => shareSelected("whatsapp"));
+    document.getElementById("selIg").addEventListener("click", () => shareSelected("instagram"));
     async function loadRadar() {
       try {
         radarData = await (await fetch("releases.json?t=" + Date.now())).json();
@@ -1072,6 +1563,18 @@
     function setGenre(g, btn) { activeGenre = g; document.querySelectorAll("#genre-pills .chip").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
     function setFormat(f, btn) { activeFormat = f; document.querySelectorAll("#body-picks .fmt-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCards(); }
 
+    function cardHTML(i) {
+      const br = platformBrand(i.ott);
+      const on = selMode && selSet.has(i._key);
+      const k = escapeHTML(i._key);
+      const t = escapeHTML(i.title);
+      /* Three ways out of a review: the generic sheet, then the two platforms
+         people actually send these to. Only on a card that has a review to
+         draw - a bare pick has no image to share. */
+      const acts = i.review ? `<button type="button" class="rev-share" data-k="${k}" title="Share this review" aria-label="Share review of ${t}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button><button type="button" class="rev-act wa" data-k="${k}" data-t="whatsapp" title="Send to WhatsApp" aria-label="Send the review of ${t} to WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.3c-5.32 0-9.64 4.32-9.64 9.64 0 1.7.45 3.36 1.3 4.82L2.4 21.7l5.06-1.32c1.4.76 3 1.16 4.58 1.16 5.32 0 9.64-4.32 9.64-9.64S17.36 2.3 12.04 2.3zm0 17.62c-1.44 0-2.86-.39-4.1-1.12l-.29-.17-3 .78.8-2.93-.19-.3a8 8 0 0 1-1.23-4.24c0-4.42 3.6-8.02 8.02-8.02s8.02 3.6 8.02 8.02-3.6 8.02-8.02 8.02zm4.4-6c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></button><button type="button" class="rev-act ig" data-k="${k}" data-t="instagram" title="Send to Instagram" aria-label="Send the review of ${t} to Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.25" fill="currentColor" stroke="none"/></svg></button>` : "";
+      return `<div class="m-card${on ? " on" : ""}" data-k="${k}" style="--pa:${br.a}"${selMode ? ` tabindex="0" role="checkbox" aria-checked="${on ? "true" : "false"}"` : ""}><div class="m-top"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge ${ratingTier(i.rating)}">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${platformChip(i.ott)}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by"><span>By <strong>${escapeHTML(i.by)}</strong></span><span class="by-r"><span>${escapeHTML(i.dateLabel || "")}</span>${acts}</span></div></div>`;
+    }
+
     function renderCards() {
       const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
       const sort = document.getElementById("sort-select").value;
@@ -1085,8 +1588,14 @@
       else if (sort === "recent") list.sort((a,b) => (b.tsMs - a.tsMs) || (b.idx - a.idx));
       else list.sort((a,b) => a.title.localeCompare(b.title));
       document.getElementById("count-subtitle").textContent = `${list.length} picks`;
+      lastList = list;
+      if (selMode) {
+        const vis = new Set(list.map((i) => i._key));
+        [...selSet].forEach((k) => { if (!vis.has(k)) selSet.delete(k); });
+        updateSelBar();
+      }
       document.getElementById("cards-grid").innerHTML = list.length
-        ? list.map((i) => `<div class="m-card" style="--pa:${platformBrand(i.ott).a}"><div class="m-top"><div class="m-title">${escapeHTML(i.title)}</div><span class="rating-badge ${ratingTier(i.rating)}">★ ${i.rating>0?i.rating.toFixed(1):"—"}</span></div><div class="tags">${i.format?`<span class="tag">${escapeHTML(i.format)}</span>`:''}${i.genre?`<span class="tag">${escapeHTML(i.genre)}</span>`:''}${platformChip(i.ott)}${i.votes>1?`<span class="tag">${i.votes} votes</span>`:''}</div>${i.review?`<p class="review">“${escapeHTML(i.review)}”</p>`:''}<div class="by"><span>By <strong>${escapeHTML(i.by)}</strong></span><span class="by-r"><span>${escapeHTML(i.dateLabel || "")}</span>${i.review ? `<button type="button" class="rev-share" data-k="${escapeHTML(i._key)}" title="Share this review" aria-label="Share review of ${escapeHTML(i.title)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>` : ""}</span></div></div>`).join("")
+        ? list.map(cardHTML).join("")
         : `<div class="status">No matching picks.</div>`;
     }
 
