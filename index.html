@@ -425,6 +425,13 @@
     .install-link:hover { color: #A7F3D0; }
     .install-list a, .install-note a { color: #6EE7B7; text-decoration: none; }
 
+    .install-soon { display: flex; gap: 10px; align-items: flex-start; margin-top: 2px; padding: 10px; border-radius: 11px; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.24); }
+    .install-soon-icon { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, rgba(251, 191, 36, 0.34), rgba(249, 115, 22, 0.24)); color: #FCD34D; }
+    .install-soon-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .install-soon-title { margin: 0 0 3px; font-size: 12.2px; font-weight: 700; line-height: 1.3; color: #FDE68A; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .install-soon-text { margin: 0; font-size: 11.2px; line-height: 1.5; color: #CBD5E1; }
+    .install-soon-text a { color: #6EE7B7; text-decoration: none; }
+
     /* Why install: the pile of apps one icon replaces */
     .repl-hero { position: relative; margin: 0 0 11px; padding: 11px 11px 12px; border-radius: 14px; overflow: hidden; background: linear-gradient(132deg, #7C3AED 0%, #C026D3 36%, #DB2777 64%, #EA580C 100%); }
     .repl-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(115% 78% at 88% 2%, rgba(255,255,255,0.34), rgba(255,255,255,0) 62%); }
@@ -848,8 +855,16 @@
       </div>
 
       <div class="install-sec">
-        <p class="install-label">Straight from this page, not the Play Store</p>
-        <div class="install-box">Free, no ads, no login, nothing to buy. A Play listing costs money and this changes most weeks, so it comes from here. Size and SHA-256 are in <a href="app-version.json">app-version.json</a> to check what you downloaded.</div>
+        <p class="install-label">Play Store</p>
+        <div class="install-soon">
+          <span class="install-soon-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4.5 8h11l-1 11h-9L4.5 8z"/><path d="M7 8V6.6a2.6 2.6 0 0 1 5.2 0V8"/><circle cx="17.8" cy="15.6" r="4.2"/><path d="M17.8 13.6v2.1l1.4 1"/></svg>
+          </span>
+          <div>
+            <p class="install-soon-title">Coming to the Play Store soon</p>
+            <p class="install-soon-text">Getting it listed there is in progress. Until then, this page is the place to get it &mdash; free, no ads, no login &mdash; and the button above always gives you the newest version. Size and SHA-256 are in <a href="app-version.json">app-version.json</a>.</p>
+          </div>
+        </div>
       </div>
 
       <div class="install-sec">
