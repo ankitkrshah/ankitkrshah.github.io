@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Widgets — thirteen one-tap tools | CMA Ankit Shah</title>
-  <meta name="description" content="Thirteen small tools in one place: QR scan, doc scan to PDF, date and calendar, focus timer, stopwatch, tally, unit converter, password maker, colour picker, world clock, moon tonight, IPO Pulse and this week's OTT releases. Tap a card to open it, or add it to your home screen. Free, no login, runs on your device." />
-  <meta name="keywords" content="smart widgets, QR scanner, document scanner to PDF, date widget, focus timer, stopwatch, tally counter, unit converter, password generator, colour picker, world clock, moon phase, IPO GMP, OTT releases this week, CMA Ankit Shah" />
+  <title>Smart Widgets — fourteen one-tap tools | CMA Ankit Shah</title>
+  <meta name="description" content="Fourteen small tools in one place: a calculator with a history tape, QR scan, doc scan to PDF, date and calendar, focus timer, stopwatch, tally, unit converter, password maker, colour picker, world clock, moon tonight, IPO Pulse and this week's OTT releases. Tap a card to open it, or add it to your home screen. Free, no login, runs on your device." />
+  <meta name="keywords" content="smart widgets, calculator, history tape calculator, QR scanner, document scanner to PDF, date widget, focus timer, stopwatch, tally counter, unit converter, password generator, colour picker, world clock, moon phase, IPO GMP, OTT releases this week, CMA Ankit Shah" />
   <meta name="author" content="CMA Ankit Shah" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://ankitkrshah.github.io/smart-widgets.html" />
@@ -18,13 +18,13 @@
   <meta name="apple-mobile-web-app-title" content="CMA Ankit" />
 
   <meta property="og:site_name" content="CMA Ankit Shah Utility Hub" />
-  <meta property="og:title" content="Smart Widgets — thirteen one-tap tools" />
+  <meta property="og:title" content="Smart Widgets — fourteen one-tap tools" />
   <meta property="og:description" content="QR scan, doc scan, date, timer, stopwatch, tally, converter, password, colour, world clock, moon, IPO and OTT. Tap to open, or add to your home screen." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ankitkrshah.github.io/smart-widgets.html" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Smart Widgets — thirteen one-tap tools" />
-  <meta name="twitter:description" content="Thirteen small tools, one tap each. Free, offline, no login." />
+  <meta name="twitter:title" content="Smart Widgets — fourteen one-tap tools" />
+  <meta name="twitter:description" content="Fourteen small tools, one tap each. Free, offline, no login." />
 
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -45,9 +45,9 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Smart Widgets — thirteen one-tap tools",
+    "name": "Smart Widgets — fourteen one-tap tools",
     "url": "https://ankitkrshah.github.io/smart-widgets.html",
-    "description": "A launcher for thirteen small browser tools: QR scan, doc scan to PDF, date and calendar, focus timer, stopwatch, tally counter, unit converter, password maker, colour picker, world clock, moon tonight, IPO Pulse and OTT releases.",
+    "description": "A launcher for fourteen small browser tools: calculator, QR scan, doc scan to PDF, date and calendar, focus timer, stopwatch, tally counter, unit converter, password maker, colour picker, world clock, moon tonight, IPO Pulse and OTT releases.",
     "isPartOf": { "@type": "WebSite", "url": "https://ankitkrshah.github.io/" },
     "author": { "@type": "Person", "name": "CMA Ankit Shah", "url": "https://ankitkrshah.github.io/about-me.html" }
   }
@@ -539,6 +539,27 @@
     .art-moon   { background: linear-gradient(150deg, #1E293B, #0B1120); }
     .art-ipo    { background: linear-gradient(150deg, #22C55E, #065F46); }
     .art-ott    { background: linear-gradient(150deg, #F97316, #9A3412); }
+    .art-calc   { background: linear-gradient(140deg, #2DD4BF 0%, #0F766E 54%, #142942 100%); }
+
+    /* The calculator leads the page, so its card runs full width */
+    .tile-feature { grid-column: 1 / -1; }
+    .tile-feature .art { height: 104px; padding: 13px 14px 11px; }
+    .tile-feature .art-v { font-size: 27px; margin-top: 3px; }
+    .tile-feature .art-s { font-size: 11px; margin-top: 4px; }
+    .tile-feature .art-ic { right: 14px; bottom: 10px; opacity: 0.26; }
+    .tile-feature .art-ic svg { width: 52px; height: 52px; }
+    .tile-feature .tile-txt { padding: 12px 14px 0; }
+    .tile-feature .tile-txt h3 { font-size: 14px; }
+    .tile-feature .tile-txt p { font-size: 11.4px; max-width: 48ch; }
+    .tile-feature .tile-acts { padding: 11px 14px 14px; }
+    .tile-feature .tile-open { flex: 0 0 auto; padding: 8px 22px; font-size: 11.6px; }
+    .tile-feature .tile-add { padding: 8px 12px; font-size: 11px; }
+    @media (max-width: 470px) {
+      .tile-feature .art { height: 96px; padding: 11px 12px 10px; }
+      .tile-feature .art-v { font-size: 24px; }
+      .tile-feature .tile-txt { padding: 10px 12px 0; }
+      .tile-feature .tile-acts { padding: 9px 12px 12px; }
+    }
 
     .tile-txt { padding: 10px 12px 0; }
     .tile-txt h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.8px; font-weight: 800; color: var(--navy); line-height: 1.2; }
@@ -659,8 +680,30 @@
   <main class="hub">
     <section class="hub-head">
       <h1>Smart Widgets</h1>
-      <p class="hub-sub">Thirteen small tools, one tap each. Tap a card to open it in place, or put it on your home screen and skip this page next time.</p>
+      <p class="hub-sub">Fourteen small tools, one tap each. Tap a card to open it in place, or put it on your home screen and skip this page next time.</p>
       <p class="hub-note">Every tool runs on your device: no sign-in, nothing uploaded, no ads. <b>+ Screen</b> shows the one route your phone allows, because a web page cannot add a shortcut or a widget by itself.</p>
+    </section>
+
+    <section class="group" aria-labelledby="g-calc">
+      <div class="group-h"><h2 id="g-calc">Start here</h2><span>the one you will reach for most</span></div>
+      <div class="tiles">
+        <article class="tile tile-feature" id="w-calc">
+          <a class="art art-calc" href="calculator.html" aria-label="Open the Calculator">
+            <span class="art-k">Every day</span>
+            <span class="art-v">Calculator</span>
+            <span class="art-s">Tape, percent, parentheses, scientific</span>
+            <span class="art-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.8" width="16" height="18.4" rx="3"/><path d="M7.6 7.4h8.8"/><path d="M8.4 12h.01M12 12h.01M15.6 12h.01M8.4 15.6h.01M12 15.6h.01M15.6 15.6h.01M8.4 18.6h.01M12 18.6h.01M15.6 18.6h.01"/></svg></span>
+          </a>
+          <div class="tile-txt">
+            <h3>Calculator</h3>
+            <p>A tape that keeps every sum and is still there after a reload, real percent, parentheses and a scientific set behind <b>fx</b>. Copy any answer. Works offline.</p>
+          </div>
+          <div class="tile-acts">
+            <a class="tile-open" href="calculator.html">Open</a>
+            <button type="button" class="tile-add" data-add="calc" aria-label="Add Calculator to your home screen">+ Screen</button>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="group" aria-labelledby="g-scan">
@@ -1067,7 +1110,7 @@
       </div>
       <div class="color-actions">
         <a class="social-pill sp-about" href="index.html">All Tools</a>
-        <a class="social-pill sp-wa" href="https://wa.me/?text=Smart%20Widgets%20%E2%80%94%20thirteen%20one-tap%20tools%3A%20https%3A%2F%2Fankitkrshah.github.io%2Fsmart-widgets.html" target="_blank" rel="noopener noreferrer">Share</a>
+        <a class="social-pill sp-wa" href="https://wa.me/?text=Smart%20Widgets%20%E2%80%94%20fourteen%20one-tap%20tools%3A%20https%3A%2F%2Fankitkrshah.github.io%2Fsmart-widgets.html" target="_blank" rel="noopener noreferrer">Share</a>
         <button type="button" class="social-pill sp-copy" id="pageCopy">Copy Link</button>
       </div>
     </div>
@@ -1985,11 +2028,12 @@
     var NAMES = {
       qr: 'QR Scan', doc: 'Doc Scan', cal: 'Date', timer: 'Focus Timer', sw: 'Stopwatch',
       tally: 'Tally Counter', conv: 'Unit Converter', pass: 'Password Maker',
-      colour: 'Colour Picker', world: 'World Clock', moon: 'Moon Tonight', ipo: 'IPO Pulse'
+      colour: 'Colour Picker', world: 'World Clock', moon: 'Moon Tonight', ipo: 'IPO Pulse',
+      calc: 'Calculator'
     };
     /* The widgets the Android app really ships, from the 1.5 APK's providers. */
     var NATIVE = { qr: 1, doc: 1, cal: 1, ipo: 1 };
-    var PAGE = { qr: 'qr-code.html?autostart=1', doc: 'doc-scanner.html?autostart=1' };
+    var PAGE = { qr: 'qr-code.html?autostart=1', doc: 'doc-scanner.html?autostart=1', calc: 'calculator.html' };
     var KEY = '';
     var sheet = $('addSheet');
 
