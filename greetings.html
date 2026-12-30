@@ -1832,9 +1832,11 @@
       toast('Saved ' + name);
     }
   }
+  /* The message that travels with the link: three short lines, then the link on
+     its own. Kept this compact so it lands in WhatsApp as a small, tidy card of
+     text rather than a paragraph. */
   function shareText(d) {
-    var who = d.t ? d.t + ', a' : 'A';
-    return who + ' New Year greeting is waiting for you.\nTap to open it, it takes a second.';
+    return 'New Year Greetings\n~ takes 30 sec to create\nHappy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:';
   }
   function shareLink(d) {
     var url = linkFor(d), text = shareText(d), msg = text + '\n' + url;
@@ -1842,28 +1844,28 @@
       if (window.AppShare.text(msg)) { toast('Choose where to send it'); return; }
     }
     if (navigator.share) {
-      navigator.share({ title: 'Happy New Year ' + d.y, text: text, url: url }).catch(function (err) {
+      navigator.share({ text: text, url: url }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
-        copyText(url);
+        copyText(msg);
       });
       return;
     }
     var wa = 'https://wa.me/?text=' + encodeURIComponent(msg);
     var win = window.open(wa, '_blank');
     if (!win) {
-      copyText(url);
+      copyText(msg);
     }
   }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('Link copied'); }, function () { fallbackCopy(text); });
+      navigator.clipboard.writeText(text).then(function () { toast('Message copied'); }, function () { fallbackCopy(text); });
     } else fallbackCopy(text);
   }
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('Link copied'); } catch (e) { toast(text); }
+    try { document.execCommand('copy'); toast('Message copied'); } catch (e) { toast(text); }
     ta.remove();
   }
 
