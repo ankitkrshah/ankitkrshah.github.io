@@ -131,7 +131,7 @@
   h1 em { font-style: italic; color: var(--gold-2); }
   .lede { color: var(--muted); font-size: 0.84rem; max-width: 34rem; line-height: 1.45; }
 
-  .stage { margin: 13px 0 0; }
+  .stage { margin: 10px 0 0; }
   .card-shell {
     position: relative; border-radius: var(--r-lg); overflow: hidden;
     box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.07);
@@ -147,12 +147,12 @@
   }
 
   .panel {
-    margin-top: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
-    border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px;
+    margin-top: 13px; background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+    border: 1px solid var(--line); border-radius: var(--r-lg); padding: 13px;
   }
-  .panel + .panel { margin-top: 12px; }
+  .panel + .panel { margin-top: 9px; }
   .panel-h {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px;
   }
   .panel-h h2 { font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
   .panel-h .hint { font-size: 0.72rem; color: var(--muted); }
@@ -173,32 +173,32 @@
   .design[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(216,180,106,0.35); }
   .design:active { transform: scale(0.97); }
 
-  .field { margin-top: 12px; }
+  .field { margin-top: 9px; }
   .field:first-of-type { margin-top: 0; }
   .field label {
     display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
-    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 700;
   }
   .field input, .field textarea {
-    width: 100%; min-width: 0; padding: 12px 13px; border-radius: var(--r-sm);
+    width: 100%; min-width: 0; padding: 10px 12px; border-radius: var(--r-sm);
     background: rgba(255,255,255,0.045); border: 1px solid var(--line);
     font-size: 0.95rem; color: var(--ink); resize: vertical;
   }
-  .field textarea { min-height: 78px; line-height: 1.45; }
+  .field textarea { min-height: 56px; line-height: 1.45; }
   .field input:focus, .field textarea:focus { border-color: var(--line-2); background: rgba(255,255,255,0.07); outline: none; }
   .field .count { margin-left: auto; font-size: 0.68rem; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
-  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   @media (min-width: 480px) { .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .presets {
-    display: flex; gap: 7px; overflow-x: auto; padding: 1px 14px 8px 1px; margin: 0 -2px;
+    display: flex; gap: 7px; overflow-x: auto; padding: 1px 14px 6px 1px; margin: 0 -2px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
     -webkit-mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,0.15) 100%);
     mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,0.15) 100%);
   }
   .presets::-webkit-scrollbar { display: none; }
   .chip {
-    flex: 0 0 auto; width: 11.6rem; height: 3.95rem; text-align: left; scroll-snap-align: start;
+    flex: 0 0 auto; width: 11.6rem; height: 3.6rem; text-align: left; scroll-snap-align: start;
     padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line);
     background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 2px;
     overflow: hidden; transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
@@ -250,6 +250,11 @@
   }
   .btn-line svg { color: #e8cb84; }
   .btn svg { flex: 0 0 auto; }
+  /* Compact variants: the greeting screen has to leave the card room to breathe. */
+  .btn-sm { padding: 11px 12px; font-size: 0.84rem; border-radius: 12px; gap: 7px; }
+  .btn-xs { padding: 9px 12px; font-size: 0.78rem; border-radius: 11px; gap: 7px; font-weight: 650; }
+  .rv-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+  @media (max-width: 380px) { .btn-sm { font-size: 0.78rem; padding: 10px 8px; gap: 5px; } .btn-sm svg { width: 14px; height: 14px; } }
   .note { margin-top: 12px; font-size: 0.76rem; color: var(--muted); line-height: 1.55; }
   .note b { color: #d6d2c6; font-weight: 650; }
 
@@ -359,7 +364,7 @@
 
   .designs.clipped .design:nth-child(n+4) { display: none; }
   .more {
-    display: block; width: 100%; margin-top: 9px; padding: 10px 12px;
+    display: block; width: 100%; margin-top: 7px; padding: 8px 12px;
     border-radius: 11px; border: 1px dashed var(--line-2);
     color: var(--gold-2); font-size: 0.78rem; font-weight: 650;
     background: rgba(216,180,106,0.05);
@@ -384,9 +389,9 @@
     .stage { max-width: 430px; margin-left: auto; margin-right: auto; }
   }
   /* ---- wish tabs, gradual reveal, quick collapse ---- */
-  .wishbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .wishbar { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
   .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
-  .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.76rem; font-weight: 650; padding: 6px 11px; border-radius: 999px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.76rem; font-weight: 650; padding: 5px 10px; border-radius: 999px; }
   .seg button[aria-pressed="true"] { background: rgba(216,180,106,0.16); color: var(--ink); }
   .mini { margin-left: auto; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 0.72rem; padding: 6px 10px; border-radius: 999px; }
   button.panel-h { width: 100%; border: 0; background: transparent; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -502,13 +507,13 @@
         Send as a link
       </button>
       <div class="actions split">
-        <button type="button" class="btn" id="saveBtn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Save image
-        </button>
         <button type="button" class="btn btn-line" id="previewBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
           Quick Preview
+        </button>
+        <button type="button" class="btn" id="saveBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Save image
         </button>
       </div>
     </div>
@@ -543,16 +548,16 @@
       <div class="rv-count" id="rvCount"></div>
       <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
       <div class="rv-acts" id="rvActs">
-        <button type="button" class="btn btn-wa" id="rvShare">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
+        <button type="button" class="btn btn-wa btn-sm" id="rvShare">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
           Share this greeting
         </button>
-        <div class="actions split" style="margin-top:0">
-          <button type="button" class="btn" id="rvSave">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <div class="rv-row">
+          <a class="btn btn-primary btn-sm" href="greetings.html" id="rvMake">Create my custom wish</a>
+          <button type="button" class="btn btn-sm" id="rvSave">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Save image
           </button>
-          <a class="btn btn-primary" href="greetings.html" id="rvMake">Create my custom wish</a>
         </div>
         <div class="rv-make">Made with <b>ankitkrshah.github.io</b> &middot; yours in 30 seconds</div>
       </div>
@@ -1709,11 +1714,15 @@
       }
     }
     left = kids.length - designShown;
-    var btn = $('designMore');
+    var btn = $('designMore'), hint = $('designHint');
     btn.hidden = left <= 0;
     if (left > 0) {
       var step = Math.min(DESIGN_STEP, left);
       btn.textContent = 'Show ' + step + ' more design' + (step === 1 ? '' : 's');
+      /* The count is the point: nobody should think six is the whole set. */
+      if (hint) hint.textContent = designShown + ' of ' + kids.length + ' shown';
+    } else if (hint) {
+      hint.textContent = 'Tap to switch';
     }
   }
 
