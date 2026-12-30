@@ -149,6 +149,48 @@
       .picks-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px; }
     }
     @media (max-width: 480px) { .picks-grid { grid-template-columns: 1fr; } }
+
+    /* ---- First-visit community nudge ------------------------------------
+       One quiet card, shown three seconds after a first visit, then never
+       again. It folds to a single line and closes with the X; both states
+       keep it inside the page flow so it never covers the list. */
+    .vw { background: var(--card); border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 8px 22px rgba(15,23,42,0.06); padding: 10px 12px 11px 14px; display: flex; flex-direction: column; gap: 9px; position: relative; overflow: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .32s ease, transform .32s ease; }
+    .vw[hidden] { display: none; }
+    .vw.in { opacity: 1; transform: none; }
+    .vw::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: linear-gradient(180deg, #34D399, #1F3E63); }
+    .vw-top { display: flex; align-items: flex-start; gap: 9px; }
+    .vw-mark { width: 26px; height: 26px; flex: none; border-radius: 8px; background: linear-gradient(135deg, #142942, #1F3E63); color: #34D399; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+    .vw-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .vw-t-mini { display: none; }
+    .vw[data-folded="1"] .vw-t-full { display: none; }
+    .vw[data-folded="1"] .vw-t-mini { display: inline; }
+    .vw-title { font-size: 0.82rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+    .vw-sub { font-size: 0.7rem; color: var(--muted); line-height: 1.35; }
+    .vw-sub[hidden] { display: none; }
+    .vw-tools { display: flex; gap: 4px; flex: none; }
+    .vw-icb { position: relative; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 9px; cursor: pointer; transition: .12s; touch-action: manipulation; }
+    .vw-icb::after { content: ""; position: absolute; inset: -6px; }
+    .vw-icb:hover { color: var(--text); border-color: #6366f1; }
+    .vw-icb svg { transition: transform .18s ease; }
+    .vw[data-folded="1"] .vw-top { align-items: center; }
+    .vw[data-folded="1"] .vw-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vw[data-folded="1"] #vwFold svg { transform: rotate(-90deg); }
+    .vw-body { display: flex; gap: 7px; flex-wrap: wrap; }
+    .vw-body[hidden] { display: none; }
+    .vw-act { flex: 1 1 auto; min-height: 36px; padding: 8px 12px; border-radius: 10px; border: 1px solid transparent; background: var(--grad); color: #fff; font-family: inherit; font-size: 0.73rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .12s; touch-action: manipulation; }
+    .vw-act.ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .vw-act.ghost:hover { border-color: #6366f1; }
+    .vw-act:active { transform: translateY(1px); }
+    .vw-act:focus-visible, .vw-icb:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+    .vw-ping { animation: vwPing 1.5s ease 2; }
+    @keyframes vwPing { 0%, 100% { box-shadow: 0 8px 22px rgba(15,23,42,0.06); } 40% { box-shadow: 0 0 0 3px rgba(99,102,241,0.30), 0 8px 22px rgba(15,23,42,0.06); } }
+    .rev-share.vw-hint { border-color: #6366f1; color: #6366f1; animation: vwHint 1.1s ease 3; }
+    @keyframes vwHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.0); } 50% { box-shadow: 0 0 0 4px rgba(99,102,241,0.22); } }
+    [data-theme="dark"] .vw::before { background: linear-gradient(180deg, #34D399, #22D3EE); }
+    [data-theme="dark"] .vw-act:not(.ghost) { background: linear-gradient(135deg, #34D399, #22D3EE); color: #04241c; }
+    [data-theme="dark"] .vw-mark { background: linear-gradient(135deg, #1F3E63, #142942); }
+    @media (min-width: 640px) { .vw-act { flex: 0 0 auto; } .vw-copy { max-width: 560px; } }
+    @media (prefers-reduced-motion: reduce) { .vw { transition: none; transform: none; } }
   </style>
 
   <!-- Link preview -->
@@ -197,6 +239,37 @@
   </header>
 
   <main class="wrap">
+    <!-- First-visit nudge: community picks and review sharing. Shown once, after 3s. -->
+    <section class="vw" id="vwBanner" hidden aria-label="Community picks and reviews">
+      <div class="vw-top">
+        <span class="vw-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.1 5.4 5.4 2.1-5.4 2.1L12 18.2l-2.1-5.4L4.5 10.7l5.4-2.1z"/></svg>
+        </span>
+        <div class="vw-copy">
+          <p class="vw-title"><span class="vw-t-full">Watched something interesting lately?</span><span class="vw-t-mini">Watched something interesting?</span></p>
+          <p class="vw-sub" id="vwSub">Recommend your own pick to the community, or share your review card on social media.</p>
+        </div>
+        <div class="vw-tools">
+          <button type="button" class="vw-icb" id="vwFold" aria-expanded="true" aria-controls="vwBody" title="Collapse" aria-label="Collapse this banner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button type="button" class="vw-icb" id="vwClose" title="Close" aria-label="Close this banner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="vw-body" id="vwBody">
+        <button type="button" class="vw-act" id="vwRecommend">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Recommend a pick
+        </button>
+        <button type="button" class="vw-act ghost" id="vwShare">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Share a review
+        </button>
+      </div>
+    </section>
+
     <!-- 1. OTT Releases (OPEN BY DEFAULT: it is what the page is for) -->
     <section class="sec-shell" id="radar">
       <div class="sec-head releases" data-toggle-head="body-radar">
@@ -1050,6 +1123,125 @@
     loadSaved();
     loadRadar();
     loadData();
+
+    /* ---- First-visit community nudge -------------------------------------
+       Only for a first visit: the visit is recorded the moment the page
+       loads, so a reload, a second visit or a closed banner all count as
+       "seen" and the card never comes back. A visitor who has already saved
+       titles is treated as returning too. Without usable storage it stays
+       hidden rather than nagging on every load. */
+    (function initVisitNudge() {
+      const el = document.getElementById("vwBanner");
+      if (!el) return;
+      let store = null;
+      try {
+        const probe = "__vw_probe__";
+        localStorage.setItem(probe, "1");
+        localStorage.removeItem(probe);
+        store = localStorage;
+      } catch { store = null; }
+      if (!store) return;
+      let returning = false;
+      try {
+        returning = !!(store.getItem("ankit_watchlist_welcome_v1") || store.getItem(SAVED_KEY));
+      } catch { returning = false; }
+      if (returning) return;
+      try { store.setItem("ankit_watchlist_welcome_v1", "seen"); } catch { }
+
+      const sub = document.getElementById("vwSub");
+      const body = document.getElementById("vwBody");
+      const fold = document.getElementById("vwFold");
+      const root = document.documentElement;
+
+      const setFolded = (folded) => {
+        el.dataset.folded = folded ? "1" : "0";
+        sub.hidden = folded;
+        body.hidden = folded;
+        fold.setAttribute("aria-expanded", String(!folded));
+        fold.setAttribute("aria-label", folded ? "Expand this banner" : "Collapse this banner");
+        fold.title = folded ? "Expand" : "Collapse";
+      };
+
+      setTimeout(() => {
+        const before = document.documentElement.scrollHeight;
+        const y = window.scrollY;
+        el.hidden = false;
+        const grew = document.documentElement.scrollHeight - before;
+        /* The card sits at the top of the page, so keep a reader who is
+           already scrolled down exactly where they were. */
+        if (y > 4 && grew > 0) {
+          const prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          window.scrollTo(0, y + grew);
+          root.style.scrollBehavior = prev;
+        }
+        requestAnimationFrame(() => el.classList.add("in"));
+      }, 3000);
+
+      document.getElementById("vwClose").addEventListener("click", (e) => {
+        e.stopPropagation();
+        try { store.setItem("ankit_watchlist_welcome_v1", "closed"); } catch { }
+        el.classList.remove("in");
+        setTimeout(() => el.remove(), 240);
+      });
+
+      fold.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setFolded(el.dataset.folded !== "1");
+      });
+
+      /* The picks section sits under a long releases grid, so a smooth scroll
+         can run for tens of thousands of pixels. Land at once when it is far. */
+      const goTo = (target) => {
+        if (!target) return;
+        const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 8);
+        if (Math.abs(y - window.scrollY) > 3000) {
+          const prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          window.scrollTo(0, y);
+          root.style.scrollBehavior = prev;
+        } else {
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      };
+
+      const openSection = (secId, bodyId) => {
+        const secBody = document.getElementById(bodyId);
+        const chev = document.getElementById("btn-" + bodyId);
+        if (secBody && secBody.hidden) {
+          secBody.hidden = false;
+          if (chev) chev.setAttribute("aria-expanded", "true");
+        }
+        const sec = document.getElementById(secId);
+        if (!sec) return null;
+        sec.classList.remove("vw-ping");
+        void sec.offsetWidth;
+        sec.classList.add("vw-ping");
+        setTimeout(() => sec.classList.remove("vw-ping"), 3400);
+        return sec;
+      };
+
+      document.getElementById("vwRecommend").addEventListener("click", () => {
+        const sec = openSection("submit-form", "body-rec");
+        goTo(sec);
+        showToast("Recommend below \u2014 takes about 30 seconds");
+        setFolded(true);
+      });
+
+      document.getElementById("vwShare").addEventListener("click", () => {
+        const sec = openSection("explorer", "body-picks");
+        goTo(sec);
+        setFolded(true);
+        setTimeout(() => {
+          const btn = document.querySelector("#cards-grid .rev-share");
+          if (!btn) { showToast("Reviews load with the picks \u2014 tap a share icon"); return; }
+          btn.classList.add("vw-hint");
+          setTimeout(() => btn.classList.remove("vw-hint"), 4200);
+          showToast("Tap the share icon on any review");
+        }, 500);
+      });
+    })();
+
   </script>
 </body>
 </html>
