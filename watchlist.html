@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -563,6 +563,7 @@
     };
     waBtn.href = `https://wa.me/?text=${encodeURIComponent("Watchlist Radar — India OTT, English Streams & Community Picks: " + PAGE_URL)}`;
     shareBtn.onclick = async () => {
+      if (window.AppShare && AppShare.text(document.title + " " + PAGE_URL)) return;
       if (navigator.share) { try { await navigator.share({ title: document.title, url: PAGE_URL }); return; } catch {} }
       window.open(waBtn.href, "_blank", "noopener");
     };

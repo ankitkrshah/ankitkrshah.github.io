@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV Studio — Free CV Analyzer, Builder &amp; 47 Word Templates | CMA Ankit Shah</title>
@@ -2671,7 +2671,7 @@
     const u = location.href;
     document.getElementById('waBtn').href = `https://wa.me/?text=${encodeURIComponent('Free CV Studio: ' + u)}`;
     document.getElementById('copyBtn').onclick = () => { navigator.clipboard?.writeText(u); showToast('Link copied'); };
-    document.getElementById('shareBtn').onclick = () => navigator.share ? navigator.share({ title: 'CV Studio', url: u }) : showToast('Link ready');
+    document.getElementById('shareBtn').onclick = () => (window.AppShare && AppShare.text('CV Studio - ' + u)) || (navigator.share ? navigator.share({ title: 'CV Studio', url: u }) : showToast('Link ready'));
 
     document.getElementById('tplSelect').innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
     const tplCount = String(TEMPLATES.length);

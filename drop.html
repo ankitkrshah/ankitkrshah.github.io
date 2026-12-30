@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -492,6 +492,7 @@
         text: "Transfer files & links directly between phone and PC with QuickDrop:",
         url: PAGE_URL
       };
+      if (window.AppShare && AppShare.text(shareData.text + " " + PAGE_URL)) return;
       if (navigator.share) {
         try {
           await navigator.share(shareData);

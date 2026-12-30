@@ -173,6 +173,22 @@
     }
   }
 
+  /* A link fired as an event instead of clicked - which is what the bundled
+     file-saver library does, and it is how CV Studio's exports go out. */
+  function takeOverDispatch() {
+    var dispatch = EventTarget.prototype.dispatchEvent;
+    if (!dispatch || dispatch.__appSave) return;
+    var wrapped = function (ev) {
+      if (ev && ev.type === 'click' && bridge()) {
+        var a = downloadAnchor(this);
+        if (a && save(a.getAttribute('href') || '', anchorName(a), null)) return true;
+      }
+      return dispatch.apply(this, arguments);
+    };
+    wrapped.__appSave = true;
+    EventTarget.prototype.dispatchEvent = wrapped;
+  }
+
   /* Pages that call the app's own save directly (Smart Widgets does). */
   function takeOverDirect() {
     var direct = window.__appSaveUrl;
@@ -188,6 +204,7 @@
   function install() {
     if (!bridge()) return;
     takeOverClicks();
+    takeOverDispatch();
     takeOverDirect();
   }
 
@@ -203,6 +220,41 @@
   ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'visibilitychange'].forEach(function (name) {
     try { window.addEventListener(name, install, true); } catch (e) {}
   });
+
+  /* Sharing, where the app can host a real Android share sheet. A WebView has
+     no navigator.share, so without this every Share button in the app fell back
+     to saving a copy or copying a link. */
+  window.AppShare = {
+    can: function () {
+      try {
+        if (typeof window.__cmaShareBlob === 'function') return true;
+        return !!(window.CMAShareOut && typeof window.CMAShareOut.text === 'function');
+      } catch (e) { return false; }
+    },
+    text: function (text) {
+      try {
+        if (window.CMAShareOut && typeof window.CMAShareOut.text === 'function') {
+          window.CMAShareOut.text(String(text == null ? '' : text));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    },
+    file: function (blob, name, text) {
+      if (!blob || typeof window.__cmaShareBlob !== 'function') return Promise.resolve(false);
+      try {
+        return window.__cmaShareBlob(blob, name || 'file', text || '').then(
+          function () { return true; }, function () { return false; });
+      } catch (e) { return Promise.resolve(false); }
+    },
+    to: function (blob, name, text, pkg) {
+      if (!blob || typeof window.__cmaShareBlobTo !== 'function') return Promise.resolve(false);
+      try {
+        return window.__cmaShareBlobTo(blob, name || 'file', text || '', pkg || '').then(
+          function () { return true; }, function () { return false; });
+      } catch (e) { return Promise.resolve(false); }
+    }
+  };
 
   /* For a page that would rather hand over the bytes it already has. */
   window.AppSave = {

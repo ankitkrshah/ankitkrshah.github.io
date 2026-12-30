@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
@@ -2563,7 +2563,7 @@
       $('pagesGrid').innerHTML = html;
 
       var shareBtn = $('shareDocBtn');
-      shareBtn.hidden = !(navigator.canShare && navigator.share);
+      shareBtn.hidden = !((navigator.canShare && navigator.share) || (window.AppShare && AppShare.can()));
     }
 
     var lastDeleted = null;
@@ -3677,6 +3677,17 @@
       setBusy(btn, true, 'Preparing');
       makePdfBlob().then(function (blob) {
         var file = new File([blob], safeName($('fileName').value, 'pdf'), { type: 'application/pdf' });
+        if (window.AppShare && window.AppShare.file(file, file.name, '').then(function (ok) {
+          if (ok) { setBusy(btn, false); return true; }
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: $('fileName').value || 'Scanned document' }).catch(function () {});
+          } else {
+            download(blob, file.name);
+            toast('Sharing is not available here, so the PDF was saved');
+          }
+          setBusy(btn, false);
+          return true;
+        })) return;
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           return navigator.share({ files: [file], title: $('fileName').value || 'Scanned document' });
         }
@@ -3817,6 +3828,7 @@
       var wa = $('waLink');
       wa.href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT + ' ' + PAGE_URL);
       $('sharePageBtn').addEventListener('click', function () {
+        if (window.AppShare && AppShare.text(SHARE_TEXT + ' ' + PAGE_URL)) return;
         if (navigator.share) {
           navigator.share({ title: 'Free Doc Scanner', text: SHARE_TEXT, url: PAGE_URL }).catch(function () {});
         } else {

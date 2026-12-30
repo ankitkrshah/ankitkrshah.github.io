@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -2071,6 +2071,7 @@
     async function shareSharedPdf() {
       if (!sharedPdfBytes) return;
       const file = new File([sharedPdfBytes], sharedPdfName, { type: "application/pdf" });
+      if (window.AppShare && await AppShare.file(file, file.name, "")) return;
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: sharedPdfName });
       } else {

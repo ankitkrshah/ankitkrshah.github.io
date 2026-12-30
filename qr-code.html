@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -1071,6 +1071,7 @@
 
   async function shareResult(text) {
     const payloadWithCredit = `${text}${GENERATED_BY_FOOTER}`;
+    if (window.AppShare && AppShare.text(payloadWithCredit)) return;
     if (navigator.share) {
       try { await navigator.share({ title: 'Scanned QR Result', text: payloadWithCredit }); } catch (e) {}
     } else {
@@ -1084,6 +1085,7 @@
   }
 
   async function sharePage() {
+    if (window.AppShare && AppShare.text('Smart QR Scanner & Studio - CMA Ankit: ' + PAGE_URL)) return;
     if (navigator.share) {
       try {
         await navigator.share({

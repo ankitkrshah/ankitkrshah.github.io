@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/app-save.js?v=2"></script>
+<script src="/app-save.js?v=4"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 <title>Private Image Studio | CMA Ankit Shah</title>
@@ -1188,6 +1188,8 @@
       const { blob } = await exportBlob();
       if (!blob) return;
       const f = new File([blob], "image-studio." + (EXT[S.out.fmt] || "jpg"), { type: S.out.fmt });
+      /* Inside the app the share sheet is the app's own. */
+      if (window.AppShare && await AppShare.file(f, f.name, "Edited photo")) return;
       try { await navigator.share({ files: [f], title: "Edited photo" }); } catch (e) { toast("Sharing was cancelled."); }
     }
     SHEETS.export = {
@@ -1205,7 +1207,7 @@
         <button class="chip ${S.out.lock ? "on" : ""}" id="expLock" title="Keep proportions">${S.out.lock ? "🔗" : "🔓"}</button>
         <div class="field"><label>Height</label><input type="number" id="expH" min="16" value="${dh}"></div></div>
         <div class="row"><button class="btn" id="expGo">⬇ Download</button>
-        <button class="btn ghost" id="expShare" ${navigator.canShare ? "" : "disabled"}>Share</button>
+        <button class="btn ghost" id="expShare" ${(navigator.canShare || (window.AppShare && AppShare.can())) ? "" : "disabled"}>Share</button>
         <button class="btn ghost sm" id="expOrig">Reset size</button></div>
         <p class="note" id="expInfo">Target size: the studio lowers quality (and for PNG the pixels) until the file fits. Leave it empty for best quality.</p>`;
       },
