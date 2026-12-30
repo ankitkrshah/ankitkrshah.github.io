@@ -1,5 +1,5 @@
 {
-  "last_updated": "30-Dec-26 · 02:21 PM IST",
+  "last_updated": "30-Dec-26 · 03:16 PM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -24,7 +24,7 @@
       "de": "0.20×",
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
-      "subscription": 667.25,
+      "subscription": 859.91,
       "gmp_rs": 45.0,
       "gmp_pct": 55.6,
       "verdict": "YES (APPLY)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "667.25×",
+          "value": "859.91×",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -141,7 +141,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 9.57,
+      "subscription": 10.84,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -175,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "9.57×",
+          "value": "10.84×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -258,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 7.4,
+      "subscription": 9.76,
       "gmp_rs": 2.75,
       "gmp_pct": 1.0,
       "verdict": "WATCH",
@@ -292,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "7.4×",
+          "value": "9.76×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -372,7 +372,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 3.48,
+      "subscription": 4.53,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
@@ -406,7 +406,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "3.48×",
+          "value": "4.53×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
