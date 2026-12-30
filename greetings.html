@@ -95,20 +95,20 @@
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     border-bottom: 1px solid var(--line);
-    padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
+    padding: calc(5px + env(safe-area-inset-top)) 12px 5px;
   }
   .topbar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
   .home-btn {
     display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 13px; border-radius: 11px;
+    padding: 6px 10px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--soft);
     color: var(--ink); text-decoration: none;
-    font-size: 0.84rem; font-weight: 650;
+    font-size: 0.8rem; font-weight: 650;
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.01em; margin-left: auto; }
+  .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.01em; margin-left: auto; }
   .brand span { color: var(--gold-2); }
 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 13px 16px 0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 10px 16px 0; }
 
   .eyebrow {
     display: inline-flex; align-items: center; gap: 5px;
@@ -117,8 +117,8 @@
   }
   h1 {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400; font-size: clamp(1.5rem, 6.2vw, 1.95rem);
-    line-height: 1.1; letter-spacing: -0.01em; margin: 9px 0 5px;
+    font-weight: 400; font-size: clamp(1.38rem, 5.6vw, 1.72rem);
+    line-height: 1.1; letter-spacing: -0.01em; margin: 7px 0 4px;
   }
   h1 em { font-style: italic; color: var(--gold-2); }
   .lede { color: var(--muted); font-size: 0.84rem; max-width: 34rem; line-height: 1.45; }
@@ -167,16 +167,20 @@
 
   .field { margin-top: 12px; }
   .field:first-of-type { margin-top: 0; }
-  .field label { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+  .field label {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 700;
+  }
   .field input, .field textarea {
-    width: 100%; padding: 12px 13px; border-radius: var(--r-sm);
+    width: 100%; min-width: 0; padding: 12px 13px; border-radius: var(--r-sm);
     background: rgba(255,255,255,0.045); border: 1px solid var(--line);
     font-size: 0.95rem; color: var(--ink); resize: vertical;
   }
   .field textarea { min-height: 78px; line-height: 1.45; }
   .field input:focus, .field textarea:focus { border-color: var(--line-2); background: rgba(255,255,255,0.07); outline: none; }
-  .field .count { float: right; font-size: 0.68rem; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field .count { margin-left: auto; font-size: 0.68rem; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 480px) { .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .presets {
     display: flex; gap: 7px; overflow-x: auto; padding: 1px 14px 8px 1px; margin: 0 -2px;
@@ -186,7 +190,7 @@
   }
   .presets::-webkit-scrollbar { display: none; }
   .chip {
-    flex: 0 0 auto; width: 11.6rem; height: 4.55rem; text-align: left; scroll-snap-align: start;
+    flex: 0 0 auto; width: 11.6rem; height: 3.95rem; text-align: left; scroll-snap-align: start;
     padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line);
     background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 2px;
     overflow: hidden; transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
@@ -195,8 +199,8 @@
   .chip[aria-pressed="true"] b { color: var(--gold); }
   .chip .snip {
     font-size: 0.74rem; line-height: 1.3; color: #c9c2b4;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.12) 100%);
-    mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.12) 100%);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; text-overflow: ellipsis;
   }
   .chip[aria-pressed="true"] .snip { color: #efe9dc; }
   .chip:active { transform: scale(0.985); }
@@ -334,13 +338,37 @@
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 310; }
 
+  .designs.clipped .design:nth-child(n+4) { display: none; }
+  .more {
+    display: block; width: 100%; margin-top: 9px; padding: 10px 12px;
+    border-radius: 11px; border: 1px dashed var(--line-2);
+    color: var(--gold-2); font-size: 0.78rem; font-weight: 650;
+    background: rgba(216,180,106,0.05);
+  }
+  .more:active { transform: scale(0.99); }
+  .qlist { display: flex; flex-direction: column; gap: 7px; max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
+  .qgroup { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 800; margin: 7px 0 0; }
+  .qrow {
+    text-align: left; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04); font-size: 0.8rem; line-height: 1.4; color: #e8e2d6;
+  }
+  .qrow .who { display: block; margin-top: 4px; font-size: 0.72rem; color: var(--muted); }
+  .qrow[aria-pressed="true"] { border-color: var(--gold); background: rgba(216,180,106,0.12); color: var(--ink); }
+  .credit { margin-top: 7px; font-size: 0.74rem; color: var(--gold-2); }
+  .rv-count { display: none; font-size: 0.72rem; letter-spacing: 0.05em; color: rgba(255,255,255,0.6); text-align: center; }
+  .rv-hint {
+    display: none; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); text-align: center; animation: pulse 2.6s var(--ease) infinite;
+  }
+  .rv-count.on, .rv-hint.on { display: block; }
+
   @media (min-width: 720px) {
     .actions.split { grid-template-columns: 1fr 1fr; }
     .stage { max-width: 430px; margin-left: auto; margin-right: auto; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 400px) {
     .designs { gap: 6px; }
-    .design .dname { font-size: 0.54rem; }
+    .design .dname { font-size: 0.5rem; letter-spacing: 0.02em; padding: 4px 3px 5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
@@ -378,7 +406,8 @@
 
     <div class="panel">
       <div class="panel-h"><h2>Design</h2><span class="hint" id="designHint">Tap to switch</span></div>
-      <div class="designs" id="designs" role="group" aria-label="Choose a design"></div>
+      <div class="designs clipped" id="designs" role="group" aria-label="Choose a design"></div>
+      <button type="button" class="more" id="designMore">Show all 6 designs</button>
     </div>
 
     <div class="panel">
@@ -397,13 +426,19 @@
       <div class="field">
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
+        <div class="credit" id="msgCredit" hidden></div>
       </div>
+      <div class="panel-h" style="margin:14px 0 8px"><h2>Quotes</h2><span class="hint">Tap one to use it</span></div>
+      <div class="presets" id="quotes" role="group" aria-label="Quotes"></div>
+      <button type="button" class="more" id="quoteMore">Show all 20 quotes</button>
+      <div class="qlist" id="qlist" hidden></div>
       <div class="field">
         <label for="fFont">Typeface</label>
         <select id="fFont">
-          <option value="0">Classic serif</option>
-          <option value="1">Modern sans</option>
-          <option value="2">Editorial</option>
+          <option value="0">Design default</option>
+          <option value="1">Classic serif</option>
+          <option value="2">Modern sans</option>
+          <option value="3">Editorial</option>
         </select>
       </div>
     </div>
@@ -452,6 +487,8 @@
       </button>
       <div class="env-cta" id="envCta">Tap to open</div>
       <div class="rv-card" id="rvCard"><canvas id="rvCanvas" width="1080" height="1350"></canvas></div>
+      <div class="rv-count" id="rvCount"></div>
+      <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
       <div class="rv-acts" id="rvActs">
         <button type="button" class="btn btn-wa" id="rvShare">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
@@ -513,10 +550,11 @@
 
         bodyBlock(g, d, 690, 1110, {
           toLabel: 'FOR ', toFont: '600 30px ' + SANS, toColor: 'rgba(247,244,238,0.92)', toSize: 30, toTrack: 6, gap: 62,
-          msgFont: 'italic 400 44px ' + SERIF, msgColor: 'rgba(247,244,238,0.94)', msgSize: 44, lineH: 64, maxW: 720
+          msgFont: 'italic 400 44px ' + SERIF, msgColor: 'rgba(247,244,238,0.94)', msgSize: 44, lineH: 64, maxW: 720,
+          creditFont: 'italic 400 30px ' + SERIF, creditSize: 30, creditColor: 'rgba(240,215,154,0.9)'
         });
 
-        if (d.from) tracked(g, '— ' + d.from.toUpperCase(), W / 2, 1168, 5, '600 27px ' + SANS, 'rgba(240,215,154,0.9)');
+        if (d.from) fromLine(g, d.from, W / 2, 1168, 'italic 400 42px ' + SERIF, 'rgba(240,215,154,0.92)');
         tracked(g, SITE, W / 2, 1262, 3.4, '400 19px ' + SANS, 'rgba(247,244,238,0.34)');
       }
     },
@@ -549,10 +587,11 @@
 
         bodyBlock(g, d, 710, 1110, {
           toLabel: 'DEAR ', toFont: '600 26px ' + SANS, toColor: 'rgba(23,20,16,0.68)', toSize: 26, toTrack: 5.5, gap: 56,
-          msgFont: '400 42px ' + SERIF, msgColor: 'rgba(23,20,16,0.92)', msgSize: 42, lineH: 60, maxW: 700
+          msgFont: '400 42px ' + SERIF, msgColor: 'rgba(23,20,16,0.92)', msgSize: 42, lineH: 60, maxW: 700,
+          creditFont: 'italic 400 30px ' + SERIF, creditSize: 30, creditColor: 'rgba(23,20,16,0.62)'
         });
 
-        if (d.from) tracked(g, 'WITH LOVE, ' + d.from.toUpperCase(), W / 2, 1166, 4.5, '600 24px ' + SANS, 'rgba(23,20,16,0.72)');
+        if (d.from) fromLine(g, d.from, W / 2, 1166, 'italic 400 40px ' + SERIF, 'rgba(23,20,16,0.78)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(23,20,16,0.34)');
       }
     },
@@ -586,10 +625,11 @@
 
         bodyBlock(g, d, 690, 1110, {
           toLabel: 'FOR ', toFont: '600 27px ' + SANS, toColor: 'rgba(255,255,255,0.74)', toSize: 27, toTrack: 6, gap: 60,
-          msgFont: '300 42px ' + SANS, msgColor: 'rgba(255,255,255,0.95)', msgSize: 42, lineH: 62, maxW: 720
+          msgFont: '300 42px ' + SANS, msgColor: 'rgba(255,255,255,0.95)', msgSize: 42, lineH: 62, maxW: 720,
+          creditFont: '300 29px ' + SANS, creditSize: 29, creditColor: 'rgba(255,255,255,0.66)'
         });
 
-        if (d.from) tracked(g, 'FROM ' + d.from.toUpperCase(), W / 2, 1168, 6, '600 24px ' + SANS, 'rgba(255,255,255,0.72)');
+        if (d.from) fromLine(g, d.from, W / 2, 1168, '400 40px ' + SANS, 'rgba(255,255,255,0.82)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,255,255,0.34)');
       }
     },
@@ -618,10 +658,11 @@
 
         bodyBlock(g, d, 744, 1120, {
           toLabel: 'TO ', toFont: '600 27px ' + SANS, toColor: 'rgba(255,236,214,0.9)', toSize: 27, toTrack: 6, gap: 58,
-          msgFont: '300 42px ' + SANS, msgColor: 'rgba(255,246,236,0.95)', msgSize: 42, lineH: 60, maxW: 700
+          msgFont: '300 42px ' + SANS, msgColor: 'rgba(255,246,236,0.95)', msgSize: 42, lineH: 60, maxW: 700,
+          creditFont: '300 29px ' + SANS, creditSize: 29, creditColor: 'rgba(255,214,170,0.82)'
         });
 
-        if (d.from) tracked(g, '— ' + d.from.toUpperCase(), W / 2, 1170, 5, '600 25px ' + SANS, 'rgba(255,196,120,0.9)');
+        if (d.from) fromLine(g, d.from, W / 2, 1170, '300 40px ' + SANS, 'rgba(255,214,170,0.95)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,246,236,0.34)');
       }
     },
@@ -652,10 +693,11 @@
 
         bodyBlock(g, d, 692, 1112, {
           toLabel: 'FOR ', toFont: '600 29px ' + SANS, toColor: 'rgba(240,246,240,0.9)', toSize: 29, toTrack: 6, gap: 60,
-          msgFont: 'italic 400 43px ' + SERIF, msgColor: 'rgba(240,246,240,0.93)', msgSize: 43, lineH: 62, maxW: 712
+          msgFont: 'italic 400 43px ' + SERIF, msgColor: 'rgba(240,246,240,0.93)', msgSize: 43, lineH: 62, maxW: 712,
+          creditFont: 'italic 400 29px ' + SERIF, creditSize: 29, creditColor: 'rgba(230,185,141,0.85)'
         });
 
-        if (d.from) tracked(g, '— ' + d.from.toUpperCase(), W / 2, 1168, 5, '600 26px ' + SANS, 'rgba(230,185,141,0.92)');
+        if (d.from) fromLine(g, d.from, W / 2, 1168, 'italic 400 42px ' + SERIF, 'rgba(230,185,141,0.95)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(240,246,240,0.32)');
       }
     },
@@ -688,10 +730,11 @@
 
         bodyBlock(g, d, 748, 1122, {
           toLabel: 'DEAR ', toFont: '600 25px ' + SANS, toColor: 'rgba(58,31,39,0.6)', toSize: 25, toTrack: 5.5, gap: 54,
-          msgFont: 'italic 400 40px ' + SERIF, msgColor: 'rgba(58,31,39,0.9)', msgSize: 40, lineH: 58, maxW: 690
+          msgFont: 'italic 400 40px ' + SERIF, msgColor: 'rgba(58,31,39,0.9)', msgSize: 40, lineH: 58, maxW: 690,
+          creditFont: 'italic 400 28px ' + SERIF, creditSize: 28, creditColor: 'rgba(58,31,39,0.6)'
         });
 
-        if (d.from) tracked(g, 'WITH LOVE, ' + d.from.toUpperCase(), W / 2, 1166, 4.5, '600 23px ' + SANS, 'rgba(58,31,39,0.66)');
+        if (d.from) fromLine(g, d.from, W / 2, 1166, 'italic 400 40px ' + SERIF, 'rgba(58,31,39,0.8)');
         tracked(g, SITE, W / 2, 1250, 3.4, '500 19px ' + SANS, 'rgba(58,31,39,0.32)');
       }
     }
@@ -699,19 +742,48 @@
 
   /* One body block for every design: names and message centred in a band, so a
      short message and a long one both sit where the eye expects them. */
+  /* One body block for every design. A quote can be twice as long as a typed
+     line, so the type shrinks a step at a time until it fits the band instead of
+     running into the year above or the signature below. */
   function bodyBlock(g, d, top, bottom, cfg) {
-    var lines = [], i;
-    if (d.msg) { g.font = cfg.msgFont; lines = wrapLines(g, d.msg, cfg.maxW).slice(0, 4); }
-    var blockH = (d.to ? cfg.toSize + cfg.gap : 0) + lines.length * cfg.lineH;
+    var size = cfg.msgSize, lineH = cfg.lineH, lines = [], i, k;
+    var maxLines = cfg.maxLines || 5;
+    if (d.msg) {
+      for (k = 0; k < 12; k++) {
+        g.font = withSize(cfg.msgFont, size);
+        lines = wrapLines(g, d.msg, cfg.maxW);
+        if (lines.length <= maxLines) break;
+        size *= 0.93; lineH *= 0.93;
+      }
+    }
+    var creditH = d.cr ? (cfg.creditSize || 30) * 1.9 : 0;
+    var blockH = (d.to ? cfg.toSize + cfg.gap : 0) + lines.length * lineH + creditH;
     var y = top + Math.max(0, (bottom - top - blockH) / 2);
     if (d.to) {
       y += cfg.toSize * 0.78;
       tracked(g, cfg.toLabel + d.to.toUpperCase(), W / 2, y, cfg.toTrack, cfg.toFont, cfg.toColor);
       y += cfg.gap - cfg.toSize * 0.78;
     }
-    g.textAlign = 'center'; g.font = cfg.msgFont; g.fillStyle = cfg.msgColor;
-    y += cfg.msgSize * 0.76;
-    for (i = 0; i < lines.length; i++) { g.fillText(lines[i], W / 2, y); y += cfg.lineH; }
+    g.textAlign = 'center'; g.font = withSize(cfg.msgFont, size); g.fillStyle = cfg.msgColor;
+    y += size * 0.76;
+    for (i = 0; i < lines.length; i++) { g.fillText(lines[i], W / 2, y); y += lineH; }
+    if (d.cr) {
+      y += (cfg.creditSize || 30) * 0.7;
+      g.font = withSize(cfg.creditFont || cfg.msgFont, cfg.creditSize || 30);
+      g.globalAlpha = 0.78; g.fillStyle = cfg.creditColor || cfg.msgColor;
+      g.fillText('\u2014 ' + d.cr, W / 2, y);
+      g.globalAlpha = 1;
+    }
+  }
+  function withSize(font, size) { return String(font).replace(/\d+px/, Math.round(size) + 'px'); }
+  /* The signature reads like a signature: a tilde and the name as he typed it,
+     never shouted in capitals. */
+  function fromLine(g, name, cx, y, font, color) {
+    var t = '~ ' + name, m = /(\d+)px/.exec(font), size = m ? parseInt(m[1], 10) : 40;
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = color;
+    g.font = font;
+    while (g.measureText(t).width > 840 && size > 18) { size -= 2; g.font = withSize(font, size); }
+    g.fillText(t, cx, y);
   }
 
   /* ---------- drawing helpers ---------- */
@@ -789,7 +861,8 @@
     g.clearRect(0, 0, W, H);
     g.textBaseline = 'alphabetic';
     d.draw(g, {
-      to: data.t || '', from: data.f || '', msg: data.m || '', year: data.y || YEAR
+      to: data.t || '', from: data.f || '', msg: data.m || '', year: data.y || YEAR,
+      cr: data.cr || ''
     });
     return d;
   }
@@ -841,7 +914,36 @@
   var PRESET_LABELS = ['Quiet wins', 'Full tables', 'New pages', 'Kind year', 'Bright year',
                        'Good health', 'Start it', 'Gentler', 'Festive', 'Clean slate'];
 
+  /* The quotes are his, kept exactly as he sent them: the quotation marks stay,
+     the attribution stays, and the two groups that came without a name carry no
+     dash on the card. */
+  var QUOTES = [
+    { g: 'Popular', t: '"Cheers to a new year and another chance for us to get it right."', a: 'Oprah Winfrey' },
+    { g: 'Popular', t: '"Tomorrow is the first blank page of a 365-page book. Write a good one."', a: 'Brad Paisley' },
+    { g: 'Popular', t: '"The best is yet to come."', a: 'Frank Sinatra' },
+    { g: 'Popular', t: '"Write it on your heart that every day is the best day in the year."', a: 'Ralph Waldo Emerson' },
+    { g: 'Popular', t: '"And now we welcome the new year. Full of things that have never been."', a: 'Rainer Maria Rilke' },
+    { g: 'Popular', t: '"For last year\'s words belong to last year\'s language, and next year\'s words await another voice."', a: 'T.S. Eliot' },
+    { g: 'Popular', t: '"Drop the last year into the silent limbo of the past. Let it go, for it was imperfect, and thank God that it can go."', a: 'Brooks Atkinson' },
+    { g: 'Professional', t: '"Wishing you a year of bold decisions, seamless execution, and meaningful growth."', a: '' },
+    { g: 'Professional', t: '"May the new year bring clear vision, strong partnerships, and rewarding milestones."', a: '' },
+    { g: 'Professional', t: '"Here\'s to turning last year\'s lessons into this year\'s leverage. Happy New Year."', a: '' },
+    { g: 'Professional', t: '"Wishing you resilience in challenges, clarity in strategy, and excellence in every endeavor."', a: '' },
+    { g: 'Professional', t: '"New year, sharper focus, bigger impact. Wishing you a prosperous year ahead."', a: '' },
+    { g: 'Professional', t: '"May your hard work compound into extraordinary results in the coming year."', a: '' },
+    { g: 'Professional', t: '"Cheers to continued collaboration, innovation, and shared success in the new year."', a: '' },
+    { g: 'Unique', t: '"Don\'t just carry old goals into a new calendar; audit your priorities and build fresh momentum."', a: '' },
+    { g: 'Unique', t: '"A new year isn\'t a magic reset button—it\'s a clean spreadsheet waiting for better inputs."', a: '' },
+    { g: 'Unique', t: '"May you have the courage to close tabs that no longer serve you and open ones that inspire you."', a: '' },
+    { g: 'Unique', t: '"Here\'s to 365 days of quiet consistency over loud resolutions."', a: '' },
+    { g: 'Unique', t: '"Leave behind the noise of last year and step into the signal of the next."', a: '' },
+    { g: 'Unique', t: '"Time moves forward either way; may this be the year you steer it with intention."', a: '' }
+  ];
+
+  /* Option 0 keeps each design's own pairing: the serif designs stay serif and
+     the two modern ones stay sans. The other three force one family everywhere. */
   var FONT_CHOICES = [
+    { label: 'Design default' },
     { label: 'Classic serif', family: '"Cormorant Garamond"' },
     { label: 'Modern sans', family: '"Manrope"' },
     { label: 'Editorial', family: '"Playfair Display"' }
@@ -849,10 +951,11 @@
   var SERIF_BASE = '"Noto Serif Devanagari", Georgia, "Times New Roman", serif';
   var SANS_BASE = '"Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
+  var SERIF_OWN = SERIF, SANS_OWN = SANS;
   function applyFonts(i) {
     var c = FONT_CHOICES[i] || FONT_CHOICES[0];
-    SERIF = c.family + ', ' + SERIF_BASE;
-    SANS = c.family + ', ' + SANS_BASE;
+    SERIF = (c.family || SERIF_OWN.split(',')[0]) + ', ' + SERIF_BASE;
+    SANS = (c.family || SANS_OWN.split(',')[0]) + ', ' + SANS_BASE;
   }
 
   /* The link carries the greeting itself: one byte for the design, one for the
@@ -863,22 +966,26 @@
     var enc = new TextEncoder();
     var to = enc.encode(d.t || ''), fr = enc.encode(d.f || ''), msg = enc.encode(d.m || '');
     var pi = PRESETS.indexOf(d.m || '');
+    var qi = (typeof d.q === 'number' && d.q >= 0 && QUOTES[d.q] && QUOTES[d.q].t === d.m) ? d.q : -1;
+    if (qi >= 0) pi = -1;
     var di = 0, i;
     for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
     var n = 3 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) +
-            (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0));
+            (qi >= 0 ? 1 : (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0)));
     var b = new Uint8Array(n), k = 0;
     b[k++] = 0x20 | (di & 0x0f);
     b[k++] = ((d.fn || 0) & 0x07) << 5 | ((d.y - 2020) & 0x1f);
-    b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) | (pi < 0 && msg.length ? 8 : 0);
+    b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) |
+             (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (qi >= 0 ? 32 : 0);
     if (to.length) { b[k++] = to.length; b.set(to, k); k += to.length; }
     if (fr.length) { b[k++] = fr.length; b.set(fr, k); k += fr.length; }
-    if (pi >= 0) b[k++] = pi;
+    if (qi >= 0) b[k++] = qi;
+    else if (pi >= 0) b[k++] = pi;
     else if (msg.length) { b[k++] = msg.length; b.set(msg, k); k += msg.length; }
     return b64bytes(b);
   }
   function unpack(str) {
-    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0 };
+    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0, q: -1, cr: '' };
     if (!u8 || !u8.length) return null;
     if (u8[0] === 0x7b) {                       /* an older link, kept working */
       var o = JSON.parse(b64dec(str));
@@ -886,7 +993,7 @@
       return {
         d: DESIGNS.some(function (x) { return x.id === o.d; }) ? o.d : 'midnight',
         t: String(o.t || '').slice(0, 34), f: String(o.f || '').slice(0, 34),
-        m: String(o.m || '').slice(0, 200), y: parseInt(o.y, 10) || YEAR, fn: 0
+        m: String(o.m || '').slice(0, 200), y: parseInt(o.y, 10) || YEAR, fn: 0, q: -1, cr: ''
       };
     }
     if ((u8[0] >> 4) !== 2 || u8.length < 3) return null;
@@ -898,13 +1005,17 @@
     var dec = new TextDecoder(), len;
     if (flags & 1) { len = u8[i++]; d.t = dec.decode(u8.subarray(i, i + len)); i += len; }
     if (flags & 2) { len = u8[i++]; d.f = dec.decode(u8.subarray(i, i + len)); i += len; }
-    if (flags & 4) { d.m = PRESETS[u8[i++]] || ''; }
+    if (flags & 32) {
+      var qi = u8[i++], q = QUOTES[qi];
+      if (q) { d.q = qi; d.m = q.t; d.cr = q.a || ''; }
+    }
+    else if (flags & 4) { d.m = PRESETS[u8[i++]] || ''; }
     else if (flags & 8) { len = u8[i++]; d.m = dec.decode(u8.subarray(i, i + len)); i += len; }
     d.t = d.t.slice(0, 34); d.f = d.f.slice(0, 34); d.m = d.m.slice(0, 200);
     return d;
   }
 
-  var state = { d: 'midnight', t: '', f: '', m: PRESETS[0], y: YEAR, fn: 0 };
+  var state = { d: 'midnight', t: '', f: '', m: PRESETS[0], y: YEAR, fn: 0, q: -1, cr: '' };
   var fontsReady = false;
 
   /* ---------- fonts ---------- */
@@ -975,12 +1086,65 @@
       var sn = document.createElement('span'); sn.className = 'snip'; sn.textContent = text;
       b.appendChild(lb); b.appendChild(sn);
       b.addEventListener('click', function () {
-        state.m = text; $('fMsg').value = text; markPreset(); queuePaint();
+        state.m = text; state.q = -1; state.cr = '';
+        $('fMsg').value = text; $('msgCount').textContent = text.length + '/200';
+        markPreset(); markQuotes(); updateCredit(); queuePaint();
       });
       frag.appendChild(b);
     });
     box.appendChild(frag);
   }
+  function buildQuotes() {
+    var box = $('quotes'), frag = document.createDocumentFragment();
+    QUOTES.slice(0, 4).forEach(function (q, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-q', i);
+      b.setAttribute('aria-pressed', state.q === i ? 'true' : 'false');
+      b.setAttribute('aria-label', q.g + ': ' + q.t + (q.a ? ' ' + q.a : ''));
+      var lb = document.createElement('b'); lb.textContent = q.g;
+      var sn = document.createElement('span'); sn.className = 'snip'; sn.textContent = q.t;
+      b.appendChild(lb); b.appendChild(sn);
+      b.addEventListener('click', function () { selectQuote(i); });
+      frag.appendChild(b);
+    });
+    box.appendChild(frag);
+  }
+  function buildQuoteList() {
+    var box = $('qlist'), frag = document.createDocumentFragment(), last = '';
+    QUOTES.forEach(function (q, i) {
+      if (q.g !== last) {
+        var h = document.createElement('div'); h.className = 'qgroup'; h.textContent = q.g;
+        frag.appendChild(h); last = q.g;
+      }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'qrow'; b.setAttribute('data-q', i);
+      b.setAttribute('aria-pressed', state.q === i ? 'true' : 'false');
+      b.appendChild(document.createTextNode(q.t));
+      if (q.a) { var w = document.createElement('span'); w.className = 'who'; w.textContent = '\u2014 ' + q.a; b.appendChild(w); }
+      b.addEventListener('click', function () { selectQuote(i); });
+      frag.appendChild(b);
+    });
+    box.appendChild(frag);
+  }
+  function markQuotes() {
+    var all = document.querySelectorAll('#quotes .chip, #qlist .qrow'), i, el;
+    for (i = 0; i < all.length; i++) {
+      el = all[i];
+      el.setAttribute('aria-pressed', parseInt(el.getAttribute('data-q'), 10) === state.q ? 'true' : 'false');
+    }
+  }
+  function updateCredit() {
+    var el = $('msgCredit');
+    if (state.cr) { el.hidden = false; el.textContent = 'On the card: \u2014 ' + state.cr; }
+    else el.hidden = true;
+  }
+  function selectQuote(i) {
+    var q = QUOTES[i]; if (!q) return;
+    state.q = i; state.cr = q.a || ''; state.m = q.t;
+    $('fMsg').value = q.t; $('msgCount').textContent = q.t.length + '/200';
+    markPreset(); markQuotes(); updateCredit(); queuePaint();
+  }
+
   function markPreset() {
     var chips = $('presets').children;
     for (var i = 0; i < chips.length; i++) {
@@ -1002,6 +1166,7 @@
     });
     $('fMsg').addEventListener('input', function () {
       state.m = this.value.slice(0, 200); $('msgCount').textContent = state.m.length + '/200';
+      if (state.q >= 0 && state.m !== QUOTES[state.q].t) { state.q = -1; state.cr = ''; markQuotes(); updateCredit(); }
       markPreset(); queuePaint();
     });
     $('fFont').addEventListener('change', function () {
@@ -1093,6 +1258,8 @@
     rv.scrollTop = 0;
   }
   function closeReceiver() {
+    stopCountdown();
+    $('rvCount').classList.remove('on'); $('rvHint').classList.remove('on');
     rv.classList.remove('on');
     document.body.style.overflow = '';
     if (location.hash.indexOf('#g=') === 0) {
@@ -1109,9 +1276,35 @@
       $('rvCard').classList.add('on');
       $('rvActs').classList.add('on');
       burst(rvData ? rvData.d : state.d);
+      $('rvCount').classList.add('on');
+      $('rvHint').classList.add('on');
+      startCountdown();
       env.style.opacity = '0';
       setTimeout(function () { env.hidden = true; env.style.opacity = ''; }, 320);
     }, 620);
+  }
+
+  /* ---------- countdown ---------- */
+  var countTimer = 0;
+  function stopCountdown() { if (countTimer) { clearInterval(countTimer); countTimer = 0; } }
+  function startCountdown() {
+    var el = $('rvCount');
+    stopCountdown();
+    function target() {
+      var y = (rvData && rvData.y) || YEAR;
+      return { y: y, at: new Date(y, 0, 1, 0, 0, 0) };
+    }
+    function tick() {
+      var t = target(), d = t.at - new Date();
+      if (d <= 0) { el.textContent = t.y + ' is here. Happy New Year.'; stopCountdown(); return; }
+      var days = Math.floor(d / 864e5), hrs = Math.floor(d / 36e5) % 24, min = Math.floor(d / 6e4) % 60;
+      if (days >= 2) el.textContent = t.y + ' begins in ' + days + ' days';
+      else if (days === 1) el.textContent = t.y + ' begins in 1 day, ' + hrs + ' hrs';
+      else if (hrs >= 1) el.textContent = t.y + ' begins in ' + hrs + ' hrs, ' + min + ' min';
+      else el.textContent = t.y + ' begins in ' + min + ' min';
+    }
+    tick();
+    countTimer = setInterval(tick, 30000);
   }
 
   /* ---------- chime ---------- */
@@ -1142,7 +1335,9 @@
     midnight: ['#d8b46a', '#f0d79a', '#f7e6b8', '#ffffff', '#a8823a'],
     ivory: ['#b8913f', '#d8b46a', '#171410', '#c98a5a', '#f0d79a'],
     aurora: ['#2ee6c5', '#7b5cff', '#ff5f8f', '#ffffff', '#38bdf8'],
-    marigold: ['#ffb347', '#ff7a3d', '#ffd88a', '#e0507f', '#fff3e0']
+    marigold: ['#ffb347', '#ff7a3d', '#ffd88a', '#e0507f', '#fff3e0'],
+    nocturne: ['#c98a5a', '#e6b98d', '#f6dcc0', '#8fae94', '#fff6ec'],
+    blush: ['#b9717f', '#d8a3a0', '#3a1f27', '#e8c9b8', '#f6dcc0']
   };
   function sizeConfetti() { cf.width = window.innerWidth; cf.height = window.innerHeight; }
   function burst(designId) {
@@ -1167,6 +1362,50 @@
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
         w: 5 + Math.random() * 6, h: 8 + Math.random() * 9,
         rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.26,
+        c: pal[i % pal.length], life: 1
+      });
+    }
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }
+  /* A short paper pop, fired with the cannon. Cheap: a noise buffer through a
+     band-pass, gone in a fifth of a second. */
+  function popSound() {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      var sr = actx.sampleRate, n = Math.floor(sr * 0.22), buf = actx.createBuffer(1, n, sr), ch = buf.getChannelData(0), i;
+      for (i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.8;
+      var g = actx.createGain(); g.gain.value = 0.16;
+      src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
+    } catch (e) {}
+  }
+  function celebrate(x) {
+    popSound();
+    pop(x);
+  }
+  function pop(x) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sizeConfetti();
+    var pal = PALETTES[(rvData || state).d] || PALETTES.midnight;
+    var w = cf.width, h = cf.height;
+    var cx = Math.max(40, Math.min(w - 40, x || w / 2));
+    var guns = [
+      { x: cx - 34, y: h - 4, dir: -Math.PI / 2 - 0.34 },
+      { x: cx + 34, y: h - 4, dir: -Math.PI / 2 + 0.34 }
+    ];
+    var n = 44, i;
+    for (i = 0; i < n; i++) {
+      var gun = guns[i % 2], a = gun.dir + (Math.random() - 0.5) * 0.62, sp = 12 + Math.random() * 8;
+      parts.push({
+        x: gun.x, y: gun.y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        w: 4 + Math.random() * 5, h: 7 + Math.random() * 8,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
         c: pal[i % pal.length], life: 1
       });
     }
@@ -1220,6 +1459,12 @@
   }
 
   function bind() {
+    $('designMore').addEventListener('click', function () {
+      designsBox.classList.remove('clipped'); this.hidden = true;
+    });
+    $('quoteMore').addEventListener('click', function () {
+      buildQuoteList(); $('qlist').hidden = false; $('quotes').hidden = true; this.hidden = true;
+    });
     $('shareBtn').addEventListener('click', function () { shareLink(state); });
     $('saveBtn').addEventListener('click', function () { saveImage(card, state); });
     $('previewBtn').addEventListener('click', function () { openReceiver(state); });
@@ -1234,7 +1479,13 @@
     });
     $('rvShare').addEventListener('click', function () { shareLink(rvData || state); });
     $('rvSave').addEventListener('click', function () { saveImage(rvCanvas, rvData || state); });
-    $('rvCard').addEventListener('click', function () { if (opened) burst((rvData || state).d); });
+    /* The reveal invites a tap and keeps rewarding it: anywhere in the opened
+       greeting pops a small cannon from the bottom edge, never over the year. */
+    rv.addEventListener('click', function (e) {
+      if (!opened) return;
+      if (e.target.closest('button, a, input, textarea, select')) return;
+      celebrate(e.clientX);
+    });
     tilt($('rvCanvas'));
     tilt(card);
 
@@ -1254,6 +1505,7 @@
   function init() {
     buildDesignChips();
     buildPresets();
+    buildQuotes();
     bindInputs();
     bind();
     try { var lf = localStorage.getItem('ny_from'); if (lf) state.f = lf; } catch (e) {}
