@@ -1037,6 +1037,64 @@
         if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(255,214,170,0.94)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,246,238,0.3)');
       }
+    },
+    {
+      id: 'paisley', name: 'Paisley',
+      draw: function (g, d) {
+        var bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#0e1b2c'); bg.addColorStop(0.5, '#122238'); bg.addColorStop(1, '#0a1420');
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        blob(g, W * 0.5, H * 0.3, 620, 'rgba(90,140,180,0.14)');
+
+        /* a paisley border: one motif repeated down both edges, plus a hairline frame */
+        g.strokeStyle = 'rgba(214,178,110,0.30)'; g.lineWidth = 1.6;
+        g.strokeRect(54, 54, W - 108, H - 108);
+        g.strokeStyle = 'rgba(214,178,110,0.12)'; g.lineWidth = 1;
+        g.strokeRect(68, 68, W - 136, H - 136);
+
+        /* an ambi, drawn as one open line so the hook and the inward curl read
+           even at thumbnail size */
+        function paisley(cx, cy, sc, rot) {
+          g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(sc, sc);
+          g.strokeStyle = 'rgba(214,178,110,0.40)'; g.lineWidth = 1.7;
+          g.beginPath();
+          g.moveTo(16, 36);
+          g.bezierCurveTo(-16, 30, -34, 4, -28, -20);
+          g.bezierCurveTo(-23, -42, 8, -48, 20, -30);
+          g.bezierCurveTo(30, -14, 16, 0, 3, -3);
+          g.bezierCurveTo(-8, -6, -11, 8, -1, 13);
+          g.stroke();
+          g.beginPath(); g.arc(2, -14, 3.4, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(214,178,110,0.45)'; g.fill();
+          g.restore();
+        }
+        var i;
+        for (i = 0; i < 5; i++) {
+          paisley(96, 240 + i * 210, 1.15, 0.5);
+          paisley(W - 96, 240 + i * 210, 1.15, -0.5);
+        }
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 216, 11, '500 24px ' + SERIF, 'rgba(240,214,166,0.86)');
+        g.textAlign = 'center'; g.fillStyle = 'rgba(240,214,166,0.75)';
+        g.font = '600 34px ' + DEV;
+        g.fillText('\u0928\u0935\u0935\u0930\u094d\u0937 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901', W / 2, 272);
+
+        var tg = g.createLinearGradient(0, 340, 0, 580);
+        tg.addColorStop(0, '#f6e3bd'); tg.addColorStop(0.5, '#d6b26e'); tg.addColorStop(1, '#a87f3e');
+        g.font = '300 226px ' + SERIF; g.fillStyle = tg;
+        g.fillText(String(d.year), W / 2, 552);
+
+        ornament(g, W / 2, 636, 'rgba(214,178,110,0.6)');
+
+        bodyBlock(g, d, 682, 1112, {
+          toLabel: 'FOR ', toFont: '500 26px ' + SANS, toColor: 'rgba(236,242,250,0.86)', toSize: 26, toTrack: 6, gap: 58,
+          msgFont: '300 40px ' + SANS, msgColor: 'rgba(244,248,252,0.94)', msgSize: 40, lineH: 60, maxW: 640,
+          creditFont: '300 28px ' + SANS, creditSize: 28, creditColor: 'rgba(240,214,166,0.8)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(240,214,166,0.92)');
+        tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(244,248,252,0.3)');
+      }
     }
   ];
 
