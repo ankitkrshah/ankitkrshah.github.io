@@ -990,6 +990,53 @@
         if (d.from) fromLine(g, d.from, W / 2, 1166, 'italic 400 40px ' + SERIF, 'rgba(44,35,24,0.78)');
         tracked(g, SITE, W / 2, 1258, 3.4, '500 19px ' + SANS, 'rgba(44,35,24,0.32)');
       }
+    },
+    {
+      id: 'temple', name: 'Temple Arch',
+      draw: function (g, d) {
+        var bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#8f2f3f'); bg.addColorStop(0.5, '#7a2534'); bg.addColorStop(1, '#5d1a28');
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        blob(g, W * 0.5, H * 0.12, 560, 'rgba(255,190,140,0.16)');
+
+        /* a carved arch, drawn twice for weight, with a keystone */
+        function archPath(x0, top, half, bottom) {
+          g.beginPath();
+          g.moveTo(x0 - half, bottom);
+          g.lineTo(x0 - half, top + half);
+          g.arc(x0, top + half, half, Math.PI, 0);
+          g.lineTo(x0 + half, bottom);
+        }
+        g.strokeStyle = 'rgba(255,214,170,0.34)'; g.lineWidth = 2.2;
+        archPath(W / 2, 150, 400, H - 150); g.stroke();
+        g.strokeStyle = 'rgba(255,214,170,0.16)'; g.lineWidth = 1.2;
+        archPath(W / 2, 186, 356, H - 186); g.stroke();
+
+        g.fillStyle = 'rgba(255,214,170,0.5)';
+        g.beginPath(); g.moveTo(W / 2, 150 - 22); g.lineTo(W / 2 + 16, 150 + 10); g.lineTo(W / 2 - 16, 150 + 10);
+        g.closePath(); g.fill();
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 268, 10, '500 24px ' + SERIF, 'rgba(255,222,186,0.85)');
+        g.textAlign = 'center'; g.fillStyle = 'rgba(255,214,170,0.9)';
+        g.font = '600 38px ' + DEV;
+        g.fillText('\u0936\u0941\u092d \u0928\u0935\u0935\u0930\u094d\u0937', W / 2, 330);
+
+        var tg = g.createLinearGradient(0, 400, 0, 640);
+        tg.addColorStop(0, '#ffe9c8'); tg.addColorStop(0.55, '#f3c07c'); tg.addColorStop(1, '#c98a4a');
+        g.font = '300 226px ' + SERIF; g.fillStyle = tg;
+        g.fillText(String(d.year), W / 2, 600);
+
+        ornament(g, W / 2, 676, 'rgba(255,214,170,0.5)');
+
+        bodyBlock(g, d, 716, 1120, {
+          toLabel: 'TO ', toFont: '600 26px ' + SANS, toColor: 'rgba(255,236,214,0.88)', toSize: 26, toTrack: 6, gap: 56,
+          msgFont: '300 41px ' + SANS, msgColor: 'rgba(255,246,238,0.94)', msgSize: 41, lineH: 60, maxW: 690,
+          creditFont: '300 28px ' + SANS, creditSize: 28, creditColor: 'rgba(255,214,170,0.8)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(255,214,170,0.94)');
+        tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,246,238,0.3)');
+      }
     }
   ];
 
