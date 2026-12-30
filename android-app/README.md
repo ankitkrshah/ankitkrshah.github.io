@@ -16,14 +16,18 @@ every 30 minutes.
   update and the process being killed. Tapping the display opens `calculator.html` in the app.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.10 (versionCode 14), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.10.apk` in the repository root
+- Version: 1.11 (versionCode 15), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.11.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the
   other bridges. The page hands it bytes in chunks through `window.__cmaShareBlob(blob, name, text)` in
   `assets/bridge.js`; the app writes them to its cache and opens Android's share chooser with `ACTION_SEND`, the
-  file attached and the text alongside. `ShareFiles` is the ContentProvider (`io.github.ankitkrshah.hub.sharefiles`)
+  file attached and the text alongside. From 1.11 `ShareOut` also takes a target package (`to(pkg)`, `hasApp(pkg)` in `assets/bridge.js` as
+`window.__cmaShareBlobTo(blob, name, text, pkg)`): the page names `com.whatsapp` or `com.instagram.android`
+and the app launches that one app with the image instead of the chooser, after checking it is installed.
+The manifest declares those packages under `<queries>` so package visibility allows the check.
+`ShareFiles` is the ContentProvider (`io.github.ankitkrshah.hub.sharefiles`)
   that serves those cached files to the receiving app, read-only and by per-intent grant. Pages call the bridge
   only when it exists and keep their web path otherwise, so Chrome and desktop are unaffected.
 - "Open with": `ACTION_VIEW` for Word, Excel, PowerPoint and CSV, by MIME type and by file extension
