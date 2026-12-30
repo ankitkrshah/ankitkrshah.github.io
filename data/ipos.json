@@ -1,5 +1,5 @@
 {
-  "last_updated": "30-Dec-26 · 10:22 AM IST",
+  "last_updated": "30-Dec-26 · 11:19 AM IST",
   "ipos": [
     {
       "name": "Conceptia Technologies",
@@ -24,7 +24,7 @@
       "de": "0.20×",
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
-      "subscription": 205.03,
+      "subscription": 339.14,
       "gmp_rs": 45.0,
       "gmp_pct": 55.6,
       "verdict": "YES (APPLY)",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "205.03×",
+          "value": "339.14×",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -141,7 +141,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 5.94,
+      "subscription": 7.05,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -175,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "5.94×",
+          "value": "7.05×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -258,7 +258,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 3.49,
+      "subscription": 4.69,
       "gmp_rs": 2.75,
       "gmp_pct": 1.0,
       "verdict": "WATCH",
@@ -292,7 +292,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "3.49×",
+          "value": "4.69×",
           "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
@@ -372,13 +372,13 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 1.5,
+      "subscription": 2.09,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "NO (AVOID)",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 21-Dec-2026. FY26 revenue ₹614.8 Cr (−2.5% on FY25), PAT ₹28.9 Cr (−2.8%), RoNW 21.05%, D/E 1.70 (borrowings ₹233.3 Cr against net worth ₹137.5 Cr). The issue is ₹300 Cr fresh plus ₹135 Cr offer-for-sale by four promoter-group sellers, whose proceeds do not go to the company; 59.6% of the fresh money is capex for a new Jaipur plant and 16% is debt repayment. P/E 69.3x on FY26 EPS of ₹1.53 at the ₹106 cap (79.6x on post-issue capital, the figure the aggregators quote). Promoter group holds 60.74% before the issue, 93.00% with the wider group. Exports were 40.6% of FY26 revenue. H1-FY27 revenue ₹646.8 Cr and profit ₹44.2 Cr, already above the whole of FY26. Source: RHP 21-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "3.7/10",
+      "score": "4.2/10",
       "metrics_source": "ipomaster.net",
       "data_quality": "partial",
       "missing": [
@@ -406,8 +406,8 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "1.5×",
-          "earned": 0.5,
+          "value": "2.09×",
+          "earned": 1.0,
           "weight": 2.5,
           "stage": "live"
         },
