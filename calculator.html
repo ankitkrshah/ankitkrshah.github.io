@@ -410,19 +410,23 @@
       .sci { grid-auto-rows: 28px; gap: 5px; }
       .sci.open { max-height: 94px; }
     }
+    /* Landscape phones: the keypad owns the right side at full height, and the
+       display, toolbar and scientific keys stack down the left. */
     @media (orientation: landscape) and (max-height: 520px) {
       .calc {
         display: grid;
-        grid-template-columns: 1fr 1.25fr;
-        grid-template-rows: auto auto 1fr;
-        gap: 8px;
-        padding-top: 8px;
+        grid-template-columns: 1fr 1.1fr;
+        grid-template-rows: 1fr auto auto;
+        gap: 7px;
+        padding-top: 7px;
       }
-      .display { grid-column: 1; grid-row: 1 / -1; height: auto; }
-      .tools { grid-column: 2; grid-row: 1; }
-      .sci { grid-column: 2; grid-row: 2; }
-      .pad { grid-column: 2; grid-row: 3; }
-      .d-val { font-size: clamp(26px, 4.6vw, 40px); }
+      .display { grid-column: 1; grid-row: 1; height: auto; }
+      .tools { grid-column: 1; grid-row: 2; }
+      .sci { grid-column: 1; grid-row: 3; }
+      .pad { grid-column: 2; grid-row: 1 / -1; }
+      .d-val { font-size: clamp(24px, 4.4vw, 38px); }
+      .sci.open { max-height: 96px; }
+      .key.sci-key { font-size: 11px; }
     }
     @media (min-width: 560px) {
       .calc { padding: 12px 14px 16px; }
