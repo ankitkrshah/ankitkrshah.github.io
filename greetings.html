@@ -835,7 +835,7 @@
 
         g.textAlign = 'center'; g.fillStyle = 'rgba(255,224,180,0.9)';
         g.font = '600 40px ' + DEV;
-        g.fillText('\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 258);
+        g.fillText('\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 250);
 
         var tg = g.createLinearGradient(0, 300, 0, 560);
         tg.addColorStop(0, '#ffe9bd'); tg.addColorStop(0.5, '#ffb347'); tg.addColorStop(1, '#e8762f');
@@ -875,6 +875,66 @@
 
         if (d.from) fromLine(g, d.from, W / 2, 1170, '300 40px ' + SANS, 'rgba(255,214,170,0.95)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,246,236,0.32)');
+      }
+    },
+    {
+      id: 'rangoli', name: 'Rangoli',
+      draw: function (g, d) {
+        var bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#f7ecdb'); bg.addColorStop(0.55, '#f2e3cd'); bg.addColorStop(1, '#ead8bd');
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        var warm = g.createRadialGradient(W * 0.5, 520, 40, W * 0.5, 520, 620);
+        warm.addColorStop(0, 'rgba(255,255,255,0.55)'); warm.addColorStop(1, 'rgba(233,203,160,0)');
+        g.fillStyle = warm; g.fillRect(0, 0, W, H);
+
+        /* the rangoli sits under the year like a watermark: twelve petals, two
+           rings and a dotted border, all at low contrast so the type stays first */
+        g.save();
+        g.translate(W / 2, 512);
+        var i, a;
+        for (i = 0; i < 12; i++) {
+          a = i * Math.PI / 6;
+          g.save(); g.rotate(a);
+          g.beginPath(); g.ellipse(0, -184, 27, 66, 0, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(196,88,44,0.075)'; g.fill();
+          g.strokeStyle = 'rgba(176,72,34,0.16)'; g.lineWidth = 1.2; g.stroke();
+          g.restore();
+        }
+        for (i = 0; i < 12; i++) {
+          a = i * Math.PI / 6 + Math.PI / 12;
+          g.save(); g.rotate(a);
+          g.beginPath(); g.arc(0, -112, 8, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(28,110,104,0.13)'; g.fill();
+          g.restore();
+        }
+        g.beginPath(); g.arc(0, 0, 234, 0, Math.PI * 2);
+        g.strokeStyle = 'rgba(176,72,34,0.14)'; g.lineWidth = 1.4; g.stroke();
+        g.beginPath(); g.arc(0, 0, 264, 0, Math.PI * 2);
+        g.strokeStyle = 'rgba(28,110,104,0.12)'; g.lineWidth = 1.2; g.stroke();
+        for (i = 0; i < 48; i++) {
+          a = i * Math.PI / 24;
+          g.beginPath(); g.arc(Math.cos(a) * 264, Math.sin(a) * 264, 2.3, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(176,72,34,0.22)'; g.fill();
+        }
+        g.restore();
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 186, 10, '600 23px ' + SANS, 'rgba(88,42,26,0.6)');
+        g.textAlign = 'center'; g.fillStyle = 'rgba(28,110,104,0.85)';
+        g.font = '600 35px ' + DEV;
+        g.fillText('\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 232);
+
+        g.textAlign = 'center'; g.fillStyle = '#5a2a1a';
+        g.font = '400 232px ' + SERIF;
+        g.fillText(String(d.year), W / 2, 552);
+
+        bodyBlock(g, d, 726, 1118, {
+          toLabel: 'DEAR ', toFont: '600 25px ' + SANS, toColor: 'rgba(88,42,26,0.62)', toSize: 25, toTrack: 5.5, gap: 54,
+          msgFont: '400 41px ' + SERIF, msgColor: 'rgba(58,30,20,0.92)', msgSize: 41, lineH: 59, maxW: 690,
+          creditFont: 'italic 400 28px ' + SERIF, creditSize: 28, creditColor: 'rgba(88,42,26,0.6)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1166, 'italic 400 40px ' + SERIF, 'rgba(88,42,26,0.8)');
+        tracked(g, SITE, W / 2, 1258, 3.4, '500 19px ' + SANS, 'rgba(88,42,26,0.34)');
       }
     }
   ];
