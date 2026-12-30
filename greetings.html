@@ -418,8 +418,8 @@
   'use strict';
 
   var W = 1080, H = 1350;
-  var SERIF = '"Cormorant Garamond", Georgia, "Times New Roman", serif';
-  var SANS = '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  var SERIF = '"Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif';
+  var SANS = '"Manrope", "Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   var DEV = '"Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif';
   var SITE = 'ankitkrshah.github.io/greetings';
 
@@ -587,8 +587,16 @@
 
   /* ---------- drawing helpers ---------- */
   function tracked(g, text, cx, y, ls, font, fill) {
+    text = String(text);
+    /* Letter-spacing one character at a time splits a Devanagari conjunct into
+       pieces that no longer read. Anything outside plain Latin is drawn whole. */
+    if (/[^\x00-\x7F]/.test(text)) {
+      g.font = font; g.fillStyle = fill; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillText(text, cx, y);
+      return;
+    }
     g.font = font; g.fillStyle = fill; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    var chars = String(text).split(''), ws = [], total = 0, i, w;
+    var chars = text.split(''), ws = [], total = 0, i, w;
     for (i = 0; i < chars.length; i++) { w = g.measureText(chars[i]).width; ws.push(w); total += w + ls; }
     total -= ls;
     var x = cx - total / 2;
@@ -802,7 +810,10 @@
       if (window.AppShare.text(text + ' ' + url)) { toast('Choose where to send it'); return; }
     }
     if (navigator.share) {
-      navigator.share({ title: 'Happy New Year ' + d.y, text: text, url: url }).catch(function () {});
+      navigator.share({ title: 'Happy New Year ' + d.y, text: text, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(url);
+      });
       return;
     }
     var wa = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
