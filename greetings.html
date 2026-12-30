@@ -1134,6 +1134,54 @@
         if (d.from) fromLine(g, d.from, W / 2, 1168, '300 40px ' + SANS, 'rgba(240,215,154,0.92)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(247,244,238,0.3)');
       }
+    },
+    {
+      id: 'confetti', name: 'Confetti',
+      draw: function (g, d) {
+        g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, W, H);
+        var v = g.createRadialGradient(W * 0.5, H * 0.45, 120, W * 0.5, H * 0.5, H);
+        v.addColorStop(0, 'rgba(255,255,255,0.9)'); v.addColorStop(1, 'rgba(240,231,214,0.7)');
+        g.fillStyle = v; g.fillRect(0, 0, W, H);
+
+        /* printed confetti: a fixed scatter, kept out of the type band */
+        var pal = ['#c94f42', '#1f6f6a', '#d9a13b', '#3a4a7a', '#c98a9b'], seed = 20270101;
+        function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+        var i, x, y, a, w, h, zone;
+        for (i = 0; i < 58; i++) {
+          zone = rnd();
+          if (zone < 0.34) { x = 74 + rnd() * (W - 148); y = 96 + rnd() * 86; }
+          else if (zone < 0.52) { x = 74 + rnd() * (W - 148); y = 1198 + rnd() * 42; }
+          else if (zone < 0.76) { x = 70 + rnd() * 76; y = 210 + rnd() * 900; }
+          else { x = W - 146 + rnd() * 76; y = 210 + rnd() * 900; }
+          a = rnd() * Math.PI; w = 8 + rnd() * 9; h = 14 + rnd() * 14;
+          g.save(); g.translate(x, y); g.rotate(a);
+          g.fillStyle = pal[Math.floor(rnd() * pal.length)];
+          g.globalAlpha = 0.55 + rnd() * 0.35;
+          g.fillRect(-w / 2, -h / 2, w, h);
+          g.restore();
+        }
+        g.globalAlpha = 1;
+
+        g.strokeStyle = 'rgba(58,74,122,0.18)'; g.lineWidth = 1.6;
+        g.setLineDash([9, 7]);
+        g.strokeRect(56, 56, W - 112, H - 112);
+        g.setLineDash([]);
+
+        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 236, 9, '700 23px ' + SANS, 'rgba(58,74,122,0.7)');
+
+        g.textAlign = 'center'; g.fillStyle = '#22283a';
+        g.font = '800 196px ' + SANS;
+        g.fillText(String(d.year), W / 2, 556);
+
+        bodyBlock(g, d, 700, 1110, {
+          toLabel: 'FOR ', toFont: '700 25px ' + SANS, toColor: 'rgba(34,40,58,0.62)', toSize: 25, toTrack: 6, gap: 56,
+          msgFont: '400 41px ' + SANS, msgColor: 'rgba(34,40,58,0.92)', msgSize: 41, lineH: 59, maxW: 700,
+          creditFont: '400 28px ' + SANS, creditSize: 28, creditColor: 'rgba(34,40,58,0.6)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1168, '600 40px ' + SANS, 'rgba(34,40,58,0.78)');
+        tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(34,40,58,0.34)');
+      }
     }
   ];
 
@@ -1350,6 +1398,12 @@
   var NEW_YEAR_AT = new Date(YEAR, 0, 1, 0, 0, 0);
   function defaultGroup() { return new Date() < NEW_YEAR_AT ? 'advance' : 'newyear'; }
   function defaultWish(g) { return WISHES[g === 'newyear' ? 'newyear' : 'advance'][0]; }
+  /* The design a fresh visit opens on, chosen per set rather than left on the
+     first chip. Temple Arch is the advance face: deep maroon, a gold arch and
+     the Devanagari line, the most ceremonial card in the set. From midnight the
+     page opens on Diya, lamps lit at the moment itself, which does not depend on
+     a running clock the way Countdown does. Neither is Midnight & Gold. */
+  function defaultDesign(g) { return g === 'newyear' ? 'diya' : 'temple'; }
 
   /* Option 0 keeps each design's own pairing: the serif designs stay serif and
      the two modern ones stay sans. The other three force one family everywhere. */
@@ -1427,9 +1481,9 @@
   }
 
   var startGroup = defaultGroup();
-  var state = { d: 'midnight', t: '', f: '', m: defaultWish(startGroup), y: YEAR, fn: 0,
+  var state = { d: defaultDesign(startGroup), t: '', f: '', m: defaultWish(startGroup), y: YEAR, fn: 0,
                 q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup };
-  var wishTouched = false;
+  var wishTouched = false, designTouched = false;
   var fontsReady = false;
 
   /* ---------- fonts ---------- */
@@ -1469,7 +1523,8 @@
     var frag = document.createDocumentFragment();
     DESIGNS.forEach(function (d) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'design'; b.setAttribute('aria-pressed', d.id === state.d ? 'true' : 'false');
+      b.type = 'button'; b.className = 'design'; b.setAttribute('data-d', d.id);
+      b.setAttribute('aria-pressed', d.id === state.d ? 'true' : 'false');
       b.setAttribute('aria-label', d.name + ' design');
       var c = document.createElement('canvas');
       c.width = 140; c.height = 175;
@@ -1477,7 +1532,7 @@
       var n = document.createElement('span'); n.className = 'dname'; n.textContent = d.name;
       b.appendChild(n);
       b.addEventListener('click', function () {
-        state.d = d.id;
+        state.d = d.id; designTouched = true;
         Array.prototype.forEach.call(designsBox.children, function (el) { el.setAttribute('aria-pressed', el === b ? 'true' : 'false'); });
         queuePaint();
       });
@@ -1986,6 +2041,12 @@
         b.setAttribute('aria-pressed', b.getAttribute('data-g') === g ? 'true' : 'false');
       });
       $('fMsg').value = state.m; $('msgCount').textContent = state.m.length + '/200';
+      if (!designTouched) {
+        state.d = defaultDesign(g);
+        Array.prototype.forEach.call($('designs').children, function (el) {
+          el.setAttribute('aria-pressed', el.getAttribute('data-d') === state.d ? 'true' : 'false');
+        });
+      }
       buildWishes(g); queuePaint();
     }, 30000);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stopPoppers(); });
