@@ -187,9 +187,8 @@
 
     /* ---------- Display ---------- */
     .display {
-      flex: 1 1 auto;
-      min-height: 84px;
-      max-height: 34vh;
+      flex: 0 0 auto;
+      height: clamp(96px, 26vh, 236px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -397,19 +396,33 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-height: 700px) {
-      .display { min-height: 66px; max-height: 28vh; }
+      .display { height: clamp(84px, 18vh, 150px); }
       .sci { grid-auto-rows: 33px; }
       .sci.open { max-height: 112px; }
       .tools .tbtn { height: 34px; }
     }
     @media (max-height: 500px) {
-      .display { min-height: 52px; max-height: 24vh; }
+      .display { height: 68px; }
       .d-expr { font-size: 11px; min-height: 14px; }
       .tools .tbtn { height: 30px; font-size: 11px; }
       .pad { gap: 5px; }
       .key { border-radius: 11px; font-size: clamp(15px, 4.4vw, 20px); }
       .sci { grid-auto-rows: 28px; gap: 5px; }
       .sci.open { max-height: 94px; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .calc {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        grid-template-rows: auto auto 1fr;
+        gap: 8px;
+        padding-top: 8px;
+      }
+      .display { grid-column: 1; grid-row: 1 / -1; height: auto; }
+      .tools { grid-column: 2; grid-row: 1; }
+      .sci { grid-column: 2; grid-row: 2; }
+      .pad { grid-column: 2; grid-row: 3; }
+      .d-val { font-size: clamp(26px, 4.6vw, 40px); }
     }
     @media (min-width: 560px) {
       .calc { padding: 12px 14px 16px; }
