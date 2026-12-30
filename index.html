@@ -408,6 +408,9 @@
     .install-btn-primary { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; border: none; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; background: #34D399; color: #0F172A; font-family: inherit; }
     .install-btn-outline { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; border: 1px solid rgba(52, 211, 153, 0.5); border-radius: 9px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; background: rgba(52, 211, 153, 0.12); color: #6EE7B7; font-family: inherit; }
     .install-meta { display: block; margin-top: 7px; font-size: 10.5px; color: #94A3B8; text-align: center; }
+    .install-ref { display: block; margin-top: 5px; text-align: center; font-size: 10.5px; line-height: 1.4; }
+    .install-ref a { color: #94A3B8; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+    .install-ref a:hover { color: #CBD5E1; }
     .install-footnote { margin-top: 11px; font-size: 10px; line-height: 1.4; color: #7C8DA6; text-align: center; }
     .install-status-msg { margin-top: 6px; font-size: 11px; font-weight: 600; color: #6EE7B7; min-height: 14px; text-align: center; }
     .install-sec { margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(142, 173, 213, 0.18); }
@@ -835,9 +838,10 @@
         </ol>
         <a class="install-btn-primary" id="apkDownloadBtn" href="/cma-ankit-hub-1.12.apk">Download APK &middot; v1.12</a>
         <span class="install-meta" id="apkMeta">About 557 KB &middot; Android 7 and newer &middot; free</span>
+        <span class="install-ref">(<a href="#installGuide" id="installGuideLink">Refer Install Guide and Disclaimers</a>)</span>
       </div>
 
-      <div class="install-sec">
+      <div class="install-sec" id="installGuide">
         <p class="install-label">The three warnings, one line each</p>
         <div class="install-warn">
           <h5>&ldquo;This type of file can harm your device&rdquo;<span>Chrome &middot; when you tap Download</span></h5>
