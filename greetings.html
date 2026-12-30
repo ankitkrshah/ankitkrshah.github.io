@@ -254,7 +254,11 @@
   .btn-sm { padding: 11px 12px; font-size: 0.84rem; border-radius: 12px; gap: 7px; }
   .btn-xs { padding: 9px 12px; font-size: 0.78rem; border-radius: 11px; gap: 7px; font-weight: 650; }
   .rv-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
-  @media (max-width: 380px) { .btn-sm { font-size: 0.78rem; padding: 10px 8px; gap: 5px; } .btn-sm svg { width: 14px; height: 14px; } }
+  @media (max-width: 380px) {
+    .btn-sm { font-size: 0.78rem; padding: 10px 6px; gap: 5px; }
+    .btn-sm svg { width: 14px; height: 14px; }
+    .rv-row { grid-template-columns: 1.4fr 1fr; gap: 7px; }
+  }
   .note { margin-top: 12px; font-size: 0.76rem; color: var(--muted); line-height: 1.55; }
   .note b { color: #d6d2c6; font-weight: 650; }
 
@@ -1975,19 +1979,23 @@
     nocturne: ['#c98a5a', '#e6b98d', '#f6dcc0', '#8fae94', '#fff6ec'],
     blush: ['#b9717f', '#d8a3a0', '#3a1f27', '#e8c9b8', '#f6dcc0']
   };
-  /* Paper falls over the card, never over the growth line under the buttons:
-     the field gets a floor just above the action block. */
-  var cfFloor = 0;
+  /* Paper falls over the card, never over the buttons or the growth line under
+     them: the field gets a floor just above the action block, and the guns stand
+     on that floor. A gun below the floor would fire into the clip and lose its
+     paper, which is how the blast came to sit still in the corner. */
+  var cfFloor = 0, cfGunY = 0, cfGunL = 4, cfGunR = 0;
   function sizeConfetti() {
     cf.width = window.innerWidth; cf.height = window.innerHeight;
     var acts = document.getElementById('rvActs');
     cfFloor = (acts && acts.classList.contains('on')) ? Math.max(0, acts.getBoundingClientRect().top - 8) : 0;
+    cfGunL = 4; cfGunR = cf.width - 4;
+    cfGunY = cfFloor ? cfFloor + 2 : cf.height - 4;
   }
   /* One volley from the two bottom corners: it frames the card and leaves the
      year clear, which is the one thing the card is about. */
   function volleyFrom(designId, n) {
-    var pal = PALETTES[designId] || PALETTES.midnight, w = cf.width, h = cf.height, i;
-    var guns = [{ x: 4, y: h - 4, dir: -Math.PI / 3 }, { x: w - 4, y: h - 4, dir: -Math.PI * 2 / 3 }];
+    var pal = PALETTES[designId] || PALETTES.midnight, i;
+    var guns = [{ x: cfGunL, y: cfGunY, dir: -Math.PI / 3 }, { x: cfGunR, y: cfGunY, dir: -Math.PI * 2 / 3 }];
     for (i = 0; i < n; i++) {
       var gun = guns[i % 2], a = gun.dir + (Math.random() - 0.5) * 1.15, sp = 12 + Math.random() * 10;
       parts.push({
@@ -2059,11 +2067,11 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sizeConfetti();
     var pal = PALETTES[(rvData || state).d] || PALETTES.midnight;
-    var w = cf.width, h = cf.height;
+    var w = cf.width;
     var cx = Math.max(40, Math.min(w - 40, x || w / 2));
     var guns = [
-      { x: cx - 34, y: h - 4, dir: -Math.PI / 2 - 0.34 },
-      { x: cx + 34, y: h - 4, dir: -Math.PI / 2 + 0.34 }
+      { x: cx - 34, y: cfGunY, dir: -Math.PI / 2 - 0.34 },
+      { x: cx + 34, y: cfGunY, dir: -Math.PI / 2 + 0.34 }
     ];
     var n = 44, i;
     for (i = 0; i < n; i++) {
@@ -2081,23 +2089,33 @@
   function step(ts) {
     var dt = last ? Math.min(ts - last, 40) / 16.67 : 1; last = ts;
     cg.clearRect(0, 0, cf.width, cf.height);
+    /* Hard clip at the floor: no paper is drawn below the action block, so none
+       of it can sit half-covered by a button, and nothing is left behind next to
+       them for a screenshot to catch. */
+    cg.save();
+    if (cfFloor) { cg.beginPath(); cg.rect(0, 0, cf.width, cfFloor); cg.clip(); }
     var alive = 0, i, p;
-    for (i = 0; i < parts.length; i++) {
+    for (i = parts.length - 1; i >= 0; i--) {
       p = parts[i];
       p.vy += 0.16 * dt; p.vx *= 0.992; p.vy *= 0.995;
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       p.life -= 0.0055 * dt;
-      /* Pieces that reach the floor fade out instead of resting there: five
-         seconds of volleys would otherwise leave a pile in the corner. */
-      if (cfFloor && p.y > cfFloor) { p.y = cfFloor; p.vy = 0; p.vx *= 0.9; p.life -= 0.09 * dt; }
-      else if (p.y > cf.height - 8) p.life -= 0.07 * dt;
-      if (p.life <= 0 || p.y > cf.height + 40) continue;
+      /* Only paper on its way down settles on the floor, and it fades there
+         rather than resting: five seconds of volleys would leave a pile. Paper
+         still climbing keeps its speed, which is what makes the guns read. */
+      if (cfFloor && p.vy > 0 && p.y > cfFloor - p.h / 2) {
+        p.y = cfFloor - p.h / 2; p.vy = 0; p.vx *= 0.9; p.life -= 0.16 * dt;
+      } else if (!cfFloor && p.y > cf.height - 8) p.life -= 0.07 * dt;
+      /* Spent paper leaves the field, so the cap counts paper still in the air
+         and the guns keep firing for the whole five seconds. */
+      if (p.life <= 0 || p.y > cf.height + 40) { parts.splice(i, 1); continue; }
       alive++;
       cg.save(); cg.translate(p.x, p.y); cg.rotate(p.rot);
       cg.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
       cg.fillStyle = p.c; cg.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       cg.restore();
     }
+    cg.restore();
     if (alive) { raf = requestAnimationFrame(step); }
     else { raf = 0; parts = []; cg.clearRect(0, 0, cf.width, cf.height); }
   }
