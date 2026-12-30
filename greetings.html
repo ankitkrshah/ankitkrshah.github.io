@@ -18,10 +18,17 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ankitkrshah.github.io/greetings.html" />
 <meta property="og:title" content="New Year Greetings · Make a premium card in 30 seconds" />
-<meta property="og:description" content="Four premium designs. Add names and a message, share an interactive link or save an image. Free, nothing uploaded, no login." />
-<meta name="twitter:card" content="summary" />
+<meta property="og:description" content="Six premium designs. Add names and a message, share an interactive link or save an image. Free, nothing uploaded, no login." />
+<meta property="og:image" content="https://ankitkrshah.github.io/greetings-share.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A gold envelope on a dark card, opening to say Happy New Year 2027" />
+<meta property="og:site_name" content="CMA Ankit Shah" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="New Year Greetings · Premium card maker" />
 <meta name="twitter:description" content="Pick a design, add names and a message, share a link or save an image. Free and private." />
+<meta name="twitter:image" content="https://ankitkrshah.github.io/greetings-share.png" />
 
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -30,7 +37,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;800&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
 
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSL53LD9"></script>
 <script>
@@ -101,22 +108,22 @@
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.01em; margin-left: auto; }
   .brand span { color: var(--gold-2); }
 
-  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px 0; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 13px 16px 0; }
 
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--gold); padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 999px;
   }
   h1 {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400; font-size: clamp(2.1rem, 9vw, 2.9rem);
-    line-height: 1.08; letter-spacing: -0.01em; margin: 14px 0 10px;
+    font-weight: 400; font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+    line-height: 1.1; letter-spacing: -0.01em; margin: 9px 0 5px;
   }
   h1 em { font-style: italic; color: var(--gold-2); }
-  .lede { color: var(--muted); font-size: 0.95rem; max-width: 34rem; }
+  .lede { color: var(--muted); font-size: 0.84rem; max-width: 34rem; line-height: 1.45; }
 
-  .stage { margin: 22px 0 0; }
+  .stage { margin: 13px 0 0; }
   .card-shell {
     position: relative; border-radius: var(--r-lg); overflow: hidden;
     box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.07);
@@ -142,7 +149,7 @@
   .panel-h h2 { font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
   .panel-h .hint { font-size: 0.72rem; color: var(--muted); }
 
-  .designs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .design {
     position: relative; border-radius: 12px; overflow: hidden;
     border: 1px solid var(--line); padding: 0; aspect-ratio: 4 / 5;
@@ -170,6 +177,40 @@
   .field input:focus, .field textarea:focus { border-color: var(--line-2); background: rgba(255,255,255,0.07); outline: none; }
   .field .count { float: right; font-size: 0.68rem; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .presets {
+    display: flex; gap: 7px; overflow-x: auto; padding: 1px 14px 8px 1px; margin: 0 -2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,0.15) 100%);
+    mask-image: linear-gradient(90deg, #000 82%, rgba(0,0,0,0.15) 100%);
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; width: 11.6rem; height: 4.55rem; text-align: left; scroll-snap-align: start;
+    padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 2px;
+    overflow: hidden; transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  }
+  .chip b { font-size: 0.63rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 800; color: #cbb98d; }
+  .chip[aria-pressed="true"] b { color: var(--gold); }
+  .chip .snip {
+    font-size: 0.74rem; line-height: 1.3; color: #c9c2b4;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.12) 100%);
+    mask-image: linear-gradient(180deg, #000 55%, rgba(0,0,0,0.12) 100%);
+  }
+  .chip[aria-pressed="true"] .snip { color: #efe9dc; }
+  .chip:active { transform: scale(0.985); }
+  .chip[aria-pressed="true"] { border-color: var(--gold); background: rgba(216,180,106,0.12); color: var(--ink); }
+  .opt { font-size: 0.6rem; letter-spacing: 0.08em; color: var(--gold); border: 1px solid rgba(216,180,106,0.4); border-radius: 999px; padding: 1px 6px; margin-left: 6px; text-transform: uppercase; font-weight: 700; }
+  .field select {
+    width: 100%; padding: 12px 13px; border-radius: var(--r-sm);
+    background: rgba(255,255,255,0.045); border: 1px solid var(--line);
+    font-size: 0.95rem; color: var(--ink); -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #d8b46a 50%), linear-gradient(135deg, #d8b46a 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .field select:focus { border-color: var(--line-2); outline: none; }
 
   .actions { display: grid; gap: 10px; margin-top: 18px; }
   .actions.split { grid-template-columns: 1fr 1fr; }
@@ -271,7 +312,16 @@
     display: none; width: min(90vw, 400px); border-radius: 18px; overflow: hidden;
     box-shadow: 0 40px 80px -40px rgba(0,0,0,0.95);
   }
+  .rv-card { position: relative; }
   .rv-card.on { display: block; animation: rise 0.62s var(--ease) both; }
+  .rv-card.on::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(104deg, transparent 34%, rgba(255,255,255,0.26) 47%, rgba(255,255,255,0.06) 54%, transparent 64%);
+    transform: translateX(-130%);
+    animation: sweep 1.15s var(--ease) 0.34s 1;
+  }
+  @keyframes sweep { to { transform: translateX(130%); } }
+  #rvCanvas { transition: transform 0.18s var(--ease); will-change: transform; }
   .rv-card canvas { width: 100%; height: auto; display: block; }
   .rv-acts { display: none; gap: 9px; width: min(90vw, 400px); }
   .rv-acts.on { display: grid; animation: rise 0.5s var(--ease) 0.18s both; }
@@ -316,8 +366,8 @@
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
       Free &middot; No login &middot; Nothing uploaded
     </span>
-    <h1>Make a New Year greeting they will <em>actually</em> open.</h1>
-    <p class="lede">Four designs, printed at the same quality as the image you save. Send a link that opens with a tap, or save the picture for the family group.</p>
+    <h1>A New Year greeting they will <em>actually</em> open.</h1>
+    <p class="lede">Six designs. Send a link that opens with a tap, or save the image for the family group.</p>
 
     <div class="stage">
       <div class="card-shell">
@@ -332,10 +382,11 @@
     </div>
 
     <div class="panel">
-      <div class="panel-h"><h2>Words</h2><span class="hint">Leave a field empty to drop that line</span></div>
+      <div class="panel-h"><h2>Words</h2><span class="hint">Tap a line, or write your own</span></div>
+      <div class="presets" id="presets" role="group" aria-label="Message ideas"></div>
       <div class="row-2">
         <div class="field">
-          <label for="fTo">To</label>
+          <label for="fTo">To <span class="opt">Optional</span></label>
           <input id="fTo" type="text" maxlength="34" placeholder="Their name" autocomplete="off" enterkeyhint="next" />
         </div>
         <div class="field">
@@ -346,6 +397,14 @@
       <div class="field">
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
+      </div>
+      <div class="field">
+        <label for="fFont">Typeface</label>
+        <select id="fFont">
+          <option value="0">Classic serif</option>
+          <option value="1">Modern sans</option>
+          <option value="2">Editorial</option>
+        </select>
       </div>
     </div>
 
@@ -373,7 +432,7 @@
 
   <footer class="foot">
     <span>&copy; 2026 CMA Ankit Shah &middot; made in the browser</span>
-    <span><a href="index.html">All tools</a> &middot; <a href="about-me.html">About</a></span>
+    <span><a href="index.html">All tools</a></span>
   </footer>
 
   <div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Greeting">
@@ -517,7 +576,7 @@
         g.textAlign = 'center';
         var tg = g.createLinearGradient(W * 0.2, 320, W * 0.8, 560);
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.5, '#b9f6e8'); tg.addColorStop(1, '#c9bcff');
-        g.font = '800 246px ' + SANS; g.fillStyle = tg;
+        g.font = '600 246px ' + SANS; g.fillStyle = tg;
         g.fillText(String(d.year), W / 2, 548);
 
         var rule = g.createLinearGradient(W * 0.34, 0, W * 0.66, 0);
@@ -564,6 +623,76 @@
 
         if (d.from) tracked(g, '— ' + d.from.toUpperCase(), W / 2, 1170, 5, '600 25px ' + SANS, 'rgba(255,196,120,0.9)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(255,246,236,0.34)');
+      }
+    },
+    {
+      id: 'nocturne', name: 'Nocturne',
+      draw: function (g, d) {
+        var bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#04120d'); bg.addColorStop(0.5, '#071c14'); bg.addColorStop(1, '#030a08');
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        var glow = g.createRadialGradient(W * 0.5, H * 0.1, 20, W * 0.5, H * 0.1, 520);
+        glow.addColorStop(0, 'rgba(201,138,90,0.20)'); glow.addColorStop(1, 'rgba(201,138,90,0)');
+        g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+        g.strokeStyle = 'rgba(201,138,90,0.42)'; g.lineWidth = 1.6;
+        g.strokeRect(64, 64, W - 128, H - 128);
+        g.strokeStyle = 'rgba(201,138,90,0.16)'; g.lineWidth = 1;
+        g.strokeRect(80, 80, W - 160, H - 160);
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 220, 12, '500 26px ' + SERIF, 'rgba(230,185,141,0.9)');
+
+        g.textAlign = 'center';
+        var gs = g.createLinearGradient(0, 330, 0, 580);
+        gs.addColorStop(0, '#f6dcc0'); gs.addColorStop(0.5, '#c98a5a'); gs.addColorStop(1, '#96603a');
+        g.font = '300 236px ' + SERIF; g.fillStyle = gs;
+        g.fillText(String(d.year), W / 2, 556);
+
+        ornament(g, W / 2, 642, 'rgba(201,138,90,0.65)');
+
+        bodyBlock(g, d, 692, 1112, {
+          toLabel: 'FOR ', toFont: '600 29px ' + SANS, toColor: 'rgba(240,246,240,0.9)', toSize: 29, toTrack: 6, gap: 60,
+          msgFont: 'italic 400 43px ' + SERIF, msgColor: 'rgba(240,246,240,0.93)', msgSize: 43, lineH: 62, maxW: 712
+        });
+
+        if (d.from) tracked(g, '— ' + d.from.toUpperCase(), W / 2, 1168, 5, '600 26px ' + SANS, 'rgba(230,185,141,0.92)');
+        tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(240,246,240,0.32)');
+      }
+    },
+    {
+      id: 'blush', name: 'Blush',
+      draw: function (g, d) {
+        g.fillStyle = '#fbf1eb'; g.fillRect(0, 0, W, H);
+        var v = g.createRadialGradient(W * 0.5, H * 0.3, 80, W * 0.5, H * 0.55, H);
+        v.addColorStop(0, 'rgba(255,255,255,0.95)'); v.addColorStop(1, 'rgba(243,216,206,0.75)');
+        g.fillStyle = v; g.fillRect(0, 0, W, H);
+
+        g.strokeStyle = 'rgba(58,31,39,0.35)'; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(78, 78); g.lineTo(W - 78, 78); g.stroke();
+        g.beginPath(); g.moveTo(78, H - 78); g.lineTo(W - 78, H - 78); g.stroke();
+        corners(g, 78, 78, W - 156, H - 156, 'rgba(185,113,127,0.55)');
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 226, 10, '600 22px ' + SANS, 'rgba(58,31,39,0.55)');
+
+        g.textAlign = 'center'; g.fillStyle = '#3a1f27';
+        var fs = 112, t = 'Happy New Year';
+        g.font = 'italic 400 ' + fs + 'px ' + SERIF;
+        while (g.measureText(t).width > 860 && fs > 56) { fs -= 2; g.font = 'italic 400 ' + fs + 'px ' + SERIF; }
+        g.fillText(t, W / 2, 400);
+
+        g.font = '400 210px ' + SERIF; g.textAlign = 'center';
+        g.lineWidth = 3.6; g.strokeStyle = 'rgba(58,31,39,0.82)';
+        g.strokeText(String(d.year), W / 2, 640);
+
+        ornament(g, W / 2, 712, 'rgba(185,113,127,0.6)');
+
+        bodyBlock(g, d, 748, 1122, {
+          toLabel: 'DEAR ', toFont: '600 25px ' + SANS, toColor: 'rgba(58,31,39,0.6)', toSize: 25, toTrack: 5.5, gap: 54,
+          msgFont: 'italic 400 40px ' + SERIF, msgColor: 'rgba(58,31,39,0.9)', msgSize: 40, lineH: 58, maxW: 690
+        });
+
+        if (d.from) tracked(g, 'WITH LOVE, ' + d.from.toUpperCase(), W / 2, 1166, 4.5, '600 23px ' + SANS, 'rgba(58,31,39,0.66)');
+        tracked(g, SITE, W / 2, 1250, 3.4, '500 19px ' + SANS, 'rgba(58,31,39,0.32)');
       }
     }
   ];
@@ -676,6 +805,19 @@
     for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
+  function b64bytes(u8) {
+    var bin = '', i;
+    for (i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function bytesOf(str) {
+    var s = String(str).replace(/-/g, '+').replace(/_/g, '/'), bin, u8, i;
+    while (s.length % 4) s += '=';
+    try { bin = atob(s); } catch (e) { return null; }
+    u8 = new Uint8Array(bin.length);
+    for (i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
   function b64dec(str) {
     var s = String(str).replace(/-/g, '+').replace(/_/g, '/');
     while (s.length % 4) s += '=';
@@ -683,20 +825,86 @@
     for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-  function pack(d) { return b64enc(JSON.stringify({ v: 1, d: d.d, t: d.t, f: d.f, m: d.m, y: d.y })); }
-  function unpack(str) {
-    var o = JSON.parse(b64dec(str));
-    if (!o || o.v !== 1) return null;
-    return {
-      d: DESIGNS.some(function (x) { return x.id === o.d; }) ? o.d : 'midnight',
-      t: String(o.t || '').slice(0, 34),
-      f: String(o.f || '').slice(0, 34),
-      m: String(o.m || '').slice(0, 200),
-      y: parseInt(o.y, 10) || YEAR
-    };
+  var PRESETS = [
+    'Wishing you a year of quiet wins and loud celebrations.',
+    'May 2027 bring you full tables, long laughs and work that finally feels worth it.',
+    'New year, new pages. Wishing you the good kind of busy and the best kind of tired.',
+    'Here is to a year that treats you kindly: steady health, brave decisions, and people who show up for you.',
+    'May your year be bright. Small joys every week, one big adventure, and no news you did not ask for.',
+    'Wishing you good health, honest work, and evenings that end with everyone home safe.',
+    'May this be the year you finally start the thing you keep postponing.',
+    'Cheers to a year gentler than the last one, and kinder than you expect.',
+    'Happy New Year! May your days be full of light, your plate full of good food, and your phone full of good news.',
+    'A new year, a clean slate. Wishing you the confidence to write it your way.'
+  ];
+
+  var PRESET_LABELS = ['Quiet wins', 'Full tables', 'New pages', 'Kind year', 'Bright year',
+                       'Good health', 'Start it', 'Gentler', 'Festive', 'Clean slate'];
+
+  var FONT_CHOICES = [
+    { label: 'Classic serif', family: '"Cormorant Garamond"' },
+    { label: 'Modern sans', family: '"Manrope"' },
+    { label: 'Editorial', family: '"Playfair Display"' }
+  ];
+  var SERIF_BASE = '"Noto Serif Devanagari", Georgia, "Times New Roman", serif';
+  var SANS_BASE = '"Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+  function applyFonts(i) {
+    var c = FONT_CHOICES[i] || FONT_CHOICES[0];
+    SERIF = c.family + ', ' + SERIF_BASE;
+    SANS = c.family + ', ' + SANS_BASE;
   }
 
-  var state = { d: 'midnight', t: '', f: '', m: 'Wishing you a year of quiet wins and loud celebrations.', y: YEAR };
+  /* The link carries the greeting itself: one byte for the design, one for the
+     typeface and the year, then only the fields that are actually filled in.
+     A preset message travels as a single index, which is what keeps a typical
+     link short enough that nobody hesitates before tapping it. */
+  function pack(d) {
+    var enc = new TextEncoder();
+    var to = enc.encode(d.t || ''), fr = enc.encode(d.f || ''), msg = enc.encode(d.m || '');
+    var pi = PRESETS.indexOf(d.m || '');
+    var di = 0, i;
+    for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
+    var n = 3 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) +
+            (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0));
+    var b = new Uint8Array(n), k = 0;
+    b[k++] = 0x20 | (di & 0x0f);
+    b[k++] = ((d.fn || 0) & 0x07) << 5 | ((d.y - 2020) & 0x1f);
+    b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) | (pi < 0 && msg.length ? 8 : 0);
+    if (to.length) { b[k++] = to.length; b.set(to, k); k += to.length; }
+    if (fr.length) { b[k++] = fr.length; b.set(fr, k); k += fr.length; }
+    if (pi >= 0) b[k++] = pi;
+    else if (msg.length) { b[k++] = msg.length; b.set(msg, k); k += msg.length; }
+    return b64bytes(b);
+  }
+  function unpack(str) {
+    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0 };
+    if (!u8 || !u8.length) return null;
+    if (u8[0] === 0x7b) {                       /* an older link, kept working */
+      var o = JSON.parse(b64dec(str));
+      if (!o || o.v !== 1) return null;
+      return {
+        d: DESIGNS.some(function (x) { return x.id === o.d; }) ? o.d : 'midnight',
+        t: String(o.t || '').slice(0, 34), f: String(o.f || '').slice(0, 34),
+        m: String(o.m || '').slice(0, 200), y: parseInt(o.y, 10) || YEAR, fn: 0
+      };
+    }
+    if ((u8[0] >> 4) !== 2 || u8.length < 3) return null;
+    var di = u8[0] & 0x0f, flags = u8[2];
+    d.fn = (u8[1] >> 5) & 0x07;
+    d.y = 2020 + (u8[1] & 0x1f);
+    if (DESIGNS[di]) d.d = DESIGNS[di].id;
+    i = 3;
+    var dec = new TextDecoder(), len;
+    if (flags & 1) { len = u8[i++]; d.t = dec.decode(u8.subarray(i, i + len)); i += len; }
+    if (flags & 2) { len = u8[i++]; d.f = dec.decode(u8.subarray(i, i + len)); i += len; }
+    if (flags & 4) { d.m = PRESETS[u8[i++]] || ''; }
+    else if (flags & 8) { len = u8[i++]; d.m = dec.decode(u8.subarray(i, i + len)); i += len; }
+    d.t = d.t.slice(0, 34); d.f = d.f.slice(0, 34); d.m = d.m.slice(0, 200);
+    return d;
+  }
+
+  var state = { d: 'midnight', t: '', f: '', m: PRESETS[0], y: YEAR, fn: 0 };
   var fontsReady = false;
 
   /* ---------- fonts ---------- */
@@ -706,7 +914,8 @@
       '300 250px "Cormorant Garamond"', '400 44px "Cormorant Garamond"',
       'italic 400 44px "Cormorant Garamond"', 'italic 300 96px "Cormorant Garamond"',
       '500 27px "Cormorant Garamond"', '600 40px "Noto Serif Devanagari"',
-      '300 42px "Manrope"', '500 22px "Manrope"', '600 27px "Manrope"', '800 250px "Manrope"'
+      '300 42px "Manrope"', '500 22px "Manrope"', '600 27px "Manrope"', '800 250px "Manrope"',
+      '300 240px "Playfair Display"', '400 42px "Playfair Display"', '500 30px "Playfair Display"'
     ];
     var jobs = specs.map(function (s) { return document.fonts.load(s, 'Aaक 0123'); });
     return Promise.all(jobs).then(function () {
@@ -718,6 +927,7 @@
   var card = $('cardCanvas'), designsBox = $('designs'), paintQueued = false;
 
   function paintPreview() {
+    applyFonts(state.fn);
     render(card, state, state.d, 1);
     var d = DESIGNS.filter(function (x) { return x.id === state.d; })[0];
     $('cardTag').textContent = d ? d.name : '';
@@ -754,9 +964,34 @@
     });
   }
 
+  function buildPresets() {
+    var box = $('presets'), frag = document.createDocumentFragment();
+    PRESETS.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-i', i);
+      b.setAttribute('aria-pressed', text === state.m ? 'true' : 'false');
+      b.setAttribute('aria-label', PRESET_LABELS[i] + ': ' + text);
+      var lb = document.createElement('b'); lb.textContent = PRESET_LABELS[i];
+      var sn = document.createElement('span'); sn.className = 'snip'; sn.textContent = text;
+      b.appendChild(lb); b.appendChild(sn);
+      b.addEventListener('click', function () {
+        state.m = text; $('fMsg').value = text; markPreset(); queuePaint();
+      });
+      frag.appendChild(b);
+    });
+    box.appendChild(frag);
+  }
+  function markPreset() {
+    var chips = $('presets').children;
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', PRESETS[parseInt(chips[i].getAttribute('data-i'), 10)] === state.m ? 'true' : 'false');
+    }
+  }
   function syncInputs() {
     $('fTo').value = state.t; $('fFrom').value = state.f; $('fMsg').value = state.m;
+    $('fFont').value = String(state.fn || 0);
     $('msgCount').textContent = state.m.length + '/200';
+    markPreset();
   }
 
   function bindInputs() {
@@ -766,7 +1001,12 @@
       try { localStorage.setItem('ny_from', state.f); } catch (e) {}
     });
     $('fMsg').addEventListener('input', function () {
-      state.m = this.value.slice(0, 200); $('msgCount').textContent = state.m.length + '/200'; queuePaint();
+      state.m = this.value.slice(0, 200); $('msgCount').textContent = state.m.length + '/200';
+      markPreset(); queuePaint();
+    });
+    $('fFont').addEventListener('change', function () {
+      state.fn = parseInt(this.value, 10) || 0;
+      queuePaint();
     });
   }
 
@@ -801,13 +1041,13 @@
     }
   }
   function shareText(d) {
-    var who = d.t ? (d.t + ', ') : '';
-    return who + 'a Happy New Year ' + d.y + ' greeting for you' + (d.f ? ' — ' + d.f : '') + '. Tap to open it.';
+    var who = d.t ? d.t + ', a' : 'A';
+    return who + ' New Year greeting is waiting for you.\nTap to open it, it takes a second.';
   }
   function shareLink(d) {
-    var url = linkFor(d), text = shareText(d);
+    var url = linkFor(d), text = shareText(d), msg = text + '\n' + url;
     if (window.AppShare && window.AppShare.can && window.AppShare.can()) {
-      if (window.AppShare.text(text + ' ' + url)) { toast('Choose where to send it'); return; }
+      if (window.AppShare.text(msg)) { toast('Choose where to send it'); return; }
     }
     if (navigator.share) {
       navigator.share({ title: 'Happy New Year ' + d.y, text: text, url: url }).catch(function (err) {
@@ -816,7 +1056,7 @@
       });
       return;
     }
-    var wa = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(msg);
     var win = window.open(wa, '_blank');
     if (!win) {
       copyText(url);
@@ -841,7 +1081,7 @@
   function openReceiver(d) {
     rvData = d;
     $('envSeal').textContent = String(d.y);
-    render(rvCanvas, d, d.d, 1);
+    applyFonts(d.fn || 0); render(rvCanvas, d, d.d, 1);
     rv.classList.add('on');
     document.body.style.overflow = 'hidden';
     opened = false;
@@ -954,9 +1194,29 @@
 
   /* ---------- wiring ---------- */
   function redrawChips() {
+    applyFonts(state.fn);
     Array.prototype.forEach.call(designsBox.querySelectorAll('canvas'), function (c, i) {
       render(c, state, DESIGNS[i].id, 140 / W);
     });
+  }
+
+  /* A card that answers the thumb. Mouse only: on a touch screen this would
+     fight the page's own scrolling. */
+  function tilt(el) {
+    var raf = 0, cx = 0, cy = 0;
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect();
+      cx = (e.clientX - r.left) / r.width - 0.5;
+      cy = (e.clientY - r.top) / r.height - 0.5;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        el.style.transform = 'perspective(1000px) rotateY(' + (cx * 7).toFixed(2) +
+          'deg) rotateX(' + (-cy * 7).toFixed(2) + 'deg)';
+      });
+    });
+    el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   }
 
   function bind() {
@@ -975,6 +1235,8 @@
     $('rvShare').addEventListener('click', function () { shareLink(rvData || state); });
     $('rvSave').addEventListener('click', function () { saveImage(rvCanvas, rvData || state); });
     $('rvCard').addEventListener('click', function () { if (opened) burst((rvData || state).d); });
+    tilt($('rvCanvas'));
+    tilt(card);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -991,6 +1253,7 @@
 
   function init() {
     buildDesignChips();
+    buildPresets();
     bindInputs();
     bind();
     try { var lf = localStorage.getItem('ny_from'); if (lf) state.f = lf; } catch (e) {}
