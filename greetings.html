@@ -363,7 +363,12 @@
     to { opacity: 1; transform: none; }
   }
   .rv-make { font-size: 0.8rem; color: var(--muted); text-align: center; }
-  .rv-make b { color: var(--gold-2); font-weight: 650; }
+  .rv-make a {
+    color: var(--gold-2); text-decoration: none;
+    border-bottom: 1px solid rgba(216,180,106,0.4); padding-bottom: 0.5px;
+  }
+  .rv-make a:hover, .rv-make a:focus-visible { color: #f0d79a; border-bottom-color: currentColor; }
+  @media (max-width: 380px) { .rv-make { font-size: 0.76rem; } }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 310; }
   /* Paper falls over the card but never over the words he has to read and tap. */
@@ -566,7 +571,7 @@
             Save image
           </button>
         </div>
-        <div class="rv-make">Made with <b>ankitkrshah.github.io</b> &middot; yours in 30 seconds</div>
+        <div class="rv-make">Made using <a href="https://ankitkrshah.github.io" target="_blank" rel="noopener">Ankit's webpage</a> &middot; yours in 30 seconds</div>
       </div>
     </div>
   </div>
