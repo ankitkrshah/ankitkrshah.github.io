@@ -9,7 +9,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
 <title>New Year Greetings Maker · Premium Cards, Shareable Link &amp; Image | CMA Ankit Shah</title>
-<meta name="description" content="Make a premium Happy New Year greeting in 30 seconds. Pick a design, add names and a message, then share it as an interactive link or save it as an image for WhatsApp. Free, no login, no watermark fee." />
+<!-- No meta description on purpose: a link preview in WhatsApp shows the image and
+     the title only, and an empty og:description would fall back to this tag. The
+     description search engines read lives in the JSON-LD block below. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"New Year Greetings Maker",
+"url":"https://ankitkrshah.github.io/greetings.html",
+"description":"Make a premium Happy New Year greeting in 30 seconds. Pick a design, add names and a message, then share it as an interactive link or save it as an image for WhatsApp. Free, no login, no watermark fee.",
+"applicationCategory":"DesignApplication","operatingSystem":"Any",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+"author":{"@type":"Person","name":"CMA Ankit Shah"}}
+</script>
 <meta name="keywords" content="new year greetings maker, happy new year card maker, new year 2027 wishes image, free greeting card generator, shareable new year link, whatsapp new year image, no login greeting maker" />
 <meta name="author" content="CMA Ankit Shah (ankitkrshah)" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -17,8 +27,7 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ankitkrshah.github.io/greetings.html" />
-<meta property="og:title" content="New Year Greetings · Make a premium card in 30 seconds" />
-<meta property="og:description" content="Six premium designs. Add names and a message, share an interactive link or save an image. Free, nothing uploaded, no login." />
+<meta property="og:title" content="New Year Greetings · Premium card in 30 seconds" />
 <meta property="og:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -27,7 +36,6 @@
 <meta property="og:site_name" content="CMA Ankit Shah" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="New Year Greetings · Premium card maker" />
-<meta name="twitter:description" content="Pick a design, add names and a message, share a link or save an image. Free and private." />
 <meta name="twitter:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -1191,6 +1199,140 @@
 
         if (d.from) fromLine(g, d.from, W / 2, 1168, '600 40px ' + SANS, 'rgba(34,40,58,0.78)');
         tracked(g, SITE, W / 2, 1262, 3.4, '500 19px ' + SANS, 'rgba(34,40,58,0.34)');
+      }
+    },
+    {
+      id: 'calendar', name: 'Calendar Leaf',
+      draw: function (g, d) {
+        g.fillStyle = '#f2ece0'; g.fillRect(0, 0, W, H);
+        var wash = g.createRadialGradient(W * 0.5, H * 0.3, 100, W * 0.5, H * 0.4, H);
+        wash.addColorStop(0, 'rgba(255,255,255,0.95)'); wash.addColorStop(1, 'rgba(232,222,204,0.85)');
+        g.fillStyle = wash; g.fillRect(0, 0, W, H);
+
+        var lx = 150, lw = 780, ly = 168, lh = 566, cw = lw / 7, i, r, c;
+        /* a paper leaf on the page, with its own shadow */
+        g.save();
+        g.shadowColor = 'rgba(58,44,22,0.22)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
+        g.fillStyle = '#fffdf7';
+        g.beginPath();
+        if (g.roundRect) { g.roundRect(lx, ly, lw, lh, 8); } else { g.rect(lx, ly, lw, lh); }
+        g.fill(); g.restore();
+
+        /* binding: gold rings over the top edge, holes punched through the paper */
+        for (i = 0; i < 9; i++) {
+          var rx = lx + 58 + i * (lw - 116) / 8;
+          g.beginPath(); g.ellipse(rx, ly - 12, 9, 15, 0, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(184,145,63,0.85)'; g.lineWidth = 3.4; g.stroke();
+          g.beginPath(); g.arc(rx, ly + 20, 6.5, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(226,216,198,0.95)'; g.fill();
+          g.strokeStyle = 'rgba(58,44,22,0.16)'; g.lineWidth = 1.4; g.stroke();
+        }
+
+        /* header: month on the left, the year on the right */
+        g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+        tracked(g, 'JANUARY', lx + 56, ly + 96, 8, '500 34px ' + SERIF, 'rgba(40,34,26,0.82)');
+        g.textAlign = 'right'; g.fillStyle = '#b8913f';
+        g.font = '500 54px ' + SERIF;
+        g.fillText(String(d.year), lx + lw - 56, ly + 98);
+        g.strokeStyle = 'rgba(58,44,22,0.14)'; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(lx + 40, ly + 124); g.lineTo(lx + lw - 40, ly + 124); g.stroke();
+
+        /* the month grid; 1 January 2027 falls on a Friday */
+        var wd = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], first = 4, days = 31;
+        g.textAlign = 'center';
+        for (c = 0; c < 7; c++) {
+          g.fillStyle = 'rgba(40,34,26,0.42)'; g.font = '700 19px ' + SANS;
+          g.fillText(wd[c], lx + cw * (c + 0.5), ly + 168);
+        }
+        var cell = 66, gy = ly + 190;
+        for (i = 0; i < days; i++) {
+          var idx = first + i, row = Math.floor(idx / 7), col = idx % 7;
+          var cx2 = lx + cw * (col + 0.5), cy2 = gy + row * cell + cell / 2;
+          if (i === 0) {
+            g.beginPath(); g.arc(cx2, cy2, 27, 0, Math.PI * 2);
+            g.fillStyle = 'rgba(184,145,63,0.14)'; g.fill();
+            g.strokeStyle = '#b8913f'; g.lineWidth = 2.4; g.stroke();
+            g.fillStyle = '#9c7730'; g.font = '700 34px ' + SANS;
+          } else {
+            g.fillStyle = col >= 5 ? 'rgba(40,34,26,0.42)' : 'rgba(40,34,26,0.86)';
+            g.font = '500 32px ' + SANS;
+          }
+          g.fillText(String(i + 1), cx2, cy2 + 11);
+        }
+
+        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 812, 9, '700 22px ' + SANS, 'rgba(40,34,26,0.6)');
+
+        bodyBlock(g, d, 848, 1120, {
+          toLabel: 'FOR ', toFont: '700 24px ' + SANS, toColor: 'rgba(40,34,26,0.58)', toSize: 24, toTrack: 6, gap: 52,
+          msgFont: '400 41px ' + SANS, msgColor: 'rgba(40,34,26,0.9)', msgSize: 41, lineH: 58, maxW: 700,
+          creditFont: '400 28px ' + SANS, creditSize: 28, creditColor: 'rgba(40,34,26,0.55)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1180, '600 40px ' + SANS, 'rgba(40,34,26,0.75)');
+        tracked(g, SITE, W / 2, 1264, 3.4, '500 19px ' + SANS, 'rgba(40,34,26,0.32)');
+      }
+    },
+    {
+      id: 'bandhani', name: 'Bandhani',
+      draw: function (g, d) {
+        var bg = g.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#9b1f4d'); bg.addColorStop(0.5, '#7d153c'); bg.addColorStop(1, '#5a0f2b');
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        blob(g, W * 0.5, H * 0.42, 720, 'rgba(255,150,120,0.14)');
+
+        /* bandhani is a tied dot lattice: cream dots, each in its own pale ring.
+           Two bands, top and bottom, never across the type. */
+        function lattice(y0, y1) {
+          var step = 38, row = 0, y, x;
+          for (y = y0; y < y1; y += step, row++) {
+            for (x = (row % 2 ? step / 2 : 0) - step; x < W + step; x += step) {
+              g.beginPath(); g.arc(x, y, 8.5, 0, Math.PI * 2);
+              g.strokeStyle = 'rgba(255,240,226,0.26)'; g.lineWidth = 1.6; g.stroke();
+              g.beginPath(); g.arc(x, y, 3.7, 0, Math.PI * 2);
+              g.fillStyle = 'rgba(255,244,232,0.9)'; g.fill();
+            }
+          }
+        }
+        lattice(30, 172);
+        lattice(1214, 1350);
+
+        g.strokeStyle = 'rgba(240,206,140,0.5)'; g.lineWidth = 1.6;
+        g.strokeRect(58, 58, W - 116, H - 116);
+        g.strokeStyle = 'rgba(240,206,140,0.2)'; g.lineWidth = 1;
+        g.strokeRect(74, 74, W - 148, H - 148);
+
+        tracked(g, 'HAPPY NEW YEAR', W / 2, 244, 11, '500 25px ' + SERIF, 'rgba(255,232,200,0.9)');
+        g.textAlign = 'center'; g.fillStyle = 'rgba(255,226,190,0.92)';
+        g.font = '600 38px ' + DEV;
+        g.fillText('नववर्ष की शुभकामनाएँ', W / 2, 296);
+
+        /* the tie itself: a dot rosette, the knot the fabric is pinched into */
+        var ry = 640, k;
+        g.beginPath(); g.arc(W / 2, ry, 15, 0, Math.PI * 2);
+        g.strokeStyle = 'rgba(240,206,140,0.55)'; g.lineWidth = 1.6; g.stroke();
+        g.beginPath(); g.arc(W / 2, ry, 4.4, 0, Math.PI * 2);
+        g.fillStyle = 'rgba(255,246,232,0.92)'; g.fill();
+        for (k = 0; k < 8; k++) {
+          var a = k / 8 * Math.PI * 2, px = W / 2 + Math.cos(a) * 34, py = ry + Math.sin(a) * 34;
+          g.beginPath(); g.arc(px, py, 3.4, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(255,244,232,0.9)'; g.fill();
+          g.beginPath(); g.arc(px, py, 7.6, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(255,240,226,0.24)'; g.lineWidth = 1.3; g.stroke();
+        }
+
+        var tg = g.createLinearGradient(0, 360, 0, 600);
+        tg.addColorStop(0, '#fff1d4'); tg.addColorStop(0.55, '#f0cf95'); tg.addColorStop(1, '#d3a35c');
+        g.textAlign = 'center'; g.font = '300 224px ' + SERIF; g.fillStyle = tg;
+        g.fillText(String(d.year), W / 2, 540);
+
+        bodyBlock(g, d, 700, 1078, {
+          toLabel: 'TO ', toFont: '700 24px ' + SANS, toColor: 'rgba(255,232,206,0.66)', toSize: 24, toTrack: 6, gap: 52,
+          msgFont: '400 41px ' + SANS, msgColor: 'rgba(255,246,236,0.94)', msgSize: 41, lineH: 58, maxW: 700,
+          creditFont: '400 28px ' + SANS, creditSize: 28, creditColor: 'rgba(255,236,214,0.62)'
+        });
+
+        if (d.from) fromLine(g, d.from, W / 2, 1128, '600 40px ' + SANS, 'rgba(255,238,214,0.85)');
+        tracked(g, SITE, W / 2, 1186, 3.4, '500 19px ' + SANS, 'rgba(255,238,214,0.45)');
       }
     }
   ];
