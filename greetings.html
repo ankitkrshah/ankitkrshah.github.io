@@ -117,8 +117,9 @@
   }
   h1 {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 400; font-size: clamp(1.38rem, 5.6vw, 1.72rem);
-    line-height: 1.1; letter-spacing: -0.01em; margin: 7px 0 4px;
+    font-weight: 400; font-size: clamp(1.3rem, 5.05vw, 1.72rem);
+    line-height: 1.12; letter-spacing: -0.01em; margin: 7px 0 4px;
+    text-wrap: balance; overflow-wrap: break-word;
   }
   h1 em { font-style: italic; color: var(--gold-2); }
   .lede { color: var(--muted); font-size: 0.84rem; max-width: 34rem; line-height: 1.45; }
@@ -218,6 +219,9 @@
 
   .actions { display: grid; gap: 10px; margin-top: 18px; }
   .actions.split { grid-template-columns: 1fr 1fr; }
+  /* On a phone every action gets a full-width row: "Create my custom wish"
+     and "Quick Preview" are long enough that half a row squeezes them. */
+  @media (max-width: 479px) { .actions.split { grid-template-columns: 1fr; } }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     padding: 15px 18px; border-radius: 14px; font-weight: 750; font-size: 0.95rem;
@@ -232,6 +236,12 @@
     box-shadow: 0 14px 30px -16px rgba(216,180,106,0.75);
   }
   .btn-wa { background: #1f7a44; border-color: rgba(255,255,255,0.18); color: #fff; }
+  /* The proof button: gold-line so it reads as the second action, not a quiet third. */
+  .btn-line {
+    background: rgba(216,180,106,0.13); border-color: rgba(216,180,106,0.6); color: #f2dfae;
+    box-shadow: inset 0 0 0 1px rgba(216,180,106,0.12);
+  }
+  .btn-line svg { color: #e8cb84; }
   .btn svg { flex: 0 0 auto; }
   .note { margin-top: 12px; font-size: 0.76rem; color: var(--muted); line-height: 1.55; }
   .note b { color: #d6d2c6; font-weight: 650; }
@@ -489,9 +499,9 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Save image
         </button>
-        <button type="button" class="btn" id="previewBtn">
+        <button type="button" class="btn btn-line" id="previewBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-          See it open
+          Quick Preview
         </button>
       </div>
     </div>
@@ -535,7 +545,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Save image
           </button>
-          <a class="btn btn-primary" href="greetings.html" id="rvMake">Make mine</a>
+          <a class="btn btn-primary" href="greetings.html" id="rvMake">Create my custom wish</a>
         </div>
         <div class="rv-make">Made with <b>ankitkrshah.github.io</b> &middot; yours in 30 seconds</div>
       </div>
