@@ -1148,6 +1148,16 @@
 
     [].slice.call(document.querySelectorAll('[data-k]')).forEach(bindKey);
 
+    /* If a finger slides off a key the browser can skip that key's own release, so clear
+       every pressed state on any pointer release anywhere. */
+    function clearPressed() {
+      var on = document.querySelectorAll('.key.pressed, .tbtn.pressed');
+      for (var i = 0; i < on.length; i++) on[i].classList.remove('pressed');
+    }
+    ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (ev) {
+      document.addEventListener(ev, clearPressed, true);
+    });
+
     $('themeBtn').addEventListener('click', function () {
       var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       setTheme(now, true);
