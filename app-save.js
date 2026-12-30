@@ -183,6 +183,11 @@
     document.addEventListener('DOMContentLoaded', install);
     window.addEventListener('load', install);
   } catch (e) {}
+  /* The app can attach its bridge a moment after the page has loaded, so take
+     the click over again on the first sign of the reader's own touch. */
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'visibilitychange'].forEach(function (name) {
+    try { window.addEventListener(name, install, true); } catch (e) {}
+  });
 
   /* For a page that would rather hand over the bytes it already has. */
   window.AppSave = {
