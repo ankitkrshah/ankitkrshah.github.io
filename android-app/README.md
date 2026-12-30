@@ -21,8 +21,8 @@ every 30 minutes.
   update and the process being killed. Tapping the display opens `calculator.html` in the app.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.12 (versionCode 16), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.12.apk` in the repository root
+- Version: 1.13 (versionCode 17), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.13.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the

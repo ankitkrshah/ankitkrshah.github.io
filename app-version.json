@@ -1,9 +1,9 @@
 {
-  "versionCode": 16,
-  "versionName": "1.12",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.12.apk",
-  "sha256": "1b75974b85c8e9dbcc1e17dccf15ed453ffa4ac16110fc3a9a18a54454182f91",
+  "versionCode": 17,
+  "versionName": "1.13",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.13.apk",
+  "sha256": "4f316a67368945abcca4203499fcd961f09f7f2e65b498143e5478866555858f",
   "sizeBytes": 570017,
-  "notes": "Long-press the app icon for Calculator, QR Scan, Doc Scan, Watchlist and PDF Studio, each opening its own page. On launchers that search app shortcuts, typing calc, qr, doc or watchlist finds them too. Everything from 1.11 - share to WhatsApp and Instagram, multi-card collages, the calculator widget, all six widgets - is unchanged.",
+  "notes": "Saving a file no longer fails with \"Could not read the file\". The app used to read the file back out of the browser before writing it, and that read fails on some phones, so a save that worked reported an error. It now reads the same way the viewer already opens files. Everything from 1.12 - shortcuts, all six widgets, share to WhatsApp and Instagram - is unchanged.",
   "published": "2026-12-30"
 }
