@@ -332,6 +332,7 @@
     }
     .key.sci-key.pressed { background: var(--op-press); transform: scale(0.955); }
     .key.sci-key.on { background: var(--op-on-bg); color: var(--op-on-ink); }
+    .key.sci-key > span { display: inline-block; white-space: nowrap; }
     .key sup { font-size: 0.62em; vertical-align: super; line-height: 0; }
     .key sub { font-size: 0.62em; vertical-align: sub; line-height: 0; }
 
@@ -455,8 +456,8 @@
       <button type="button" class="key sci-key" data-k="ln">ln</button>
       <button type="button" class="key sci-key" data-k="log">log</button>
       <button type="button" class="key sci-key" data-k="sqrt">&radic;<span class="sr-only">square root</span></button>
-      <button type="button" class="key sci-key" data-k="sq">x<sup>2</sup></button>
-      <button type="button" class="key sci-key" data-k="pow">x<sup>y</sup></button>
+      <button type="button" class="key sci-key" data-k="sq"><span>x<sup>2</sup></span></button>
+      <button type="button" class="key sci-key" data-k="pow"><span>x<sup>y</sup></span></button>
       <button type="button" class="key sci-key" data-k="pi">&pi;</button>
       <button type="button" class="key sci-key" data-k="e">e</button>
       <button type="button" class="key sci-key" data-k="fact">x!</button>
