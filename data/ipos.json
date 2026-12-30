@@ -1,5 +1,5 @@
 {
-  "last_updated": "30-Dec-26 · 04:12 PM IST",
+  "last_updated": "30-Dec-26 · 05:09 PM IST",
   "ipos": [
     {
       "name": "Shriram Food Industry",
@@ -24,7 +24,7 @@
       "de": "0.92×",
       "promoter_pre": "100%",
       "promoter_post": "TBD",
-      "subscription": 12.05,
+      "subscription": 12.45,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
       "verdict": "WATCH",
@@ -58,7 +58,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "12.05×",
+          "value": "12.45×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -141,7 +141,7 @@
       "de": "0.44×",
       "promoter_pre": "70.81%",
       "promoter_post": "TBD",
-      "subscription": 11.65,
+      "subscription": 12.13,
       "gmp_rs": 2.75,
       "gmp_pct": 1.0,
       "verdict": "WATCH",
@@ -175,7 +175,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "11.65×",
+          "value": "12.13×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
@@ -255,7 +255,7 @@
       "de": "1.70×",
       "promoter_pre": "60.74%",
       "promoter_post": "TBD",
-      "subscription": 5.82,
+      "subscription": 6.06,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
       "verdict": "WATCH",
@@ -289,7 +289,7 @@
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "5.82×",
+          "value": "6.06×",
           "earned": 1.7,
           "weight": 2.5,
           "stage": "live"
