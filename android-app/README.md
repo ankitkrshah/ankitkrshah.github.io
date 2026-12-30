@@ -4,6 +4,11 @@ A signed Android app that opens this site full-screen on a phone. It is a WebVie
 wrapper, not a Trusted Web Activity, so it needs no assetlinks.json and never shows
 a browser bar.
 
+Long-pressing the app icon shows five static shortcuts - Calculator, QR Scan, Doc Scan, Watchlist
+and PDF Studio - each opening its page directly through `MainActivity`'s
+`io.github.ankitkrshah.hub.PAGE` extra, so search terms like calc, qr, doc or watchlist can
+match on launchers that index shortcuts.
+
 Six home screen widgets ship with it: Date (1x1), QR Scan (1x1), Doc Scan (1x1),
 Watchlist (2x1), IPO Pulse (2x1) and Calculator (4x3). The scan tiles open their tool directly; the two
 data tiles read releases.json and data/ipos.json, cache the last numbers, and repaint
@@ -16,8 +21,8 @@ every 30 minutes.
   update and the process being killed. Tapping the display opens `calculator.html` in the app.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.11 (versionCode 15), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.11.apk` in the repository root
+- Version: 1.12 (versionCode 16), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.12.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the

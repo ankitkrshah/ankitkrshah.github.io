@@ -1,9 +1,9 @@
 {
-  "versionCode": 15,
-  "versionName": "1.11",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.11.apk",
-  "sha256": "72d9f9c3aafa36ed1446b9bd691d095f30e6a8f4b6c376511c4b6019fd0fdd1a",
-  "sizeBytes": 561392,
-  "notes": "Share a review straight to WhatsApp or Instagram from the watchlist. Pick several reviews and they go out as one picture. Everything from 1.10 - the calculator widget, all six widgets, PDF and Office opening - is unchanged.",
+  "versionCode": 16,
+  "versionName": "1.12",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.12.apk",
+  "sha256": "1b75974b85c8e9dbcc1e17dccf15ed453ffa4ac16110fc3a9a18a54454182f91",
+  "sizeBytes": 570017,
+  "notes": "Long-press the app icon for Calculator, QR Scan, Doc Scan, Watchlist and PDF Studio, each opening its own page. On launchers that search app shortcuts, typing calc, qr, doc or watchlist finds them too. Everything from 1.11 - share to WhatsApp and Instagram, multi-card collages, the calculator widget, all six widgets - is unchanged.",
   "published": "2026-12-30"
 }
