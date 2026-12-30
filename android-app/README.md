@@ -4,15 +4,20 @@ A signed Android app that opens this site full-screen on a phone. It is a WebVie
 wrapper, not a Trusted Web Activity, so it needs no assetlinks.json and never shows
 a browser bar.
 
-Five home screen widgets ship with it: Date (1x1), QR Scan (1x1), Doc Scan (1x1),
-Watchlist (2x1) and IPO Pulse (2x1). The scan tiles open their tool directly; the two
+Six home screen widgets ship with it: Date (1x1), QR Scan (1x1), Doc Scan (1x1),
+Watchlist (2x1), IPO Pulse (2x1) and Calculator (4x3). The scan tiles open their tool directly; the two
 data tiles read releases.json and data/ipos.json, cache the last numbers, and repaint
 every 30 minutes.
 
+- Calculator widget: a working keypad, not a shortcut. Every key is a TextView in a RemoteViews layout
+  carrying its own broadcast `PendingIntent`; `CalcKeyReceiver` runs the arithmetic and repaints the two
+  display lines with `partiallyUpdateAppWidget`. `CalcEngine` holds the maths (16 significant digits,
+  BigDecimal) and `CalcStore` keeps one state per widget id, so a running total survives reboot, an app
+  update and the process being killed. Tapping the display opens `calculator.html` in the app.
 - Package id: `io.github.ankitkrshah.hub`
 - App name: CMA Ankit
-- Version: 1.8 (versionCode 12), Android 7.0 and newer, target API 34
-- Install file: `cma-ankit-hub-1.9.apk` in the repository root
+- Version: 1.10 (versionCode 14), Android 7.0 and newer, target API 34
+- Install file: `cma-ankit-hub-1.10.apk` in the repository root
 - Share sheet: accepts `image/*` through `ACTION_SEND` and `ACTION_SEND_MULTIPLE` (`.ShareActivity`), copies the
   shared photo into the app cache and hands it to `image-studio.html` through the `CMAShare` bridge in `assets/bridge.js`
 - Share out: a WebView has no `navigator.share`, so 1.8 registers `CMAShareOut` (`ShareOut.java`) alongside the

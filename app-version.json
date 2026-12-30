@@ -1,9 +1,9 @@
 {
-  "versionCode": 13,
-  "versionName": "1.9",
-  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.9.apk",
-  "sha256": "4ddcfa8f722fbc611996da17b1cc5041e7671b6c8d9cf03812b9e9832d21a678",
-  "sizeBytes": 532060,
-  "notes": "Reminders now reach you from the app itself: track an IPO on IPO Pulse and a real Android notification arrives on its last day to apply, at the time you chose, with the app closed and the phone locked. The app re-reads the live feed before it fires, so a moved close date is followed. Tap the notification to open IPO Pulse on the alert panel. IPO cards also show both bidding dates now.",
-  "published": "2026-12-29"
+  "versionCode": 14,
+  "versionName": "1.10",
+  "apkUrl": "https://ankitkrshah.github.io/cma-ankit-hub-1.10.apk",
+  "sha256": "49831aa173ef666aa4c26c667093a9a95353664e61d9cca215fc877fe733b0d9",
+  "sizeBytes": 561392,
+  "notes": "A calculator on your home screen. Tap the keys on the widget itself - it keeps its own running total, shows the expression above the answer, and works with the app closed. Tap the display to open the full calculator with its history tape and scientific keys.",
+  "published": "2026-12-30"
 }
