@@ -1,6 +1,123 @@
 {
-  "last_updated": "31-Dec-26 · 08:18 AM IST",
+  "last_updated": "31-Dec-26 · 09:18 AM IST",
   "ipos": [
+    {
+      "name": "Nexa Defence",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-01-07",
+      "close_date": "2027-01-11",
+      "listing_date": "2027-01-14",
+      "price_min": null,
+      "price_max": 125,
+      "lot_size": 1000,
+      "issue_size_cr": 42.05,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": null,
+      "gmp_rs": null,
+      "gmp_pct": null,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-31. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": null,
+      "data_quality": "insufficient",
+      "missing": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "—",
+          "earned": null,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "—",
+          "earned": null,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹42.05 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "investorgain (2026-12-31)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
     {
       "name": "Shriram Food Industry",
       "type": "Mainboard",
