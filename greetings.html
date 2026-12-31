@@ -21,14 +21,14 @@
 </script>
 <meta name="keywords" content="greetings maker, new year card maker, birthday card maker, anniversary card maker, holi wishes image, free greeting card generator, shareable greeting link, whatsapp greeting image, no login greeting maker" />
 <meta name="author" content="CMA Ankit Shah (ankitkrshah)" />
-<meta name="description" content="~ takes 30 sec to create" />
+<meta name="description" content="A personalized card that opens - New Year, birthday, anniversary or Holi. Free, no login, nothing uploaded." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://ankitkrshah.github.io/greetings.html" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ankitkrshah.github.io/greetings.html" />
-<meta property="og:title" content="Greetings" />
-<meta property="og:description" content="~ takes 30 sec to create" />
+<meta property="og:title" content="Greetings that open" />
+<meta property="og:description" content="A personalized card that opens - New Year, birthday, anniversary or Holi. Free, no login, nothing uploaded." />
 <meta property="og:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -161,7 +161,7 @@
   .panel-h .hint { font-size: 0.72rem; color: var(--muted); }
 
   .seg.occ { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-  .seg.occ button { padding: 7px 6px; font-size: 0.74rem; }
+  .seg.occ button { padding: 7px 6px; font-size: 0.74rem; min-height: 44px; }
   .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .design {
     position: relative; border-radius: 12px; overflow: hidden;
@@ -506,6 +506,10 @@
           <input id="fFrom" type="text" maxlength="34" placeholder="Your name" autocomplete="off" enterkeyhint="done" />
         </div>
       </div>
+      <div class="field" id="numField" hidden>
+        <label for="fNum" id="numLabel">Age <span class="opt">Optional</span></label>
+        <input id="fNum" type="text" inputmode="numeric" maxlength="3" placeholder="" autocomplete="off" />
+      </div>
       <div class="field">
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
@@ -608,18 +612,27 @@
   var OCCASIONS = {
     newyear: {
       label: 'New Year', eyebrow: '', hindi: '', bigWord: '', design: null, countdown: true,
+      path: '/g', slug: 'new-year', numLabel: '', numUnit: '',
       share: 'Happy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:'
     },
     birthday: {
-      label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
+      label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', heroCarriesName: true,
+      path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS',
+      numLine: function (n) { return 'TURNS ' + n; },
+      hero: function (d) { return (d.t || '').trim() || 'Birthday'; }, hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
       share: 'Happy Birthday! \uD83C\uDF82\uD83C\uDF89 Tap to open my personalized greeting:'
     },
     anniversary: {
-      label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
+      label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', heroCarriesName: true,
+      path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS',
+      numLine: function (n) { return n + ' YEARS'; },
+      hero: function (d) { return (d.t || '').trim() || 'Anniversary'; }, hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
       share: 'Happy Anniversary! \uD83D\uDC90\u2728 Tap to open my personalized greeting:'
     },
     holi: {
-      label: 'Holi', eyebrow: 'HAPPY HOLI', bigWord: 'Happy Holi', hindi: '\u0939\u094b\u0932\u0940 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'rangoli', countdown: false,
+      label: 'Holi', eyebrow: 'HAPPY HOLI', bigWord: 'Happy Holi',
+      path: '/h', slug: 'holi', numLabel: '', numUnit: '',
+      hero: function () { return '\u0939\u094b\u0932\u0940'; }, hindi: '\u0939\u094b\u0932\u0940 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'rangoli', countdown: false,
       share: 'Happy Holi! \uD83C\uDFA8\uD83C\uDF38 Tap to open my personalized greeting:'
     }
   };
@@ -650,7 +663,7 @@
         var gs = g.createLinearGradient(0, 320, 0, 570);
         gs.addColorStop(0, '#f7e6b8'); gs.addColorStop(0.45, '#d8b46a'); gs.addColorStop(1, '#a8823a');
         g.font = '300 240px ' + SERIF; g.fillStyle = gs; g.textBaseline = 'alphabetic';
-        g.fillText(String(d.year), W / 2, 548);
+        drawHero(g, d, W / 2, 548);
 
         ornament(g, W / 2, 636, 'rgba(216,180,106,0.7)');
 
@@ -687,7 +700,7 @@
         g.fillText(t, W / 2, 392);
 
         g.font = '400 158px ' + SERIF; g.fillStyle = '#171410';
-        g.fillText(String(d.year), W / 2, 588);
+        drawHero(g, d, W / 2, 588);
 
         ornament(g, W / 2, 664, 'rgba(23,20,16,0.45)');
 
@@ -722,7 +735,7 @@
         var tg = g.createLinearGradient(W * 0.2, 320, W * 0.8, 560);
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.5, '#b9f6e8'); tg.addColorStop(1, '#c9bcff');
         g.font = '600 246px ' + SANS; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 548);
+        drawHero(g, d, W / 2, 548);
 
         var rule = g.createLinearGradient(W * 0.34, 0, W * 0.66, 0);
         rule.addColorStop(0, 'rgba(255,255,255,0)'); rule.addColorStop(0.5, 'rgba(255,255,255,0.42)'); rule.addColorStop(1, 'rgba(255,255,255,0)');
@@ -758,7 +771,7 @@
         var tg = g.createLinearGradient(0, 400, 0, 650);
         tg.addColorStop(0, '#ffe0a8'); tg.addColorStop(0.5, '#ffb347'); tg.addColorStop(1, '#ff7a3d');
         g.font = '300 236px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 618);
+        drawHero(g, d, W / 2, 618);
 
         ornament(g, W / 2, 700, 'rgba(255,179,71,0.58)');
 
@@ -793,7 +806,7 @@
         var gs = g.createLinearGradient(0, 330, 0, 580);
         gs.addColorStop(0, '#f6dcc0'); gs.addColorStop(0.5, '#c98a5a'); gs.addColorStop(1, '#96603a');
         g.font = '300 236px ' + SERIF; g.fillStyle = gs;
-        g.fillText(String(d.year), W / 2, 556);
+        drawHero(g, d, W / 2, 556);
 
         ornament(g, W / 2, 642, 'rgba(201,138,90,0.65)');
 
@@ -830,7 +843,7 @@
 
         g.font = '400 210px ' + SERIF; g.textAlign = 'center';
         g.lineWidth = 3.6; g.strokeStyle = 'rgba(58,31,39,0.82)';
-        g.strokeText(String(d.year), W / 2, 640);
+        drawHero(g, d, W / 2, 640, 'stroke');
 
         ornament(g, W / 2, 712, 'rgba(185,113,127,0.6)');
 
@@ -867,7 +880,7 @@
         var tg = g.createLinearGradient(0, 340, 0, 600);
         tg.addColorStop(0, '#fff6e8'); tg.addColorStop(0.5, '#ffcf9b'); tg.addColorStop(1, '#e08a4a');
         g.font = '200 250px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 566);
+        drawHero(g, d, W / 2, 566);
 
         g.strokeStyle = 'rgba(255,214,170,0.42)'; g.lineWidth = 1.4;
         g.beginPath(); g.moveTo(W / 2 - 74, 640); g.lineTo(W / 2 - 16, 640); g.stroke();
@@ -910,7 +923,7 @@
         var tg = g.createLinearGradient(0, 300, 0, 560);
         tg.addColorStop(0, '#ffe9bd'); tg.addColorStop(0.5, '#ffb347'); tg.addColorStop(1, '#e8762f');
         g.font = '300 228px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 536);
+        drawHero(g, d, W / 2, 536);
 
         /* three diyas where a rule would go: clay bowl, cotton wick, flame */
         var xs = [W / 2 - 146, W / 2, W / 2 + 146], i;
@@ -995,7 +1008,7 @@
 
         g.textAlign = 'center'; g.fillStyle = '#5a2a1a';
         g.font = '400 232px ' + SERIF;
-        g.fillText(String(d.year), W / 2, 552);
+        drawHero(g, d, W / 2, 552);
 
         bodyBlock(g, d, 726, 1118, {
           toLabel: 'DEAR ', toFont: '600 25px ' + SANS, toColor: 'rgba(88,42,26,0.62)', toSize: 25, toTrack: 5.5, gap: 54,
@@ -1034,7 +1047,7 @@
         g.fillText(t, W / 2, 322);
 
         g.font = '400 210px ' + SERIF; g.fillStyle = '#2c2318';
-        g.fillText(String(d.year), W / 2, 540);
+        drawHero(g, d, W / 2, 540);
 
         bodyBlock(g, d, 660, 1080, {
           toLabel: 'DEAR ', toFont: '600 25px ' + SANS, toColor: 'rgba(44,35,24,0.6)', toSize: 25, toTrack: 5.5, gap: 52,
@@ -1094,7 +1107,7 @@
         var tg = g.createLinearGradient(0, 400, 0, 640);
         tg.addColorStop(0, '#ffe9c8'); tg.addColorStop(0.55, '#f3c07c'); tg.addColorStop(1, '#c98a4a');
         g.font = '300 226px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 600);
+        drawHero(g, d, W / 2, 600);
 
         ornament(g, W / 2, 676, 'rgba(255,214,170,0.5)');
 
@@ -1152,7 +1165,7 @@
         var tg = g.createLinearGradient(0, 340, 0, 580);
         tg.addColorStop(0, '#f6e3bd'); tg.addColorStop(0.5, '#d6b26e'); tg.addColorStop(1, '#a87f3e');
         g.font = '300 226px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 552);
+        drawHero(g, d, W / 2, 552);
 
         ornament(g, W / 2, 636, 'rgba(214,178,110,0.6)');
 
@@ -1241,7 +1254,7 @@
 
         g.textAlign = 'center'; g.fillStyle = '#22283a';
         g.font = '800 196px ' + SANS;
-        g.fillText(String(d.year), W / 2, 556);
+        drawHero(g, d, W / 2, 556);
 
         bodyBlock(g, d, 700, 1110, {
           toLabel: 'FOR ', toFont: '700 25px ' + SANS, toColor: 'rgba(34,40,58,0.62)', toSize: 25, toTrack: 6, gap: 56,
@@ -1285,7 +1298,7 @@
         tracked(g, 'JANUARY', lx + 56, ly + 96, 8, '500 34px ' + SERIF, 'rgba(40,34,26,0.82)');
         g.textAlign = 'right'; g.fillStyle = '#b8913f';
         g.font = '500 54px ' + SERIF;
-        g.fillText(String(d.year), lx + lw - 56, ly + 98);
+        drawHero(g, d, lx + lw - 56, ly + 98);
         g.strokeStyle = 'rgba(58,44,22,0.14)'; g.lineWidth = 1.2;
         g.beginPath(); g.moveTo(lx + 40, ly + 124); g.lineTo(lx + lw - 40, ly + 124); g.stroke();
 
@@ -1375,7 +1388,7 @@
         var tg = g.createLinearGradient(0, 360, 0, 600);
         tg.addColorStop(0, '#fff1d4'); tg.addColorStop(0.55, '#f0cf95'); tg.addColorStop(1, '#d3a35c');
         g.textAlign = 'center'; g.font = '300 224px ' + SERIF; g.fillStyle = tg;
-        g.fillText(String(d.year), W / 2, 540);
+        drawHero(g, d, W / 2, 540);
 
         bodyBlock(g, d, 700, 1078, {
           toLabel: 'TO ', toFont: '700 24px ' + SANS, toColor: 'rgba(255,232,206,0.66)', toSize: 24, toTrack: 6, gap: 52,
@@ -1406,9 +1419,18 @@
       }
     }
     var creditH = d.cr ? (cfg.creditSize || 30) * 1.9 : 0;
-    var blockH = (d.to ? cfg.toSize + cfg.gap : 0) + lines.length * lineH + creditH;
+    /* The age or the years together takes the small line above the message, in
+       the slot the "for <name>" line uses - never over the hero, where each
+       design has its own ornament underneath. */
+    var numH = d.numLine ? cfg.toSize + cfg.gap : 0;
+    var blockH = numH + (d.to && !d.hideTo ? cfg.toSize + cfg.gap : 0) + lines.length * lineH + creditH;
     var y = top + Math.max(0, (bottom - top - blockH) / 2);
-    if (d.to) {
+    if (d.numLine) {
+      y += cfg.toSize * 0.78;
+      tracked(g, d.numLine, W / 2, y, cfg.toTrack, cfg.toFont, cfg.toColor);
+      y += cfg.gap - cfg.toSize * 0.78;
+    }
+    if (d.to && !d.hideTo) {
       y += cfg.toSize * 0.78;
       tracked(g, cfg.toLabel + d.to.toUpperCase(), W / 2, y, cfg.toTrack, cfg.toFont, cfg.toColor);
       y += cfg.gap - cfg.toSize * 0.78;
@@ -1502,8 +1524,50 @@
     g.arcTo(x, y, x + w, y, r); g.closePath();
   }
 
+  /* The hero line: the year on a New Year card, the name on a birthday or an
+     anniversary, the word on a Holi card. The year is always four characters, a
+     name is not, so the type is measured and stepped down until it fits inside
+     the card. Anything up to about eighteen characters still lands large. */
+  function measureAt(g, f0, size, text) {
+    g.font = f0.replace(/(\d+(?:\.\d+)?)px/, size + 'px');
+    return g.measureText(text).width;
+  }
+  function fitTo(g, f0, text, start, max, floor) {
+    var px = start, guard = 0;
+    while (guard++ < 30 && px > floor && measureAt(g, f0, px, text) > max) px *= 0.92;
+    return px;
+  }
+  /* Long names break onto two balanced lines rather than shrinking to nothing:
+     one line while it can stay near full size, two otherwise. The age or the
+     number of years sets small underneath in the same face. */
+  function drawHero(g, d, x, y, mode) {
+    var t = d.hero == null ? String(d.year) : String(d.hero);
+    var f0 = g.font || '', m = /(\d+(?:\.\d+)?)px/.exec(f0);
+    if (!m) { g.fillText(t, x, y); return; }
+    var base = parseFloat(m[1]), max = W * 0.84;
+    var lines = [t], px = fitTo(g, f0, t, base, max, 40), lh = px * 1.04;
+    if (px < base * 0.6 && t.indexOf(' ') > 0) {
+      var words = t.split(/\s+/), best = 1, bestW = 1e9, i, a, b, w;
+      for (i = 1; i < words.length; i++) {
+        a = words.slice(0, i).join(' '); b = words.slice(i).join(' ');
+        w = Math.max(measureAt(g, f0, base, a), measureAt(g, f0, base, b));
+        if (w < bestW) { bestW = w; best = i; }
+      }
+      a = words.slice(0, best).join(' '); b = words.slice(best).join(' ');
+      px = Math.min(fitTo(g, f0, a, base, max, 40), fitTo(g, f0, b, base, max, 40));
+      lh = px * 1.04; lines = [a, b];
+    }
+    g.font = f0.replace(m[1] + 'px', px + 'px');
+    var y0 = y - (lines.length - 1) * lh * 0.54, k;
+    for (k = 0; k < lines.length; k++) {
+      if (mode === 'stroke') g.strokeText(lines[k], x, y0 + k * lh);
+      else g.fillText(lines[k], x, y0 + k * lh);
+    }
+  }
+
   function render(canvas, data, designId, scale) {
     var g = canvas.getContext('2d');
+    var oc = occasionOf(data.oc);
     var d = DESIGNS.filter(function (x) { return x.id === designId; })[0] || DESIGNS[0];
     var s = scale || 1;
     g.setTransform(s, 0, 0, s, 0, 0);
@@ -1511,8 +1575,11 @@
     g.textBaseline = 'alphabetic';
     d.draw(g, {
       to: data.t || '', from: data.f || '', msg: data.m || '', year: data.y || YEAR,
-      cr: data.cr || '', eyebrow: occasionOf(data.oc).eyebrow, hindi: occasionOf(data.oc).hindi,
-      bigWord: occasionOf(data.oc).bigWord
+      cr: data.cr || '', eyebrow: oc.eyebrow, hindi: oc.hindi, bigWord: oc.bigWord,
+      hero: oc.hero ? oc.hero(data) : null,
+      num: data.num || 0,
+      numLine: (data.num && oc.numLine) ? oc.numLine(data.num) : '',
+      hideTo: oc.heroCarriesName && !!(data.t || '')
     });
     return d;
   }
@@ -1677,23 +1744,25 @@
     if (qi >= 0) pi = -1;
     var di = 0, i;
     for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
-    var n = 3 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) +
+    var num = (typeof d.n === 'number' && d.n > 0) ? Math.min(99, Math.round(d.n)) : 0;
+    var n = 3 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) + (num ? 1 : 0) +
             (qi >= 0 ? 1 : (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0)));
     var b = new Uint8Array(n), k = 0;
     b[k++] = 0x20 | (di & 0x0f);
     b[k++] = ((d.fn || 0) & 0x07) << 5 | ((d.y - 2020) & 0x1f);
     var ocb = OCC_LIST.indexOf(d.oc || 'newyear'); if (ocb < 1) ocb = 0;
     b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) |
-             (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (qi >= 0 ? 32 : 0) | (ocb << 6);
+             (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (num ? 16 : 0) | (qi >= 0 ? 32 : 0) | (ocb << 6);
     if (to.length) { b[k++] = to.length; b.set(to, k); k += to.length; }
     if (fr.length) { b[k++] = fr.length; b.set(fr, k); k += fr.length; }
+    if (num) b[k++] = num;
     if (qi >= 0) b[k++] = qi;
     else if (pi >= 0) b[k++] = pi;
     else if (msg.length) { b[k++] = msg.length; b.set(msg, k); k += msg.length; }
     return b64bytes(b);
   }
   function unpack(str) {
-    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0, q: -1, cr: '' };
+    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0, q: -1, cr: '', num: 0 };
     if (!u8 || !u8.length) return null;
     if (u8[0] === 0x7b) {                       /* an older link, kept working */
       var o = JSON.parse(b64dec(str));
@@ -1714,6 +1783,7 @@
     var dec = new TextDecoder(), len;
     if (flags & 1) { len = u8[i++]; d.t = dec.decode(u8.subarray(i, i + len)); i += len; }
     if (flags & 2) { len = u8[i++]; d.f = dec.decode(u8.subarray(i, i + len)); i += len; }
+    if (flags & 16) d.num = u8[i++];
     if (flags & 32) {
       var qi = u8[i++];
       if (WISH_FLAT[qi]) { d.q = qi; d.m = WISH_FLAT[qi]; }
@@ -1726,7 +1796,7 @@
 
   var startGroup = defaultGroup();
   var state = { d: defaultDesign(startGroup), t: '', f: '', m: defaultWish(startGroup), y: YEAR, fn: 0,
-                q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup, oc: 'newyear' };
+                q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup, oc: 'newyear', num: 0 };
   var wishTouched = false, designTouched = false;
   var fontsReady = false;
 
@@ -1871,6 +1941,7 @@
 
   function syncInputs() {
     $('fTo').value = state.t; $('fFrom').value = state.f; $('fMsg').value = state.m;
+    $('fNum').value = state.num ? String(state.num) : '';
     $('fFont').value = String(state.fn || 0);
     $('msgCount').textContent = state.m.length + '/200';
     markPreset();
@@ -1881,6 +1952,11 @@
     $('fFrom').addEventListener('input', function () {
       state.f = this.value.slice(0, 34); queuePaint();
       try { localStorage.setItem('ny_from', state.f); } catch (e) {}
+    });
+    $('fNum').addEventListener('input', function () {
+      var v = this.value.replace(/[^0-9]/g, '').slice(0, 2);
+      if (v !== this.value) this.value = v;
+      state.num = v ? parseInt(v, 10) : 0; queuePaint();
     });
     $('fMsg').addEventListener('input', function () {
       wishTouched = true;
@@ -1897,13 +1973,18 @@
   /* ---------- share + save ---------- */
   /* /g is a one-line stub that forwards to this page with the fragment intact,
      so the shared link reads as a short address instead of a long filename. */
+  /* Each occasion has its own one-letter stub so the WhatsApp preview card is
+     the right one: the fragment never reaches the server, the path does. */
   function linkFor(d) {
     var live = location.protocol === 'http:' || location.protocol === 'https:';
-    return (live ? location.origin + '/g' : location.origin + location.pathname) + '#g=' + pack(d);
+    var path = occasionOf(d.oc).path || '/g';
+    return (live ? location.origin + path : location.origin + location.pathname) + '#g=' + pack(d);
   }
   function saveName(d) {
     var who = (d.f || 'you').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return 'happy-new-year-' + d.y + (who ? '-from-' + who : '') + '.jpg';
+    var oc = occasionOf(d.oc);
+    var base = oc.countdown ? 'happy-new-year-' + d.y : oc.slug;
+    return base + (who ? '-from-' + who : '') + '.jpg';
   }
   function download(blob, name) {
     var url = URL.createObjectURL(blob);
@@ -2244,6 +2325,16 @@
     el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   }
 
+  /* One small optional number, meaning depends on the occasion: the age on a
+     birthday, the years together on an anniversary. Typed, not derived from a
+     date: it is what the sender actually knows, and it is one byte in the link. */
+  function applyNumField(oc) {
+    var meta = occasionOf(oc), on = !!meta.numLine;
+    $('numField').hidden = !on;
+    $('numLabel').innerHTML = (meta.numLabel || 'Number') + ' <span class="opt">Optional</span>';
+    $('fNum').placeholder = oc === 'anniversary' ? '5' : '34';
+    if (!on) { state.num = 0; $('fNum').value = ''; }
+  }
   function setOccasion(oc) {
     if (!OCCASIONS[oc] || oc === state.oc) return;
     state.oc = oc;
@@ -2260,6 +2351,7 @@
     }
     $('fMsg').value = state.m; $('msgCount').textContent = state.m.length + '/200';
     $('wishTabs').style.display = oc === 'newyear' ? '' : 'none';
+    applyNumField(oc);
     buildDesignChips(); buildWishes(wishGroup()); markPreset(); queuePaint();
   }
 
