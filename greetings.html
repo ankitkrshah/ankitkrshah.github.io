@@ -262,6 +262,7 @@
   .field select { font-size: 0.88rem; }
   .field select:focus { border-color: var(--line-2); outline: none; }
 
+  .names { margin-top: 14px; }
   .actions { display: grid; gap: 10px; margin-top: 18px; }
   .actions.split { grid-template-columns: 1fr 1fr; }
   /* On a phone every action gets a full-width row: "Create my custom wish"
@@ -464,6 +465,31 @@
   .rv-count .cd span { display: block; margin-top: 3px; font-size: 0.48rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.5); }
   .rv-count.done { font-size: 0.8rem; color: var(--gold); }
 
+  /* ---- the occasion's own bit of play, under the card ---- */
+  .rv-play { display: none; position: relative; z-index: 315; }
+  .rv-play.on { display: block; animation: rise 0.5s var(--ease) 0.22s both; }
+  .play-btn { display: block; margin: 0 auto; padding: 2px 8px; background: none; border: 0; }
+  .play-btn svg { display: block; overflow: visible; margin: 0 auto; }
+  .play-hint { margin-top: 2px; text-align: center; font-size: 0.61rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+  .play-hint.done { color: rgba(255,255,255,0.6); }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 0.85s ease-in-out infinite alternate; transition: opacity 0.28s var(--ease); }
+  @keyframes flick { from { transform: scale(1); } to { transform: scale(0.85) translateY(-1px); } }
+  .cake.on .flame { opacity: 0; }
+  .cake .smoke { opacity: 0; }
+  .cake.on .smoke { animation: smoke 1.5s var(--ease) forwards; }
+  @keyframes smoke { 0% { opacity: 0.7; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-15px); } }
+  .clink .fl, .clink .fr { transition: transform 0.3s var(--ease); }
+  .clink .fl { transform-origin: 63px 74px; }
+  .clink .fr { transform-origin: 87px 74px; }
+  .clink.on .fl { transform: rotate(7deg); }
+  .clink.on .fr { transform: rotate(-7deg); }
+  .clink .spark { opacity: 0; transition: opacity 0.2s var(--ease) 0.12s; }
+  .clink.on .spark { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .flame { animation: none; }
+    .rv-play.on { animation: none; }
+  }
+
   @media (max-width: 400px) {
     .designs { gap: 6px; }
     .design .dname { font-size: 0.5rem; letter-spacing: 0.02em; padding: 4px 3px 5px; }
@@ -496,6 +522,23 @@
     <div class="stage">
       <div class="card-shell">
         <canvas id="cardCanvas" width="1080" height="1350" aria-label="Greeting card preview"></canvas>
+      </div>
+    </div>
+
+    <div class="names" id="namesBlock">
+      <div class="row-2">
+        <div class="field">
+          <label for="fTo">To <span class="opt">Optional</span></label>
+          <input id="fTo" type="text" maxlength="34" placeholder="Their name" autocomplete="off" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="fFrom">From</label>
+          <input id="fFrom" type="text" maxlength="34" placeholder="Your name" autocomplete="off" enterkeyhint="done" />
+        </div>
+      </div>
+      <div class="field" id="numField" hidden>
+        <label for="fNum" id="numLabel">Age <span class="opt">Optional</span></label>
+        <input id="fNum" type="text" inputmode="numeric" maxlength="3" placeholder="" autocomplete="off" />
       </div>
     </div>
 
@@ -555,20 +598,6 @@
         <div class="presets" id="presets" role="group" aria-label="Message ideas"></div>
         <button type="button" class="more" id="wishMore">Show 4 more</button>
       </div>
-      <div class="row-2">
-        <div class="field">
-          <label for="fTo">To <span class="opt">Optional</span></label>
-          <input id="fTo" type="text" maxlength="34" placeholder="Their name" autocomplete="off" enterkeyhint="next" />
-        </div>
-        <div class="field">
-          <label for="fFrom">From</label>
-          <input id="fFrom" type="text" maxlength="34" placeholder="Your name" autocomplete="off" enterkeyhint="done" />
-        </div>
-      </div>
-      <div class="field" id="numField" hidden>
-        <label for="fNum" id="numLabel">Age <span class="opt">Optional</span></label>
-        <input id="fNum" type="text" inputmode="numeric" maxlength="3" placeholder="" autocomplete="off" />
-      </div>
       <div class="field">
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
@@ -602,6 +631,7 @@
       <div class="env-cta" id="envCta">Tap to open</div>
       <div class="rv-card" id="rvCard"><canvas id="rvCanvas" width="1080" height="1350"></canvas></div>
       <div class="rv-count" id="rvCount"></div>
+      <div class="rv-play" id="rvPlay" hidden></div>
       <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
       <div class="rv-acts" id="rvActs">
         <button type="button" class="btn btn-wa btn-sm" id="rvShare">
@@ -659,21 +689,21 @@
     },
     birthday: {
       label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', heroCarriesName: true,
-      path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS', seal: '\u2605',
+      path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS', seal: '\u2605', play: 'cake',
       numLine: function (n) { return 'TURNS ' + n; },
       hero: function (d) { return (d.t || '').trim(); }, hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
       share: 'Happy Birthday! \uD83C\uDF82\uD83C\uDF89 Tap to open my personalized greeting:'
     },
     anniversary: {
       label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', heroCarriesName: true,
-      path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS', seal: '\u2665',
+      path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS', seal: '\u2665', play: 'clink',
       numLine: function (n) { return n + ' YEARS'; },
       hero: function (d) { return (d.t || '').trim(); }, hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
       share: 'Happy Anniversary! \uD83D\uDC90\u2728 Tap to open my personalized greeting:'
     },
     holi: {
       label: 'Holi', eyebrow: 'HAPPY HOLI', bigWord: 'Happy Holi',
-      path: '/h', slug: 'holi', numLabel: '', numUnit: '', seal: '\u2726',
+      path: '/h', slug: 'holi', numLabel: '', numUnit: '', seal: '\u2726', play: 'splash',
       hero: function () { return '\u0939\u094b\u0932\u0940'; }, hindi: '\u0939\u094b\u0932\u0940 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'rangoli', countdown: false,
       share: 'Happy Holi! \uD83C\uDFA8\uD83C\uDF38 Tap to open my personalized greeting:'
     }
@@ -771,7 +801,7 @@
         g.fillStyle = pane; g.fill();
         g.strokeStyle = 'rgba(255,255,255,0.20)'; g.lineWidth = 1.6; g.stroke();
 
-        tracked(g, 'A NEW YEAR BEGINS', W / 2, 210, 9, '600 23px ' + SANS, 'rgba(255,255,255,0.68)');
+        tracked(g, d.eyebrow || 'A NEW YEAR BEGINS', W / 2, 210, 9, '600 23px ' + SANS, 'rgba(255,255,255,0.68)');
 
         g.textAlign = 'center';
         var tg = g.createLinearGradient(W * 0.2, 320, W * 0.8, 560);
@@ -1080,7 +1110,7 @@
         g.strokeStyle = 'rgba(168,74,58,0.22)'; g.lineWidth = 1.4;
         g.beginPath(); g.moveTo(96, 150); g.lineTo(96, H - 150); g.stroke();
 
-        tracked(g, 'IN ADVANCE', W / 2, 190, 12, '600 22px ' + SANS, 'rgba(72,58,40,0.5)');
+        tracked(g, d.eyebrow || 'IN ADVANCE', W / 2, 190, 12, '600 22px ' + SANS, 'rgba(72,58,40,0.5)');
 
         g.textAlign = 'center'; g.fillStyle = '#2c2318';
         var fs = 96, t = d.bigWord || 'Happy New Year';
@@ -1454,8 +1484,10 @@
      and the divider that used to separate the two goes with it. */
   var noHero = false;
   function bodyBlock(g, d, top, bottom, cfg) {
-    if (noHero) top = Math.min(top, 340);
     var size = cfg.msgSize, lineH = cfg.lineH, lines = [], i, k;
+    /* No hero: the wish carries the card. A step larger, and centred in the
+       body area rather than sitting in the band the hero used to leave. */
+    if (noHero) { size = cfg.msgSize * 1.35; lineH = cfg.lineH * 1.35; top = 290; bottom = Math.min(bottom, 1150); }
     var maxLines = cfg.maxLines || 5;
     if (d.msg) {
       for (k = 0; k < 12; k++) {
@@ -1471,7 +1503,7 @@
        design has its own ornament underneath. */
     var numH = d.numLine ? cfg.toSize + cfg.gap : 0;
     var blockH = numH + (d.to && !d.hideTo ? cfg.toSize + cfg.gap : 0) + lines.length * lineH + creditH;
-    var y = top + Math.max(0, (bottom - top - blockH) / 2);
+    var y = top + Math.max(0, (bottom - top - blockH) * (noHero ? 0.45 : 0.5));
     if (d.numLine) {
       y += cfg.toSize * 0.78;
       tracked(g, d.numLine, W / 2, y, cfg.toTrack, cfg.toFont, cfg.toColor);
@@ -1632,9 +1664,11 @@
          that headline a tracked "HAPPY BIRTHDAY" is the same sentence twice, so
          those three get the neutral line instead; New Year is untouched. */
       eyebrow: (d.wordHeadline && oc.eyebrow) ? 'WITH WARMEST WISHES' : oc.eyebrow,
-      /* No name: the hero takes the occasion's own word in Devanagari, so the
-         small Hindi line under the eyebrow would say it twice. */
-      hindi: (oc.heroCarriesName && !(data.t || '').trim()) ? '' : oc.hindi,
+      /* The Hindi blessing is the occasion's own line now that the hero never
+         falls back to a word. It used to be blanked when there was no name,
+         which made six designs drop to their New Year fallback phrase on a
+         birthday card. */
+      hindi: oc.hindi,
       hero: oc.hero ? oc.hero(data) : null,
       num: data.num || 0,
       numLine: (data.num && oc.numLine) ? oc.numLine(data.num) : '',
@@ -2118,6 +2152,7 @@
     rv.classList.add('on');
     document.body.style.overflow = 'hidden';
     opened = false;
+    $('rvPlay').classList.remove('on'); $('rvPlay').hidden = true; $('rvPlay').innerHTML = '';
     env.classList.remove('open');
     env.hidden = false; env.style.opacity = '';
     $('envCta').hidden = false;
@@ -2125,6 +2160,129 @@
     $('rvActs').classList.remove('on');
     rv.scrollTop = 0;
   }
+  /* ---------- the occasion's own bit of play ----------
+     New Year keeps its countdown and its confetti. The other three get one
+     small thing of their own under the card: a candle to blow out, two glasses
+     to clink, or a splash of colour wherever you tap. All of it is additive -
+     the card underneath is the same card, and with reduced motion on nothing
+     moves that did not move before. */
+  var playKind = '';
+  var CAKE_SVG = '<svg class="cake" width="140" height="98" viewBox="0 0 140 98" fill="none" aria-hidden="true">' +
+    '<path d="M12 90h116" stroke="#d8b46a" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M26 90V60h88v30" stroke="#d8b46a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M26 68c7 6 14 6 21 0s14-6 21 0 14 6 21 0 14-6 25 0" stroke="#f0d79a" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>' +
+    '<path d="M48 60V42M70 60V42M92 60V42" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/>' +
+    '<g class="flame"><ellipse cx="48" cy="33" rx="4.4" ry="7.6" fill="#ffd27a"/><ellipse cx="48" cy="35" rx="2" ry="4.2" fill="#fff4d6"/></g>' +
+    '<g class="flame"><ellipse cx="70" cy="33" rx="4.4" ry="7.6" fill="#ffd27a"/><ellipse cx="70" cy="35" rx="2" ry="4.2" fill="#fff4d6"/></g>' +
+    '<g class="flame"><ellipse cx="92" cy="33" rx="4.4" ry="7.6" fill="#ffd27a"/><ellipse cx="92" cy="35" rx="2" ry="4.2" fill="#fff4d6"/></g>' +
+    '<g class="smoke" stroke="#cfc7b6" stroke-width="1.5" stroke-linecap="round" fill="none">' +
+    '<path d="M48 36c-3-5 3-8 0-13"/><path d="M70 36c3-5-3-8 0-13"/><path d="M92 36c-3-5 3-8 0-13"/></g>' +
+    '</svg>';
+  var CLINK_SVG = '<svg class="clink" width="150" height="104" viewBox="0 0 150 104" fill="none" aria-hidden="true">' +
+    '<g class="fl"><path d="M52 10h22l-9.5 38a2.5 2.5 0 0 1-3 0z" stroke="#d8b46a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M63 48v26M54 74h18" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<g class="fr"><path d="M98 10h-22l9.5 38a2.5 2.5 0 0 0 3 0z" stroke="#d8b46a" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M87 48v26M78 74h18" stroke="#d8b46a" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<g class="spark" stroke="#f0d79a" stroke-width="1.8" stroke-linecap="round">' +
+    '<path d="M75 0v5M75 15v-4M67 7h6M84 7h6"/></g>' +
+    '</svg>';
+  function reduced() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function showPlay() {
+    var d = rvData || state, oc = occasionOf(d.oc), el = $('rvPlay');
+    playKind = oc.play || '';
+    el.classList.remove('on'); el.hidden = true; el.innerHTML = '';
+    $('rvHint').textContent = playKind === 'splash' ? 'Tap anywhere to throw colour' : 'Tap anywhere to celebrate';
+    /* The cake and the glasses carry their own line; a second gold instruction
+       under it is noise. New Year and Holi keep the general one. */
+    $('rvHint').hidden = true;
+    /* Reduced motion gets the plain card: no cake, no glasses, no prompt to tap
+       something that will not move. */
+    if (reduced() || !playKind || playKind === 'splash') return;
+    $('rvHint').hidden = false;
+    el.innerHTML = '<button type="button" class="play-btn" id="playBtn" aria-label="' +
+      (playKind === 'cake' ? 'Blow out the candles' : 'Clink the glasses') + '">' +
+      (playKind === 'cake' ? CAKE_SVG : CLINK_SVG) + '</button>' +
+      '<div class="play-hint" id="playHint">' +
+      (playKind === 'cake' ? 'Tap the flames to blow them out' : 'Tap to clink glasses') + '</div>';
+    $('rvHint').hidden = true;
+    el.hidden = false; el.classList.add('on');
+    $('playBtn').addEventListener('click', function (e) { e.stopPropagation(); playAct(); });
+  }
+  function playAct() {
+    var el = $('rvPlay'), svg = el.querySelector('.play-btn > svg'), hint = $('playHint');
+    if (!svg) return;
+    if (svg.classList.contains('on')) { celebrate(window.innerWidth / 2, window.innerHeight * 0.4); return; }
+    svg.classList.add('on');
+    if (playKind === 'cake') {
+      hint.textContent = 'Make a wish'; hint.classList.add('done');
+      blowSound();
+      setTimeout(function () { celebrate(window.innerWidth / 2, window.innerHeight * 0.42); }, 380);
+    } else {
+      hint.textContent = 'To the years ahead'; hint.classList.add('done');
+      chime();
+      setTimeout(function () { celebrate(window.innerWidth / 2, window.innerHeight * 0.42); }, 240);
+    }
+  }
+  /* A short breath of noise for the candles: a low-pass sweeping down, gone in
+     half a second. Only with sound on, and cheap enough for a phone. */
+  function blowSound() {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      var sr = actx.sampleRate, n = Math.floor(sr * 0.5), buf = actx.createBuffer(1, n, sr), ch = buf.getChannelData(0), i;
+      for (i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1.2;
+      var t0 = actx.currentTime;
+      lp.frequency.setValueAtTime(1500, t0);
+      lp.frequency.exponentialRampToValueAtTime(320, t0 + 0.45);
+      var g = actx.createGain(); g.gain.value = 0.13;
+      src.connect(lp); lp.connect(g); g.connect(actx.destination); src.start();
+    } catch (e) {}
+  }
+  /* Holi: colour lands where the finger lands and stays a few seconds, instead
+     of paper falling from the bottom edge. */
+  function splash(x, y, k) {
+    if (reduced()) return;
+    sizeConfetti();
+    k = k || 1;
+    var pal = ['#e8325f', '#ff8a00', '#ffd400', '#22c55e', '#3b82f6', '#a855f7'], i, r;
+    var a = pal[Math.floor(Math.random() * pal.length)], b = pal[Math.floor(Math.random() * pal.length)];
+    for (i = 0; i < 6; i++) {
+      r = (20 + Math.random() * 26) * k;
+      parts.push({
+        kind: 'blob', x: x + (Math.random() - 0.5) * 58 * k, y: y + (Math.random() - 0.5) * 58 * k,
+        r: r, c: i % 3 ? a : b, life: 1, fade: 0.013
+      });
+    }
+    for (i = 0; i < 12; i++) {
+      var ang = Math.random() * Math.PI * 2, dd = (34 + Math.random() * 68) * k;
+      parts.push({
+        kind: 'drop', x: x + Math.cos(ang) * dd, y: y + Math.sin(ang) * dd,
+        r: 2 + Math.random() * 4, c: i % 2 ? a : b, life: 1, fade: 0.017
+      });
+    }
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }
+  /* The colour is thrown at the card's rim, not at its middle: the greeting has
+     to stay readable while it dries. */
+  function holiOpen() {
+    if (reduced()) return;
+    setTimeout(function () {
+      var c = $('rvCard').getBoundingClientRect();
+      [[-0.02, 0.16, 0], [1.02, 0.08, 170], [-0.01, 0.9, 340], [1.01, 0.84, 520]].forEach(function (p) {
+        setTimeout(function () {
+          splash(c.left + c.width * p[0], c.top + c.height * p[1], 0.9);
+        }, p[2]);
+      });
+    }, 620);
+  }
+
   function closeReceiver() {
     stopCountdown();
     stopPoppers();
@@ -2144,10 +2302,13 @@
     setTimeout(function () {
       $('rvCard').classList.add('on');
       $('rvActs').classList.add('on');
-      showPoppers(rvData ? rvData.d : state.d);
       var oc = occasionOf((rvData || state).oc);
+      if (oc.play === 'splash') holiOpen(); else showPoppers(rvData ? rvData.d : state.d);
       if (oc.countdown) { $('rvCount').classList.add('on'); startCountdown(); }
-      $('rvHint').classList.add('on');
+      showPlay();
+      /* Reduced motion gets the plain card: no prompt to tap something that
+         will not happen. */
+      if (!reduced()) $('rvHint').classList.add('on');
       env.style.opacity = '0';
       setTimeout(function () { env.hidden = true; env.style.opacity = ''; }, 320);
     }, 620);
@@ -2309,12 +2470,16 @@
       src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
     } catch (e) {}
   }
-  function celebrate(x) {
+  function celebrate(x, y) {
     popSound();
-    pop(x);
+    pop(x, y);
   }
-  function pop(x) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function pop(x, y) {
+    if (reduced()) return;
+    if (occasionOf((rvData || state).oc).play === 'splash') {
+      splash(x || window.innerWidth / 2, y || window.innerHeight * 0.42);
+      return;
+    }
     sizeConfetti();
     var pal = PALETTES[(rvData || state).d] || PALETTES.midnight;
     var w = cf.width;
@@ -2347,6 +2512,25 @@
     var alive = 0, i, p;
     for (i = parts.length - 1; i >= 0; i--) {
       p = parts[i];
+      /* Colour: it sits where it landed and fades, so a splash reads as paint
+         rather than as paper with a different shape. */
+      if (p.kind) {
+        p.life -= (p.fade || 0.006) * dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        alive++;
+        cg.globalAlpha = Math.min(0.86, p.life * 1.5);
+        if (p.kind === 'blob') {
+          var rg = cg.createRadialGradient(p.x, p.y, p.r * 0.1, p.x, p.y, p.r);
+          rg.addColorStop(0, p.c); rg.addColorStop(0.62, p.c); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          cg.fillStyle = rg;
+          cg.beginPath(); cg.arc(p.x, p.y, p.r, 0, 6.2832); cg.fill();
+        } else {
+          cg.fillStyle = p.c;
+          cg.beginPath(); cg.arc(p.x, p.y, p.r, 0, 6.2832); cg.fill();
+        }
+        cg.globalAlpha = 1;
+        continue;
+      }
       p.vy += 0.16 * dt; p.vx *= 0.992; p.vy *= 0.995;
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       p.life -= 0.0055 * dt;
@@ -2514,7 +2698,7 @@
     rv.addEventListener('click', function (e) {
       if (!opened) return;
       if (e.target.closest('button, a, input, textarea, select')) return;
-      celebrate(e.clientX);
+      celebrate(e.clientX, e.clientY);
     });
     tilt($('rvCanvas'));
     tilt(card);
