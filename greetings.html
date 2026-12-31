@@ -161,6 +161,8 @@
   .panel-h .hint { font-size: 0.72rem; color: var(--muted); }
 
   .seg.occ { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .fontfield { margin: 12px 0 0; }
+  .fontfield select { width: 100%; }
   .seg.occ button { padding: 7px 6px; font-size: 0.74rem; min-height: 44px; }
   .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .design {
@@ -233,7 +235,11 @@
   .actions.split { grid-template-columns: 1fr 1fr; }
   /* On a phone every action gets a full-width row: "Create my custom wish"
      and "Quick Preview" are long enough that half a row squeezes them. */
-  @media (max-width: 479px) { .actions.split { grid-template-columns: 1fr; } }
+  /* Quick Preview and Save image share a row on a normal phone: two 170px
+     targets beat one more full-width row to scroll past. Under 390 the pair
+     needs the full width, so it goes back to one per row there. */
+  .actions.split .btn { white-space: nowrap; }
+  @media (max-width: 389px) { .actions.split { grid-template-columns: 1fr; } .actions.split .btn { white-space: normal; } }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     padding: 15px 18px; border-radius: 14px; font-weight: 750; font-size: 0.95rem;
@@ -451,24 +457,19 @@
   </header>
 
   <main class="wrap" id="builder">
-    <span class="eyebrow">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-      Free &middot; No login &middot; Nothing uploaded
-    </span>
     <h1>A greeting they will <em>actually</em> open.</h1>
-    <p class="lede"><span id="designCount">Sixteen</span> designs. Send a link that opens with a tap, or save the image for the family group.</p>
+    <p class="lede"><span id="designCount">Sixteen</span> designs. Free, no login, nothing uploaded.</p>
 
     <div class="stage">
       <div class="card-shell">
         <canvas id="cardCanvas" width="1080" height="1350" aria-label="Greeting card preview"></canvas>
-        <span class="card-tag" id="cardTag">Midnight &amp; Gold</span>
       </div>
     </div>
 
     <div class="panel" id="designPanel">
       <button type="button" class="panel-h" id="designHead" aria-expanded="true" aria-controls="designBody">
         <h2>Design</h2>
-        <span class="hint" id="designHint">Tap to switch</span>
+        <span class="hint" id="designHint"></span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="panel-body" id="designBody"><div class="panel-inner">
@@ -480,17 +481,29 @@
         </div>
         <div class="designs" id="designs" role="group" aria-label="Choose a design"></div>
         <button type="button" class="more" id="designMore">Show 3 more designs</button>
+        <div class="field fontfield">
+          <label for="fFont">Typeface</label>
+          <select id="fFont">
+            <option value="0">Design default</option>
+            <option value="1">Classic serif</option>
+            <option value="2">Modern sans</option>
+            <option value="3">Editorial</option>
+          </select>
+        </div>
       </div></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-h"><h2>Words</h2><span class="hint">Tap a line, or write your own</span></div>
+    <div class="panel" id="wordsPanel">
+      <button type="button" class="panel-h" id="wordsHead" aria-expanded="true" aria-controls="wordsBody">
+        <h2>Words</h2>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="panel-body" id="wordsBody"><div class="panel-inner">
       <div class="wishbar">
         <div class="seg" id="wishTabs" role="group" aria-label="Wish set">
           <button type="button" data-g="advance" aria-pressed="true">Advance</button>
           <button type="button" data-g="newyear" aria-pressed="false">New Year</button>
         </div>
-        <button type="button" class="mini" id="wishToggle" aria-expanded="true" aria-controls="wishBox">Hide</button>
       </div>
       <div class="wishbox" id="wishBox">
         <div class="presets" id="presets" role="group" aria-label="Message ideas"></div>
@@ -514,15 +527,7 @@
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
       </div>
-      <div class="field">
-        <label for="fFont">Typeface</label>
-        <select id="fFont">
-          <option value="0">Design default</option>
-          <option value="1">Classic serif</option>
-          <option value="2">Modern sans</option>
-          <option value="3">Editorial</option>
-        </select>
-      </div>
+    </div></div>
     </div>
 
     <div class="actions">
@@ -542,9 +547,7 @@
       </div>
     </div>
 
-    <p class="note">
-      <b>The link carries everything.</b> Names, message and design are packed into the address itself, so it opens correctly for anyone with no account and nothing stored on a server. <b>No photo upload</b> in this version, on purpose: an uploaded photo would have to live somewhere, and this page keeps nothing.
-    </p>
+    <p class="note"><b>Nothing is uploaded.</b> The whole greeting travels inside the link.</p>
   </main>
 
   <footer class="foot">
@@ -1826,7 +1829,6 @@
     applyFonts(state.fn);
     render(card, state, state.d, 1);
     var d = DESIGNS.filter(function (x) { return x.id === state.d; })[0];
-    $('cardTag').textContent = d ? d.name : '';
     card.setAttribute('aria-label', 'Greeting card preview: ' + occasionOf(state.oc).label + ' ' + state.y +
       (state.t ? ', for ' + state.t : '') + (state.m ? '. ' + state.m : ''));
   }
@@ -2400,11 +2402,10 @@
         buildWishes(state.wg);
       });
     });
-    $('wishToggle').addEventListener('click', function () {
-      var box = $('wishBox'), nowCollapsed = !box.classList.contains('collapsed');
-      box.classList.toggle('collapsed', nowCollapsed);
+    $('wordsHead').addEventListener('click', function () {
+      var p = $('wordsPanel'), nowCollapsed = !p.classList.contains('collapsed');
+      p.classList.toggle('collapsed', nowCollapsed);
       this.setAttribute('aria-expanded', String(!nowCollapsed));
-      this.textContent = nowCollapsed ? 'Show' : 'Hide';
     });
     $('designHead').addEventListener('click', function () {
       var p = $('designPanel'), nowCollapsed = !p.classList.contains('collapsed');
