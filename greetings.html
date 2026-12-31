@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-<title>New Year Greetings Maker · Premium Cards, Shareable Link &amp; Image | CMA Ankit Shah</title>
+<title>Greetings Maker · New Year, Birthday, Anniversary, Holi | CMA Ankit Shah</title>
 <!-- The link preview carries two lines only: the title, then the sub header. The
      description is set on purpose so an unfurler that wants one prints the sub
      header rather than a paragraph of body text. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"New Year Greetings Maker",
+{"@context":"https://schema.org","@type":"WebApplication","name":"Greetings Maker",
 "url":"https://ankitkrshah.github.io/greetings.html",
 "applicationCategory":"DesignApplication","operatingSystem":"Any",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
 "author":{"@type":"Person","name":"CMA Ankit Shah"}}
 </script>
-<meta name="keywords" content="new year greetings maker, happy new year card maker, new year 2027 wishes image, free greeting card generator, shareable new year link, whatsapp new year image, no login greeting maker" />
+<meta name="keywords" content="greetings maker, new year card maker, birthday card maker, anniversary card maker, holi wishes image, free greeting card generator, shareable greeting link, whatsapp greeting image, no login greeting maker" />
 <meta name="author" content="CMA Ankit Shah (ankitkrshah)" />
 <meta name="description" content="~ takes 30 sec to create" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -27,7 +27,7 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ankitkrshah.github.io/greetings.html" />
-<meta property="og:title" content="New Year Greetings" />
+<meta property="og:title" content="Greetings" />
 <meta property="og:description" content="~ takes 30 sec to create" />
 <meta property="og:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -36,7 +36,7 @@
 <meta property="og:image:alt" content="A gold envelope on a dark card, opening to say Happy New Year 2027" />
 <meta property="og:site_name" content="CMA Ankit Shah" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="New Year Greetings" />
+<meta name="twitter:title" content="Greetings" />
 <meta name="twitter:description" content="~ takes 30 sec to create" />
 <meta name="twitter:image" content="https://ankitkrshah.github.io/greetings-share.jpg" />
 
@@ -160,6 +160,8 @@
   .panel-h h2 { font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
   .panel-h .hint { font-size: 0.72rem; color: var(--muted); }
 
+  .seg.occ { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .seg.occ button { padding: 7px 6px; font-size: 0.74rem; }
   .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .design {
     position: relative; border-radius: 12px; overflow: hidden;
@@ -443,7 +445,7 @@
       </a>
       <div class="brand">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0d79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
-        <span>New Year Greetings</span>
+        <span>Greetings</span>
       </div>
     </div>
   </header>
@@ -453,7 +455,7 @@
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
       Free &middot; No login &middot; Nothing uploaded
     </span>
-    <h1>A New Year greeting they will <em>actually</em> open.</h1>
+    <h1>A greeting they will <em>actually</em> open.</h1>
     <p class="lede"><span id="designCount">Sixteen</span> designs. Send a link that opens with a tap, or save the image for the family group.</p>
 
     <div class="stage">
@@ -470,6 +472,12 @@
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="panel-body" id="designBody"><div class="panel-inner">
+        <div class="seg occ" id="occTabs" role="group" aria-label="Occasion">
+          <button type="button" data-oc="newyear" aria-pressed="true">New Year</button>
+          <button type="button" data-oc="birthday" aria-pressed="false">Birthday</button>
+          <button type="button" data-oc="anniversary" aria-pressed="false">Anniversary</button>
+          <button type="button" data-oc="holi" aria-pressed="false">Holi</button>
+        </div>
         <div class="designs" id="designs" role="group" aria-label="Choose a design"></div>
         <button type="button" class="more" id="designMore">Show 3 more designs</button>
       </div></div>
@@ -592,6 +600,34 @@
   var now = new Date();
   var YEAR = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
 
+  /* ---------- occasions ----------
+     One page, four occasions. New Year keeps its sixteen designs and its
+     countdown; the other three reuse the designs that carry no New Year words
+     and swap the line above the year. Everything else - the link, the image,
+     the three buttons - is the same code path. */
+  var OCCASIONS = {
+    newyear: {
+      label: 'New Year', eyebrow: '', hindi: '', bigWord: '', design: null, countdown: true,
+      share: 'Happy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:'
+    },
+    birthday: {
+      label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
+      share: 'Happy Birthday! \uD83C\uDF82\uD83C\uDF89 Tap to open my personalized greeting:'
+    },
+    anniversary: {
+      label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
+      share: 'Happy Anniversary! \uD83D\uDC90\u2728 Tap to open my personalized greeting:'
+    },
+    holi: {
+      label: 'Holi', eyebrow: 'HAPPY HOLI', bigWord: 'Happy Holi', hindi: '\u0939\u094b\u0932\u0940 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'rangoli', countdown: false,
+      share: 'Happy Holi! \uD83C\uDFA8\uD83C\uDF38 Tap to open my personalized greeting:'
+    }
+  };
+  var OCC_LIST = ['newyear', 'birthday', 'anniversary', 'holi'];
+  /* Designs built around a date that only New Year has. */
+  var YEAR_ONLY_DESIGNS = { countdown: 1, calendar: 1 };
+  function occasionOf(id) { return OCCASIONS[id] || OCCASIONS.newyear; }
+
   var DESIGNS = [
     {
       id: 'midnight', name: 'Midnight & Gold',
@@ -608,7 +644,7 @@
         g.strokeStyle = 'rgba(216,180,106,0.13)'; g.lineWidth = 1;
         g.strokeRect(76, 76, W - 152, H - 152);
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 214, 11, '500 27px ' + SERIF, 'rgba(240,215,154,0.85)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 214, 11, '500 27px ' + SERIF, 'rgba(240,215,154,0.85)');
 
         g.textAlign = 'center';
         var gs = g.createLinearGradient(0, 320, 0, 570);
@@ -642,10 +678,10 @@
         g.strokeRect(74, 74, W - 148, H - 148);
         corners(g, 62, 62, W - 124, H - 124, 'rgba(23,20,16,0.5)');
 
-        tracked(g, 'WITH WARMEST WISHES', W / 2, 222, 11, '600 24px ' + SANS, 'rgba(23,20,16,0.6)');
+        tracked(g, d.eyebrow || 'WITH WARMEST WISHES', W / 2, 222, 11, '600 24px ' + SANS, 'rgba(23,20,16,0.6)');
 
         g.textAlign = 'center'; g.fillStyle = '#171410';
-        var fs = 104, t = 'Happy New Year';
+        var fs = 104, t = d.bigWord || 'Happy New Year';
         g.font = 'italic 300 ' + fs + 'px ' + SERIF;
         while (g.measureText(t).width > 850 && fs > 56) { fs -= 2; g.font = 'italic 300 ' + fs + 'px ' + SERIF; }
         g.fillText(t, W / 2, 392);
@@ -716,8 +752,8 @@
 
         g.textAlign = 'center'; g.fillStyle = 'rgba(255,196,120,0.94)';
         g.font = '600 44px ' + DEV;
-        g.fillText('नववर्ष की शुभकामनाएँ', W / 2, 258);
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 318, 10, '500 22px ' + SANS, 'rgba(255,236,214,0.62)');
+        g.fillText(d.hindi || 'नववर्ष की शुभकामनाएँ', W / 2, 258);
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 318, 10, '500 22px ' + SANS, 'rgba(255,236,214,0.62)');
 
         var tg = g.createLinearGradient(0, 400, 0, 650);
         tg.addColorStop(0, '#ffe0a8'); tg.addColorStop(0.5, '#ffb347'); tg.addColorStop(1, '#ff7a3d');
@@ -751,7 +787,7 @@
         g.strokeStyle = 'rgba(201,138,90,0.16)'; g.lineWidth = 1;
         g.strokeRect(80, 80, W - 160, H - 160);
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 220, 12, '500 26px ' + SERIF, 'rgba(230,185,141,0.9)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 220, 12, '500 26px ' + SERIF, 'rgba(230,185,141,0.9)');
 
         g.textAlign = 'center';
         var gs = g.createLinearGradient(0, 330, 0, 580);
@@ -784,10 +820,10 @@
         g.beginPath(); g.moveTo(78, H - 78); g.lineTo(W - 78, H - 78); g.stroke();
         corners(g, 78, 78, W - 156, H - 156, 'rgba(185,113,127,0.55)');
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 226, 10, '600 22px ' + SANS, 'rgba(58,31,39,0.55)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 226, 10, '600 22px ' + SANS, 'rgba(58,31,39,0.55)');
 
         g.textAlign = 'center'; g.fillStyle = '#3a1f27';
-        var fs = 112, t = 'Happy New Year';
+        var fs = 112, t = d.bigWord || 'Happy New Year';
         g.font = 'italic 400 ' + fs + 'px ' + SERIF;
         while (g.measureText(t).width > 860 && fs > 56) { fs -= 2; g.font = 'italic 400 ' + fs + 'px ' + SERIF; }
         g.fillText(t, W / 2, 400);
@@ -825,7 +861,7 @@
         g.strokeStyle = line; g.lineWidth = 1.6;
         g.beginPath(); g.moveTo(90, 268); g.lineTo(W - 90, 268); g.stroke();
 
-        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 214, 9, '500 24px ' + SANS, 'rgba(255,224,196,0.72)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR IN ADVANCE', W / 2, 214, 9, '500 24px ' + SANS, 'rgba(255,224,196,0.72)');
 
         g.textAlign = 'center';
         var tg = g.createLinearGradient(0, 340, 0, 600);
@@ -865,11 +901,11 @@
         g.strokeRect(58, 58, W - 116, H - 116);
         g.strokeStyle = 'rgba(255,196,132,0.10)'; g.lineWidth = 1;
         g.strokeRect(74, 74, W - 148, H - 148);
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 196, 11, '500 25px ' + SERIF, 'rgba(255,206,140,0.86)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 196, 11, '500 25px ' + SERIF, 'rgba(255,206,140,0.86)');
 
         g.textAlign = 'center'; g.fillStyle = 'rgba(255,224,180,0.9)';
         g.font = '600 40px ' + DEV;
-        g.fillText('\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 250);
+        g.fillText(d.hindi || '\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 250);
 
         var tg = g.createLinearGradient(0, 300, 0, 560);
         tg.addColorStop(0, '#ffe9bd'); tg.addColorStop(0.5, '#ffb347'); tg.addColorStop(1, '#e8762f');
@@ -952,10 +988,10 @@
         }
         g.restore();
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 186, 10, '600 23px ' + SANS, 'rgba(88,42,26,0.6)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 186, 10, '600 23px ' + SANS, 'rgba(88,42,26,0.6)');
         g.textAlign = 'center'; g.fillStyle = 'rgba(28,110,104,0.85)';
         g.font = '600 35px ' + DEV;
-        g.fillText('\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 232);
+        g.fillText(d.hindi || '\u0928\u092f\u093e \u0938\u093e\u0932 \u092e\u0941\u092c\u093e\u0930\u0915', W / 2, 232);
 
         g.textAlign = 'center'; g.fillStyle = '#5a2a1a';
         g.font = '400 232px ' + SERIF;
@@ -992,7 +1028,7 @@
         tracked(g, 'IN ADVANCE', W / 2, 190, 12, '600 22px ' + SANS, 'rgba(72,58,40,0.5)');
 
         g.textAlign = 'center'; g.fillStyle = '#2c2318';
-        var fs = 96, t = 'Happy New Year';
+        var fs = 96, t = d.bigWord || 'Happy New Year';
         g.font = 'italic 400 ' + fs + 'px ' + SERIF;
         while (g.measureText(t).width > 800 && fs > 48) { fs -= 2; g.font = 'italic 400 ' + fs + 'px ' + SERIF; }
         g.fillText(t, W / 2, 322);
@@ -1050,10 +1086,10 @@
         g.beginPath(); g.moveTo(W / 2, 150 - 22); g.lineTo(W / 2 + 16, 150 + 10); g.lineTo(W / 2 - 16, 150 + 10);
         g.closePath(); g.fill();
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 268, 10, '500 24px ' + SERIF, 'rgba(255,222,186,0.85)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 268, 10, '500 24px ' + SERIF, 'rgba(255,222,186,0.85)');
         g.textAlign = 'center'; g.fillStyle = 'rgba(255,214,170,0.9)';
         g.font = '600 38px ' + DEV;
-        g.fillText('\u0936\u0941\u092d \u0928\u0935\u0935\u0930\u094d\u0937', W / 2, 330);
+        g.fillText(d.hindi || '\u0936\u0941\u092d \u0928\u0935\u0935\u0930\u094d\u0937', W / 2, 330);
 
         var tg = g.createLinearGradient(0, 400, 0, 640);
         tg.addColorStop(0, '#ffe9c8'); tg.addColorStop(0.55, '#f3c07c'); tg.addColorStop(1, '#c98a4a');
@@ -1108,10 +1144,10 @@
           paisley(W - 96, 240 + i * 210, 1.15, -0.5);
         }
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 216, 11, '500 24px ' + SERIF, 'rgba(240,214,166,0.86)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 216, 11, '500 24px ' + SERIF, 'rgba(240,214,166,0.86)');
         g.textAlign = 'center'; g.fillStyle = 'rgba(240,214,166,0.75)';
         g.font = '600 34px ' + DEV;
-        g.fillText('\u0928\u0935\u0935\u0930\u094d\u0937 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901', W / 2, 272);
+        g.fillText(d.hindi || '\u0928\u0935\u0935\u0930\u094d\u0937 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901', W / 2, 272);
 
         var tg = g.createLinearGradient(0, 340, 0, 580);
         tg.addColorStop(0, '#f6e3bd'); tg.addColorStop(0.5, '#d6b26e'); tg.addColorStop(1, '#a87f3e');
@@ -1143,7 +1179,7 @@
         g.beginPath(); g.moveTo(120, 736); g.lineTo(240, 736); g.stroke();
         g.beginPath(); g.moveTo(W - 240, 736); g.lineTo(W - 120, 736); g.stroke();
 
-        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 240, 9, '500 23px ' + SANS, 'rgba(240,215,154,0.7)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR IN ADVANCE', W / 2, 240, 9, '500 23px ' + SANS, 'rgba(240,215,154,0.7)');
 
         /* the year as four dials, because the page is a countdown to it */
         var digits = String(d.year).split(''), i, cx;
@@ -1201,7 +1237,7 @@
         g.strokeRect(56, 56, W - 112, H - 112);
         g.setLineDash([]);
 
-        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 236, 9, '700 23px ' + SANS, 'rgba(58,74,122,0.7)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR IN ADVANCE', W / 2, 236, 9, '700 23px ' + SANS, 'rgba(58,74,122,0.7)');
 
         g.textAlign = 'center'; g.fillStyle = '#22283a';
         g.font = '800 196px ' + SANS;
@@ -1276,7 +1312,7 @@
           g.fillText(String(i + 1), cx2, cy2 + 11);
         }
 
-        tracked(g, 'HAPPY NEW YEAR IN ADVANCE', W / 2, 812, 9, '700 22px ' + SANS, 'rgba(40,34,26,0.6)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR IN ADVANCE', W / 2, 812, 9, '700 22px ' + SANS, 'rgba(40,34,26,0.6)');
 
         bodyBlock(g, d, 848, 1120, {
           toLabel: 'FOR ', toFont: '700 24px ' + SANS, toColor: 'rgba(40,34,26,0.58)', toSize: 24, toTrack: 6, gap: 52,
@@ -1317,10 +1353,10 @@
         g.strokeStyle = 'rgba(240,206,140,0.2)'; g.lineWidth = 1;
         g.strokeRect(74, 74, W - 148, H - 148);
 
-        tracked(g, 'HAPPY NEW YEAR', W / 2, 244, 11, '500 25px ' + SERIF, 'rgba(255,232,200,0.9)');
+        tracked(g, d.eyebrow || 'HAPPY NEW YEAR', W / 2, 244, 11, '500 25px ' + SERIF, 'rgba(255,232,200,0.9)');
         g.textAlign = 'center'; g.fillStyle = 'rgba(255,226,190,0.92)';
         g.font = '600 38px ' + DEV;
-        g.fillText('नववर्ष की शुभकामनाएँ', W / 2, 296);
+        g.fillText(d.hindi || 'नववर्ष की शुभकामनाएँ', W / 2, 296);
 
         /* the tie itself: a dot rosette, the knot the fabric is pinched into */
         var ry = 640, k;
@@ -1475,7 +1511,8 @@
     g.textBaseline = 'alphabetic';
     d.draw(g, {
       to: data.t || '', from: data.f || '', msg: data.m || '', year: data.y || YEAR,
-      cr: data.cr || ''
+      cr: data.cr || '', eyebrow: occasionOf(data.oc).eyebrow, hindi: occasionOf(data.oc).hindi,
+      bigWord: occasionOf(data.oc).bigWord
     });
     return d;
   }
@@ -1556,8 +1593,45 @@
       'May the new year hand you one good surprise after another.'
     ]
   };
-  var WISH_FLAT = WISHES.advance.concat(WISHES.newyear);
-  function wishOffset(g) { return g === 'newyear' ? WISHES.advance.length : 0; }
+  /* Birthday, anniversary and Holi sets. Same shape as the New Year lines: one
+     warm sentence, sized for a chat, no forwarded-poem filler. */
+  WISHES.birthday = [
+    'Happy birthday. May this year be kind to you in the ways that actually matter.',
+    'Wishing you a day that starts slow, goes well, and ends with people you love.',
+    'Another year of you. The world is better for it. Happy birthday.',
+    'May your birthday bring you good health, easy money and absolutely no drama.',
+    'Here is to cake, laughter, and a year that finally gives you a break.',
+    'Happy birthday. May you get everything you have quietly been hoping for.',
+    'Wishing you a year of small joys, big wins and people who show up for you.',
+    'Happy birthday. Same you, better year. I am glad you were born.'
+  ];
+  WISHES.anniversary = [
+    'Happy anniversary. Here is to the two of you, and to all the ordinary days you made worth it.',
+    'Years like these are built quietly. Wishing you many more of them.',
+    'Happy anniversary. May the next year be as steady and as warm as the ones behind you.',
+    'Wishing you both another year of good health, shared jokes and the same team.',
+    'Happy anniversary to two people who make it look easy. It is not, and that is the point.',
+    'Here is to the two of you: the plans, the patience and the company.',
+    'Happy anniversary. May you keep choosing each other on the ordinary days too.',
+    'Wishing you a year of full tables and easy evenings together.'
+  ];
+  WISHES.holi = [
+    'Happy Holi. May this year bring you colour, and people worth sharing it with.',
+    'Wishing you a Holi full of laughter, good food and no one throwing water at your phone.',
+    'May the year ahead be as bright as the colours you are covered in today.',
+    'Happy Holi. Here is to a year that stays this cheerful long after the colour washes off.',
+    'Wishing you and your family a Holi full of noise, sweets and cousins you actually like.',
+    'May this Holi bring you closer to the people you have been meaning to call.',
+    'Happy Holi. May the year be as generous with you as you are with everyone else.',
+    'Colour, sweets and a day off. Wishing you a very happy Holi.'
+  ];
+  var WISH_FLAT = WISHES.advance.concat(WISHES.newyear, WISHES.birthday, WISHES.anniversary, WISHES.holi);
+  var WISH_ORDER = ['advance', 'newyear', 'birthday', 'anniversary', 'holi'];
+  function wishOffset(g) {
+    var n = 0, i;
+    for (i = 0; i < WISH_ORDER.length; i++) { if (WISH_ORDER[i] === g) return n; n += WISHES[WISH_ORDER[i]].length; }
+    return 0;
+  }
   /* Which set a fresh visit opens on is the visitor's own clock, not a date
      baked into the file: before local midnight on 1 January the page opens on
      the advance set, after it opens on the New Year set. The receiver's
@@ -1608,8 +1682,9 @@
     var b = new Uint8Array(n), k = 0;
     b[k++] = 0x20 | (di & 0x0f);
     b[k++] = ((d.fn || 0) & 0x07) << 5 | ((d.y - 2020) & 0x1f);
+    var ocb = OCC_LIST.indexOf(d.oc || 'newyear'); if (ocb < 1) ocb = 0;
     b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) |
-             (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (qi >= 0 ? 32 : 0);
+             (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (qi >= 0 ? 32 : 0) | (ocb << 6);
     if (to.length) { b[k++] = to.length; b.set(to, k); k += to.length; }
     if (fr.length) { b[k++] = fr.length; b.set(fr, k); k += fr.length; }
     if (qi >= 0) b[k++] = qi;
@@ -1631,6 +1706,7 @@
     }
     if ((u8[0] >> 4) !== 2 || u8.length < 3) return null;
     var di = u8[0] & 0x0f, flags = u8[2];
+    d.oc = OCC_LIST[(flags >> 6) & 3] || 'newyear';
     d.fn = (u8[1] >> 5) & 0x07;
     d.y = 2020 + (u8[1] & 0x1f);
     if (DESIGNS[di]) d.d = DESIGNS[di].id;
@@ -1650,7 +1726,7 @@
 
   var startGroup = defaultGroup();
   var state = { d: defaultDesign(startGroup), t: '', f: '', m: defaultWish(startGroup), y: YEAR, fn: 0,
-                q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup };
+                q: WISH_FLAT.indexOf(defaultWish(startGroup)), cr: '', wg: startGroup, oc: 'newyear' };
   var wishTouched = false, designTouched = false;
   var fontsReady = false;
 
@@ -1678,7 +1754,7 @@
     render(card, state, state.d, 1);
     var d = DESIGNS.filter(function (x) { return x.id === state.d; })[0];
     $('cardTag').textContent = d ? d.name : '';
-    card.setAttribute('aria-label', 'Greeting card preview: Happy New Year ' + state.y +
+    card.setAttribute('aria-label', 'Greeting card preview: ' + occasionOf(state.oc).label + ' ' + state.y +
       (state.t ? ', for ' + state.t : '') + (state.m ? '. ' + state.m : ''));
   }
   function queuePaint() {
@@ -1687,9 +1763,14 @@
     requestAnimationFrame(function () { paintQueued = false; paintPreview(); });
   }
 
+  function designsFor(oc) {
+    return DESIGNS.filter(function (d) { return oc === 'newyear' || !YEAR_ONLY_DESIGNS[d.id]; });
+  }
   function buildDesignChips() {
+    designsBox.innerHTML = '';
+    var list = designsFor(state.oc);
     var frag = document.createDocumentFragment();
-    DESIGNS.forEach(function (d) {
+    list.forEach(function (d) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'design'; b.setAttribute('data-d', d.id);
       b.setAttribute('aria-pressed', d.id === state.d ? 'true' : 'false');
@@ -1707,10 +1788,10 @@
       frag.appendChild(b);
     });
     designsBox.appendChild(frag);
-    designShown = Math.min(DESIGN_STEP, DESIGNS.length);
+    designShown = Math.min(DESIGN_STEP, list.length);
     applyDesignReveal(null);
     Array.prototype.forEach.call(designsBox.querySelectorAll('canvas'), function (c, i) {
-      render(c, state, DESIGNS[i].id, 140 / W);
+      render(c, state, list[i].id, 140 / W);
     });
   }
   /* Three at a time, each one easing in, so the grid grows instead of jumping. */
@@ -1739,6 +1820,9 @@
   }
 
   var wishShown = 0, WISH_STEP = 4;
+  /* Which wish set is on screen: New Year has its two (advance, and after
+     midnight), the other occasions have one each. */
+  function wishGroup() { return state.oc === 'newyear' ? state.wg : state.oc; }
   function buildWishes(g) {
     var box = $('presets'), frag = document.createDocumentFragment();
     WISHES[g].forEach(function (text, i) {
@@ -1781,7 +1865,7 @@
     var kids = $('presets').children, i, el, i2;
     for (i = 0; i < kids.length; i++) {
       el = kids[i]; i2 = parseInt(el.getAttribute('data-i'), 10);
-      el.setAttribute('aria-pressed', WISHES[state.wg][i2] === state.m ? 'true' : 'false');
+      el.setAttribute('aria-pressed', WISHES[wishGroup()][i2] === state.m ? 'true' : 'false');
     }
   }
 
@@ -1847,7 +1931,7 @@
      The heading and the "30 sec" line live in the link preview card instead, so
      the chat bubble stays short. */
   function shareText(d) {
-    return 'Happy New Year! \uD83D\uDC90\uD83C\uDF8A Tap to open my personalized greeting:';
+    return occasionOf(d.oc).share;
   }
   function shareLink(d) {
     var url = linkFor(d), text = shareText(d), msg = text + '\n' + url;
@@ -1917,9 +2001,9 @@
       $('rvCard').classList.add('on');
       $('rvActs').classList.add('on');
       showPoppers(rvData ? rvData.d : state.d);
-      $('rvCount').classList.add('on');
+      var oc = occasionOf((rvData || state).oc);
+      if (oc.countdown) { $('rvCount').classList.add('on'); startCountdown(); }
       $('rvHint').classList.add('on');
-      startCountdown();
       env.style.opacity = '0';
       setTimeout(function () { env.hidden = true; env.style.opacity = ''; }, 320);
     }, 620);
@@ -2160,7 +2244,29 @@
     el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   }
 
+  function setOccasion(oc) {
+    if (!OCCASIONS[oc] || oc === state.oc) return;
+    state.oc = oc;
+    Array.prototype.forEach.call($('occTabs').children, function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-oc') === oc ? 'true' : 'false');
+    });
+    var list = designsFor(oc);
+    if (!designTouched || !list.some(function (d) { return d.id === state.d; })) {
+      state.d = oc === 'newyear' ? defaultDesign(state.wg) : occasionOf(oc).design;
+    }
+    if (!wishTouched) {
+      state.m = WISHES[wishGroup()][0];
+      state.q = WISH_FLAT.indexOf(state.m);
+    }
+    $('fMsg').value = state.m; $('msgCount').textContent = state.m.length + '/200';
+    $('wishTabs').style.display = oc === 'newyear' ? '' : 'none';
+    buildDesignChips(); buildWishes(wishGroup()); markPreset(); queuePaint();
+  }
+
   function bind() {
+    Array.prototype.forEach.call($('occTabs').children, function (b) {
+      b.addEventListener('click', function () { setOccasion(b.getAttribute('data-oc')); });
+    });
     $('designMore').addEventListener('click', function () {
       var from = designShown;
       designShown = Math.min(DESIGNS.length, designShown + DESIGN_STEP);
@@ -2168,7 +2274,7 @@
     });
     $('wishMore').addEventListener('click', function () {
       var from = wishShown;
-      wishShown = Math.min(WISHES[state.wg].length, wishShown + WISH_STEP);
+      wishShown = Math.min(WISHES[wishGroup()].length, wishShown + WISH_STEP);
       applyWishReveal(from);
     });
     Array.prototype.forEach.call($('wishTabs').children, function (b) {
@@ -2223,7 +2329,7 @@
     /* Midnight on the visitor's own clock flips the default set. A message he
        picked himself is never overwritten, and a shared link is never touched. */
     setInterval(function () {
-      if (wishTouched || location.hash.indexOf('#g=') === 0) return;
+      if (state.oc !== 'newyear' || wishTouched || location.hash.indexOf('#g=') === 0) return;
       var g = defaultGroup();
       if (g === state.wg) return;
       state.wg = g;
