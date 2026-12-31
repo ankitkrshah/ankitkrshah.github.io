@@ -1744,7 +1744,7 @@
     if (qi >= 0) pi = -1;
     var di = 0, i;
     for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
-    var num = (typeof d.n === 'number' && d.n > 0) ? Math.min(99, Math.round(d.n)) : 0;
+    var num = (typeof d.num === 'number' && d.num > 0) ? Math.min(99, Math.round(d.num)) : 0;
     var n = 3 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) + (num ? 1 : 0) +
             (qi >= 0 ? 1 : (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0)));
     var b = new Uint8Array(n), k = 0;
