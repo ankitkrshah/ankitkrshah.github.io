@@ -230,6 +230,176 @@
     font-size: 12.5px;
   }
 
+
+  /* In-page contact form */
+  .form-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #065F46;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .form-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #contactForm { display: flex; flex-direction: column; gap: 16px; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+
+  .field label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #142942;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 11px;
+    padding: 12px 14px;
+    min-height: 44px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+
+  .field textarea { min-height: 136px; resize: vertical; line-height: 1.55; }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: #142942;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(20, 41, 66, 0.12);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #94A3B8; }
+
+  .submit-btn {
+    min-height: 48px;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #142942;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(20, 41, 66, 0.18);
+    transition: background 0.16s ease;
+  }
+
+  .submit-btn:hover { background: #1F3E63; }
+  .submit-btn:active { transform: translateY(1px); }
+
+  .form-hint { font-size: 12px; color: #64748B; text-align: center; }
+  .form-hint strong { color: #142942; }
+
+  .form-error {
+    font-size: 13px;
+    color: #B91C1C;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+
+  .fallback {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 13px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fallback h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #142942;
+  }
+
+  .fallback p { font-size: 12.5px; color: #475569; }
+  .fallback p a { color: #142942; font-weight: 700; }
+
+  .fb-addr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .fb-addr a { font-size: 14px; font-weight: 600; color: #142942; word-break: break-all; }
+
+  .copy-btn {
+    min-height: 36px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #142942;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { background: #F1F5F9; }
+
+  .fb-block { display: flex; flex-direction: column; gap: 6px; }
+
+  .fb-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+
+  .fb-text {
+    font-size: 13.5px;
+    color: #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 220px;
+    overflow: auto;
+  }
+
+  .retry-link { font-size: 13px; font-weight: 700; color: #142942; text-decoration: none; }
+  .retry-link:hover { text-decoration: underline; }
+
   @media (max-width: 860px) {
     .social-grid { grid-template-columns: repeat(2, 1fr); }
     .nav-brand { display: none; }
@@ -240,7 +410,8 @@
     .hero-card { padding: 22px 18px; }
     .hero-card h1 { font-size: 22px; }
     .social-grid { grid-template-columns: 1fr; }
-    .form-shell iframe { height: 560px; }
+    .form-body { padding: 16px; }
+    .fallback { padding: 14px; }
   }
 </style>
 
@@ -346,30 +517,166 @@
       </a>
     </section>
 
-    <!-- Embedded Contact Google Form -->
-    <section class="form-shell">
+    <!-- In-page contact form: builds the email in the visitor's own mail app -->
+    <section class="form-shell" id="contact-form">
       <div class="form-head">
         <div>
           <h2>Send a Direct Message</h2>
-          <p>Fill out the quick form below—I’ll get back to you shortly.</p>
+          <p>Fill this in and your own mail app opens with the message ready to send. Nothing is stored on this site.</p>
         </div>
-        <!-- Replace with your actual Contact Google Form URL -->
-        <a class="ext-form-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdMMy_69LQ18YY7unxST1vuLeq7qtK4bFLvklZvjlp5_UtGVQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">
-          Open Form in New Tab ↗
-        </a>
+        <span class="form-badge">No sign-in</span>
       </div>
-      <!-- Replace src below with your actual Contact Google Form URL + ?embedded=true -->
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSdMMy_69LQ18YY7unxST1vuLeq7qtK4bFLvklZvjlp5_UtGVQ/viewform?usp=header?embedded=true"
-        loading="lazy"
-        title="Contact CMA Ankit Shah">
-        Loading form…
-      </iframe>
+      <div class="form-body">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" required />
+          </div>
+          <div class="field">
+            <label for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="What would you like to share, report or suggest?" maxlength="4000" required></textarea>
+          </div>
+          <p class="form-error" id="cf-error" role="alert" hidden></p>
+          <button type="submit" class="submit-btn">Open mail app with this message →</button>
+          <p class="form-hint">Goes to <strong>ankitkrshah@gmail.com</strong>, the address published on this site.</p>
+        </form>
+
+        <div class="fallback" id="cf-fallback" hidden aria-live="polite">
+          <h3>If your mail app did not open</h3>
+          <p>Nothing is lost. Everything you typed is below. Send it to:</p>
+          <div class="fb-addr">
+            <a href="mailto:ankitkrshah@gmail.com">ankitkrshah@gmail.com</a>
+            <button type="button" class="copy-btn" id="cf-copy-address">Copy address</button>
+          </div>
+          <div class="fb-block">
+            <div class="fb-label">Subject <button type="button" class="copy-btn" id="cf-copy-subject">Copy</button></div>
+            <div class="fb-text" id="cf-out-subject"></div>
+          </div>
+          <div class="fb-block">
+            <div class="fb-label">Message <button type="button" class="copy-btn" id="cf-copy-message">Copy</button></div>
+            <div class="fb-text" id="cf-out-message"></div>
+          </div>
+          <a class="retry-link" id="cf-retry" href="mailto:ankitkrshah@gmail.com">Try opening the mail app again →</a>
+        </div>
+
+        <noscript>
+          <div class="fallback">
+            <h3>JavaScript is off in this browser</h3>
+            <p>Please email <a href="mailto:ankitkrshah@gmail.com">ankitkrshah@gmail.com</a> directly with your name, your email and your message.</p>
+          </div>
+        </noscript>
+      </div>
     </section>
 
     <div class="note-bar">
       <strong>Quick Reminder:</strong> Credit card perk requests are strictly for personal, non-commercial use among known contacts. No card credentials or OTPs are ever shared.
     </div>
   </main>
+
+<script>
+(function () {
+  var TO = 'ankitkrshah@gmail.com';
+  var form = document.getElementById('contactForm');
+  var errEl = document.getElementById('cf-error');
+  var panel = document.getElementById('cf-fallback');
+  var outSubject = document.getElementById('cf-out-subject');
+  var outMessage = document.getElementById('cf-out-message');
+  var retry = document.getElementById('cf-retry');
+
+  var topics = {
+    'feature-request': 'Feature request from the site',
+    'widget-idea': 'Widget idea for the site',
+    'report-problem': 'Problem report from the site'
+  };
+  var topic = '';
+  try { topic = new URLSearchParams(window.location.search).get('topic') || ''; } catch (e) {}
+  var defaultSubject = topics[topic] || 'Hello from ankitkrshah.github.io';
+
+  function buildBody(name, email, message) {
+    return 'Name: ' + name + '\r\nEmail: ' + email + '\r\n\r\n' + message +
+      '\r\n\r\n- Sent from ankitkrshah.github.io/contact.html';
+  }
+
+  function mailto(subject, body) {
+    return 'mailto:' + TO +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function showError(text) {
+    errEl.textContent = text;
+    errEl.hidden = false;
+  }
+
+  function clearError() { errEl.hidden = true; errEl.textContent = ''; }
+
+  function copyText(text, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      window.setTimeout(function () { btn.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearError();
+
+    var name = document.getElementById('cf-name').value.trim();
+    var email = document.getElementById('cf-email').value.trim();
+    var message = document.getElementById('cf-message').value.trim();
+
+    if (!name) { showError('Please add your name.'); document.getElementById('cf-name').focus(); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('Please add a valid email address so I can reply.');
+      document.getElementById('cf-email').focus();
+      return;
+    }
+    if (!message) { showError('Please write a message.'); document.getElementById('cf-message').focus(); return; }
+
+    var subject = defaultSubject + ' - ' + name;
+    var body = buildBody(name, email, message);
+    var url = mailto(subject, body);
+
+    outSubject.textContent = subject;
+    outMessage.textContent = body;
+    retry.setAttribute('href', url);
+    panel.hidden = false;
+
+    window.location.href = url;
+  });
+
+  document.getElementById('cf-copy-address').addEventListener('click', function () {
+    copyText(TO, this);
+  });
+  document.getElementById('cf-copy-subject').addEventListener('click', function () {
+    copyText(outSubject.textContent, this);
+  });
+  document.getElementById('cf-copy-message').addEventListener('click', function () {
+    copyText(outMessage.textContent, this);
+  });
+})();
+</script>
 </body>
 </html>
