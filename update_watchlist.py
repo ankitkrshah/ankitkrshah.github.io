@@ -31,7 +31,7 @@ TMDB = "https://api.themoviedb.org/3"
 
 MAX_PER_WINDOW = 900      # safety valve only; the window query is the real bound
 MAX_ENRICH = 900          # per-run cap on TMDB detail calls
-MAX_PAGES = 40            # hard ceiling on discover pagination (20 rows a page)
+MAX_PAGES_PER_DAY = 10   # page ceiling for one release day (20 rows a page)
 MIN_TOTAL_ITEMS = 8       # refuse to publish a near-empty file
 IMDB_RATINGS_URL = "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
@@ -234,80 +234,98 @@ def _candidate(row, media, date_field, release_type, platform_hint, basis):
     }
 
 
-def _collect(path, params, media, date_field, release_type, platform_hint, basis,
-             windows, stats, counter, max_pages=MAX_PAGES):
-    """Every row the window query matches, page by page.
+def _day_slices(windows):
+    """Every calendar day the three windows cover, oldest first."""
+    day = windows["previous_week"][0]
+    last = windows["next_two_weeks"][1]
+    while day <= last:
+        yield day.strftime("%Y-%m-%d")
+        day += timedelta(days=1)
 
-    Membership is decided by the query itself - the release-date window plus
-    the region - so pagination walks the API's own total_pages instead of
-    stopping after a fixed number of pages. It used to stop at three pages of a
-    popularity-sorted list, which silently dropped whatever sat just past that
-    boundary: TMDB's popularity is recomputed continuously, so titles slid off
-    the list and back on later runs while their release dates never moved.
+
+def _collect(path, params, media, date_field, release_type, platform_hint, basis,
+             windows, stats, counter):
+    """Every row the window matches, swept one release day at a time.
+
+    Membership is decided by the query alone - a single release date plus the
+    region - so each day is asked on its own and a day of twenty rows or fewer
+    comes back complete in one request, with no ordering to walk past. The walk
+    used to page through the whole five-week window sorted by popularity, which
+    made a title's presence depend on its popularity rank and on where the page
+    boundaries happened to fall between requests.
     """
+    sort = "first_air_date.asc" if date_field == "first_air_date" else "primary_release_date.asc"
     out = []
-    page = 1
-    pages_read = 0
-    while page <= max_pages:
-        data = tmdb_get(path, dict(params, page=page, include_adult="false",
-                                   sort_by="popularity.desc"))
-        rows = data.get("results") or []
-        if not rows:
-            break
-        pages_read += 1
-        for row in rows:
-            cand = _candidate(row, media, date_field, release_type, platform_hint, basis)
-            if not cand:
-                continue
-            if not classify_window(cand["release_date"], windows):
-                continue
-            out.append(cand)
-            stats[counter] += 1
-        if page >= int(data.get("total_pages") or 1):
-            break
-        page += 1
-    print(f"[PAGES] {basis}: {pages_read} page(s), {len(out)} in window")
+    day_count = 0
+    requests_made = 0
+    capped = 0
+    for day in _day_slices(windows):
+        day_count += 1
+        page = 1
+        while page <= MAX_PAGES_PER_DAY:
+            data = tmdb_get(path, dict(params, page=page, include_adult="false",
+                                       sort_by=sort,
+                                       **{date_field + ".gte": day,
+                                          date_field + ".lte": day}))
+            requests_made += 1
+            stats["discover_requests"] += 1
+            rows = data.get("results") or []
+            if not rows:
+                break
+            for row in rows:
+                cand = _candidate(row, media, date_field, release_type, platform_hint, basis)
+                if not cand:
+                    continue
+                if not classify_window(cand["release_date"], windows):
+                    continue
+                out.append(cand)
+                stats[counter] += 1
+            if page >= int(data.get("total_pages") or 1):
+                break
+            page += 1
+        if page > MAX_PAGES_PER_DAY:
+            capped += 1
+    if capped:
+        stats["day_pages_capped"] += capped
+    print(f"[PAGES] {basis}: {day_count} day(s), {requests_made} request(s), "
+          f"{len(out)} in window" + (f", {capped} day(s) hit the ceiling" if capped else ""))
     return out
 
 
 def discover_tmdb(windows, providers, stats):
-    """One list per release channel; the query date filter is the window proof."""
+    """One list per release channel; each day's own date is the window proof."""
     found = []
-    start = windows["previous_week"][0].strftime("%Y-%m-%d")
-    end = windows["next_two_weeks"][1].strftime("%Y-%m-%d")
-    date_win = {"release_date.gte": start, "release_date.lte": end}
-    air_win = {"first_air_date.gte": start, "first_air_date.lte": end}
     provider_ids = "|".join(providers.keys()) if providers else ""
 
     # Movies arriving on an Indian streaming platform in the window.
     if provider_ids:
         found += _collect("/discover/movie", dict(
-            date_win, region="IN", with_release_type="4", watch_region="IN",
+            region="IN", with_release_type="4", watch_region="IN",
             with_watch_providers=provider_ids, with_watch_monetization_types="flatrate"),
             "movie", "release_date", "OTT", "", "ott_provider", windows, stats, "tmdb_ott")
     # Same channel, without the provider filter, so a title whose platform
     # listing lags behind its premiere is still found.
-    found += _collect("/discover/movie", dict(date_win, region="IN", with_release_type="4"),
+    found += _collect("/discover/movie", dict(region="IN", with_release_type="4"),
                       "movie", "release_date", "OTT", "", "ott_india", windows, stats, "tmdb_ott")
     # Theatrical releases in India.
-    found += _collect("/discover/movie", dict(date_win, region="IN", with_release_type="3|2"),
+    found += _collect("/discover/movie", dict(region="IN", with_release_type="3|2"),
                       "movie", "release_date", "Theatre", "Theatres", "theatre_india",
                       windows, stats, "tmdb_theatre")
     # The same, asked by country of origin instead of by India release date.
     # TMDB has no India date registered for a good number of Indian films, and
     # the region filter cannot see those at all: 18 titles inside this window
     # were missing for that reason alone.
-    found += _collect("/discover/movie", dict(date_win, with_origin_country="IN",
+    found += _collect("/discover/movie", dict(with_origin_country="IN",
                                               with_release_type="3|2"),
                       "movie", "release_date", "Theatre", "Theatres", "theatre_india_origin",
                       windows, stats, "tmdb_theatre")
     # Indian series premiering this week.
-    found += _collect("/discover/tv", dict(air_win, with_origin_country="IN"),
+    found += _collect("/discover/tv", dict(with_origin_country="IN"),
                       "tv", "first_air_date", "OTT", "", "series_india",
                       windows, stats, "tmdb_tv")
     # Series premiering worldwide on an Indian platform this week.
     if provider_ids:
-        found += _collect("/discover/tv", dict(air_win, watch_region="IN",
+        found += _collect("/discover/tv", dict(watch_region="IN",
                                                with_watch_providers=provider_ids),
                           "tv", "first_air_date", "OTT", "", "series_provider",
                           windows, stats, "tmdb_tv")
@@ -606,6 +624,7 @@ def main():
         "tmdb_ott": 0, "tmdb_theatre": 0, "tmdb_tv": 0,
         "news_headlines": 0, "news_titles": 0,
         "enriched": 0, "missing_poster": 0, "missing_rating": 0, "providers": 0,
+        "discover_requests": 0, "day_pages_capped": 0,
     }
     if not TMDB_API_KEY:
         print("[FATAL] TMDB_API_KEY is not set; refusing to publish an empty radar.")
