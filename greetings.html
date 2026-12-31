@@ -617,21 +617,21 @@
     },
     birthday: {
       label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', heroCarriesName: true,
-      path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS',
+      path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS', seal: '\u2605',
       numLine: function (n) { return 'TURNS ' + n; },
       hero: function (d) { return (d.t || '').trim() || 'Birthday'; }, hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
       share: 'Happy Birthday! \uD83C\uDF82\uD83C\uDF89 Tap to open my personalized greeting:'
     },
     anniversary: {
       label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', heroCarriesName: true,
-      path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS',
+      path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS', seal: '\u2665',
       numLine: function (n) { return n + ' YEARS'; },
       hero: function (d) { return (d.t || '').trim() || 'Anniversary'; }, hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
       share: 'Happy Anniversary! \uD83D\uDC90\u2728 Tap to open my personalized greeting:'
     },
     holi: {
       label: 'Holi', eyebrow: 'HAPPY HOLI', bigWord: 'Happy Holi',
-      path: '/h', slug: 'holi', numLabel: '', numUnit: '',
+      path: '/h', slug: 'holi', numLabel: '', numUnit: '', seal: '\u2726',
       hero: function () { return '\u0939\u094b\u0932\u0940'; }, hindi: '\u0939\u094b\u0932\u0940 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'rangoli', countdown: false,
       share: 'Happy Holi! \uD83C\uDFA8\uD83C\uDF38 Tap to open my personalized greeting:'
     }
@@ -2050,7 +2050,12 @@
 
   function openReceiver(d) {
     rvData = d;
-    $('envSeal').textContent = String(d.y);
+    /* The wax seal carries the year on a New Year card and the recipient's
+       initial on the others - 2027 stamped on a birthday is the same mistake
+       the card's hero had. */
+    var sealMeta = occasionOf(d.oc), sealWho = (d.t || '').trim();
+    $('envSeal').textContent = sealMeta.countdown ? String(d.y)
+      : (sealWho ? sealWho.charAt(0).toUpperCase() : (sealMeta.seal || '\u2726'));
     applyFonts(d.fn || 0); render(rvCanvas, d, d.d, 1);
     rv.classList.add('on');
     document.body.style.overflow = 'hidden';
