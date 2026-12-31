@@ -1,10 +1,10 @@
 {
-  "last_updated": "30-Dec-26 · 06:18 PM IST",
+  "last_updated": "31-Dec-26 · 08:18 AM IST",
   "ipos": [
     {
       "name": "Shriram Food Industry",
       "type": "Mainboard",
-      "status": "Closing Today",
+      "status": "Closed",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -27,16 +27,16 @@
       "subscription": 12.51,
       "gmp_rs": 0.0,
       "gmp_pct": 0.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. Rice exporter (buys from third-party processors, also processes at its own Nagpur and Kachchh plants). FY26 revenue ₹1,346.2 Cr (−1.0% on FY25), PAT ₹32.4 Cr (−24.4%), RoNW 20.02%, D/E 0.92. FY25 was the outlier year, with revenue up 104% and profit up 195%; FY26 gives some of that back, and the margin is thin (PAT 2.4% of revenue). Issue is ₹120.84 Cr fresh plus ₹29.64 Cr offer-for-sale. P/E 14.8x on FY26 EPS of ₹3.85 at the ₹57 cap (18.5x post-issue). Promoters and promoter group hold 100% before the issue. GMP is nil, so the grey market is pricing no listing pop at all. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
       "score": "5.7/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "partial",
+      "data_quality": "closed",
       "missing": [
         "Promoter holding after issue"
       ],
-      "basis": "live",
+      "basis": "closed",
       "basis_fields": [
         "GMP cushion",
         "Subscription demand",
@@ -121,7 +121,7 @@
     {
       "name": "Transline Technologies",
       "type": "Mainboard",
-      "status": "Closing Today",
+      "status": "Closed",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -144,16 +144,16 @@
       "subscription": 12.2,
       "gmp_rs": 2.75,
       "gmp_pct": 1.0,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "All offer-for-sale: 1.62 Cr shares, no fresh issue, so the company raises nothing. FY26 (year to Mar-2026): revenue ₹488.5 Cr, PAT ₹70.3 Cr, RoE 32.87%, D/E 0.44. Jun-2026 quarter: revenue ₹46.9 Cr, loss ₹2.3 Cr, RoE -0.92% (quarterly, not annual). P/E 33.8x at the ₹265 cap, computed from FY26 EPS ₹7.84. Source: RHP dated 17-Dec-2026 (cover, p121, p124); price band, lot and dates from exchange coverage.",
       "score": "5.8/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "partial",
+      "data_quality": "closed",
       "missing": [
         "Promoter holding after issue"
       ],
-      "basis": "live",
+      "basis": "closed",
       "basis_fields": [
         "GMP cushion",
         "Subscription demand",
@@ -235,7 +235,7 @@
     {
       "name": "Oswal Cables",
       "type": "Mainboard",
-      "status": "Closing Today",
+      "status": "Closed",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -258,16 +258,16 @@
       "subscription": 6.09,
       "gmp_rs": 2.0,
       "gmp_pct": 1.9,
-      "verdict": "WATCH",
+      "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 21-Dec-2026. FY26 revenue ₹614.8 Cr (−2.5% on FY25), PAT ₹28.9 Cr (−2.8%), RoNW 21.05%, D/E 1.70 (borrowings ₹233.3 Cr against net worth ₹137.5 Cr). The issue is ₹300 Cr fresh plus ₹135 Cr offer-for-sale by four promoter-group sellers, whose proceeds do not go to the company; 59.6% of the fresh money is capex for a new Jaipur plant and 16% is debt repayment. P/E 69.3x on FY26 EPS of ₹1.53 at the ₹106 cap (79.6x on post-issue capital, the figure the aggregators quote). Promoter group holds 60.74% before the issue, 93.00% with the wider group. Exports were 40.6% of FY26 revenue. H1-FY27 revenue ₹646.8 Cr and profit ₹44.2 Cr, already above the whole of FY26. Source: RHP 21-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
       "score": "5.0/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "partial",
+      "data_quality": "closed",
       "missing": [
         "Promoter holding after issue"
       ],
-      "basis": "live",
+      "basis": "closed",
       "basis_fields": [
         "GMP cushion",
         "Subscription demand",
@@ -352,7 +352,7 @@
     {
       "name": "Conceptia Technologies",
       "type": "SME",
-      "status": "Closing Today",
+      "status": "Closed",
       "open_date": "2026-12-28",
       "close_date": "2026-12-30",
       "listing_date": "2027-01-04",
@@ -375,17 +375,17 @@
       "subscription": null,
       "gmp_rs": 45.0,
       "gmp_pct": 55.6,
-      "verdict": "YES (APPLY)",
+      "verdict": "CLOSED",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. NSE SME. Engineering services and software resale: SolidWorks support through C-Konnect, technical staffing through C-MPower, ship design through C-Marine, plus a solar-products subsidiary. FY26 revenue ₹91.8 Cr (+47.6% on FY25), PAT ₹6.0 Cr (+235% on a low base), RoNW 28.40%, D/E 0.20. The issue is entirely fresh at ₹21.07 Cr, so all of it reaches the company, mainly for working capital. P/E 9.5x on FY26 EPS of ₹8.57 at the ₹81 cap (12.95x post-issue). Promoters hold 54.50% before the issue. The 61.7% GMP is unofficial, and on a ₹21 Cr SME float with a ₹6 Cr profit base it can move a long way on very little money, so treat that cushion as thin. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
       "score": "9.5/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "partial",
+      "data_quality": "closed",
       "missing": [
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "live",
+      "basis": "closed",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
