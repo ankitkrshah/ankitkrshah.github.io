@@ -619,14 +619,14 @@
       label: 'Birthday', eyebrow: 'HAPPY BIRTHDAY', bigWord: 'Happy Birthday', heroCarriesName: true,
       path: '/b', slug: 'birthday', numLabel: 'Age they are turning', numUnit: 'TURNS', seal: '\u2605',
       numLine: function (n) { return 'TURNS ' + n; },
-      hero: function (d) { return (d.t || '').trim() || 'Birthday'; }, hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
+      hero: function (d) { return (d.t || '').trim() || '\u091c\u0928\u094d\u092e\u0926\u093f\u0928'; }, hindi: '\u091c\u0928\u094d\u092e\u0926\u093f\u0928 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'confetti', countdown: false,
       share: 'Happy Birthday! \uD83C\uDF82\uD83C\uDF89 Tap to open my personalized greeting:'
     },
     anniversary: {
       label: 'Anniversary', eyebrow: 'HAPPY ANNIVERSARY', bigWord: 'Happy Anniversary', heroCarriesName: true,
       path: '/a', slug: 'anniversary', numLabel: 'Years together', numUnit: 'YEARS', seal: '\u2665',
       numLine: function (n) { return n + ' YEARS'; },
-      hero: function (d) { return (d.t || '').trim() || 'Anniversary'; }, hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
+      hero: function (d) { return (d.t || '').trim() || '\u0938\u093e\u0932\u0917\u093f\u0930\u0939'; }, hindi: '\u0938\u093e\u0932\u0917\u093f\u0930\u0939 \u0915\u0940 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u0910\u0902', design: 'midnight', countdown: false,
       share: 'Happy Anniversary! \uD83D\uDC90\u2728 Tap to open my personalized greeting:'
     },
     holi: {
@@ -1575,7 +1575,10 @@
     g.textBaseline = 'alphabetic';
     d.draw(g, {
       to: data.t || '', from: data.f || '', msg: data.m || '', year: data.y || YEAR,
-      cr: data.cr || '', eyebrow: oc.eyebrow, hindi: oc.hindi, bigWord: oc.bigWord,
+      cr: data.cr || '', eyebrow: oc.eyebrow, bigWord: oc.bigWord,
+      /* No name: the hero takes the occasion's own word in Devanagari, so the
+         small Hindi line under the eyebrow would say it twice. */
+      hindi: (oc.heroCarriesName && !(data.t || '').trim()) ? '' : oc.hindi,
       hero: oc.hero ? oc.hero(data) : null,
       num: data.num || 0,
       numLine: (data.num && oc.numLine) ? oc.numLine(data.num) : '',
@@ -2167,12 +2170,21 @@
      on that floor. A gun below the floor would fire into the clip and lose its
      paper, which is how the blast came to sit still in the corner. */
   var cfFloor = 0, cfGunY = 0, cfGunL = 4, cfGunR = 0;
+  /* The card's lower half is the wish, the part someone actually reads. Paper
+     fades out before it reaches that band instead of landing on the words. */
+  var cfBand = null;
   function sizeConfetti() {
     cf.width = window.innerWidth; cf.height = window.innerHeight;
     var acts = document.getElementById('rvActs');
     cfFloor = (acts && acts.classList.contains('on')) ? Math.max(0, acts.getBoundingClientRect().top - 8) : 0;
     cfGunL = 4; cfGunR = cf.width - 4;
     cfGunY = cfFloor ? cfFloor + 2 : cf.height - 4;
+    cfBand = null;
+    var card = document.getElementById('rvCard');
+    if (card && card.classList.contains('on')) {
+      var r = card.getBoundingClientRect();
+      if (r.height > 120) cfBand = { top: r.top + r.height * 0.5, left: r.left, right: r.right };
+    }
   }
   /* One volley from the two bottom corners: it frames the card and leaves the
      year clear, which is the one thing the card is about. */
@@ -2293,8 +2305,13 @@
          and the guns keep firing for the whole five seconds. */
       if (p.life <= 0 || p.y > cf.height + 40) { parts.splice(i, 1); continue; }
       alive++;
+      var alpha = Math.max(0, Math.min(1, p.life * 1.6));
+      if (cfBand && p.x > cfBand.left && p.x < cfBand.right && p.y > cfBand.top - 88) {
+        alpha *= Math.max(0, Math.min(1, (cfBand.top - 10 - p.y) / 78));
+      }
+      if (alpha < 0.02) { alive++; continue; }
       cg.save(); cg.translate(p.x, p.y); cg.rotate(p.rot);
-      cg.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+      cg.globalAlpha = alpha;
       cg.fillStyle = p.c; cg.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       cg.restore();
     }
