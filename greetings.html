@@ -2620,15 +2620,12 @@
   function shareText(d) {
     return occasionOf(d.oc).share;
   }
-  /* One place builds the message that travels with a share. WhatsApp is the one
-     place the wish line is bold, and WhatsApp only does bold with single
-     asterisks, so that hand-off is the one that carries them; the share sheet
-     and the plain copy get the same words without them, because there the stars
-     would arrive as stars. */
+  /* One place builds the message that travels with a share: the wish line, then
+     "Tap to open:", then the link on its own line. The wish line is bold, which
+     is single asterisks in WhatsApp, and every path carries them - the WhatsApp
+     hand-off, the phone's share sheet and the plain copy - so the message reads
+     the same wherever it lands. */
   function shareMessage(d) {
-    return shareText(d) + '\nTap to open:\n' + linkFor(d);
-  }
-  function waMessage(d) {
     return '*' + shareText(d) + '*\nTap to open:\n' + linkFor(d);
   }
   function shareLink(d) {
@@ -2643,7 +2640,7 @@
       });
       return;
     }
-    var wa = 'https://wa.me/?text=' + encodeURIComponent(waMessage(d));
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(msg);
     var win = window.open(wa, '_blank');
     if (!win) {
       copyText(msg);
