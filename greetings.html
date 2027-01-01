@@ -568,9 +568,21 @@
 
   .rv-toys {
     display: none; gap: 6px; width: min(90vw, 400px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rv-toys.on { display: grid; animation: rise 0.5s var(--ease) 0.24s both; }
+  /* Shake is always on, so this is an instruction, not a control: no border, no
+     fill, nothing that reads as a chip. It is still a button so a desktop with
+     no motion to read can tap it and get the same encore. */
+  .rv-shake {
+    display: none; width: min(90vw, 400px); min-height: 30px; padding: 0 6px;
+    border: 0; background: none; color: rgba(255,255,255,0.6);
+    font: inherit; font-size: 0.6rem; letter-spacing: 0.11em;
+    text-transform: uppercase; font-weight: 700;
+    align-items: center; justify-content: center; gap: 7px;
+  }
+  .rv-shake.on { display: flex; animation: rise 0.5s var(--ease) 0.3s both; }
+  .rv-shake span { font-size: 0.82rem; letter-spacing: 0; }
   .toy {
     min-height: 34px; padding: 0 6px; border-radius: 999px;
     border: 1px solid var(--line); background: rgba(255,255,255,0.045);
@@ -853,23 +865,16 @@
       </div>
       <div class="rv-play" id="rvPlay" hidden></div>
       <div class="rv-toys" id="rvToys" hidden>
-        <button type="button" class="toy" id="toyTap" aria-pressed="false" aria-label="Tap anywhere for a burst of particles">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
-          <span>Tap</span>
+        <button type="button" class="toy" id="toyBalloon" aria-label="Balloon shower">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.9 0 5 2.2 5 5 0 2.7-2 5-5 6-3-1-5-3.3-5-6 0-2.8 2.1-5 5-5z"/><path d="M12 14v2"/><path d="M9 20h.01M15 20h.01"/></svg>
+          <span>Balloon shower</span>
         </button>
-        <button type="button" class="toy" id="toyShake" aria-pressed="false" aria-label="Shake your phone to celebrate">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-          <span>Shake</span>
-        </button>
-        <button type="button" class="toy" id="toyPaint" aria-pressed="false" aria-label="Draw fireworks with your finger">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M14 4l1.6 4.4L20 10l-4.4 1.6L14 16l-1.6-4.4L8 10l4.4-1.6z"/></svg>
-          <span>Paint</span>
-        </button>
-        <button type="button" class="toy" id="toyShower" aria-pressed="false" aria-label="Shower of balloons and flowers">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.9 0 5 2.2 5 5 0 2.7-2 5-5 6-3-1-5-3.3-5-6 0-2.8 2.1-5 5-5z"/><path d="M12 14v2"/><path d="M7 19.5h.01M12 21h.01M17 19.5h.01"/></svg>
-          <span>Shower</span>
+        <button type="button" class="toy" id="toyMarigold" aria-label="Marigold shower">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M12 4.2a2.6 2.6 0 0 1 2.4 3.6M19.8 12a2.6 2.6 0 0 1-3.6 2.4M12 19.8a2.6 2.6 0 0 1-2.4-3.6M4.2 12a2.6 2.6 0 0 1 3.6-2.4"/></svg>
+          <span>Marigold shower</span>
         </button>
       </div>
+      <button type="button" class="rv-shake" id="rvShake"><span aria-hidden="true">📱</span> Shake to celebrate</button>
       <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
       <button type="button" class="rv-encore" id="rvEncore" hidden>Tap for one more</button>
       <div class="rv-acts" id="rvActs">
@@ -2688,6 +2693,7 @@
     $('rvStage').hidden = true;
     $('stageBody').innerHTML = ''; $('stageHead').textContent = '';
     $('rvToys').classList.remove('on'); $('rvToys').hidden = true;
+    $('rvShake').classList.remove('on'); $('rvShake').hidden = true;
     toysReset();
     if (!d.rv) d.rv = 'card';
     env.classList.remove('open');
@@ -2826,6 +2832,7 @@
     stopPoppers();
     stageClear();
     $('rvToys').classList.remove('on'); $('rvToys').hidden = true;
+    $('rvShake').classList.remove('on'); $('rvShake').hidden = true;
     toysReset();
     $('rvHint').classList.remove('on');
     $('rvEncore').classList.remove('on'); $('rvEncore').hidden = true;
@@ -2852,6 +2859,7 @@
       if (!reduced()) {
         $('rvEncore').hidden = false; $('rvEncore').classList.add('on');
         $('rvToys').hidden = false; $('rvToys').classList.add('on');
+        $('rvShake').hidden = false; $('rvShake').classList.add('on');
       }
       if (oc.play === 'fireworks' && !reduced()) {
         fireworkSalvo();
@@ -2931,6 +2939,7 @@
      comes in only when the reveal is finished or skipped. */
   function startOpen() {
     if (opened) return;
+    armShake();
     var d = rvData || state, kind = (d && d.rv) || 'card';
     if (kind === 'card' || reduced()) { revealCard(); return; }
     env.classList.add('open');
@@ -3184,18 +3193,16 @@
   }
 
   /* ---------- the play row ----------
-     Three small toys under the card, never screens of their own. Tap is a mode,
-     Shake listens for the phone moving and falls back to its own chip, Paint
-     draws with the finger on the card. */
-  var tapToys = false, paintOn = false, painting = false, shakeArmed = false, shakeLast = 0;
+     Two showers under the card, never screens of their own, and one line of
+     instruction: shaking the phone is always listening, with no chip to switch
+     on, and the line itself fires the encore on a device that has no motion to
+     read. */
+  var shakeArmed = false, shakeLast = 0;
 
   function toysReset() {
-    tapToys = false; paintOn = false; painting = false;
-    var t = $('toyTap'), p = $('toyPaint'), sh = $('toyShake'), sw = $('toyShower');
-    if (sw) sw.setAttribute('aria-pressed', 'false');
-    if (t) t.setAttribute('aria-pressed', 'false');
-    if (p) { p.setAttribute('aria-pressed', 'false'); var sp = p.querySelector('span'); if (sp) sp.textContent = 'Paint'; }
-    if (sh) sh.setAttribute('aria-pressed', 'false');
+    var b = $('toyBalloon'), m = $('toyMarigold');
+    if (b) b.setAttribute('aria-pressed', 'false');
+    if (m) m.setAttribute('aria-pressed', 'false');
     if (rvCanvas) rvCanvas.style.transform = '';
   }
   function shakeCelebrate() {
@@ -3204,7 +3211,6 @@
     if (now - shakeLast < 700) return;
     shakeLast = now;
     encore();
-    showerStart();
   }
   function onMotion(e) {
     var a = e.accelerationIncludingGravity || e.acceleration;
@@ -3226,17 +3232,6 @@
       }
     } catch (e) {}
   }
-  function paintAt(x, y) {
-    if (!paintOn) return;
-    for (var i = 0; i < 5; i++) {
-      var a = Math.random() * 6.2832, sp = 0.8 + Math.random() * 3.4;
-      parts.push({ kind: 'spark', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-        r: 1.6 + Math.random() * 1.8, c: FW_COLOURS[Math.floor(Math.random() * FW_COLOURS.length)],
-        life: 1, fade: 0.014, wide: 1 });
-    }
-    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
-  }
-
   /* ---------- chime ---------- */
   var actx = null;
   function chime() {
@@ -3444,12 +3439,15 @@
      own budget: never more than SHOWER_CAP shapes in the air at once, each one
      recycled the moment it passes the bottom edge, and a fixed number spawned
      in total, so the animation always ends by itself. */
-  var SHOWER_CAP = 64, SHOWER_LEFT = 0, showerCount = 0;
+  var SHOWER_CAP = 64, SHOWER_LEFT = 0, showerCount = 0, showerShape = 'balloon';
   var SHOWER_BAL = ['#ff5f8f', '#ffd166', '#4cc9f0', '#b388ff', '#7bf1a8', '#ff8a3d', '#f57ab6', '#66e0b8'];
-  var SHOWER_FLW = ['#ff6b8a', '#ffd166', '#f7a8ff', '#ff9f5a', '#8ef0c8', '#a3c9ff', '#ffe07a', '#ff7a7a'];
+  /* Sampled from photographs of marigold garlands rather than picked by eye:
+     burnt orange through vivid orange to the golden yellow of the yellow
+     variety, which is the range a genda garland actually runs through. */
+  var MARIGOLD = ['#b9450a', '#d04807', '#e15d0b', '#f16109', '#fe8807', '#fe9407', '#f3d61d'];
 
   function showerSpawn() {
-    var balloon = Math.random() < 0.55;
+    var balloon = showerShape === 'balloon';
     parts.push({
       kind: 'shower', balloon: balloon,
       x: Math.random() * cf.width,
@@ -3458,15 +3456,16 @@
       vx: (Math.random() - 0.5) * 0.8,
       sw: 0.45 + Math.random() * 1.1, ph: Math.random() * 6.2832,
       rot: (Math.random() - 0.5) * 0.5, vr: (Math.random() - 0.5) * 0.02,
-      s: balloon ? 16 + Math.random() * 13 : 7 + Math.random() * 5,
+      s: balloon ? 16 + Math.random() * 13 : 8 + Math.random() * 5,
       c: balloon ? SHOWER_BAL[Math.floor(Math.random() * SHOWER_BAL.length)]
-                 : SHOWER_FLW[Math.floor(Math.random() * SHOWER_FLW.length)]
+                 : MARIGOLD[Math.floor(Math.random() * MARIGOLD.length)]
     });
   }
-  function showerStart() {
+  function showerStart(shape) {
     if (reduced()) return;
+    showerShape = shape === 'marigold' ? 'marigold' : 'balloon';
     sizeConfetti();
-    SHOWER_LEFT = 110;
+    SHOWER_LEFT = showerShape === 'marigold' ? 130 : 110;
     if (!raf) { last = 0; raf = requestAnimationFrame(step); }
   }
   function drawShower(p) {
@@ -3489,17 +3488,27 @@
       cg.beginPath(); cg.moveTo(0, h * 0.5 + 3);
       cg.quadraticCurveTo(w * 0.2, h * 0.5 + 12, 0, h * 0.5 + 20); cg.stroke();
     } else {
-      r = p.s; pr = r * 0.58;
+      /* A marigold is a dense ball of small ruffled petals, not five flat ones:
+         two rings of overlapping petals in the garland's own oranges, with the
+         darker core a fresh genda has. */
+      r = p.s; pr = r * 0.5;
       cg.rotate(p.rot);
-      cg.fillStyle = p.c;
-      for (i = 0; i < 5; i++) {
-        a = i / 5 * 6.2832 + p.ph * 0.12;
+      for (i = 0; i < 9; i++) {
+        a = i / 9 * 6.2832 + p.ph * 0.1;
+        cg.fillStyle = i % 3 === 0 ? '#b9450a' : (i % 3 === 1 ? p.c : '#fe9407');
         cg.beginPath();
-        cg.ellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, pr, pr * 0.82, a, 0, 6.2832);
+        cg.ellipse(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, pr, pr * 0.76, a, 0, 6.2832);
         cg.fill();
       }
-      cg.fillStyle = '#ffe9a8';
-      cg.beginPath(); cg.arc(0, 0, r * 0.36, 0, 6.2832); cg.fill();
+      cg.fillStyle = p.c;
+      for (i = 0; i < 6; i++) {
+        a = i / 6 * 6.2832 + 0.5;
+        cg.beginPath();
+        cg.ellipse(Math.cos(a) * r * 0.26, Math.sin(a) * r * 0.26, pr * 0.72, pr * 0.6, a, 0, 6.2832);
+        cg.fill();
+      }
+      cg.fillStyle = '#8a2f06';
+      cg.beginPath(); cg.arc(0, 0, r * 0.17, 0, 6.2832); cg.fill();
     }
     cg.restore();
   }
@@ -3817,39 +3826,20 @@
       markPreset(); queuePaint();
       toast('A fresh wish');
     });
-    $('toyTap').addEventListener('click', function () {
-      tapToys = !tapToys;
-      this.setAttribute('aria-pressed', String(tapToys));
-      if (tapToys) toast('Tap anywhere to set it off');
-    });
-    $('toyShake').addEventListener('click', function () {
+    function showerChip(id, shape) {
+      $(id).addEventListener('click', function () {
+        var el = this;
+        el.setAttribute('aria-pressed', 'true');
+        showerStart(shape);
+        setTimeout(function () { el.setAttribute('aria-pressed', 'false'); }, 700);
+      });
+    }
+    showerChip('toyBalloon', 'balloon');
+    showerChip('toyMarigold', 'marigold');
+    $('rvShake').addEventListener('click', function () {
       armShake();
-      this.setAttribute('aria-pressed', 'true');
-      shakeCelebrate();
+      encore();
     });
-    $('toyShower').addEventListener('click', function () {
-      var el = this;
-      el.setAttribute('aria-pressed', 'true');
-      showerStart();
-      setTimeout(function () { el.setAttribute('aria-pressed', 'false'); }, 700);
-    });
-    $('toyPaint').addEventListener('click', function () {
-      paintOn = !paintOn;
-      this.setAttribute('aria-pressed', String(paintOn));
-      var sp = this.querySelector('span');
-      if (sp) sp.textContent = paintOn ? 'Done' : 'Paint';
-      if (paintOn) toast('Draw on the card');
-    });
-    $('rvCard').addEventListener('pointerdown', function (e) {
-      if (!paintOn) return;
-      painting = true;
-      paintAt(e.clientX, e.clientY);
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (painting && paintOn) paintAt(e.clientX, e.clientY);
-    });
-    window.addEventListener('pointerup', function () { painting = false; });
-    window.addEventListener('pointercancel', function () { painting = false; });
     $('rvClose').addEventListener('click', closeReceiver);
     $('rvSound').addEventListener('click', function () {
       soundOn = !soundOn;
@@ -3865,9 +3855,7 @@
     rv.addEventListener('click', function (e) {
       if (!opened) return;
       if (e.target.closest('button, a, input, textarea, select')) return;
-      if (paintOn) return;
       hideFwHint();
-      if (tapToys) { burstAt(e.clientX, e.clientY); if (soundOn) popSound(); }
       celebrate(e.clientX, e.clientY);
     });
     tilt($('rvCanvas'));
