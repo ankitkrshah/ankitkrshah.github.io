@@ -519,6 +519,16 @@
   .scratch-wrap canvas { display: block; width: 100%; height: auto; }
   #scratchGold { position: absolute; inset: 0; touch-action: none; transition: opacity 0.4s var(--ease); }
   #scratchGold.gone { opacity: 0; }
+  /* The label is a layer of its own, not painted into the gold: the first
+     touch fades it away, so it can never sit on top of the card it uncovers. */
+  .scratch-hint {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; pointer-events: none; font-weight: 600;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(14px, 4.6vw, 18px); color: rgba(43,32,8,0.82);
+    transition: opacity 0.35s var(--ease);
+  }
+  .scratch-hint.gone { opacity: 0; }
 
   .gift { position: relative; width: 160px; height: 150px; margin-top: 30px; border: 0; background: none; padding: 0; }
   .gift svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -3007,11 +3017,10 @@
     g.fillStyle = grd; g.fillRect(0, 0, 540, 675);
     g.fillStyle = 'rgba(255,255,255,0.16)';
     for (var i = 0; i < 540; i += 26) g.fillRect(i, 0, 9, 675);
-    g.fillStyle = 'rgba(43,32,8,0.82)';
-    g.font = '600 30px "Cormorant Garamond", Georgia, serif';
-    g.textAlign = 'center';
-    g.fillText('Scratch here', 270, 340);
     wrap.appendChild(card); wrap.appendChild(gold);
+    var hint = document.createElement('span');
+    hint.className = 'scratch-hint'; hint.textContent = 'Scratch here';
+    wrap.appendChild(hint);
     body.appendChild(wrap);
 
     var drawing = false, lastCheck = 0, finished = false, lastPt = null;
@@ -3020,18 +3029,28 @@
       return { x: (ev.clientX - r.left) / Math.max(1, r.width) * 540,
                y: (ev.clientY - r.top) / Math.max(1, r.height) * 675 };
     }
-    /* Every move is joined to the point before it and stroked as one line, so a
-       fast finger leaves a continuous smear rather than a row of stamped
-       circles. The wide translucent pass under the narrow solid one gives the
-       trail a soft edge. */
+    /* The gold is lifted off along the finger's path, nothing else: every point
+       between the last one and this one gets a full-strength bite, and the bite
+       size wanders so the edge comes out ragged like a real scratch. A
+       half-strength pass would leave a ring of part-erased gold around the
+       trail, which reads as a grey outline rather than as rubbed-off foil. */
+    function stamp(x, y, r) {
+      g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    }
     function brush(x, y) {
       var from = lastPt || { x: x, y: y };
+      var dx = x - from.x, dy = y - from.y;
+      var n = Math.max(1, Math.ceil(Math.sqrt(dx * dx + dy * dy) / 7)), i, t, px, py;
       g.globalCompositeOperation = 'destination-out';
-      g.strokeStyle = '#000';
-      g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(x, y);
-      g.globalAlpha = 0.45; g.lineWidth = 108; g.stroke();
-      g.globalAlpha = 1; g.lineWidth = 86; g.stroke();
+      g.globalAlpha = 1; g.fillStyle = '#000';
+      for (i = 1; i <= n; i++) {
+        t = i / n; px = from.x + dx * t; py = from.y + dy * t;
+        stamp(px, py, 43 + (Math.random() - 0.5) * 9);
+        if (Math.random() < 0.6) {
+          stamp(px + (Math.random() - 0.5) * 26, py + (Math.random() - 0.5) * 26,
+            11 + Math.random() * 13);
+        }
+      }
       lastPt = { x: x, y: y };
     }
     /* Reading the whole layer is the expensive part, so it is throttled while
@@ -3056,6 +3075,7 @@
     }
     function down(ev) {
       drawing = true; lastPt = null;
+      if (hint) { hint.classList.add('gone'); }
       var q = pos(ev); brush(q.x, q.y);
       if (gold.setPointerCapture && ev.pointerId !== undefined) {
         try { gold.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -3073,7 +3093,9 @@
     gold.addEventListener('pointercancel', function () { drawing = false; lastPt = null; });
     /* A finger that never drags still gets there: a plain tap rubs a patch off. */
     gold.addEventListener('click', function (ev) {
-      var q = pos(ev); lastPt = null; brush(q.x, q.y); brush(q.x + 30, q.y + 20); check(true);
+      var q = pos(ev); lastPt = null;
+      if (hint) hint.classList.add('gone');
+      brush(q.x, q.y); brush(q.x + 30, q.y + 20); check(true);
     });
   }
 
