@@ -472,6 +472,137 @@
   }
   .rv-encore.on { display: block; animation: rise 0.5s var(--ease) 0.3s both; }
   .rv-encore:active { opacity: 0.7; }
+
+  /* ---------------- reveals ----------------
+     One small interaction between the envelope and the card. It never replaces
+     the card: it stands in front of it and hands over, and every one of them can
+     be skipped. */
+  .rv-stage {
+    width: min(90vw, 400px); border-radius: 18px; padding: 16px 12px 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: radial-gradient(130% 90% at 50% 0%, rgba(216,180,106,0.12), transparent 72%), rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: rise 0.4s var(--ease) both;
+  }
+  .stage-head {
+    font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; text-align: center; min-height: 0.9rem;
+  }
+  .stage-body { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+  .stage-msg {
+    margin: 0; min-height: 2.4em; font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1rem; line-height: 1.35; text-align: center; color: rgba(255,246,232,0.92);
+    opacity: 0; transition: opacity 0.3s var(--ease);
+  }
+  .stage-msg.on { opacity: 1; }
+  .stage-skip {
+    min-height: 40px; padding: 0 14px; border: 0; background: none;
+    font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+    color: rgba(216,180,106,0.75);
+  }
+  .stage-skip:active { opacity: 0.6; }
+
+  .balloons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-end; }
+  .balloon {
+    position: relative; width: 54px; height: 92px; border: 0; background: none; padding: 0;
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  .balloon::before {
+    content: ''; position: absolute; left: 0; top: 0; width: 54px; height: 66px;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background: radial-gradient(circle at 34% 26%, #ffffff 2%, var(--bc, #ff5f8f) 58%, rgba(0,0,0,0.35) 130%);
+    box-shadow: inset -5px -7px 12px rgba(0,0,0,0.22);
+    transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+  }
+  .balloon::after {
+    content: ''; position: absolute; left: 50%; top: 64px; width: 1px; height: 26px;
+    background: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.05));
+  }
+  .balloon.pop { animation: none; }
+  .balloon.pop::before { transform: scale(1.35); opacity: 0; }
+  .balloon.pop::after { opacity: 0; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+  .scratch-wrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; }
+  .scratch-wrap canvas { display: block; width: 100%; height: auto; }
+  #scratchGold { position: absolute; inset: 0; touch-action: none; transition: opacity 0.4s var(--ease); }
+  #scratchGold.gone { opacity: 0; }
+
+  .gift { position: relative; width: 160px; height: 150px; margin-top: 30px; border: 0; background: none; padding: 0; }
+  .gift svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .gift .lid { transform-origin: 18% 100%; transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .gift.open .lid { transform: translate(-9px, -34px) rotate(-9deg); }
+  .gift.open svg { animation: giftGlow 1.2s ease-out; }
+  @keyframes giftGlow {
+    0% { filter: drop-shadow(0 0 0 rgba(255,220,150,0)); }
+    35% { filter: drop-shadow(0 0 26px rgba(255,220,150,0.85)); }
+    100% { filter: drop-shadow(0 0 0 rgba(255,220,150,0)); }
+  }
+
+  .bottle { position: relative; width: 90px; height: 150px; border: 0; background: none; padding: 0;
+    animation: bob 4.2s ease-in-out infinite; }
+  .bottle svg { display: block; }
+  .bottle.open { animation: none; }
+
+  .lanterns {
+    position: relative; width: 100%; height: 180px; overflow: hidden; border-radius: 12px;
+    background: radial-gradient(120% 90% at 50% 108%, rgba(255,150,60,0.13), transparent 72%),
+                linear-gradient(#05050a, #0b0a12);
+  }
+  .lantern {
+    position: absolute; bottom: -46px; width: 40px; height: 54px; border: 0; padding: 0;
+    border-radius: 8px 8px 6px 6px;
+    background: radial-gradient(circle at 50% 66%, #fff3c4, #ffc061 45%, #ff8a3d 72%, #b4451a 100%);
+    box-shadow: 0 0 26px rgba(255,160,60,0.55), 0 0 60px rgba(255,140,50,0.25);
+    animation: floatUp linear infinite;
+  }
+  .lantern.away { transition: transform 0.7s ease-out, opacity 0.7s ease-out; transform: translateY(-180px) scale(1.15); opacity: 0; }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { transform: translateY(-250px) translateX(14px); opacity: 0; }
+  }
+
+  .rv-toys {
+    display: none; gap: 7px; width: min(90vw, 400px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rv-toys.on { display: grid; animation: rise 0.5s var(--ease) 0.24s both; }
+  .toy {
+    min-height: 34px; padding: 0 6px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.045);
+    color: rgba(255,255,255,0.8); font-size: 0.58rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .toy svg { flex: 0 0 auto; opacity: 0.85; }
+  .toy[aria-pressed="true"] { background: rgba(216,180,106,0.16); border-color: rgba(216,180,106,0.55); color: var(--gold); }
+
+  /* 320: the card, the play row, the encore and the three actions still have to
+     share one screen, so the card gives up a little width and the gaps close. */
+  @media (max-width: 359px) {
+    .rv-in { gap: 10px; }
+    .rv-card { width: 88vw; }
+    .rv-acts { gap: 6px; }
+    .rv-acts .btn-sm { padding: 8px 9px; font-size: 0.74rem; }
+    .rv-acts .btn-wa { padding: 9px; font-size: 0.78rem; }
+    .toy { min-height: 32px; font-size: 0.54rem; }
+  }
+  .reveals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .rchip {
+    min-height: 42px; padding: 6px 4px; border-radius: 11px;
+    border: 1px solid var(--line-2); background: var(--soft); color: var(--ink);
+    font-size: 0.66rem; font-weight: 700; line-height: 1.2;
+  }
+  .rchip[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(216,180,106,0.32); background: rgba(216,180,106,0.12); }
+  .surprise {
+    margin-top: 7px; min-height: 36px; padding: 0 13px; border-radius: 999px;
+    border: 1px dashed var(--line-2); background: none; color: var(--gold-2);
+    font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .surprise:active { transform: scale(0.98); }
+
   @keyframes rise {
     from { opacity: 0; transform: scale(0.93) translateY(16px); }
     to { opacity: 1; transform: none; }
@@ -649,6 +780,18 @@
       </div></div>
     </div>
 
+    <div class="panel" id="revealPanel">
+      <button type="button" class="panel-h" id="revealHead" aria-expanded="true" aria-controls="revealBody">
+        <h2>How it opens</h2>
+        <span class="hint" id="revealHint">Just the card</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="panel-body" id="revealBody"><div class="panel-inner">
+        <div class="reveals" id="reveals" role="group" aria-label="Choose how the greeting opens"></div>
+        <div class="help">The card always follows. This is only how it is handed over.</div>
+      </div></div>
+    </div>
+
     <a class="suggest" id="suggestBtn" href="contact.html?topic=greetings-idea">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
       <span>Suggest a quote or template</span>
@@ -667,6 +810,10 @@
         <label for="fMsg">Message <span class="count" id="msgCount">0/200</span></label>
         <textarea id="fMsg" maxlength="200" rows="3" placeholder="Wishing you a year of quiet wins and loud celebrations."></textarea>
         <div class="help">Or tap an idea above to fill this</div>
+        <button type="button" class="surprise" id="surpriseBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          <span>Surprise me</span>
+        </button>
       </div>
     </div></div>
     </div>
@@ -694,10 +841,29 @@
         <div class="env-seal" id="envSeal">2027</div>
       </button>
       <div class="env-cta" id="envCta">Tap to open</div>
+      <div class="rv-stage" id="rvStage" hidden>
+        <div class="stage-head" id="stageHead"></div>
+        <div class="stage-body" id="stageBody"></div>
+        <button type="button" class="stage-skip" id="stageSkip">Skip &middot; show my card</button>
+      </div>
       <div class="rv-card" id="rvCard"><canvas id="rvCanvas" width="1080" height="1350"></canvas>
         <div class="fw-hint" id="fwHint" hidden><span>Tap the card for fireworks</span></div>
       </div>
       <div class="rv-play" id="rvPlay" hidden></div>
+      <div class="rv-toys" id="rvToys" hidden>
+        <button type="button" class="toy" id="toyTap" aria-pressed="false" aria-label="Tap anywhere for a burst of particles">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
+          <span>Tap</span>
+        </button>
+        <button type="button" class="toy" id="toyShake" aria-pressed="false" aria-label="Shake your phone to celebrate">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <span>Shake</span>
+        </button>
+        <button type="button" class="toy" id="toyPaint" aria-pressed="false" aria-label="Draw fireworks with your finger">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M14 4l1.6 4.4L20 10l-4.4 1.6L14 16l-1.6-4.4L8 10l4.4-1.6z"/></svg>
+          <span>Paint</span>
+        </button>
+      </div>
       <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
       <button type="button" class="rv-encore" id="rvEncore" hidden>Tap for one more</button>
       <div class="rv-acts" id="rvActs">
@@ -2134,18 +2300,21 @@
     var di = 0, i;
     for (i = 0; i < DESIGNS.length; i++) if (DESIGNS[i].id === d.d) di = i;
     var num = (typeof d.num === 'number' && d.num > 0) ? Math.min(99, Math.round(d.num)) : 0;
-    var n = 4 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) + (num ? 1 : 0) +
+    var n = 5 + (to.length ? 1 + to.length : 0) + (fr.length ? 1 + fr.length : 0) + (num ? 1 : 0) +
             (qi >= 0 ? 1 : (pi >= 0 ? 1 : (msg.length ? 1 + msg.length : 0)));
     var b = new Uint8Array(n), k = 0;
     /* Format 3: the design index gets a byte of its own, because the set is past
        the sixteen a nibble could hold. Links written in format 2 still read
        exactly as they did; only new links use the longer header. */
-    b[k++] = 0x30;
+    b[k++] = 0x40;
     b[k++] = ((d.fn || 0) & 0x07) << 5 | ((d.y - 2020) & 0x1f);
     var ocb = OCC_LIST.indexOf(d.oc || 'newyear'); if (ocb < 1) ocb = 0;
     b[k++] = (to.length ? 1 : 0) | (fr.length ? 2 : 0) | (pi >= 0 ? 4 : 0) |
              (qi < 0 && pi < 0 && msg.length ? 8 : 0) | (num ? 16 : 0) | (qi >= 0 ? 32 : 0) | (ocb << 6);
     b[k++] = di & 0xff;
+    /* Format 4 adds the reveal as its own byte, so a greeting can carry how it
+       opens as well as what it says. Formats 2 and 3 still read as they did. */
+    b[k++] = revealIndex(d.rv) & 0xff;
     if (to.length) { b[k++] = to.length; b.set(to, k); k += to.length; }
     if (fr.length) { b[k++] = fr.length; b.set(fr, k); k += fr.length; }
     if (num) b[k++] = num;
@@ -2155,7 +2324,7 @@
     return b64bytes(b);
   }
   function unpack(str) {
-    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0, q: -1, cr: '', num: 0 };
+    var u8 = bytesOf(str), i = 0, d = { d: 'midnight', t: '', f: '', m: '', y: YEAR, fn: 0, q: -1, cr: '', num: 0, rv: 'card' };
     if (!u8 || !u8.length) return null;
     if (u8[0] === 0x7b) {                       /* an older link, kept working */
       var o = JSON.parse(b64dec(str));
@@ -2167,8 +2336,10 @@
       };
     }
     var ver = u8[0] >> 4, di;
-    if ((ver !== 2 && ver !== 3) || u8.length < (ver === 3 ? 4 : 3)) return null;
-    if (ver === 3) { di = u8[3]; i = 4; } else { di = u8[0] & 0x0f; i = 3; }
+    if ((ver !== 2 && ver !== 3 && ver !== 4) || u8.length < (ver === 4 ? 5 : (ver === 3 ? 4 : 3))) return null;
+    if (ver === 4) { di = u8[3]; d.rv = (REVEALS[u8[4]] || REVEALS[0]).id; i = 5; }
+    else if (ver === 3) { di = u8[3]; i = 4; }
+    else { di = u8[0] & 0x0f; i = 3; }
     var flags = u8[2];
     d.oc = OCC_LIST[(flags >> 6) & 3] || 'newyear';
     d.fn = (u8[1] >> 5) & 0x07;
@@ -2189,7 +2360,7 @@
   }
 
   var state = { d: defaultDesign('newyear'), t: '', f: '', m: defaultWish(), y: YEAR, fn: 0,
-                q: WISH_FLAT.indexOf(defaultWish()), cr: '', oc: 'newyear', num: 0 };
+                q: WISH_FLAT.indexOf(defaultWish()), cr: '', oc: 'newyear', num: 0, rv: 'card' };
   var wishTouched = false, designTouched = false;
   var fontsReady = false;
 
@@ -2279,6 +2450,28 @@
   /* Which wish set is on screen: the occasion's own, and New Year's is the only
      one with a language mix in it. */
   function wishGroup() { return state.oc; }
+  function buildRevealChips() {
+    var box = $('reveals');
+    if (!box) return;
+    box.innerHTML = '';
+    REVEALS.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rchip';
+      b.setAttribute('data-rv', r.id);
+      b.textContent = r.label;
+      b.addEventListener('click', function () { state.rv = r.id; markReveal(); queuePaint(); });
+      box.appendChild(b);
+    });
+    markReveal();
+  }
+  function markReveal() {
+    var box = $('reveals');
+    if (box) Array.prototype.forEach.call(box.children, function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-rv') === (state.rv || 'card') ? 'true' : 'false');
+    });
+    var h = $('revealHint');
+    if (h) h.textContent = revealById(state.rv).label;
+  }
   function buildWishes(g) {
     var box = $('presets'), frag = document.createDocumentFragment();
     wishItems(g).forEach(function (it) {
@@ -2483,6 +2676,12 @@
     $('rvPlay').classList.remove('on'); $('rvPlay').hidden = true; $('rvPlay').innerHTML = '';
     $('fwHint').classList.remove('on'); $('fwHint').hidden = true;
     $('rvEncore').classList.remove('on'); $('rvEncore').hidden = true;
+    stageClear(); stageDone = false;
+    $('rvStage').hidden = true;
+    $('stageBody').innerHTML = ''; $('stageHead').textContent = '';
+    $('rvToys').classList.remove('on'); $('rvToys').hidden = true;
+    toysReset();
+    if (!d.rv) d.rv = 'card';
     env.classList.remove('open');
     env.hidden = false; env.style.opacity = '';
     $('envCta').hidden = false;
@@ -2617,6 +2816,9 @@
 
   function closeReceiver() {
     stopPoppers();
+    stageClear();
+    $('rvToys').classList.remove('on'); $('rvToys').hidden = true;
+    toysReset();
     $('rvHint').classList.remove('on');
     $('rvEncore').classList.remove('on'); $('rvEncore').hidden = true;
     rv.classList.remove('on');
@@ -2639,7 +2841,10 @@
       showPlay();
       /* New Year answers the countdown's absence with a sky that goes off on its
          own, then keeps going wherever the thumb lands. */
-      if (!reduced()) { $('rvEncore').hidden = false; $('rvEncore').classList.add('on'); }
+      if (!reduced()) {
+        $('rvEncore').hidden = false; $('rvEncore').classList.add('on');
+        $('rvToys').hidden = false; $('rvToys').classList.add('on');
+      }
       if (oc.play === 'fireworks' && !reduced()) {
         fireworkSalvo();
         $('fwHint').hidden = false;
@@ -2649,6 +2854,335 @@
       env.style.opacity = '0';
       setTimeout(function () { env.hidden = true; env.style.opacity = ''; }, 320);
     }, 620);
+  }
+
+
+  /* ---------- reveals ----------
+     What the sender can put between the envelope and the card. A reveal never
+     replaces the card: it stands in front of it for a moment and hands over.
+     Every one of them can be skipped, and reduced motion goes straight to the
+     card, because a reveal is motion first and content second. */
+  var REVEALS = [
+    { id: 'card',    label: 'Just the card' },
+    { id: 'balloon', label: 'Pop the balloon', head: 'Pop a balloon' },
+    { id: 'scratch', label: 'Scratch card', head: 'Scratch the gold' },
+    { id: 'gift',    label: 'Gift box', head: 'A box for you' },
+    { id: 'bottle',  label: 'Message in a bottle', head: 'A bottle on the tide' },
+    { id: 'lantern', label: 'Flying lanterns', head: 'Send one up' }
+  ];
+  var BALLOON_COLOURS = ['#ff5f8f', '#4cc9f0', '#ffd166', '#b388ff', '#7bf1a8', '#ff8a3d'];
+  var BOTTLE_SVG = '<svg viewBox="0 0 90 150" width="90" height="150" fill="none" aria-hidden="true">' +
+    '<path d="M34 14h22v12c0 6 12 12 12 26v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52c0-14 12-20 12-26z" fill="rgba(120,190,170,0.16)" stroke="#7bd3b8" stroke-width="2"/>' +
+    '<rect x="32" y="5" width="26" height="10" rx="4" fill="#c98a5a"/>' +
+    '<path d="M30 86h30v32a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#f3e7cd" opacity="0.92"/>' +
+    '<path d="M38 96h14M38 104h10" stroke="#8a7a52" stroke-width="2" stroke-linecap="round"/>' +
+    '</svg>';
+
+  function revealById(id) {
+    for (var i = 0; i < REVEALS.length; i++) if (REVEALS[i].id === id) return REVEALS[i];
+    return REVEALS[0];
+  }
+  function revealIndex(id) {
+    for (var i = 0; i < REVEALS.length; i++) if (REVEALS[i].id === id) return i;
+    return 0;
+  }
+  function wishGroupOf(d) { return (d && WISHES[d.oc]) ? d.oc : 'newyear'; }
+  function pickWishes(g, n, avoid) {
+    var list = wishItems(g).map(function (x) { return x.t; }).filter(function (t) { return t && t !== avoid; });
+    var out = [], i;
+    for (i = 0; i < n && list.length; i++) out.push(list.splice(Math.floor(Math.random() * list.length), 1)[0]);
+    return out;
+  }
+
+  var stageDone = false, stageTimers = [];
+  function stageClear() {
+    for (var i = 0; i < stageTimers.length; i++) clearTimeout(stageTimers[i]);
+    stageTimers = [];
+  }
+  function stageLater(fn, ms) { stageTimers.push(setTimeout(fn, ms)); }
+
+  /* The envelope opens, then the reveal takes the card's place; the card itself
+     comes in only when the reveal is finished or skipped. */
+  function startOpen() {
+    if (opened) return;
+    var d = rvData || state, kind = (d && d.rv) || 'card';
+    if (kind === 'card' || reduced()) { revealCard(); return; }
+    env.classList.add('open');
+    $('envCta').hidden = true;
+    if (soundOn) chime();
+    setTimeout(function () {
+      env.style.opacity = '0';
+      setTimeout(function () { env.hidden = true; env.style.opacity = ''; }, 320);
+      openStage(kind, d);
+    }, 260);
+  }
+  function openStage(kind, d) {
+    var st = $('rvStage'), body = $('stageBody'), meta = revealById(kind);
+    stageClear(); stageDone = false;
+    st.hidden = false; st.className = 'rv-stage';
+    $('stageHead').textContent = meta.head || '';
+    body.innerHTML = '';
+    $('stageSkip').hidden = false;
+    if (kind === 'balloon') stageBalloons(body, d);
+    else if (kind === 'scratch') stageScratch(body, d);
+    else if (kind === 'gift') stageGift(body);
+    else if (kind === 'bottle') stageBottle(body, d);
+    else if (kind === 'lantern') stageLanterns(body);
+    else closeStage();
+  }
+  function closeStage() {
+    if (stageDone) return;
+    stageDone = true; stageClear();
+    var st = $('rvStage');
+    st.hidden = true;
+    $('stageBody').innerHTML = '';
+    $('stageHead').textContent = '';
+    revealCard();
+  }
+  function stageMsgLine(body) {
+    var p = document.createElement('p');
+    p.className = 'stage-msg';
+    body.appendChild(p);
+    return p;
+  }
+
+  function stageBalloons(body, d) {
+    var picks = pickWishes(wishGroupOf(d), 4, d.m);
+    var wrap = document.createElement('div'); wrap.className = 'balloons';
+    var msg = stageMsgLine(body);
+    body.insertBefore(wrap, msg);
+    var left = picks.length;
+    if (!left) { stageLater(closeStage, 200); return; }
+    picks.forEach(function (w, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'balloon';
+      b.style.setProperty('--bc', BALLOON_COLOURS[i % BALLOON_COLOURS.length]);
+      b.style.animationDelay = (i * 0.3) + 's';
+      b.setAttribute('aria-label', 'Pop a balloon');
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (b.classList.contains('pop')) return;
+        b.classList.add('pop');
+        var r = b.getBoundingClientRect();
+        pop(r.left + r.width / 2, r.top + r.height * 0.32);
+        msg.textContent = w;
+        msg.classList.add('on');
+        left--;
+        if (!left) stageLater(closeStage, 1100);
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  /* Scratch is the one reveal that needs the card drawn underneath it: the gold
+     is a lid over the real card, so scratching it off is the reveal itself. */
+  function stageScratch(body, d) {
+    var wrap = document.createElement('div'); wrap.className = 'scratch-wrap';
+    var card = document.createElement('canvas'); card.width = W; card.height = H;
+    render(card, d, d.d, 1);
+    var gold = document.createElement('canvas'); gold.id = 'scratchGold';
+    gold.width = 540; gold.height = 675;
+    var g = gold.getContext('2d');
+    var grd = g.createLinearGradient(0, 0, 540, 675);
+    grd.addColorStop(0, '#f6e3b4'); grd.addColorStop(0.42, '#d8b46a');
+    grd.addColorStop(0.58, '#b8913f'); grd.addColorStop(1, '#edd396');
+    g.fillStyle = grd; g.fillRect(0, 0, 540, 675);
+    g.fillStyle = 'rgba(255,255,255,0.16)';
+    for (var i = 0; i < 540; i += 26) g.fillRect(i, 0, 9, 675);
+    g.fillStyle = 'rgba(43,32,8,0.82)';
+    g.font = '600 30px "Cormorant Garamond", Georgia, serif';
+    g.textAlign = 'center';
+    g.fillText('Scratch here', 270, 340);
+    wrap.appendChild(card); wrap.appendChild(gold);
+    body.appendChild(wrap);
+
+    var drawing = false, lastCheck = 0, finished = false;
+    function pos(ev) {
+      var r = gold.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) / Math.max(1, r.width) * 540,
+               y: (ev.clientY - r.top) / Math.max(1, r.height) * 675 };
+    }
+    function brush(x, y) {
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.arc(x, y, 46, 0, 6.2832); g.fill();
+    }
+    /* Reading the whole layer is the expensive part, so it is throttled while
+       the finger moves; a force at the end makes sure a fast sweep or a single
+       tap still counts. */
+    function check(force) {
+      var now = Date.now();
+      if (finished) return;
+      if (!force && now - lastCheck < 200) return;
+      lastCheck = now;
+      var data;
+      try { data = g.getImageData(0, 0, 540, 675).data; } catch (e) { return; }
+      var step = 14, hit = 0, total = 0, x, y;
+      for (y = 0; y < 675; y += step) for (x = 0; x < 540; x += step) {
+        total++; if (data[(y * 540 + x) * 4 + 3] < 40) hit++;
+      }
+      if (hit / total > 0.45) {
+        finished = true;
+        gold.classList.add('gone');
+        stageLater(closeStage, 460);
+      }
+    }
+    function down(ev) {
+      drawing = true;
+      var q = pos(ev); brush(q.x, q.y);
+      if (gold.setPointerCapture && ev.pointerId !== undefined) {
+        try { gold.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      ev.preventDefault();
+    }
+    function move(ev) {
+      if (!drawing) return;
+      var q = pos(ev); brush(q.x, q.y); check();
+      ev.preventDefault();
+    }
+    gold.addEventListener('pointerdown', down);
+    gold.addEventListener('pointermove', move);
+    gold.addEventListener('pointerup', function () { drawing = false; check(true); });
+    gold.addEventListener('pointercancel', function () { drawing = false; });
+    /* A finger that never drags still gets there: a plain tap rubs a patch off. */
+    gold.addEventListener('click', function (ev) {
+      var q = pos(ev); brush(q.x, q.y); brush(q.x + 30, q.y + 20); check(true);
+    });
+  }
+
+  function stageGift(body) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gift'; b.setAttribute('aria-label', 'Open the gift');
+    b.innerHTML = '<svg viewBox="0 0 160 150" width="160" height="150" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="gBx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4122f"/><stop offset="1" stop-color="#7d0a1c"/></linearGradient>' +
+      '<linearGradient id="gLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e81f42"/><stop offset="1" stop-color="#9c0f26"/></linearGradient>' +
+      '<linearGradient id="gRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b0"/><stop offset="1" stop-color="#cfa95c"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="80" cy="146" rx="54" ry="5" fill="rgba(0,0,0,0.5)"/>' +
+      '<rect x="26" y="62" width="108" height="82" rx="8" fill="url(#gBx)"/>' +
+      '<rect x="26" y="62" width="108" height="10" rx="5" fill="rgba(0,0,0,0.34)"/>' +
+      '<rect x="72" y="62" width="16" height="82" fill="url(#gRib)"/>' +
+      '<g class="lid">' +
+        '<rect x="20" y="40" width="120" height="26" rx="6" fill="url(#gLid)"/>' +
+        '<rect x="72" y="40" width="16" height="26" fill="url(#gRib)"/>' +
+        '<path d="M80 42c-9-15-27-18-31-7s11 11 31 7z" fill="#f0d79a"/>' +
+        '<path d="M80 42c9-15 27-18 31-7s-11 11-31 7z" fill="#f0d79a"/>' +
+        '<circle cx="80" cy="43" r="5.5" fill="#e8c98a"/>' +
+      '</g>' +
+      '</svg>';
+    var msg = stageMsgLine(body);
+    body.insertBefore(b, msg);
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (b.classList.contains('open')) return;
+      b.classList.add('open');
+      var r = b.getBoundingClientRect();
+      pop(r.left + r.width / 2, r.top + 30);
+      stageLater(function () {
+        pop(r.left + 16, r.top + 46);
+        pop(r.right - 16, r.top + 46);
+      }, 190);
+      msg.textContent = 'Opening your card';
+      msg.classList.add('on');
+      stageLater(closeStage, 1250);
+    });
+  }
+
+  function stageBottle(body, d) {
+    var wish = pickWishes(wishGroupOf(d), 1, d.m)[0] || d.m || 'A happy new year to you';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'bottle'; b.setAttribute('aria-label', 'Open the bottle');
+    b.innerHTML = BOTTLE_SVG;
+    var msg = stageMsgLine(body);
+    body.insertBefore(b, msg);
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (b.classList.contains('open')) return;
+      b.classList.add('open');
+      var r = b.getBoundingClientRect();
+      pop(r.left + r.width / 2, r.top + r.height * 0.55);
+      msg.textContent = wish;
+      msg.classList.add('on');
+      stageLater(closeStage, 2100);
+    });
+  }
+
+  function stageLanterns(body) {
+    var wrap = document.createElement('div'); wrap.className = 'lanterns';
+    body.appendChild(wrap);
+    var msg = stageMsgLine(body);
+    var n = 5, i;
+    for (i = 0; i < n; i++) {
+      var l = document.createElement('button');
+      l.type = 'button'; l.className = 'lantern';
+      l.style.left = (6 + i * 18) + '%';
+      l.style.animationDelay = (i * 0.35) + 's';
+      l.style.animationDuration = (3.6 + (i % 3) * 0.6) + 's';
+      l.setAttribute('aria-label', 'Release a lantern');
+      l.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (this.classList.contains('away')) return;
+        this.classList.add('away');
+        var r = this.getBoundingClientRect();
+        pop(r.left + r.width / 2, r.top + r.height / 2);
+        msg.textContent = 'Up it goes';
+        msg.classList.add('on');
+        stageLater(closeStage, 620);
+      });
+      wrap.appendChild(l);
+    }
+  }
+
+  /* ---------- the play row ----------
+     Three small toys under the card, never screens of their own. Tap is a mode,
+     Shake listens for the phone moving and falls back to its own chip, Paint
+     draws with the finger on the card. */
+  var tapToys = false, paintOn = false, painting = false, shakeArmed = false, shakeLast = 0;
+
+  function toysReset() {
+    tapToys = false; paintOn = false; painting = false;
+    var t = $('toyTap'), p = $('toyPaint'), sh = $('toyShake');
+    if (t) t.setAttribute('aria-pressed', 'false');
+    if (p) { p.setAttribute('aria-pressed', 'false'); var sp = p.querySelector('span'); if (sp) sp.textContent = 'Paint'; }
+    if (sh) sh.setAttribute('aria-pressed', 'false');
+    if (rvCanvas) rvCanvas.style.transform = '';
+  }
+  function shakeCelebrate() {
+    if (reduced()) return;
+    var now = Date.now();
+    if (now - shakeLast < 700) return;
+    shakeLast = now;
+    encore();
+  }
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a) return;
+    var m = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+    if (m > 30) shakeCelebrate();
+  }
+  function armShake() {
+    if (shakeArmed) return;
+    shakeArmed = true;
+    function listen() { window.addEventListener('devicemotion', onMotion); }
+    try {
+      if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') {
+        window.DeviceMotionEvent.requestPermission().then(function (st) {
+          if (st === 'granted') listen();
+        })['catch'](function () {});
+      } else if (window.DeviceMotionEvent) {
+        listen();
+      }
+    } catch (e) {}
+  }
+  function paintAt(x, y) {
+    if (!paintOn) return;
+    for (var i = 0; i < 5; i++) {
+      var a = Math.random() * 6.2832, sp = 0.8 + Math.random() * 3.4;
+      parts.push({ kind: 'spark', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        r: 1.6 + Math.random() * 1.8, c: FW_COLOURS[Math.floor(Math.random() * FW_COLOURS.length)],
+        life: 1, fade: 0.014, wide: 1 });
+    }
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
   }
 
   /* ---------- chime ---------- */
@@ -3126,7 +3660,50 @@
     $('shareCardBtn').addEventListener('click', function () { shareCard(card, state); });
     $('previewBtn').addEventListener('click', function () { openReceiver(state); });
 
-    env.addEventListener('click', revealCard);
+    env.addEventListener('click', startOpen);
+    $('stageSkip').addEventListener('click', function (e) { e.stopPropagation(); closeStage(); });
+    $('revealHead').addEventListener('click', function () {
+      var p = $('revealPanel'), nowCollapsed = !p.classList.contains('collapsed');
+      p.classList.toggle('collapsed', nowCollapsed);
+      this.setAttribute('aria-expanded', String(!nowCollapsed));
+    });
+    $('surpriseBtn').addEventListener('click', function () {
+      var list = wishItems(wishGroup()), pick = state.m, i = 0;
+      if (!list.length) return;
+      while (pick === state.m && i++ < 8) pick = list[Math.floor(Math.random() * list.length)].t;
+      wishTouched = true;
+      state.m = pick; state.q = WISH_FLAT.indexOf(pick);
+      $('fMsg').value = pick; $('msgCount').textContent = pick.length + '/200';
+      markPreset(); queuePaint();
+      toast('A fresh wish');
+    });
+    $('toyTap').addEventListener('click', function () {
+      tapToys = !tapToys;
+      this.setAttribute('aria-pressed', String(tapToys));
+      if (tapToys) toast('Tap anywhere to set it off');
+    });
+    $('toyShake').addEventListener('click', function () {
+      armShake();
+      this.setAttribute('aria-pressed', 'true');
+      shakeCelebrate();
+    });
+    $('toyPaint').addEventListener('click', function () {
+      paintOn = !paintOn;
+      this.setAttribute('aria-pressed', String(paintOn));
+      var sp = this.querySelector('span');
+      if (sp) sp.textContent = paintOn ? 'Done' : 'Paint';
+      if (paintOn) toast('Draw on the card');
+    });
+    $('rvCard').addEventListener('pointerdown', function (e) {
+      if (!paintOn) return;
+      painting = true;
+      paintAt(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (painting && paintOn) paintAt(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointerup', function () { painting = false; });
+    window.addEventListener('pointercancel', function () { painting = false; });
     $('rvClose').addEventListener('click', closeReceiver);
     $('rvSound').addEventListener('click', function () {
       soundOn = !soundOn;
@@ -3142,7 +3719,9 @@
     rv.addEventListener('click', function (e) {
       if (!opened) return;
       if (e.target.closest('button, a, input, textarea, select')) return;
+      if (paintOn) return;
       hideFwHint();
+      if (tapToys) { burstAt(e.clientX, e.clientY); if (soundOn) popSound(); }
       celebrate(e.clientX, e.clientY);
     });
     tilt($('rvCanvas'));
@@ -3167,6 +3746,7 @@
     buildOccSheet();
     $('occPickLabel').textContent = occasionOf(state.oc).label;
     buildDesignChips();
+    buildRevealChips();
     buildWishes(wishGroup());
     bindInputs();
     bind();
