@@ -420,15 +420,10 @@
   /* New Year's one line of instruction sits inside the card, on the card's own
      foot, never over the wish: a small glass pill that reads on a dark card and
      on a cream one, and gets out of the way once it has been understood. */
-  /* The watermark on the live card is a real link to the site. Invisible: the
-     card looks exactly as it did, and the saved JPEG keeps the plain watermark,
-     because a picture cannot carry a link. */
-  .wm-link {
-    position: absolute; left: 22%; right: 22%; bottom: 2.6%; height: 10%;
-    display: block; z-index: 2; border-radius: 8px;
-  }
   .fw-hint {
-    position: absolute; left: 0; right: 0; bottom: 8px; z-index: 2;
+    /* At the head of the card, in the sky it is talking about: the foot belongs
+       to the watermark, which is also the link home, so nothing sits on it. */
+    position: absolute; left: 0; right: 0; top: 10px; z-index: 2;
     text-align: center; pointer-events: none;
     opacity: 0; transition: opacity 0.34s var(--ease);
   }
@@ -662,7 +657,6 @@
       </button>
       <div class="env-cta" id="envCta">Tap to open</div>
       <div class="rv-card" id="rvCard"><canvas id="rvCanvas" width="1080" height="1350"></canvas>
-        <a class="wm-link" id="wmLink" href="https://ankitkrshah.github.io/" aria-label="ankitkrshah.github.io"></a>
         <div class="fw-hint" id="fwHint" hidden><span>Tap the card for fireworks</span></div>
       </div>
       <div class="rv-play" id="rvPlay" hidden></div>
@@ -705,8 +699,9 @@
   var SERIF = '"Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif';
   var SANS = '"Manrope", "Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   var DEV = '"Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif';
-  /* The watermark on every card: the address alone, lowercase, small and muted.
-     "Create your own" is an invitation for the share text, not for the card. */
+  /* The watermark on every card: the address alone, lowercase, small and muted,
+     and plain text - the card carries no tap target. The route to the site is
+     the link in the share message. */
   var SITE = 'ankitkrshah.github.io/greetings';
   /* Preview-image version. It is the first four hex of the sha256 of
      greetings-share.jpg, and it appears in two places that must always match:
