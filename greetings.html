@@ -293,6 +293,7 @@
     min-height: 46px; padding: 8px 6px; border-radius: 12px;
     border: 1px solid var(--line-2); background: var(--soft); color: var(--ink);
     font-size: 0.76rem; font-weight: 700; line-height: 1.15; text-align: center;
+    white-space: nowrap;
     transition: transform 0.14s var(--ease);
   }
   .mini-btn:first-child {
@@ -300,6 +301,9 @@
     color: #241b08; border-color: rgba(255,255,255,0.35);
   }
   .mini-btn:active { transform: scale(0.985); }
+  /* A 320-wide phone cannot hold "Share only card" on one line beside the other
+     two, so it shortens there rather than wrapping into a taller button. */
+  .mini-btn .lb-s { display: none; }
   .picker-hint { margin-top: 9px; font-size: 0.74rem; color: var(--muted); text-align: center; }
   .picker-hint a {
     color: var(--gold-2); text-decoration: none;
@@ -551,7 +555,10 @@
     .topbar { padding-top: 3px; padding-bottom: 3px; }
     .stage { margin-top: 6px; }
     .names { margin-top: 9px; }
-    .actions3 { margin-top: 9px; }
+    .actions3 { margin-top: 9px; gap: 6px; }
+    .mini-btn { padding: 8px 4px; font-size: 0.73rem; }
+    .mini-btn .lb-l { display: none; }
+    .mini-btn .lb-s { display: inline; }
     .field input { padding: 7px 10px; }
   }
   @media (max-width: 400px) {
@@ -614,7 +621,7 @@
 
     <div class="actions3">
       <button type="button" class="mini-btn" id="shareBtn">Share as link</button>
-      <button type="button" class="mini-btn" id="shareCardBtn">Share only card</button>
+      <button type="button" class="mini-btn" id="shareCardBtn"><span class="lb-l">Share only card</span><span class="lb-s">Share card</span></button>
       <button type="button" class="mini-btn" id="saveBtn">Save image</button>
     </div>
 
@@ -2784,9 +2791,10 @@
     var r = (card && card.classList.contains('on')) ? card.getBoundingClientRect() : null;
     var lo, hi, from;
     if (wide) {
-      /* the encore is not the card's: it goes up from the bottom of the screen
-         and bursts anywhere in its upper half */
-      lo = h * 0.06; hi = h * 0.42; from = h - 6;
+      /* the encore is not the card's: it goes up from the middle of the screen
+         and bursts anywhere in its upper half, close enough that several are in
+         the air at once */
+      lo = h * 0.07; hi = h * 0.40; from = h * 0.58;
     } else {
       /* the card's own sky is its upper third: a burst never lands on the year,
          and never on the wish below it */
@@ -2800,7 +2808,7 @@
     var top = Math.max(lo, Math.min(hi, y || hi));
     parts.push({
       kind: 'shell', x: x, y: from,
-      vx: (Math.random() - 0.5) * 0.9, vy: -(wide ? 11 : 9) - Math.random() * 3,
+      vx: (Math.random() - 0.5) * 0.9, vy: -(wide ? 17 : 9) - Math.random() * (wide ? 4 : 3),
       ty: top, c: FW_COLOURS[Math.floor(Math.random() * FW_COLOURS.length)], life: 1,
       wide: wide ? 1 : 0
     });
@@ -2830,7 +2838,9 @@
         life: 1, fade: 0.012, wide: wide ? 1 : 0
       });
     }
-    parts.push({ kind: 'flash', x: x, y: y, r: wide ? 56 : 44, c: '#ffffff', life: 1, fade: 0.1, wide: wide ? 1 : 0 });
+    /* The encore is sparks only. A white radial flash that reads as a sparkle
+       inside the card turns into a grey smudge once it is a full-screen burst. */
+    if (!wide) parts.push({ kind: 'flash', x: x, y: y, r: 44, c: '#ffffff', life: 1, fade: 0.1 });
     if (soundOn) popSound();
   }
   var fwHintTimer = 0;
@@ -2848,8 +2858,10 @@
     if (reduced()) return;
     sizeConfetti();
     var w = cf.width, h = cf.height;
-    [0.1, 0.28, 0.5, 0.72, 0.9].forEach(function (fx, i) {
-      setTimeout(function () { launchShell(w * fx, h * (0.16 + (i % 2) * 0.12), true); }, i * 130);
+    /* left, right, middle, so the first frame is already the whole width and
+       never one corner going off on its own */
+    [0.08, 0.92, 0.42, 0.58, 0.24, 0.74].forEach(function (fx, i) {
+      setTimeout(function () { launchShell(w * fx, h * (0.10 + (i % 3) * 0.11), true); }, i * 95);
     });
   }
   function fireworkSalvo() {
