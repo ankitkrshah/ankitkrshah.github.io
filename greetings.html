@@ -502,28 +502,20 @@
   }
   .stage-skip:active { opacity: 0.6; }
 
-  .balloons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: flex-end; }
+  .balloons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: flex-end; }
   .balloon {
-    position: relative; width: 54px; height: 92px; border: 0; background: none; padding: 0;
-    animation: bob 3.2s ease-in-out infinite;
+    position: relative; width: 54px; height: 104px; border: 0; background: none; padding: 0;
+    color: var(--bc, #ff5f8f); animation: bob 3.2s ease-in-out infinite;
   }
-  .balloon::before {
-    content: ''; position: absolute; left: 0; top: 0; width: 54px; height: 66px;
-    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
-    background: radial-gradient(circle at 34% 26%, #ffffff 2%, var(--bc, #ff5f8f) 58%, rgba(0,0,0,0.35) 130%);
-    box-shadow: inset -5px -7px 12px rgba(0,0,0,0.22);
-    transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
-  }
-  .balloon::after {
-    content: ''; position: absolute; left: 50%; top: 64px; width: 1px; height: 26px;
-    background: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.05));
+  .balloon svg {
+    display: block; width: 100%; height: auto; overflow: visible;
+    transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
   }
   .balloon.pop { animation: none; }
-  .balloon.pop::before { transform: scale(1.35); opacity: 0; }
-  .balloon.pop::after { opacity: 0; }
+  .balloon.pop svg { transform: scale(1.28); opacity: 0; }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
-  .scratch-wrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; }
+  .scratch-wrap { position: relative; width: 100%; border-radius: 18px; overflow: hidden; }
   .scratch-wrap canvas { display: block; width: 100%; height: auto; }
   #scratchGold { position: absolute; inset: 0; touch-action: none; transition: opacity 0.4s var(--ease); }
   #scratchGold.gone { opacity: 0; }
@@ -565,8 +557,8 @@
   }
 
   .rv-toys {
-    display: none; gap: 7px; width: min(90vw, 400px);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: none; gap: 6px; width: min(90vw, 400px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .rv-toys.on { display: grid; animation: rise 0.5s var(--ease) 0.24s both; }
   .toy {
@@ -862,6 +854,10 @@
         <button type="button" class="toy" id="toyPaint" aria-pressed="false" aria-label="Draw fireworks with your finger">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M14 4l1.6 4.4L20 10l-4.4 1.6L14 16l-1.6-4.4L8 10l4.4-1.6z"/></svg>
           <span>Paint</span>
+        </button>
+        <button type="button" class="toy" id="toyShower" aria-pressed="false" aria-label="Shower of balloons and flowers">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.9 0 5 2.2 5 5 0 2.7-2 5-5 6-3-1-5-3.3-5-6 0-2.8 2.1-5 5-5z"/><path d="M12 14v2"/><path d="M7 19.5h.01M12 21h.01M17 19.5h.01"/></svg>
+          <span>Shower</span>
         </button>
       </div>
       <div class="rv-hint" id="rvHint">Tap anywhere to celebrate</div>
@@ -2873,6 +2869,24 @@
     { id: 'lantern', label: 'Flying lanterns', head: 'Send one up' }
   ];
   var BALLOON_COLOURS = ['#ff5f8f', '#4cc9f0', '#ffd166', '#b388ff', '#7bf1a8', '#ff8a3d'];
+  /* A balloon has to read as a balloon at a glance: a teardrop widest above its
+     middle, a knot at the base and a string hanging from it. Without the knot
+     and the string the same shape reads as an egg. */
+  function balloonSVG(col, i) {
+    var id = 'bg' + i;
+    return '<svg viewBox="0 0 54 104" width="54" height="104" aria-hidden="true">' +
+      '<defs><radialGradient id="' + id + '" cx="33%" cy="22%" r="86%">' +
+        '<stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>' +
+        '<stop offset="0.38" stop-color="' + col + '"/>' +
+        '<stop offset="0.86" stop-color="' + col + '"/>' +
+        '<stop offset="1" stop-color="#000000" stop-opacity="0.42"/>' +
+      '</radialGradient></defs>' +
+      '<path d="M3 33C3 14 13 3 27 3s24 11 24 30c0 19-9 36-24 46C12 69 3 52 3 33z" fill="url(#' + id + ')"/>' +
+      '<path d="M23.5 78.4h7l2.1 7h-11.2z" fill="' + col + '" stroke="rgba(0,0,0,0.4)" stroke-width="0.7"/>' +
+      '<path d="M27 86c-3.6 5.6 3.6 9 0 17" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<ellipse cx="18" cy="21" rx="5.6" ry="8.2" fill="rgba(255,255,255,0.5)" transform="rotate(-20 18 21)"/>' +
+      '</svg>';
+  }
   var BOTTLE_SVG = '<svg viewBox="0 0 90 150" width="90" height="150" fill="none" aria-hidden="true">' +
     '<path d="M34 14h22v12c0 6 12 12 12 26v74a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V52c0-14 12-20 12-26z" fill="rgba(120,190,170,0.16)" stroke="#7bd3b8" stroke-width="2"/>' +
     '<rect x="32" y="5" width="26" height="10" rx="4" fill="#c98a5a"/>' +
@@ -2958,9 +2972,11 @@
     picks.forEach(function (w, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'balloon';
-      b.style.setProperty('--bc', BALLOON_COLOURS[i % BALLOON_COLOURS.length]);
+      var col = BALLOON_COLOURS[i % BALLOON_COLOURS.length];
+      b.style.setProperty('--bc', col);
       b.style.animationDelay = (i * 0.3) + 's';
       b.setAttribute('aria-label', 'Pop a balloon');
+      b.innerHTML = balloonSVG(col, i);
       b.addEventListener('click', function (e) {
         e.stopPropagation();
         if (b.classList.contains('pop')) return;
@@ -2998,15 +3014,25 @@
     wrap.appendChild(card); wrap.appendChild(gold);
     body.appendChild(wrap);
 
-    var drawing = false, lastCheck = 0, finished = false;
+    var drawing = false, lastCheck = 0, finished = false, lastPt = null;
     function pos(ev) {
       var r = gold.getBoundingClientRect();
       return { x: (ev.clientX - r.left) / Math.max(1, r.width) * 540,
                y: (ev.clientY - r.top) / Math.max(1, r.height) * 675 };
     }
+    /* Every move is joined to the point before it and stroked as one line, so a
+       fast finger leaves a continuous smear rather than a row of stamped
+       circles. The wide translucent pass under the narrow solid one gives the
+       trail a soft edge. */
     function brush(x, y) {
+      var from = lastPt || { x: x, y: y };
       g.globalCompositeOperation = 'destination-out';
-      g.beginPath(); g.arc(x, y, 46, 0, 6.2832); g.fill();
+      g.strokeStyle = '#000';
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(x, y);
+      g.globalAlpha = 0.45; g.lineWidth = 108; g.stroke();
+      g.globalAlpha = 1; g.lineWidth = 86; g.stroke();
+      lastPt = { x: x, y: y };
     }
     /* Reading the whole layer is the expensive part, so it is throttled while
        the finger moves; a force at the end makes sure a fast sweep or a single
@@ -3029,7 +3055,7 @@
       }
     }
     function down(ev) {
-      drawing = true;
+      drawing = true; lastPt = null;
       var q = pos(ev); brush(q.x, q.y);
       if (gold.setPointerCapture && ev.pointerId !== undefined) {
         try { gold.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -3043,11 +3069,11 @@
     }
     gold.addEventListener('pointerdown', down);
     gold.addEventListener('pointermove', move);
-    gold.addEventListener('pointerup', function () { drawing = false; check(true); });
-    gold.addEventListener('pointercancel', function () { drawing = false; });
+    gold.addEventListener('pointerup', function () { drawing = false; lastPt = null; check(true); });
+    gold.addEventListener('pointercancel', function () { drawing = false; lastPt = null; });
     /* A finger that never drags still gets there: a plain tap rubs a patch off. */
     gold.addEventListener('click', function (ev) {
-      var q = pos(ev); brush(q.x, q.y); brush(q.x + 30, q.y + 20); check(true);
+      var q = pos(ev); lastPt = null; brush(q.x, q.y); brush(q.x + 30, q.y + 20); check(true);
     });
   }
 
@@ -3143,7 +3169,8 @@
 
   function toysReset() {
     tapToys = false; paintOn = false; painting = false;
-    var t = $('toyTap'), p = $('toyPaint'), sh = $('toyShake');
+    var t = $('toyTap'), p = $('toyPaint'), sh = $('toyShake'), sw = $('toyShower');
+    if (sw) sw.setAttribute('aria-pressed', 'false');
     if (t) t.setAttribute('aria-pressed', 'false');
     if (p) { p.setAttribute('aria-pressed', 'false'); var sp = p.querySelector('span'); if (sp) sp.textContent = 'Paint'; }
     if (sh) sh.setAttribute('aria-pressed', 'false');
@@ -3155,6 +3182,7 @@
     if (now - shakeLast < 700) return;
     shakeLast = now;
     encore();
+    showerStart();
   }
   function onMotion(e) {
     var a = e.accelerationIncludingGravity || e.acceleration;
@@ -3389,6 +3417,71 @@
     setTimeout(function () { if (!h.classList.contains('on')) h.hidden = true; }, 360);
   }
 
+  /* ---------- the shower ----------
+     Balloons and flowers falling the whole height of the screen. It carries its
+     own budget: never more than SHOWER_CAP shapes in the air at once, each one
+     recycled the moment it passes the bottom edge, and a fixed number spawned
+     in total, so the animation always ends by itself. */
+  var SHOWER_CAP = 64, SHOWER_LEFT = 0, showerCount = 0;
+  var SHOWER_BAL = ['#ff5f8f', '#ffd166', '#4cc9f0', '#b388ff', '#7bf1a8', '#ff8a3d', '#f57ab6', '#66e0b8'];
+  var SHOWER_FLW = ['#ff6b8a', '#ffd166', '#f7a8ff', '#ff9f5a', '#8ef0c8', '#a3c9ff', '#ffe07a', '#ff7a7a'];
+
+  function showerSpawn() {
+    var balloon = Math.random() < 0.55;
+    parts.push({
+      kind: 'shower', balloon: balloon,
+      x: Math.random() * cf.width,
+      y: -40 - Math.random() * 140,
+      vy: 2.5 + Math.random() * 3,
+      vx: (Math.random() - 0.5) * 0.8,
+      sw: 0.45 + Math.random() * 1.1, ph: Math.random() * 6.2832,
+      rot: (Math.random() - 0.5) * 0.5, vr: (Math.random() - 0.5) * 0.02,
+      s: balloon ? 16 + Math.random() * 13 : 7 + Math.random() * 5,
+      c: balloon ? SHOWER_BAL[Math.floor(Math.random() * SHOWER_BAL.length)]
+                 : SHOWER_FLW[Math.floor(Math.random() * SHOWER_FLW.length)]
+    });
+  }
+  function showerStart() {
+    if (reduced()) return;
+    sizeConfetti();
+    SHOWER_LEFT = 110;
+    if (!raf) { last = 0; raf = requestAnimationFrame(step); }
+  }
+  function drawShower(p) {
+    var i, a, w, h, r, pr, base = cg.globalAlpha;
+    cg.save(); cg.translate(p.x, p.y);
+    if (p.balloon) {
+      w = p.s; h = w * 1.26;
+      cg.rotate(p.rot * 0.6);
+      cg.beginPath();
+      cg.moveTo(0, -h * 0.5);
+      cg.bezierCurveTo(w * 0.56, -h * 0.44, w * 0.52, h * 0.12, 0, h * 0.5);
+      cg.bezierCurveTo(-w * 0.52, h * 0.12, -w * 0.56, -h * 0.44, 0, -h * 0.5);
+      cg.fillStyle = p.c; cg.fill();
+      cg.globalAlpha = base * 0.5; cg.fillStyle = '#ffffff';
+      cg.beginPath(); cg.ellipse(-w * 0.16, -h * 0.24, w * 0.12, h * 0.14, -0.35, 0, 6.2832); cg.fill();
+      cg.globalAlpha = base; cg.fillStyle = p.c;
+      cg.beginPath(); cg.moveTo(0, h * 0.5); cg.lineTo(w * 0.1, h * 0.5 + 3);
+      cg.lineTo(-w * 0.1, h * 0.5 + 3); cg.closePath(); cg.fill();
+      cg.strokeStyle = 'rgba(255,255,255,0.42)'; cg.lineWidth = 1;
+      cg.beginPath(); cg.moveTo(0, h * 0.5 + 3);
+      cg.quadraticCurveTo(w * 0.2, h * 0.5 + 12, 0, h * 0.5 + 20); cg.stroke();
+    } else {
+      r = p.s; pr = r * 0.58;
+      cg.rotate(p.rot);
+      cg.fillStyle = p.c;
+      for (i = 0; i < 5; i++) {
+        a = i / 5 * 6.2832 + p.ph * 0.12;
+        cg.beginPath();
+        cg.ellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, pr, pr * 0.82, a, 0, 6.2832);
+        cg.fill();
+      }
+      cg.fillStyle = '#ffe9a8';
+      cg.beginPath(); cg.arc(0, 0, r * 0.36, 0, 6.2832); cg.fill();
+    }
+    cg.restore();
+  }
+
   /* The encore: five shells across the screen, so the whole width goes off
      rather than one corner of the card. */
   function encore() {
@@ -3455,8 +3548,19 @@
     cg.save();
     if (cfFloor) { cg.beginPath(); cg.rect(0, 0, cf.width, cfFloor); cg.clip(); }
     var alive = 0, i, p;
+    if (SHOWER_LEFT > 0 && showerCount < SHOWER_CAP && Math.random() < 0.62) {
+      showerSpawn(); SHOWER_LEFT--; showerCount++;
+    }
     for (i = parts.length - 1; i >= 0; i--) {
       p = parts[i];
+      if (p.kind === 'shower') {
+        p.ph += 0.02 * dt;
+        p.y += p.vy * dt;
+        p.x += (p.vx + Math.sin(p.ph) * p.sw) * dt;
+        p.rot += p.vr * dt;
+        if (p.y > cf.height + 70) { parts.splice(i, 1); showerCount--; continue; }
+        alive++; continue;
+      }
       /* Colour: it sits where it landed and fades, so a splash reads as paint
          rather than as paper with a different shape. */
       if (p.kind) {
@@ -3546,8 +3650,20 @@
       cg.restore();
     }
     cg.restore();
+    /* The shower is drawn after the floor clip is lifted: it is the one effect
+       meant to reach the bottom edge of the screen. */
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i];
+      if (p.kind !== 'shower') continue;
+      /* It falls the whole height, but it thins out as it crosses the action
+         block: a balloon over a button he has to tap is the one place the
+         shower should not be. */
+      cg.globalAlpha = cfFloor ? Math.max(0.22, Math.min(1, (cfFloor - p.y + 55) / 85)) : 1;
+      drawShower(p);
+    }
+    cg.globalAlpha = 1;
     if (alive) { raf = requestAnimationFrame(step); }
-    else { raf = 0; parts = []; cg.clearRect(0, 0, cf.width, cf.height); }
+    else { raf = 0; parts = []; showerCount = 0; SHOWER_LEFT = 0; cg.clearRect(0, 0, cf.width, cf.height); }
   }
 
   /* ---------- wiring ---------- */
@@ -3688,6 +3804,12 @@
       armShake();
       this.setAttribute('aria-pressed', 'true');
       shakeCelebrate();
+    });
+    $('toyShower').addEventListener('click', function () {
+      var el = this;
+      el.setAttribute('aria-pressed', 'true');
+      showerStart();
+      setTimeout(function () { el.setAttribute('aria-pressed', 'false'); }, 700);
     });
     $('toyPaint').addEventListener('click', function () {
       paintOn = !paintOn;
