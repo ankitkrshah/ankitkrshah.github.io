@@ -1,6 +1,4050 @@
 {
-  "last_updated": "31-Dec-26 · 11:20 AM IST",
+  "last_updated": "01-Jan-27 · 08:19 AM IST",
   "ipos": [
+    {
+      "name": "Atomberg Technologies",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-11",
+      "close_date": "2027-12-15",
+      "listing_date": "2027-12-18",
+      "price_min": null,
+      "price_max": 127,
+      "lot_size": 118,
+      "issue_size_cr": 1329.36,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 132.57,
+      "gmp_rs": 49.5,
+      "gmp_pct": 39.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+39%",
+          "earned": 2.07,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "132.57×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1329.36 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 166,
+      "listing_gain": "+30.7%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Anjali Labtech",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-18",
+      "close_date": "2027-12-22",
+      "listing_date": "2026-12-28",
+      "price_min": 512,
+      "price_max": 539,
+      "lot_size": 27,
+      "listing_price": null,
+      "listing_gain": null,
+      "issue_size_cr": 1100.0,
+      "fresh_cr": 925.0,
+      "ofs_cr": 175.0,
+      "rev_fy25": "₹472.5 Cr",
+      "rev_fy26": "₹615.5 Cr",
+      "pat_fy25": "₹146.8 Cr",
+      "pat_fy26": "₹200.9 Cr",
+      "pe": "~40.2×",
+      "roe": "48.0%",
+      "roce": "46.2%",
+      "de": "0.27×",
+      "promoter_pre": "99.53%",
+      "promoter_post": "87.37%",
+      "subscription": 108.72,
+      "gmp_rs": 264.5,
+      "gmp_pct": 49.1,
+      "verdict": "YES (APPLY)",
+      "confidence": "8/10",
+      "notes": "Integrated lab-grown diamond player; watch US tariff & China component risk.",
+      "score": "9.4/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+49.1%",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "108.72×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "40.2×",
+          "earned": 0.9,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "84% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "48%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "87.37%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.27×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1100 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Lalbaba Engineering",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-10",
+      "close_date": "2027-12-14",
+      "listing_date": "2027-12-17",
+      "price_min": null,
+      "price_max": 422,
+      "lot_size": 35,
+      "issue_size_cr": 967,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 66.16,
+      "gmp_rs": 114.0,
+      "gmp_pct": 27.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+27%",
+          "earned": 2.07,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "66.16×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹967 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 530.05,
+      "listing_gain": "+25.6%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Carlsberg India",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-17",
+      "close_date": "2027-12-21",
+      "listing_date": "2026-12-24",
+      "price_min": 404,
+      "price_max": 425,
+      "lot_size": 35,
+      "listing_price": null,
+      "listing_gain": null,
+      "issue_size_cr": 3672.8,
+      "fresh_cr": 0,
+      "ofs_cr": 3672.8,
+      "rev_fy25": "₹3,438 Cr",
+      "rev_fy26": "₹3,892 Cr",
+      "pat_fy25": "₹437.9 Cr",
+      "pat_fy26": "₹534.5 Cr",
+      "pe": "~44.0×",
+      "roe": "23.8%",
+      "roce": "61.7%",
+      "de": "0.01×",
+      "promoter_pre": "~100%",
+      "promoter_post": "~85.0%",
+      "subscription": 64.76,
+      "gmp_rs": 103.0,
+      "gmp_pct": 24.2,
+      "verdict": "YES (APPLY)",
+      "confidence": "7/10",
+      "notes": "Strong alcobev moat & RoCE; 100% OFS so no fresh growth funds.",
+      "score": "7.6/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+24.2%",
+          "earned": 1.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "64.76×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "44×",
+          "earned": 0.9,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "0% fresh",
+          "earned": 0.2,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "23.8%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "85%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.01×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹3672.8 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Meta Tech Ventures",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-15",
+      "close_date": "2027-12-17",
+      "listing_date": "2026-12-22",
+      "price_min": null,
+      "price_max": 77,
+      "lot_size": 1600,
+      "issue_size_cr": 16.18,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 64.69,
+      "gmp_rs": 4.0,
+      "gmp_pct": 5.2,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+5.2%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "64.69×",
+          "earned": 2.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹16.18 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 61.6,
+      "listing_gain": "-20.0%",
+      "data_source": "investorgain (2026-12-26)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Supreet Chemicals",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-22",
+      "close_date": "2027-12-24",
+      "listing_date": "2026-12-30",
+      "price_min": 134,
+      "price_max": 142,
+      "lot_size": 105,
+      "issue_size_cr": 400.0,
+      "fresh_cr": 0,
+      "ofs_cr": 0,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 45.24,
+      "gmp_rs": 11.0,
+      "gmp_pct": 7.7,
+      "verdict": "WATCH",
+      "confidence": "N/A",
+      "notes": "Specialty chemicals; opens 22-Dec-26.",
+      "score": "5.9/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+7.7%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "45.24×",
+          "earned": 2.2,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹400 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Cloud Interiors",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-07",
+      "close_date": "2027-12-09",
+      "listing_date": "2027-12-14",
+      "price_min": null,
+      "price_max": 66,
+      "lot_size": 2000,
+      "issue_size_cr": 43.03,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 21.17,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "21.17×",
+          "earned": 2.2,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹43.03 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 63,
+      "listing_gain": "-4.5%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Alps Digital Devices",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-15",
+      "close_date": "2027-12-17",
+      "listing_date": "2026-12-22",
+      "price_min": null,
+      "price_max": 118,
+      "lot_size": 1200,
+      "issue_size_cr": 56.75,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 15.42,
+      "gmp_rs": 2.0,
+      "gmp_pct": 1.7,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1.7%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "15.42×",
+          "earned": 2.2,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹56.75 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 118,
+      "listing_gain": "+0.0%",
+      "data_source": "investorgain (2026-12-26)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Shriram Food Industry",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-28",
+      "close_date": "2027-12-30",
+      "listing_date": "2027-01-04",
+      "price_min": 52,
+      "price_max": 57,
+      "lot_size": 260,
+      "issue_size_cr": 150.48,
+      "fresh_cr": 120.84,
+      "ofs_cr": 29.64,
+      "rev_fy25": "₹1,359.5 Cr",
+      "rev_fy26": "₹1,346.2 Cr",
+      "pat_fy25": "₹42.8 Cr",
+      "pat_fy26": "₹32.4 Cr",
+      "pe": "~14.8×",
+      "roe": "20.02%",
+      "roce": "TBD",
+      "de": "0.92×",
+      "promoter_pre": "100%",
+      "promoter_post": "TBD",
+      "subscription": 12.51,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "WATCH",
+      "confidence": "N/A",
+      "notes": "Figures from the RHP dated 19-Dec-2026. Rice exporter (buys from third-party processors, also processes at its own Nagpur and Kachchh plants). FY26 revenue ₹1,346.2 Cr (−1.0% on FY25), PAT ₹32.4 Cr (−24.4%), RoNW 20.02%, D/E 0.92. FY25 was the outlier year, with revenue up 104% and profit up 195%; FY26 gives some of that back, and the margin is thin (PAT 2.4% of revenue). Issue is ₹120.84 Cr fresh plus ₹29.64 Cr offer-for-sale. P/E 14.8x on FY26 EPS of ₹3.85 at the ₹57 cap (18.5x post-issue). Promoters and promoter group hold 100% before the issue. GMP is nil, so the grey market is pricing no listing pop at all. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
+      "score": "5.7/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Promoter holding after issue"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "12.51×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "14.8×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "80% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "20.02%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.92×",
+          "earned": 0.3,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹150.48 Cr",
+          "earned": 0.25,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "RHP 19-Dec-2026 (restated financials p.76-81, p.121-124; basis for offer price p.119-124) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
+      "research": "rhp",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Transline Technologies",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-28",
+      "close_date": "2027-12-30",
+      "listing_date": "2027-01-04",
+      "price_min": 252,
+      "price_max": 265,
+      "lot_size": 56,
+      "issue_size_cr": 429.07,
+      "fresh_cr": 0,
+      "ofs_cr": 429.07,
+      "rev_fy25": "₹371.1 Cr",
+      "rev_fy26": "₹488.5 Cr",
+      "pat_fy25": "₹48.3 Cr",
+      "pat_fy26": "₹70.3 Cr",
+      "pe": "~33.8×",
+      "roe": "32.87%",
+      "roce": "46.99%",
+      "de": "0.44×",
+      "promoter_pre": "70.81%",
+      "promoter_post": "TBD",
+      "subscription": 12.2,
+      "gmp_rs": 2.0,
+      "gmp_pct": 0.8,
+      "verdict": "WATCH",
+      "confidence": "N/A",
+      "notes": "All offer-for-sale: 1.62 Cr shares, no fresh issue, so the company raises nothing. FY26 (year to Mar-2026): revenue ₹488.5 Cr, PAT ₹70.3 Cr, RoE 32.87%, D/E 0.44. Jun-2026 quarter: revenue ₹46.9 Cr, loss ₹2.3 Cr, RoE -0.92% (quarterly, not annual). P/E 33.8x at the ₹265 cap, computed from FY26 EPS ₹7.84. Source: RHP dated 17-Dec-2026 (cover, p121, p124); price band, lot and dates from exchange coverage.",
+      "score": "5.8/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Promoter holding after issue"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.8%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "12.2×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "33.8×",
+          "earned": 1.2,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "0% fresh",
+          "earned": 0.2,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "32.87%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.44×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹429.07 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "data_source": "RHP 17-Dec-2026 https://translineindia.com/documents/ipo-documents/rhp.pdf (cover, printed p121, p124); band/lot/dates: ET 23-Dec-2026 + zerodha.com/ipo/440628",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Apar Advertisers",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-18",
+      "close_date": "2027-12-22",
+      "listing_date": "2026-12-28",
+      "price_min": 71,
+      "price_max": 75,
+      "lot_size": 3200,
+      "issue_size_cr": 18.8,
+      "fresh_cr": 18.8,
+      "ofs_cr": 0,
+      "rev_fy25": "₹52.4 Cr",
+      "rev_fy26": "₹61.3 Cr",
+      "pat_fy25": "₹3.7 Cr",
+      "pat_fy26": "₹7.0 Cr",
+      "pe": "~7.7×",
+      "roe": "54.8%",
+      "roce": "57.2%",
+      "de": "0.02×",
+      "promoter_pre": "100%",
+      "promoter_post": "73.66%",
+      "subscription": 10.17,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "WATCH",
+      "confidence": "7/10",
+      "notes": "Trademark suit & client concentration.",
+      "score": "6.4/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "10.17×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "7.7×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "54.8%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "73.66%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.02×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹18.8 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Ujin Pharma",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-17",
+      "close_date": "2027-12-21",
+      "listing_date": "2026-12-24",
+      "price_min": 145,
+      "price_max": 153,
+      "lot_size": 90,
+      "listing_price": null,
+      "listing_gain": null,
+      "issue_size_cr": 293.0,
+      "fresh_cr": 181.6,
+      "ofs_cr": 111.4,
+      "rev_fy25": "₹1,625 Cr",
+      "rev_fy26": "₹2,194.3 Cr",
+      "pat_fy25": "₹14.3 Cr",
+      "pat_fy26": "₹45.2 Cr",
+      "pe": "~25.9×",
+      "roe": "29.2%",
+      "roce": "N/A",
+      "de": "1.63×",
+      "promoter_pre": "83.72%",
+      "promoter_post": "61.24%",
+      "subscription": 9.69,
+      "gmp_rs": 6.5,
+      "gmp_pct": 4.2,
+      "verdict": "WATCH",
+      "confidence": "7/10",
+      "notes": "Thin PAT margin & 1.63× debt/equity.",
+      "score": "6.2/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+4.2%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "9.69×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "25.9×",
+          "earned": 1.2,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "62% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "29.2%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "61.24%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "1.63×",
+          "earned": 0.12,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹293 Cr",
+          "earned": 0.25,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "APPL Containers",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-17",
+      "close_date": "2027-12-21",
+      "listing_date": "2026-12-24",
+      "price_min": 774,
+      "price_max": 819,
+      "lot_size": 18,
+      "listing_price": null,
+      "listing_gain": null,
+      "issue_size_cr": 306.7,
+      "fresh_cr": 100.7,
+      "ofs_cr": 206.0,
+      "rev_fy25": "₹325.8 Cr",
+      "rev_fy26": "₹117.6 Cr",
+      "pat_fy25": "₹51.9 Cr",
+      "pat_fy26": "₹15.7 Cr",
+      "pe": "~77.8×",
+      "roe": "3.5%",
+      "roce": "17.8%",
+      "de": "0.26×",
+      "promoter_pre": "96.12%",
+      "promoter_post": "71.40%",
+      "subscription": 8.55,
+      "gmp_rs": 22.0,
+      "gmp_pct": 2.7,
+      "verdict": "WATCH",
+      "confidence": "8/10",
+      "notes": "Sharp FY26 revenue & PAT drop; steep P/E.",
+      "score": "4.7/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.7%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "8.55×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "77.8×",
+          "earned": 0.15,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "33% fresh",
+          "earned": 0.5,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "3.5%",
+          "earned": 0.11,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "71.4%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.26×",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹306.7 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Shreyas Fabtech",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-07",
+      "close_date": "2027-12-09",
+      "listing_date": "2027-12-14",
+      "price_min": null,
+      "price_max": 70,
+      "lot_size": 2000,
+      "issue_size_cr": 40.4,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 7.76,
+      "gmp_rs": 3.0,
+      "gmp_pct": 4.3,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+4.3%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "7.76×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹40.4 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 79.95,
+      "listing_gain": "+14.2%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Sillverton Industries",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-16",
+      "close_date": "2027-12-18",
+      "listing_date": "TBD",
+      "price_min": 0,
+      "price_max": 0,
+      "lot_size": 0,
+      "issue_size_cr": 0,
+      "fresh_cr": 0,
+      "ofs_cr": 0,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 7.67,
+      "gmp_rs": 1.5,
+      "gmp_pct": 2.1,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": null,
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.1%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "7.67×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Krishna Buildspace",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-22",
+      "close_date": "2027-12-24",
+      "listing_date": "TBD",
+      "price_min": 0,
+      "price_max": 0,
+      "lot_size": 0,
+      "issue_size_cr": 0,
+      "fresh_cr": 0,
+      "ofs_cr": 0,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 6.52,
+      "gmp_rs": 3.0,
+      "gmp_pct": 2.2,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.2%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "6.52×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Oswal Cables",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-28",
+      "close_date": "2027-12-30",
+      "listing_date": "2027-01-04",
+      "price_min": 100,
+      "price_max": 106,
+      "lot_size": 141,
+      "issue_size_cr": 435.0,
+      "fresh_cr": 300.0,
+      "ofs_cr": 135.0,
+      "rev_fy25": "₹630.4 Cr",
+      "rev_fy26": "₹614.8 Cr",
+      "pat_fy25": "₹29.8 Cr",
+      "pat_fy26": "₹28.9 Cr",
+      "pe": "~69.3×",
+      "roe": "21.05%",
+      "roce": "TBD",
+      "de": "1.70×",
+      "promoter_pre": "60.74%",
+      "promoter_post": "TBD",
+      "subscription": 6.09,
+      "gmp_rs": 3.0,
+      "gmp_pct": 2.8,
+      "verdict": "WATCH",
+      "confidence": "N/A",
+      "notes": "Figures from the RHP dated 21-Dec-2026. FY26 revenue ₹614.8 Cr (−2.5% on FY25), PAT ₹28.9 Cr (−2.8%), RoNW 21.05%, D/E 1.70 (borrowings ₹233.3 Cr against net worth ₹137.5 Cr). The issue is ₹300 Cr fresh plus ₹135 Cr offer-for-sale by four promoter-group sellers, whose proceeds do not go to the company; 59.6% of the fresh money is capex for a new Jaipur plant and 16% is debt repayment. P/E 69.3x on FY26 EPS of ₹1.53 at the ₹106 cap (79.6x on post-issue capital, the figure the aggregators quote). Promoter group holds 60.74% before the issue, 93.00% with the wider group. Exports were 40.6% of FY26 revenue. H1-FY27 revenue ₹646.8 Cr and profit ₹44.2 Cr, already above the whole of FY26. Source: RHP 21-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
+      "score": "5.0/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Promoter holding after issue"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.8%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "6.09×",
+          "earned": 1.7,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "69.3×",
+          "earned": 0.45,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "69% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "21.05%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "1.7×",
+          "earned": 0.12,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹435 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "RHP 21-Dec-2026 (restated financials p.76-78, p.142-145; basis for offer price p.117-118) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
+      "research": "rhp",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "InCred Holdings",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-09",
+      "close_date": "2027-12-11",
+      "listing_date": "2027-12-16",
+      "price_min": null,
+      "price_max": 130,
+      "lot_size": 115,
+      "issue_size_cr": 1494.05,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 4.48,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "4.48×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1494.05 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 129.8,
+      "listing_gain": "-0.1%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Harit Industries",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-17",
+      "close_date": "2027-12-21",
+      "listing_date": "2026-12-24",
+      "price_min": 114,
+      "price_max": 120,
+      "lot_size": 2400,
+      "issue_size_cr": 70.0,
+      "fresh_cr": 70.0,
+      "ofs_cr": 0,
+      "rev_fy25": "N/A",
+      "rev_fy26": "+8% YoY",
+      "pat_fy25": "N/A",
+      "pat_fy26": "₹13.5 Cr",
+      "pe": "~15×",
+      "roe": "N/A",
+      "roce": "N/A",
+      "de": "N/A",
+      "promoter_pre": "~93%",
+      "promoter_post": "67.88%",
+      "subscription": 4.44,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "WATCH",
+      "confidence": "7/10",
+      "notes": "Flat GMP & high SME ticket.",
+      "score": "5.0/10",
+      "data_quality": "partial",
+      "missing": [
+        "Return ratios (RoE)",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Promoter holding after issue",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "4.44×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "15×",
+          "earned": 1.5,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "100% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "67.88%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹70 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Mother Agri Food",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-08",
+      "close_date": "2027-12-10",
+      "listing_date": "2027-12-15",
+      "price_min": null,
+      "price_max": 42,
+      "lot_size": 3000,
+      "issue_size_cr": 26.57,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 3.71,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "3.71×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹26.57 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 45,
+      "listing_gain": "+7.1%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Gujarat Victory Forging",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-07",
+      "close_date": "2027-12-09",
+      "listing_date": "2027-12-14",
+      "price_min": null,
+      "price_max": 152,
+      "lot_size": 98,
+      "issue_size_cr": 281.2,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 2.98,
+      "gmp_rs": 0.5,
+      "gmp_pct": 0.3,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.3%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.98×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹281.2 Cr",
+          "earned": 0.25,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 152,
+      "listing_gain": "+0.0%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Social Worth Technologies",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-10",
+      "close_date": "2027-12-14",
+      "listing_date": "2027-12-17",
+      "price_min": null,
+      "price_max": 179,
+      "lot_size": 83,
+      "issue_size_cr": 1418.39,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 2.84,
+      "gmp_rs": 3.0,
+      "gmp_pct": 1.7,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1.7%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.84×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1418.39 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 177.95,
+      "listing_gain": "-0.6%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Svatantra Microfin",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-16",
+      "close_date": "2027-12-18",
+      "listing_date": "TBD",
+      "price_min": 0,
+      "price_max": 0,
+      "lot_size": 0,
+      "issue_size_cr": 0,
+      "fresh_cr": 0,
+      "ofs_cr": 0,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 2.45,
+      "gmp_rs": 1.5,
+      "gmp_pct": 1.4,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
+      "score": null,
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1.4%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.45×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Govindah Nutrition",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-11",
+      "close_date": "2027-12-15",
+      "listing_date": "2027-12-18",
+      "price_min": null,
+      "price_max": 178,
+      "lot_size": 800,
+      "issue_size_cr": 72.08,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 2.24,
+      "gmp_rs": 1.0,
+      "gmp_pct": 0.6,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.6%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.24×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹72.08 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 142.4,
+      "listing_gain": "-20.0%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Dasra Healthcare",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-15",
+      "close_date": "2027-12-17",
+      "listing_date": "2026-12-22",
+      "price_min": null,
+      "price_max": 194,
+      "lot_size": 600,
+      "issue_size_cr": 72.75,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 2.18,
+      "gmp_rs": 2.0,
+      "gmp_pct": 1.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "2.18×",
+          "earned": 1.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹72.75 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 180,
+      "listing_gain": "-7.2%",
+      "data_source": "investorgain (2026-12-26)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "OYO",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-11",
+      "close_date": "2027-12-15",
+      "listing_date": "2027-12-18",
+      "price_min": null,
+      "price_max": 13,
+      "lot_size": 1153,
+      "issue_size_cr": 3350,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.89,
+      "gmp_rs": 0.1,
+      "gmp_pct": 0.8,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.8%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.89×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹3350 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 13.5,
+      "listing_gain": "+3.9%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Sagar Defence Engineering",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-22",
+      "close_date": "2027-12-24",
+      "listing_date": "2026-12-30",
+      "price_min": 93,
+      "price_max": 98,
+      "lot_size": 153,
+      "issue_size_cr": 3409.5,
+      "fresh_cr": 0,
+      "ofs_cr": 0,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.84,
+      "gmp_rs": 2.0,
+      "gmp_pct": 2.0,
+      "verdict": "NO (AVOID)",
+      "confidence": "N/A",
+      "notes": "Opens 22-Dec-26; track QIB day 1-2.",
+      "score": "3.0/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.84×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹3409.5 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Sobo Films Holdings",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-09",
+      "close_date": "2027-12-11",
+      "listing_date": "2027-12-16",
+      "price_min": null,
+      "price_max": 81,
+      "lot_size": 1600,
+      "issue_size_cr": 27.8,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.5,
+      "gmp_rs": 1.0,
+      "gmp_pct": 1.2,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+1.2%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.5×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹27.8 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Aditya Creative Ornaments",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-09",
+      "close_date": "2027-12-11",
+      "listing_date": "2027-12-16",
+      "price_min": null,
+      "price_max": 106,
+      "lot_size": 1200,
+      "issue_size_cr": 55.08,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.49,
+      "gmp_rs": 0.5,
+      "gmp_pct": 0.5,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0.5%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.49×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹55.08 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 105.9,
+      "listing_gain": "-0.1%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Neptune Holidays",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-21",
+      "close_date": "2027-12-23",
+      "listing_date": "2026-12-29",
+      "price_min": 68,
+      "price_max": 72,
+      "lot_size": 3200,
+      "issue_size_cr": 33.2,
+      "fresh_cr": 26.7,
+      "ofs_cr": 6.5,
+      "rev_fy25": "₹122.8 Cr",
+      "rev_fy26": "₹117.9 Cr",
+      "pat_fy25": "₹6.1 Cr",
+      "pat_fy26": "₹1.0 Cr",
+      "pe": "Volatile",
+      "roe": "3.4%",
+      "roce": "N/A",
+      "de": "High",
+      "promoter_pre": "98.92%",
+      "promoter_post": "71.55%",
+      "subscription": 1.21,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "NO (AVOID)",
+      "confidence": "8/10",
+      "notes": "PAT fell 84% in FY26; debt rose.",
+      "score": "3.1/10",
+      "metrics_source": "ipomaster.net",
+      "data_quality": "partial",
+      "missing": [
+        "Valuation (P/E)",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.21×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "80% fresh",
+          "earned": 1.0,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "3.4%",
+          "earned": 0.11,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "71.55%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹33.2 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Paptech Corp",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-15",
+      "close_date": "2027-12-17",
+      "listing_date": "2026-12-22",
+      "price_min": null,
+      "price_max": 100,
+      "lot_size": 1200,
+      "issue_size_cr": 39.96,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.18,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.18×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹39.96 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 100.08,
+      "listing_gain": "+0.1%",
+      "data_source": "investorgain (2026-12-26)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Hotel Polo Towers",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-17",
+      "close_date": "2027-12-21",
+      "listing_date": "2026-12-24",
+      "price_min": 255,
+      "price_max": 268,
+      "lot_size": 55,
+      "listing_price": null,
+      "listing_gain": null,
+      "issue_size_cr": 418.0,
+      "fresh_cr": 250.0,
+      "ofs_cr": 168.0,
+      "rev_fy25": "₹118.0 Cr",
+      "rev_fy26": "₹131.3 Cr",
+      "pat_fy25": "₹22.1 Cr",
+      "pat_fy26": "₹19.7 Cr",
+      "pe": "~91.5×",
+      "roe": "16.6%",
+      "roce": "N/A",
+      "de": "0.56×",
+      "promoter_pre": "99.99%",
+      "promoter_post": "76.79%",
+      "subscription": 1.12,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "NO (AVOID)",
+      "confidence": "9/10",
+      "notes": "Rich P/E (~91.5×) with weak subscription.",
+      "score": "3.4/10",
+      "data_quality": "full",
+      "missing": [],
+      "basis": "preliminary",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.12×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "91.5×",
+          "earned": 0.15,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "60% fresh",
+          "earned": 0.75,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "16.6%",
+          "earned": 0.56,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "76.79%",
+          "earned": 0.75,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "0.56×",
+          "earned": 0.3,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹418 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": "ipomaster.net"
+    },
+    {
+      "name": "Veritas Finance",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-09",
+      "close_date": "2027-12-11",
+      "listing_date": "2027-12-16",
+      "price_min": null,
+      "price_max": 351,
+      "lot_size": 42,
+      "issue_size_cr": 1183.57,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.1,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.1×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹1183.57 Cr",
+          "earned": 0.5,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 325,
+      "listing_gain": "-7.4%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Milestone Gears",
+      "type": "Mainboard",
+      "status": "Upcoming",
+      "open_date": "2027-12-08",
+      "close_date": "2027-12-10",
+      "listing_date": "2027-12-15",
+      "price_min": null,
+      "price_max": 222,
+      "lot_size": 67,
+      "issue_size_cr": 975,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 1.06,
+      "gmp_rs": 6.0,
+      "gmp_pct": 2.7,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+2.7%",
+          "earned": 0.68,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "1.06×",
+          "earned": 0.5,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹975 Cr",
+          "earned": 0.35,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": 227,
+      "listing_gain": "+2.2%",
+      "data_source": "investorgain (2027-01-01)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
+    {
+      "name": "Maharaja Polyfab",
+      "type": "SME",
+      "status": "Upcoming",
+      "open_date": "2027-12-22",
+      "close_date": "2027-12-24",
+      "listing_date": "2026-12-30",
+      "price_min": null,
+      "price_max": 84,
+      "lot_size": 1600,
+      "issue_size_cr": 47.47,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": 0.95,
+      "gmp_rs": 0.0,
+      "gmp_pct": 0.0,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": "ipomaster.net",
+      "data_quality": "insufficient",
+      "missing": [
+        "Valuation (P/E)",
+        "Issue structure (fresh vs OFS)",
+        "Return ratios (RoE)",
+        "Promoter holding after issue",
+        "Balance sheet (D/E)"
+      ],
+      "basis": "none",
+      "basis_fields": [
+        "GMP cushion",
+        "Subscription demand",
+        "Issue size"
+      ],
+      "breakdown": [
+        {
+          "key": "gmp",
+          "label": "GMP cushion",
+          "value": "+0%",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "subscription",
+          "label": "Subscription demand",
+          "value": "0.95×",
+          "earned": 0.0,
+          "weight": 2.5,
+          "stage": "live"
+        },
+        {
+          "key": "pe",
+          "label": "Valuation (P/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.5,
+          "stage": "listing"
+        },
+        {
+          "key": "structure",
+          "label": "Issue structure (fresh vs OFS)",
+          "value": "—",
+          "earned": null,
+          "weight": 1.0,
+          "stage": "listing"
+        },
+        {
+          "key": "roe",
+          "label": "Return ratios (RoE)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "promoter",
+          "label": "Promoter holding after issue",
+          "value": "—",
+          "earned": null,
+          "weight": 0.75,
+          "stage": "listing"
+        },
+        {
+          "key": "de",
+          "label": "Balance sheet (D/E)",
+          "value": "—",
+          "earned": null,
+          "weight": 0.5,
+          "stage": "listing"
+        },
+        {
+          "key": "size",
+          "label": "Issue size",
+          "value": "₹47.47 Cr",
+          "earned": 0.15,
+          "weight": 0.5,
+          "stage": "listing"
+        }
+      ],
+      "listing_price": null,
+      "listing_gain": null,
+      "data_source": "investorgain (2026-12-26)",
+      "research": "auto",
+      "basis_reason": "Bidding has not opened yet"
+    },
     {
       "name": "Nexa Defence",
       "type": "SME",
@@ -119,359 +4163,11 @@
       "basis_reason": "Bidding has not opened yet"
     },
     {
-      "name": "Shriram Food Industry",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-28",
-      "close_date": "2026-12-30",
-      "listing_date": "2027-01-04",
-      "price_min": 52,
-      "price_max": 57,
-      "lot_size": 260,
-      "issue_size_cr": 150.48,
-      "fresh_cr": 120.84,
-      "ofs_cr": 29.64,
-      "rev_fy25": "₹1,359.5 Cr",
-      "rev_fy26": "₹1,346.2 Cr",
-      "pat_fy25": "₹42.8 Cr",
-      "pat_fy26": "₹32.4 Cr",
-      "pe": "~14.8×",
-      "roe": "20.02%",
-      "roce": "TBD",
-      "de": "0.92×",
-      "promoter_pre": "100%",
-      "promoter_post": "TBD",
-      "subscription": 12.51,
-      "gmp_rs": 0.0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Figures from the RHP dated 19-Dec-2026. Rice exporter (buys from third-party processors, also processes at its own Nagpur and Kachchh plants). FY26 revenue ₹1,346.2 Cr (−1.0% on FY25), PAT ₹32.4 Cr (−24.4%), RoNW 20.02%, D/E 0.92. FY25 was the outlier year, with revenue up 104% and profit up 195%; FY26 gives some of that back, and the margin is thin (PAT 2.4% of revenue). Issue is ₹120.84 Cr fresh plus ₹29.64 Cr offer-for-sale. P/E 14.8x on FY26 EPS of ₹3.85 at the ₹57 cap (18.5x post-issue). Promoters and promoter group hold 100% before the issue. GMP is nil, so the grey market is pricing no listing pop at all. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "5.7/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Promoter holding after issue"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "12.51×",
-          "earned": 1.7,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "14.8×",
-          "earned": 1.5,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "80% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "20.02%",
-          "earned": 0.56,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.92×",
-          "earned": 0.3,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹150.48 Cr",
-          "earned": 0.25,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": null,
-      "listing_gain": null,
-      "data_source": "RHP 19-Dec-2026 (restated financials p.76-81, p.121-124; basis for offer price p.119-124) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
-      "research": "rhp",
-      "basis_reason": null
-    },
-    {
-      "name": "Transline Technologies",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-28",
-      "close_date": "2026-12-30",
-      "listing_date": "2027-01-04",
-      "price_min": 252,
-      "price_max": 265,
-      "lot_size": 56,
-      "issue_size_cr": 429.07,
-      "fresh_cr": 0,
-      "ofs_cr": 429.07,
-      "rev_fy25": "₹371.1 Cr",
-      "rev_fy26": "₹488.5 Cr",
-      "pat_fy25": "₹48.3 Cr",
-      "pat_fy26": "₹70.3 Cr",
-      "pe": "~33.8×",
-      "roe": "32.87%",
-      "roce": "46.99%",
-      "de": "0.44×",
-      "promoter_pre": "70.81%",
-      "promoter_post": "TBD",
-      "subscription": 12.2,
-      "gmp_rs": 2.75,
-      "gmp_pct": 1.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "All offer-for-sale: 1.62 Cr shares, no fresh issue, so the company raises nothing. FY26 (year to Mar-2026): revenue ₹488.5 Cr, PAT ₹70.3 Cr, RoE 32.87%, D/E 0.44. Jun-2026 quarter: revenue ₹46.9 Cr, loss ₹2.3 Cr, RoE -0.92% (quarterly, not annual). P/E 33.8x at the ₹265 cap, computed from FY26 EPS ₹7.84. Source: RHP dated 17-Dec-2026 (cover, p121, p124); price band, lot and dates from exchange coverage.",
-      "score": "5.8/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Promoter holding after issue"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+1%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "12.2×",
-          "earned": 1.7,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "33.8×",
-          "earned": 1.2,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "0% fresh",
-          "earned": 0.2,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "32.87%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.44×",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹429.07 Cr",
-          "earned": 0.35,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "data_source": "RHP 17-Dec-2026 https://translineindia.com/documents/ipo-documents/rhp.pdf (cover, printed p121, p124); band/lot/dates: ET 23-Dec-2026 + zerodha.com/ipo/440628",
-      "basis_reason": null
-    },
-    {
-      "name": "Oswal Cables",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-28",
-      "close_date": "2026-12-30",
-      "listing_date": "2027-01-04",
-      "price_min": 100,
-      "price_max": 106,
-      "lot_size": 141,
-      "issue_size_cr": 435.0,
-      "fresh_cr": 300.0,
-      "ofs_cr": 135.0,
-      "rev_fy25": "₹630.4 Cr",
-      "rev_fy26": "₹614.8 Cr",
-      "pat_fy25": "₹29.8 Cr",
-      "pat_fy26": "₹28.9 Cr",
-      "pe": "~69.3×",
-      "roe": "21.05%",
-      "roce": "TBD",
-      "de": "1.70×",
-      "promoter_pre": "60.74%",
-      "promoter_post": "TBD",
-      "subscription": 6.09,
-      "gmp_rs": 2.0,
-      "gmp_pct": 1.9,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Figures from the RHP dated 21-Dec-2026. FY26 revenue ₹614.8 Cr (−2.5% on FY25), PAT ₹28.9 Cr (−2.8%), RoNW 21.05%, D/E 1.70 (borrowings ₹233.3 Cr against net worth ₹137.5 Cr). The issue is ₹300 Cr fresh plus ₹135 Cr offer-for-sale by four promoter-group sellers, whose proceeds do not go to the company; 59.6% of the fresh money is capex for a new Jaipur plant and 16% is debt repayment. P/E 69.3x on FY26 EPS of ₹1.53 at the ₹106 cap (79.6x on post-issue capital, the figure the aggregators quote). Promoter group holds 60.74% before the issue, 93.00% with the wider group. Exports were 40.6% of FY26 revenue. H1-FY27 revenue ₹646.8 Cr and profit ₹44.2 Cr, already above the whole of FY26. Source: RHP 21-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
-      "score": "5.0/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Promoter holding after issue"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+1.9%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "6.09×",
-          "earned": 1.7,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "69.3×",
-          "earned": 0.45,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "69% fresh",
-          "earned": 0.75,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "21.05%",
-          "earned": 0.56,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "1.7×",
-          "earned": 0.12,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹435 Cr",
-          "earned": 0.35,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": null,
-      "listing_gain": null,
-      "data_source": "RHP 21-Dec-2026 (restated financials p.76-78, p.142-145; basis for offer price p.117-118) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
-      "research": "rhp",
-      "basis_reason": null
-    },
-    {
       "name": "Conceptia Technologies",
       "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-28",
-      "close_date": "2026-12-30",
+      "status": "Upcoming",
+      "open_date": "2027-12-28",
+      "close_date": "2027-12-30",
       "listing_date": "2027-01-04",
       "price_min": 77,
       "price_max": 81,
@@ -490,19 +4186,19 @@
       "promoter_pre": "54.50%",
       "promoter_post": "TBD",
       "subscription": null,
-      "gmp_rs": 45.0,
-      "gmp_pct": 55.6,
-      "verdict": "CLOSED",
+      "gmp_rs": 52.0,
+      "gmp_pct": 64.2,
+      "verdict": "YES (APPLY)",
       "confidence": "N/A",
       "notes": "Figures from the RHP dated 19-Dec-2026. NSE SME. Engineering services and software resale: SolidWorks support through C-Konnect, technical staffing through C-MPower, ship design through C-Marine, plus a solar-products subsidiary. FY26 revenue ₹91.8 Cr (+47.6% on FY25), PAT ₹6.0 Cr (+235% on a low base), RoNW 28.40%, D/E 0.20. The issue is entirely fresh at ₹21.07 Cr, so all of it reaches the company, mainly for working capital. P/E 9.5x on FY26 EPS of ₹8.57 at the ₹81 cap (12.95x post-issue). Promoters hold 54.50% before the issue. The 61.7% GMP is unofficial, and on a ₹21 Cr SME float with a ₹6 Cr profit base it can move a long way on very little money, so treat that cushion as thin. Source: RHP 19-Dec-2026 (via ipolytics); band, dates and lot from NSE.",
       "score": "9.5/10",
       "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
+      "data_quality": "partial",
       "missing": [
         "Subscription demand",
         "Promoter holding after issue"
       ],
-      "basis": "closed",
+      "basis": "preliminary",
       "basis_fields": [
         "GMP cushion",
         "Valuation (P/E)",
@@ -515,7 +4211,7 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+55.6%",
+          "value": "+64.2%",
           "earned": 2.5,
           "weight": 2.5,
           "stage": "live"
@@ -581,583 +4277,14 @@
       "listing_gain": null,
       "data_source": "RHP 19-Dec-2026 (restated financials p.S1-S3, p.93-96; basis for offer price p.93-96) via ipolytics.in; band/dates/lot NSE upcoming-issues API; GMP ipomaster.net",
       "research": "rhp",
-      "basis_reason": null
-    },
-    {
-      "name": "Supreet Chemicals",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-22",
-      "close_date": "2026-12-24",
-      "listing_date": "2026-12-30",
-      "price_min": 134,
-      "price_max": 142,
-      "lot_size": 105,
-      "issue_size_cr": 400.0,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 45.24,
-      "gmp_rs": 4.0,
-      "gmp_pct": 2.8,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Specialty chemicals; opens 22-Dec-26.",
-      "score": "5.9/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+2.8%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "45.24×",
-          "earned": 2.2,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹400 Cr",
-          "earned": 0.35,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Krishna Buildspace",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-22",
-      "close_date": "2026-12-24",
-      "listing_date": "TBD",
-      "price_min": 0,
-      "price_max": 0,
-      "lot_size": 0,
-      "issue_size_cr": 0,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 6.52,
-      "gmp_rs": 4.5,
-      "gmp_pct": 3.3,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+3.3%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "6.52×",
-          "earned": 1.7,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Sagar Defence Engineering",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-22",
-      "close_date": "2026-12-24",
-      "listing_date": "2026-12-30",
-      "price_min": 93,
-      "price_max": 98,
-      "lot_size": 153,
-      "issue_size_cr": 3409.5,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 1.84,
-      "gmp_rs": 1.0,
-      "gmp_pct": 1.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Opens 22-Dec-26; track QIB day 1-2.",
-      "score": "3.0/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+1%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "1.84×",
-          "earned": 0.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹3409.5 Cr",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Maharaja Polyfab",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-22",
-      "close_date": "2026-12-24",
-      "listing_date": "2026-12-30",
-      "price_min": null,
-      "price_max": 84,
-      "lot_size": 1600,
-      "issue_size_cr": 47.47,
-      "fresh_cr": null,
-      "ofs_cr": null,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 1.32,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
-      "score": "2.2/10",
-      "metrics_source": null,
-      "data_quality": "closed",
-      "missing": [
-        "GMP cushion",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "1.32×",
-          "earned": 0.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹47.47 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": null,
-      "listing_gain": null,
-      "data_source": "investorgain (2026-12-26)",
-      "research": "auto",
-      "basis_reason": null
-    },
-    {
-      "name": "Neptune Holidays",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-21",
-      "close_date": "2026-12-23",
-      "listing_date": "2026-12-29",
-      "price_min": 68,
-      "price_max": 72,
-      "lot_size": 3200,
-      "issue_size_cr": 33.2,
-      "fresh_cr": 26.7,
-      "ofs_cr": 6.5,
-      "rev_fy25": "₹122.8 Cr",
-      "rev_fy26": "₹117.9 Cr",
-      "pat_fy25": "₹6.1 Cr",
-      "pat_fy26": "₹1.0 Cr",
-      "pe": "Volatile",
-      "roe": "3.4%",
-      "roce": "N/A",
-      "de": "High",
-      "promoter_pre": "98.92%",
-      "promoter_post": "71.55%",
-      "subscription": 1.21,
-      "gmp_rs": 0.0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "8/10",
-      "notes": "PAT fell 84% in FY26; debt rose.",
-      "score": "3.1/10",
-      "metrics_source": "ipomaster.net",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "1.21×",
-          "earned": 0.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "80% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "3.4%",
-          "earned": 0.11,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "71.55%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹33.2 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
+      "basis_reason": "Bidding has not opened yet"
     },
     {
       "name": "Eco Fuel Systems",
       "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-21",
-      "close_date": "2026-12-23",
+      "status": "Upcoming",
+      "open_date": "2027-12-21",
+      "close_date": "2027-12-23",
       "listing_date": "2026-12-29",
       "price_min": 102,
       "price_max": 108,
@@ -1178,17 +4305,17 @@
       "subscription": null,
       "gmp_rs": null,
       "gmp_pct": null,
-      "verdict": "CLOSED",
+      "verdict": "YES (APPLY)",
       "confidence": "6/10",
       "notes": "Flat PAT & supplier lock-in.",
       "score": "8.4/10",
       "metrics_source": null,
-      "data_quality": "closed",
+      "data_quality": "partial",
       "missing": [
         "GMP cushion",
         "Subscription demand"
       ],
-      "basis": "closed",
+      "basis": "preliminary",
       "basis_fields": [
         "Valuation (P/E)",
         "Issue structure (fresh vs OFS)",
@@ -1263,238 +4390,14 @@
           "stage": "listing"
         }
       ],
-      "basis_reason": null
-    },
-    {
-      "name": "Anjali Labtech",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-18",
-      "close_date": "2026-12-22",
-      "listing_date": "2026-12-28",
-      "price_min": 512,
-      "price_max": 539,
-      "lot_size": 27,
-      "listing_price": null,
-      "listing_gain": null,
-      "issue_size_cr": 1100.0,
-      "fresh_cr": 925.0,
-      "ofs_cr": 175.0,
-      "rev_fy25": "₹472.5 Cr",
-      "rev_fy26": "₹615.5 Cr",
-      "pat_fy25": "₹146.8 Cr",
-      "pat_fy26": "₹200.9 Cr",
-      "pe": "~40.2×",
-      "roe": "48.0%",
-      "roce": "46.2%",
-      "de": "0.27×",
-      "promoter_pre": "99.53%",
-      "promoter_post": "87.37%",
-      "subscription": 108.72,
-      "gmp_rs": 271.0,
-      "gmp_pct": 50.3,
-      "verdict": "CLOSED",
-      "confidence": "8/10",
-      "notes": "Integrated lab-grown diamond player; watch US tariff & China component risk.",
-      "score": "9.4/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+50.3%",
-          "earned": 2.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "108.72×",
-          "earned": 2.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "40.2×",
-          "earned": 0.9,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "84% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "48%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "87.37%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.27×",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹1100 Cr",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Apar Advertisers",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-18",
-      "close_date": "2026-12-22",
-      "listing_date": "2026-12-28",
-      "price_min": 71,
-      "price_max": 75,
-      "lot_size": 3200,
-      "issue_size_cr": 18.8,
-      "fresh_cr": 18.8,
-      "ofs_cr": 0,
-      "rev_fy25": "₹52.4 Cr",
-      "rev_fy26": "₹61.3 Cr",
-      "pat_fy25": "₹3.7 Cr",
-      "pat_fy26": "₹7.0 Cr",
-      "pe": "~7.7×",
-      "roe": "54.8%",
-      "roce": "57.2%",
-      "de": "0.02×",
-      "promoter_pre": "100%",
-      "promoter_post": "73.66%",
-      "subscription": 2.0,
-      "gmp_rs": 1,
-      "gmp_pct": 1.3,
-      "verdict": "CLOSED",
-      "confidence": "7/10",
-      "notes": "Trademark suit & client concentration.",
-      "score": "6.3/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+1.3%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "2×",
-          "earned": 1.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "7.7×",
-          "earned": 1.5,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "100% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "54.8%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "73.66%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.02×",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹18.8 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
+      "basis_reason": "Bidding has not opened yet"
     },
     {
       "name": "NDR InvIT Trust",
       "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-18",
-      "close_date": "2026-12-22",
+      "status": "Upcoming",
+      "open_date": "2027-12-18",
+      "close_date": "2027-12-22",
       "listing_date": "2026-12-31",
       "price_min": 144,
       "price_max": 145,
@@ -1514,22 +4417,22 @@
       "de": "14.9% AUM",
       "promoter_pre": "38.12%",
       "promoter_post": "35.70%",
-      "subscription": 0.17,
-      "gmp_rs": 0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
+      "subscription": null,
+      "gmp_rs": null,
+      "gmp_pct": null,
+      "verdict": "AWAITING DATA",
       "confidence": "7/10",
       "notes": "Yield InvIT; low near-term listing pop.",
-      "score": "1.9/10",
-      "data_quality": "closed",
+      "score": null,
+      "data_quality": "insufficient",
       "missing": [
+        "GMP cushion",
+        "Subscription demand",
         "Valuation (P/E)",
         "Return ratios (RoE)"
       ],
-      "basis": "closed",
+      "basis": "none",
       "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
         "Issue structure (fresh vs OFS)",
         "Promoter holding after issue",
         "Balance sheet (D/E)",
@@ -1539,16 +4442,16 @@
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
+          "value": "—",
+          "earned": null,
           "weight": 2.5,
           "stage": "live"
         },
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "0.17×",
-          "earned": 0.0,
+          "value": "—",
+          "earned": null,
           "weight": 2.5,
           "stage": "live"
         },
@@ -1601,1263 +4504,125 @@
           "stage": "listing"
         }
       ],
-      "basis_reason": null
+      "basis_reason": "Bidding has not opened yet",
+      "metrics_source": null
     },
     {
-      "name": "Carlsberg India",
+      "name": "Mehta Hitech",
       "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-17",
-      "close_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_min": 404,
-      "price_max": 425,
-      "lot_size": 35,
-      "listing_price": null,
-      "listing_gain": null,
-      "issue_size_cr": 3672.8,
-      "fresh_cr": 0,
-      "ofs_cr": 3672.8,
-      "rev_fy25": "₹3,438 Cr",
-      "rev_fy26": "₹3,892 Cr",
-      "pat_fy25": "₹437.9 Cr",
-      "pat_fy26": "₹534.5 Cr",
-      "pe": "~44.0×",
-      "roe": "23.8%",
-      "roce": "61.7%",
-      "de": "0.01×",
-      "promoter_pre": "~100%",
-      "promoter_post": "~85.0%",
-      "subscription": 64.76,
-      "gmp_rs": 97.0,
-      "gmp_pct": 22.8,
-      "verdict": "CLOSED",
-      "confidence": "7/10",
-      "notes": "Strong alcobev moat & RoCE; 100% OFS so no fresh growth funds.",
-      "score": "7.6/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
-      "basis_fields": [
+      "status": "Upcoming",
+      "open_date": "2027-12-08",
+      "close_date": "2027-12-10",
+      "listing_date": "2027-12-15",
+      "price_min": null,
+      "price_max": 240,
+      "lot_size": 60,
+      "issue_size_cr": 153.24,
+      "fresh_cr": null,
+      "ofs_cr": null,
+      "rev_fy25": "TBD",
+      "rev_fy26": "TBD",
+      "pat_fy25": "TBD",
+      "pat_fy26": "TBD",
+      "pe": "TBD",
+      "roe": "TBD",
+      "roce": "TBD",
+      "de": "TBD",
+      "promoter_pre": "TBD",
+      "promoter_post": "TBD",
+      "subscription": null,
+      "gmp_rs": null,
+      "gmp_pct": null,
+      "verdict": "AWAITING DATA",
+      "confidence": "N/A",
+      "notes": "Added automatically from investorgain on 2027-01-01. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
+      "score": null,
+      "metrics_source": null,
+      "data_quality": "insufficient",
+      "missing": [
         "GMP cushion",
         "Subscription demand",
         "Valuation (P/E)",
         "Issue structure (fresh vs OFS)",
         "Return ratios (RoE)",
         "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
+        "Balance sheet (D/E)"
       ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+22.8%",
-          "earned": 1.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "64.76×",
-          "earned": 2.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "44×",
-          "earned": 0.9,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "0% fresh",
-          "earned": 0.2,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "23.8%",
-          "earned": 0.56,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "85%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.01×",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹3672.8 Cr",
-          "earned": 0.5,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "APPL Containers",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-17",
-      "close_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_min": 774,
-      "price_max": 819,
-      "lot_size": 18,
-      "listing_price": null,
-      "listing_gain": null,
-      "issue_size_cr": 306.7,
-      "fresh_cr": 100.7,
-      "ofs_cr": 206.0,
-      "rev_fy25": "₹325.8 Cr",
-      "rev_fy26": "₹117.6 Cr",
-      "pat_fy25": "₹51.9 Cr",
-      "pat_fy26": "₹15.7 Cr",
-      "pe": "~77.8×",
-      "roe": "3.5%",
-      "roce": "17.8%",
-      "de": "0.26×",
-      "promoter_pre": "96.12%",
-      "promoter_post": "71.40%",
-      "subscription": 5.28,
-      "gmp_rs": 29,
-      "gmp_pct": 3.5,
-      "verdict": "CLOSED",
-      "confidence": "8/10",
-      "notes": "Sharp FY26 revenue & PAT drop; steep P/E.",
-      "score": "4.7/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
+      "basis": "none",
       "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
         "Issue size"
       ],
       "breakdown": [
         {
           "key": "gmp",
           "label": "GMP cushion",
-          "value": "+3.5%",
-          "earned": 0.68,
+          "value": "—",
+          "earned": null,
           "weight": 2.5,
           "stage": "live"
         },
         {
           "key": "subscription",
           "label": "Subscription demand",
-          "value": "5.28×",
-          "earned": 1.7,
+          "value": "—",
+          "earned": null,
           "weight": 2.5,
           "stage": "live"
         },
         {
           "key": "pe",
           "label": "Valuation (P/E)",
-          "value": "77.8×",
-          "earned": 0.15,
+          "value": "—",
+          "earned": null,
           "weight": 1.5,
           "stage": "listing"
         },
         {
           "key": "structure",
           "label": "Issue structure (fresh vs OFS)",
-          "value": "33% fresh",
-          "earned": 0.5,
+          "value": "—",
+          "earned": null,
           "weight": 1.0,
           "stage": "listing"
         },
         {
           "key": "roe",
           "label": "Return ratios (RoE)",
-          "value": "3.5%",
-          "earned": 0.11,
+          "value": "—",
+          "earned": null,
           "weight": 0.75,
           "stage": "listing"
         },
         {
           "key": "promoter",
           "label": "Promoter holding after issue",
-          "value": "71.4%",
-          "earned": 0.75,
+          "value": "—",
+          "earned": null,
           "weight": 0.75,
           "stage": "listing"
         },
         {
           "key": "de",
           "label": "Balance sheet (D/E)",
-          "value": "0.26×",
-          "earned": 0.5,
+          "value": "—",
+          "earned": null,
           "weight": 0.5,
           "stage": "listing"
         },
         {
           "key": "size",
           "label": "Issue size",
-          "value": "₹306.7 Cr",
-          "earned": 0.35,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Ujin Pharma",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-17",
-      "close_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_min": 145,
-      "price_max": 153,
-      "lot_size": 90,
-      "listing_price": null,
-      "listing_gain": null,
-      "issue_size_cr": 293.0,
-      "fresh_cr": 181.6,
-      "ofs_cr": 111.4,
-      "rev_fy25": "₹1,625 Cr",
-      "rev_fy26": "₹2,194.3 Cr",
-      "pat_fy25": "₹14.3 Cr",
-      "pat_fy26": "₹45.2 Cr",
-      "pe": "~25.9×",
-      "roe": "29.2%",
-      "roce": "N/A",
-      "de": "1.63×",
-      "promoter_pre": "83.72%",
-      "promoter_post": "61.24%",
-      "subscription": 2.56,
-      "gmp_rs": 7,
-      "gmp_pct": 4.6,
-      "verdict": "CLOSED",
-      "confidence": "7/10",
-      "notes": "Thin PAT margin & 1.63× debt/equity.",
-      "score": "5.5/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+4.6%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "2.56×",
-          "earned": 1.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "25.9×",
-          "earned": 1.2,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "62% fresh",
-          "earned": 0.75,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "29.2%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "61.24%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "1.63×",
-          "earned": 0.12,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹293 Cr",
+          "value": "₹153.24 Cr",
           "earned": 0.25,
           "weight": 0.5,
           "stage": "listing"
         }
       ],
-      "basis_reason": null
-    },
-    {
-      "name": "Harit Industries",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-17",
-      "close_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_min": 114,
-      "price_max": 120,
-      "lot_size": 2400,
-      "issue_size_cr": 70.0,
-      "fresh_cr": 70.0,
-      "ofs_cr": 0,
-      "rev_fy25": "N/A",
-      "rev_fy26": "+8% YoY",
-      "pat_fy25": "N/A",
-      "pat_fy26": "₹13.5 Cr",
-      "pe": "~15×",
-      "roe": "N/A",
-      "roce": "N/A",
-      "de": "N/A",
-      "promoter_pre": "~93%",
-      "promoter_post": "67.88%",
-      "subscription": 2.39,
-      "gmp_rs": 3,
-      "gmp_pct": 2.1,
-      "verdict": "CLOSED",
-      "confidence": "7/10",
-      "notes": "Flat GMP & high SME ticket.",
-      "score": "5.8/10",
-      "data_quality": "closed",
-      "missing": [
-        "Return ratios (RoE)",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Promoter holding after issue",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+2.1%",
-          "earned": 0.68,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "2.39×",
-          "earned": 1.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "15×",
-          "earned": 1.5,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "100% fresh",
-          "earned": 1.0,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "67.88%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹70 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Hotel Polo Towers",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-17",
-      "close_date": "2026-12-21",
-      "listing_date": "2026-12-24",
-      "price_min": 255,
-      "price_max": 268,
-      "lot_size": 55,
-      "listing_price": null,
-      "listing_gain": null,
-      "issue_size_cr": 418.0,
-      "fresh_cr": 250.0,
-      "ofs_cr": 168.0,
-      "rev_fy25": "₹118.0 Cr",
-      "rev_fy26": "₹131.3 Cr",
-      "pat_fy25": "₹22.1 Cr",
-      "pat_fy26": "₹19.7 Cr",
-      "pe": "~91.5×",
-      "roe": "16.6%",
-      "roce": "N/A",
-      "de": "0.56×",
-      "promoter_pre": "99.99%",
-      "promoter_post": "76.79%",
-      "subscription": 0.24,
-      "gmp_rs": 0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "9/10",
-      "notes": "Rich P/E (~91.5×) with weak subscription.",
-      "score": "2.9/10",
-      "data_quality": "closed",
-      "missing": [],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "0.24×",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "91.5×",
-          "earned": 0.15,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "60% fresh",
-          "earned": 0.75,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "16.6%",
-          "earned": 0.56,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "76.79%",
-          "earned": 0.75,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "0.56×",
-          "earned": 0.3,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹418 Cr",
-          "earned": 0.35,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Svatantra Microfin",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-16",
-      "close_date": "2026-12-18",
-      "listing_date": "TBD",
-      "price_min": 0,
-      "price_max": 0,
-      "lot_size": 0,
-      "issue_size_cr": 0,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 0.0,
-      "gmp_rs": 0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "0×",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Sillverton Industries",
-      "type": "Mainboard",
-      "status": "Closed",
-      "open_date": "2026-12-16",
-      "close_date": "2026-12-18",
-      "listing_date": "TBD",
-      "price_min": 0,
-      "price_max": 0,
-      "lot_size": 0,
-      "issue_size_cr": 0,
-      "fresh_cr": 0,
-      "ofs_cr": 0,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 0.0,
-      "gmp_rs": 0,
-      "gmp_pct": 0.0,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Auto-detected from public IPO calendar feed; verify RHP before bidding.",
-      "score": "—",
-      "data_quality": "closed",
-      "missing": [
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)",
-        "Issue size"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "GMP cushion",
-        "Subscription demand"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "+0%",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "0×",
-          "earned": 0.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "basis_reason": null
-    },
-    {
-      "name": "Meta Tech Ventures",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-15",
-      "close_date": "2026-12-17",
-      "listing_date": "2026-12-22",
-      "price_min": null,
-      "price_max": 77,
-      "lot_size": 1600,
-      "issue_size_cr": 16.18,
-      "fresh_cr": null,
-      "ofs_cr": null,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 64.52,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
-      "score": "8.8/10",
-      "metrics_source": null,
-      "data_quality": "closed",
-      "missing": [
-        "GMP cushion",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "64.52×",
-          "earned": 2.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹16.18 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": 61.6,
-      "listing_gain": "-20.0%",
-      "data_source": "investorgain (2026-12-26)",
+      "listing_price": 270,
+      "listing_gain": "+12.5%",
+      "data_source": "investorgain (2027-01-01)",
       "research": "auto",
-      "basis_reason": null
-    },
-    {
-      "name": "Alps Digital Devices",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-15",
-      "close_date": "2026-12-17",
-      "listing_date": "2026-12-22",
-      "price_min": null,
-      "price_max": 118,
-      "lot_size": 1200,
-      "issue_size_cr": 56.75,
-      "fresh_cr": null,
-      "ofs_cr": null,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 21.92,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
-      "score": "7.8/10",
-      "metrics_source": null,
-      "data_quality": "closed",
-      "missing": [
-        "GMP cushion",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "21.92×",
-          "earned": 2.2,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹56.75 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": 118,
-      "listing_gain": "+0.0%",
-      "data_source": "investorgain (2026-12-26)",
-      "research": "auto",
-      "basis_reason": null
-    },
-    {
-      "name": "Dasra Healthcare",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-15",
-      "close_date": "2026-12-17",
-      "listing_date": "2026-12-22",
-      "price_min": null,
-      "price_max": 194,
-      "lot_size": 600,
-      "issue_size_cr": 72.75,
-      "fresh_cr": null,
-      "ofs_cr": null,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 2.12,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
-      "score": "3.8/10",
-      "metrics_source": null,
-      "data_quality": "closed",
-      "missing": [
-        "GMP cushion",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "2.12×",
-          "earned": 1.0,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹72.75 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": 180,
-      "listing_gain": "-7.2%",
-      "data_source": "investorgain (2026-12-26)",
-      "research": "auto",
-      "basis_reason": null
-    },
-    {
-      "name": "Paptech Corp",
-      "type": "SME",
-      "status": "Closed",
-      "open_date": "2026-12-15",
-      "close_date": "2026-12-17",
-      "listing_date": "2026-12-22",
-      "price_min": null,
-      "price_max": 100,
-      "lot_size": 1200,
-      "issue_size_cr": 39.96,
-      "fresh_cr": null,
-      "ofs_cr": null,
-      "rev_fy25": "TBD",
-      "rev_fy26": "TBD",
-      "pat_fy25": "TBD",
-      "pat_fy26": "TBD",
-      "pe": "TBD",
-      "roe": "TBD",
-      "roce": "TBD",
-      "de": "TBD",
-      "promoter_pre": "TBD",
-      "promoter_post": "TBD",
-      "subscription": 1.14,
-      "gmp_rs": null,
-      "gmp_pct": null,
-      "verdict": "CLOSED",
-      "confidence": "N/A",
-      "notes": "Added automatically from investorgain on 2026-12-26. Price band, lot, dates and issue size are the published figures; the company financials behind a score have not been researched yet, so this card carries no verdict until they are.",
-      "score": "2.2/10",
-      "metrics_source": null,
-      "data_quality": "closed",
-      "missing": [
-        "GMP cushion",
-        "Valuation (P/E)",
-        "Issue structure (fresh vs OFS)",
-        "Return ratios (RoE)",
-        "Promoter holding after issue",
-        "Balance sheet (D/E)"
-      ],
-      "basis": "closed",
-      "basis_fields": [
-        "Subscription demand",
-        "Issue size"
-      ],
-      "breakdown": [
-        {
-          "key": "gmp",
-          "label": "GMP cushion",
-          "value": "—",
-          "earned": null,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "subscription",
-          "label": "Subscription demand",
-          "value": "1.14×",
-          "earned": 0.5,
-          "weight": 2.5,
-          "stage": "live"
-        },
-        {
-          "key": "pe",
-          "label": "Valuation (P/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.5,
-          "stage": "listing"
-        },
-        {
-          "key": "structure",
-          "label": "Issue structure (fresh vs OFS)",
-          "value": "—",
-          "earned": null,
-          "weight": 1.0,
-          "stage": "listing"
-        },
-        {
-          "key": "roe",
-          "label": "Return ratios (RoE)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "promoter",
-          "label": "Promoter holding after issue",
-          "value": "—",
-          "earned": null,
-          "weight": 0.75,
-          "stage": "listing"
-        },
-        {
-          "key": "de",
-          "label": "Balance sheet (D/E)",
-          "value": "—",
-          "earned": null,
-          "weight": 0.5,
-          "stage": "listing"
-        },
-        {
-          "key": "size",
-          "label": "Issue size",
-          "value": "₹39.96 Cr",
-          "earned": 0.15,
-          "weight": 0.5,
-          "stage": "listing"
-        }
-      ],
-      "listing_price": 100.08,
-      "listing_gain": "+0.1%",
-      "data_source": "investorgain (2026-12-26)",
-      "research": "auto",
-      "basis_reason": null
+      "basis_reason": "Bidding has not opened yet"
     }
   ],
   "auto_fetch_hits": 270
