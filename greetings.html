@@ -705,9 +705,9 @@
   var SERIF = '"Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif';
   var SANS = '"Manrope", "Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   var DEV = '"Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif';
-  /* The watermark on every card: the call to action first, then the address,
-     the way a signature line reads. One line, same size, same muted colour. */
-  var SITE = 'CREATE YOUR OWN \u00b7 ANKITKRSHAH.GITHUB.IO';
+  /* The watermark on every card: the address alone, lowercase, small and muted.
+     "Create your own" is an invitation for the share text, not for the card. */
+  var SITE = 'ankitkrshah.github.io/greetings';
   /* Preview-image version. It is the first four hex of the sha256 of
      greetings-share.jpg, and it appears in two places that must always match:
      the ?v= on every share link below, and the ?v= on the og:image / twitter:image
@@ -2347,7 +2347,7 @@
      the image is saved and the text copied - the same two things the share
      sheet would have carried. */
   function shareCard(canvasEl, d) {
-    var name = saveName(d), link = linkFor(d), text = shareText(d) + '\n' + link;
+    var name = saveName(d), text = shareMessage(d);
     function fallback(blob) {
       if (blob) download(blob, name); else saveImage(canvasEl, d);
       copyText(text, true);
@@ -2374,13 +2374,19 @@
   function shareText(d) {
     return occasionOf(d.oc).share;
   }
+  /* One place builds the message that travels with a share: the occasion's own
+     line, then an invitation to make their own, then the link. The link share,
+     the card share and the WhatsApp copy all read it from here. */
+  function shareMessage(d) {
+    return shareText(d) + '\nCreate your own \u00b7 ' + linkFor(d);
+  }
   function shareLink(d) {
-    var url = linkFor(d), text = shareText(d), msg = text + '\n' + url;
+    var msg = shareMessage(d);
     if (window.AppShare && window.AppShare.can && window.AppShare.can()) {
       if (window.AppShare.text(msg)) { toast('Choose where to send it'); return; }
     }
     if (navigator.share) {
-      navigator.share({ text: text, url: url }).catch(function (err) {
+      navigator.share({ text: msg }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyText(msg);
       });
