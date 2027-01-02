@@ -424,20 +424,42 @@ def tidy_num(value):
 
 
 def short_date(text, today):
-    """'28-Dec' -> '2026-12-28'. A date long past rolls into next year, so a
-    January listing date read in December becomes 2027-01-04."""
-    m = re.match(r"\s*(\d{1,2})[-\s]([A-Za-z]{3})", text or "")
+    """'28-Dec' -> '2026-12-28'.
+
+    The table gives a day and a month, and only sometimes a year, so the year has
+    to be inferred. The occurrence nearest to today wins: the table lists issues
+    that closed last week alongside issues opening next week, so the nearest
+    reading of that day/month is the one the row means. An explicit year in the
+    cell is always used as written.
+
+    Reading it as "this year, else next year" - the previous rule - put every
+    December row into the following December the moment the calendar turned to
+    January, so issues that had already closed were stamped with a future date.
+    """
+    m = re.match(r"\s*(\d{1,2})[-\s]([A-Za-z]{3})(?:[-\s](\d{4}|\d{2}))?", text or "")
     if not m or m.group(2).lower() not in MONTHS:
         return None
     day, mon = int(m.group(1)), MONTHS.index(m.group(2).lower()) + 1
-    for year in (today.year, today.year + 1):
+    if m.group(3):
+        year = int(m.group(3))
+        if year < 100:
+            year += 2000
+        try:
+            return date(year, mon, day).isoformat()
+        except ValueError:
+            return None
+    best = None
+    for year in (today.year - 1, today.year, today.year + 1):
         try:
             d = date(year, mon, day)
         except ValueError:
-            return None
-        if d >= today - timedelta(days=60):
-            return d.isoformat()
-    return None
+            continue
+        # Nearest to today; on an exact tie the later date wins, since an issue
+        # is announced ahead of its dates rather than after them.
+        key = (abs((d - today).days), -d.toordinal())
+        if best is None or key < best[0]:
+            best = (key, d)
+    return best[1].isoformat() if best else None
 
 
 def iso_date(text):
@@ -710,20 +732,27 @@ def main():
     kept = []
     dropped = 0
     for item in data.get("ipos", []):
-        # Status classification
+        # Status classification. The dates decide, and nothing else does: a row
+        # whose close date has passed is Closed whether or not a listing price
+        # has been scraped yet, so a gap in the feed cannot leave a finished
+        # issue sitting in Upcoming. Every branch that has dates sets a status,
+        # so a row can never keep a stage its dates no longer support.
         open_d = item.get("open_date") or ""
         close_d = item.get("close_date") or ""
-        if item.get("listing_price") is not None and close_d < today_str:
+        if close_d and close_d < today_str:
             item["status"] = "Closed"
         elif close_d == today_str:
             item["status"] = "Closing Today"
-        elif open_d and close_d:
-            if today_str < open_d:
-                item["status"] = "Upcoming"
-            elif open_d <= today_str <= close_d:
-                item["status"] = "Live"
-            elif close_d >= cutoff_14d:
-                item["status"] = "Closed"
+        elif open_d and today_str < open_d:
+            item["status"] = "Upcoming"
+        elif open_d and open_d <= today_str:
+            item["status"] = "Live"
+        elif close_d and close_d > today_str:
+            item["status"] = "Upcoming"          # announced, opening date not out yet
+        else:
+            # No usable dates at all: keep what the file says rather than
+            # inventing a stage. The completeness gate below still applies.
+            item["status"] = item.get("status") or "Upcoming"
 
         if item["status"] == "Closed" and close_d < cutoff_14d:
             continue
