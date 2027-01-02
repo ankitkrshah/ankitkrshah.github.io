@@ -531,7 +531,23 @@
     }
 
     fetch('./data/ipos.json?v=' + Date.now()).then(r => r.json()).then(d => {
-      all = d.ipos || [];
+      // The stage is worked out from the dates here as well as in the feed
+      // script. A stored status is only as fresh as the last hourly run, and a
+      // file that is a day old must never show a finished issue under Upcoming:
+      // every row carries its own dates, so the page can always tell.
+      const istDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      const ymd = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '';
+      const stageOf = r => {
+        const o = ymd(r.open_date), c = ymd(r.close_date);
+        if (c && c < istDay) return 'Closed';
+        if (c && c === istDay) return 'Closing Today';
+        if (o && istDay < o) return 'Upcoming';
+        if (o && c && o <= istDay && istDay <= c) return 'Live';
+        if (c && c > istDay) return 'Upcoming';
+        if (o && o <= istDay) return 'Live';
+        return r.status || 'Upcoming';
+      };
+      all = (d.ipos || []).map(r => Object.assign({}, r, { status: stageOf(r) }));
       updBox.textContent = updLabel(d.last_updated);
       render();
       appSync();   // the app re-reads the feed itself before firing, this is the early warning
